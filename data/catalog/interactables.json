@@ -416,8 +416,8 @@
 	},
 	{
 		"id": "hesper_habitat",
-		"title": "Hesper",
-		"inspect_text": "Docking at Hesper. Station supply traffic uses the outer lanes.",
+		"title": "Hesper Station",
+		"inspect_text": "Docking at Hesper. Station supply traffic uses the middle lane.",
 		"kind": "dock",
 		"dock_location_id": "hesper_habitat"
 	},
@@ -429,8 +429,8 @@
 	},
 	{
 		"id": "kestrel_habitat",
-		"title": "Kestrel Resort",
-		"inspect_text": "Docking at Kestrel Resort. Charter and ice traffic use the outer lanes.",
+		"title": "Kestrel Comet Hotel",
+		"inspect_text": "Docking at Kestrel Comet Hotel. Translation capable craft to Arrivals, local excursion craft to assigned hangar.",
 		"kind": "dock",
 		"dock_location_id": "kestrel_habitat"
 	},

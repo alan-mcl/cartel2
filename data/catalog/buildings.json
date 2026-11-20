@@ -1919,7 +1919,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/davidsons.png",
-		"description": "A relaxed, upmarket pilots' bar with panoramic windows overlooking Calypso's rings. Popular with passing pilots, it's a good spot to unwind and mingle away from tourists. The drinks aren't cheap, but the views are hard to beat.",
+		"description": "A relaxed, upmarket pilots' bar with panoramic windows overlooking Calypso's rings. Popular with independent operators, it's a good spot to unwind and mingle away from tourists. The drinks aren't cheap, but the views are hard to beat.",
 		"id": "calypso_vi_bar",
 		"kind": "landmark",
 		"name": "The Observatory",
@@ -1928,39 +1928,57 @@
 	},
 	{
 		"art": "res://assets/ui/locations/hesper_terminal.png",
-		"description": "Small customs desk for the orbital station at Hesper.",
+		"description": "Dedicated docking facilities accommodate gas-processing equipment and scientific payloads for industrial freighters, atmospheric harvesting craft, research vessels and long-haul traffic. The passenger concourse is quiet and poorly lit, and the faint smell of volatile chemicals fills the air.",
 		"id": "hesper_terminal",
 		"kind": "terminal",
-		"name": "Hesper Terminal",
-		"short_desc": "Terminal for Hesper traffic.",
+		"name": "Hesper Station Terminal",
+		"short_desc": "Terminal for Hesper Station traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/hesper_exchange.png",
-		"description": "Commodity exchange for station supply and ice contracts at Hesper.",
+		"description": "Atmospheric gases, industrial chemicals and specialist materials headline the small exchange desk at Hesper. Gas processors, research contractors and independent traders negotiate supply contracts for hydrogen, helium, methane and other valuable compounds. Business is conducted through automated trading systems, giving the exchange a quieter, more technical atmosphere than the busier markets elsewhere in the system.",
 		"id": "hesper_exchange",
 		"kind": "merchant",
-		"name": "Hesper Exchange",
+		"name": "Hesper Station Commodities Exchange",
 		"short_desc": "Exchange at Hesper.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "Tucked away in Hesper Station's dingier levels, Event Horizon hosts both pilots and the local metal scene. Live bands every night shift attract a crowd of researchers, engineers and transients. The industrial interior is covered in band posters and battered instruments, while the bar stays busy serving draught beer and loaded burgers.",
+		"id": "hesper_bar",
+		"kind": "landmark",
+		"name": "Event Horizon",
+		"short_desc": "Pilots' bar at Hesper Station.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/kestrel_terminal.png",
-		"description": "Arrival terminal for Kestrel Resort. Seasonal charter traffic shares the docks with ice haulers.",
+		"description": "The terminal here handles a seasonal mix of shuttles, luxury liners, excursion craft and specialist scientific vessels. Traffic increases dramatically as Kestrel approaches Delta Pavonis. Dedicated hangars accommodate small craft used for local excursions, while the Arrivals concourse is filled with advertisements, orbital schedules and the chatter of excited tourists.",
 		"id": "kestrel_terminal",
 		"kind": "terminal",
-		"name": "Kestrel Resort Terminal",
+		"name": "Comet Hotel Arrivals",
 		"short_desc": "Terminal for Kestrel Resort traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/kestrel_exchange.png",
-		"description": "Commodity exchange for resort supply and comet-ice contracts at Kestrel.",
+		"description": "The resort's compact commodities market handles the procurement of hotel supplies and equipment, alongside trade in harvested cometary ice and volatile compounds. Hoteliers, tour operators and independent traders compete to secure provisions ahead of Kestrel's busy periods. During the approach season, prices and trading volumes can rise sharply as the resort prepares for its influx of visitors.",
 		"id": "kestrel_exchange",
 		"kind": "merchant",
-		"name": "Kestrel Exchange",
+		"name": "Comet Hotel Offsales",
 		"short_desc": "Exchange at Kestrel Resort.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A secluded establishment popular with permanent residents and experienced pilots looking for refuge from the seasonal tourist crowds. Floor-to-ceiling windows offer views of Kestrel's icy nucleus, while comfortable booths, a well-stocked bar and attentive service make it a good spot for doing some business over a drink.",
+		"id": "kestrel_bar",
+		"kind": "landmark",
+		"name": "The Aphelion Lounge",
+		"short_desc": "Secluded pilots' bar at Kestrell Comet Station.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/alecto_terminal.png",

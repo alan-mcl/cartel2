@@ -146,7 +146,7 @@
     { "channel": "headlines", "text": "Polls ahead of {planet} judicial elections suggest {incumbent|challenger} ahead.", "tone": "info" },
 
     { "channel": "gossip", "text": "You'll wait for a seat unless you know someone.", "tone": "info" },
-    { "channel": "gossip", "text": "Beer's fine; the whiskey tastes awful.", "tone": "info" },
+    { "channel": "gossip", "text": "{Beer|Wine|Brandy|Vodka}'s fine; the {whiskey|coffee|rum|gin} tastes awful.", "tone": "info" },
     { "channel": "gossip", "text": "Saw your ship drift past the window twice!", "tone": "warning" },
     { "channel": "gossip", "text": "Don't get me started on those fools in {habitat} admin.", "tone": "info" },
     { "channel": "gossip", "text": "The kitchen says it's serving an Old Earth recipe.", "tone": "info" },

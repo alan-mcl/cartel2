@@ -691,12 +691,13 @@
 		"art": "res://assets/ui/locations/hesper_habitat.png",
 		"buildings": [
 			"hesper_terminal",
-			"hesper_exchange"
+			"hesper_exchange",
+			"hesper_bar"
 		],
 		"default_building": "hesper_terminal",
-		"description": "Small orbital station at the ice giant Hesper. The giant's magnetic field dominates local navigation briefs.",
+		"description": "Hesper Station serves as the centre of economic activity around this remote ice giant - atmospheric harvesting, gas processing, specialist chemical production and research. The station also supports scientific expeditions and long-haul shipping, with automated sensor platforms and industrial installations scattered throughout the surrounding space.",
 		"id": "hesper_habitat",
-		"name": "Hesper",
+		"name": "Hesper Station",
 		"sector_id": "hesper",
 		"short_desc": "Orbital station at the ice giant Hesper.",
 		"type": "habitat",
@@ -706,12 +707,13 @@
 		"art": "res://assets/ui/locations/kestrel_habitat.png",
 		"buildings": [
 			"kestrel_terminal",
-			"kestrel_exchange"
+			"kestrel_exchange",
+			"kestrel_bar"
 		],
 		"default_building": "kestrel_terminal",
-		"description": "Resort habitat orbiting the icy nucleus of the long-period comet Kestrel. Charter traffic follows the comet's approach toward Delta Pavonis.",
+		"description": "A unique location built around the experience of visiting a long-period comet. Its 80 million residents include hospitality staff, researchers, excursion operators and seasonal workers. Tourist activity revolves around Kestrel's changing activity as it approaches Delta Pavonis. Once just a single hotel, the settlement has grown to a fully fledged habitat.",
 		"id": "kestrel_habitat",
-		"name": "Kestrel Resort",
+		"name": "Kestrel Comet Hotel",
 		"sector_id": "kestrel",
 		"short_desc": "Resort habitat at the comet Kestrel.",
 		"type": "habitat",
