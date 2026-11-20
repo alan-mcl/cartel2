@@ -2036,7 +2036,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/virginis_belt_terminal.png",
-		"description": "Customs and convoy scheduling for the Virginis asteroid belt.",
+		"description": "The passenger concourse at Virginis Belt Terminal is busy with mining crews, prospectors, engineers and independent traders. Automated cargo systems and heavy machinery keep the docking levels in constant motion. Dedicated cargo facilities accommodate shipments of exotic minerals, rare crystals and chemical compounds.",
 		"id": "virginis_belt_terminal",
 		"kind": "terminal",
 		"name": "Virginis Belt Terminal",
@@ -2045,12 +2045,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/virginis_belt_exchange.png",
-		"description": "Commodity exchange for exotic minerals, crystals, and chemicals from the Virginis belt.",
+		"description": "The Belt Station is a major trading hub dealing in a variety of exotic minerals, rare crystals and specialist chemical compounds. Next to the regular boards tracking commodity prices and extraction yields, specialist brokers handle unusual materials.",
 		"id": "virginis_belt_exchange",
 		"kind": "merchant",
-		"name": "Virginis Belt Exchange",
+		"name": "Virginis Belt Commodities Exchange",
 		"short_desc": "Exchange at Virginis Asteroid Station.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This lively watering hole is frequented by miners, prospectors, traders and pilots passing through. Regulars swap stories of spectacular finds and spectacular failures. You're supposed to buy a round if you've made a particularly lucrative strike.",
+		"id": "virginis_belt_bar",
+		"kind": "landmark",
+		"name": "The Lucky Strike",
+		"short_desc": "Lively pub for prospectors and pilots.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/varda_iii_terminal.png",
@@ -2081,21 +2090,39 @@
 	},
 	{
 		"art": "res://assets/ui/locations/varda_belt_terminal.png",
-		"description": "Customs for the sparser belt beyond Varda.",
+		"description": "Facilities at Terminal 2 are practical, somewhat worn, and entirely automated. Visiting pilots and contractors are left to find their own way around the gloomy levels and concourses. Locals use Terminal 1.",
 		"id": "varda_belt_terminal",
 		"kind": "terminal",
-		"name": "Varda Belt Terminal",
+		"name": "Varda Belt Terminal 2",
 		"short_desc": "Terminal for Varda Asteroid Station.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/varda_belt_exchange.png",
-		"description": "Commodity exchange for ore and ice contracts at the Varda belt.",
+		"description": "This is an entirely automated commodities market serving visiting traders and external buyers. No local brokers or trading staff are present. The exchange provides a neutral marketplace to buy and sell materials from the outer belt, although you do wonder how much better the local handshake deals are.",
 		"id": "varda_belt_exchange",
 		"kind": "merchant",
-		"name": "Varda Belt Exchange",
+		"name": "Varda Visitors Exchange",
 		"short_desc": "Exchange at Varda Asteroid Station.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This no-frills canteen is adjacent to Terminal 2. It serves as a meeting place for visiting crews, independent prospectors and itinerant traders. Locals don't come here, so it's one of the few places where strangers can expect a friendly welcome. The walls are covered in faded travel posters and flight patches from settlements far away.",
+		"id": "varda_belt_bar",
+		"kind": "landmark",
+		"name": "Varda Station Transit Lounge",
+		"short_desc": "Everyone visiting Varda Station ends up here.",
+		"type": "bar"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "",
+		"id": "xxx",
+		"kind": "landmark",
+		"name": "",
+		"short_desc": "",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/cressida_terminal.png",
@@ -2121,7 +2148,7 @@
 		"id": "cressida_bar",
 		"kind": "landmark",
 		"name": "The White Dwarf",
-		"short_desc": "",
+		"short_desc": "Cosy pilots' bar at Cressida Station",
 		"type": "bar"
 	},
 	{

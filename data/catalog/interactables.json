@@ -495,7 +495,7 @@
 	{
 		"id": "varda_belt_habitat",
 		"title": "Varda Asteroid Station",
-		"inspect_text": "Docking at Varda Asteroid Station. Ore and ice traffic use the outer lanes.",
+		"inspect_text": "Docking at Varda Asteroid Station. Visitors and transients to Terminal 2.",
 		"kind": "dock",
 		"dock_location_id": "varda_belt_habitat"
 	},

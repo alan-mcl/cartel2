@@ -755,10 +755,11 @@
 		"art": "res://assets/ui/locations/virginis_belt_habitat.png",
 		"buildings": [
 			"virginis_belt_terminal",
-			"virginis_belt_exchange"
+			"virginis_belt_exchange",
+			"virginis_belt_bar"
 		],
 		"default_building": "virginis_belt_terminal",
-		"description": "Central habitat for the rich asteroid belt beyond New Ceres. Crystal and chemical assay traffic never sleeps.",
+		"description": "The largest industrial settlement in 61 Virginis' asteroid belt is Virginis Asteroid Station. The belt is rich in exotic minerals, rare crystals and valuable chemical compounds. The station serves as a commercial and logistical hub.",
 		"id": "virginis_belt_habitat",
 		"name": "Virginis Asteroid Station",
 		"sector_id": "virginis_belt",
@@ -786,10 +787,11 @@
 		"art": "res://assets/ui/locations/varda_belt_habitat.png",
 		"buildings": [
 			"varda_belt_terminal",
-			"varda_belt_exchange"
+			"varda_belt_exchange",
+			"varda_belt_bar"
 		],
 		"default_building": "varda_belt_terminal",
-		"description": "Sparse belt beyond Varda. Smaller convoys than Virginis, but steady ore and ice traffic.",
+		"description": "This remote mining settlement serves the sparse asteroid belt beyond Varda, where scattered mineral deposits support a sizeable extraction industry. The station has a close-knit but insular community.",
 		"id": "varda_belt_habitat",
 		"name": "Varda Asteroid Station",
 		"sector_id": "varda_belt",
