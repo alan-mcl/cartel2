@@ -723,14 +723,15 @@
 		"art": "res://assets/ui/locations/alecto_habitat.png",
 		"buildings": [
 			"alecto_terminal",
-			"alecto_exchange"
+			"alecto_exchange",
+			"alecto_bar"
 		],
 		"default_building": "alecto_terminal",
-		"description": "Orbital docks above Alecto's darkside. Automated mining convoys share the ring with supply traffic from Irasia.",
+		"description": "Alecto is a scorched, airless world locked in close orbit around 61 Virginis. Its permanently dark hemisphere hosts extensive automated mining operations. The orbital population supports mining logistics, mineral processing and the transport trade. The habitat has an industrial character, serving as a staging point for cargo and staff managing the extraction operations below.",
 		"id": "alecto_habitat",
-		"name": "Alecto",
+		"name": "Alecto Orbital Habitat",
 		"sector_id": "alecto",
-		"short_desc": "Darkside mining orbitals at Alecto.",
+		"short_desc": "Darkside mining orbital at Alecto.",
 		"type": "habitat",
 		"population_billions": 0.12
 	},
@@ -738,14 +739,15 @@
 		"art": "res://assets/ui/locations/new_ceres_habitat.png",
 		"buildings": [
 			"new_ceres_terminal",
-			"new_ceres_exchange"
+			"new_ceres_exchange",
+			"new_ceres_bar"
 		],
 		"default_building": "new_ceres_terminal",
-		"description": "Sealed dome agriculture and chemical traffic orbit a dense greenhouse world. High-gravity haulers use the outer lanes.",
+		"description": "New Ceres supports extensive agricultural operations in it's dense atmosphere of greenhouse gasses. This major orbital centre serves as the administrative, commercial and logistical hub for the sector industry.",
 		"id": "new_ceres_habitat",
-		"name": "New Ceres",
+		"name": "New Ceres Habitat",
 		"sector_id": "new_ceres",
-		"short_desc": "Greenhouse agriculture orbitals at New Ceres.",
+		"short_desc": "Agriculture orbital at New Ceres.",
 		"type": "habitat",
 		"population_billions": 0.43
 	},
@@ -768,12 +770,13 @@
 		"art": "res://assets/ui/locations/varda_iii_habitat.png",
 		"buildings": [
 			"varda_iii_terminal",
-			"varda_iii_exchange"
+			"varda_iii_exchange",
+			"varda_iii_bar"
 		],
 		"default_building": "varda_iii_terminal",
-		"description": "Extraction orbitals above Varda III. Ice haulers and subsurface-ocean chemistry share the ring beneath Varda's silvery glow.",
+		"description": "Varda III is an icy moon with a substantial subsurface ocean beneath its frozen crust. Extensive resource extraction operations tap into this ocean, harvesting water, dissolved minerals and other valuable compounds. The silvery atmosphere and delicate rings of the parent gas giant Varda provide a scenic backdrop to this lunar orbital habitat.",
 		"id": "varda_iii_habitat",
-		"name": "Varda III",
+		"name": "Varda III Habitat",
 		"sector_id": "varda_iii",
 		"short_desc": "Subsurface-ocean extraction at Varda III.",
 		"type": "habitat",
@@ -798,10 +801,11 @@
 		"art": "res://assets/ui/locations/cressida_habitat.png",
 		"buildings": [
 			"cressida_terminal",
-			"cressida_exchange"
+			"cressida_exchange",
+			"cressida_bar"
 		],
 		"default_building": "cressida_terminal",
-		"description": "Lonely research station in orbit of cold Cressida. Cryovolcanic survey traffic uses the outer lanes.",
+		"description": "Despite its frigid surface, Cressida's active cryovolcanism betrays a dynamic interior. The orbital research station is largely devoted to studying the resulting plumes escaping through fractures in the crust, although there is also a nascent extraction industry presence.",
 		"id": "cressida_habitat",
 		"name": "Cressida Research Station",
 		"sector_id": "cressida",

@@ -442,8 +442,8 @@
 	},
 	{
 		"id": "alecto_habitat",
-		"title": "Alecto",
-		"inspect_text": "Docking at Alecto. Darkside mining convoys use the outer lanes.",
+		"title": "Alecto Orbital Habitat",
+		"inspect_text": "Docking at Alecto. Darkside mining convoys have priority.",
 		"kind": "dock",
 		"dock_location_id": "alecto_habitat"
 	},
@@ -455,8 +455,8 @@
 	},
 	{
 		"id": "new_ceres_habitat",
-		"title": "New Ceres",
-		"inspect_text": "Docking at New Ceres. Greenhouse produce and chemical traffic use the outer lanes.",
+		"title": "New Ceres Habitat",
+		"inspect_text": "Docking at New Ceres. Ag and chem traffic use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "new_ceres_habitat"
 	},
@@ -481,8 +481,8 @@
 	},
 	{
 		"id": "varda_iii_habitat",
-		"title": "Varda III",
-		"inspect_text": "Docking at Varda III. Ice and subsurface-ocean extraction traffic use the outer lanes.",
+		"title": "Varda III Habitat",
+		"inspect_text": "Docking at Varda III. Ice and subsurface-ocean extraction traffic to Terminal 2.",
 		"kind": "dock",
 		"dock_location_id": "varda_iii_habitat"
 	},
@@ -508,7 +508,7 @@
 	{
 		"id": "cressida_habitat",
 		"title": "Cressida Research Station",
-		"inspect_text": "Docking at Cressida. Survey and supply traffic use the outer lanes.",
+		"inspect_text": "Docking at Cressida. Extraction industry traffic to Bay C.",
 		"kind": "dock",
 		"dock_location_id": "cressida_habitat"
 	},

@@ -1982,39 +1982,57 @@
 	},
 	{
 		"art": "res://assets/ui/locations/alecto_terminal.png",
-		"description": "Customs for darkside mining convoys and automated ore traffic at Alecto.",
+		"description": "A constant flow of automated mining transports, ore carriers and industrial supply vessels come and go here. Heavy cargo infrastructure dominates the docking facilities, while the small passenger concourse caters mainly to engineers, maintenance crews and visiting contractors. The rumble of cargo machinery is punctuated by the occasional arrival of a heavily laden ore shuttle.",
 		"id": "alecto_terminal",
 		"kind": "terminal",
-		"name": "Alecto Terminal",
+		"name": "Alecto Orbital Terminal",
 		"short_desc": "Terminal for Alecto traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/alecto_exchange.png",
-		"description": "Commodity exchange for Alecto ore and raw-material contracts.",
+		"description": "The trade in ores and refined materials dominites this small exchange. Much of the business conducted is remotely through automated trading systems. Shipment schedules and commodity prices dominate the displays, while the steady stream of incoming ore manifests keeps the market ticking over.",
 		"id": "alecto_exchange",
 		"kind": "merchant",
-		"name": "Alecto Exchange",
+		"name": "Alecto Minerals Exchange",
 		"short_desc": "Exchange at Alecto.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This 24/7 bar and canteen has a rather grimy, industrial atmosphere. Iced wine and tapas is the house specialty, and there's always someone coming off shift or waiting for the next departure. It's named after the planet's eponymous Fury, whose anger never relents.",
+		"id": "alecto_bar",
+		"kind": "landmark",
+		"name": "The Unceasing",
+		"short_desc": "24/7 pilot's bar at Alecto Orbital",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/new_ceres_terminal.png",
-		"description": "Customs for sealed greenhouse produce and chemical exports at New Ceres.",
+		"description": "Dedicated cargo facilities manage bulk shipments of produce, fertiliser and agricultural equipment arriving from the planet's upper-atmosphere bases. The passenger concourse at Terminal B is lively during shift changes, with ag workers, technicians and pilots passing through alongside visiting traders. The air carries the smell of sweat and fresh produce.",
 		"id": "new_ceres_terminal",
 		"kind": "terminal",
-		"name": "New Ceres Terminal",
+		"name": "New Ceres Terminal B",
 		"short_desc": "Terminal for New Ceres traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/new_ceres_exchange.png",
-		"description": "Commodity exchange for New Ceres food and chemical contracts.",
+		"description": "Large farming concerns, food distributors and independent traders compete here for supply agreements and export contracts. Live commodity prices and shipping schedules dominate the trading floor, while the aroma of fresh produce drifts in from adjacent packaging facilities.",
 		"id": "new_ceres_exchange",
 		"kind": "merchant",
-		"name": "New Ceres Exchange",
+		"name": "New Ceres Ag Marketplace",
 		"short_desc": "Exchange at New Ceres.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This lively if cliched dance hall is popular with local workers and crews as well as visiting pilots. Country bands keep the line dancing going strong. The kitchen serves generous portions of fried food and the bar pours local bourbon by the glass.",
+		"id": "new_ceres_bar",
+		"kind": "landmark",
+		"name": "Hoedown Palace",
+		"short_desc": "Country & western dance hall popular with visiting pilots.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/virginis_belt_terminal.png",
@@ -2036,21 +2054,30 @@
 	},
 	{
 		"art": "res://assets/ui/locations/varda_iii_terminal.png",
-		"description": "Customs for ice and subsurface-ocean extraction traffic at Varda III.",
+		"description": "Dedicated docking facilities here accommodate the heavy equipment and sealed cargo containers used to transport harvested materials, while the passenger concourse caters to mining crews, oceanographic researchers and visiting contractors. The cold concourses see a constant stream of workers, cargo and machinery.",
 		"id": "varda_iii_terminal",
 		"kind": "terminal",
-		"name": "Varda III Terminal",
-		"short_desc": "Terminal for Varda III traffic.",
+		"name": "Varda III Terminal 1",
+		"short_desc": "Terminal for Varda III civlian traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/varda_iii_exchange.png",
-		"description": "Commodity exchange for Varda III ice and chemical contracts.",
+		"description": "The trading floor here is busy with cargo manifests, extraction quotas and commodity prices, with a steady stream of transactions reflecting the importance of Varda III's sub-surface ocean industries. Resources harvested from the moon's subsurface ocean, include water, dissolved minerals and industrial chemical feedstock components.",
 		"id": "varda_iii_exchange",
 		"kind": "merchant",
-		"name": "Varda III Exchange",
+		"name": "Varda III Commodity Exchange",
 		"short_desc": "Exchange at Varda III.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This eccentric pilots' bar has a retro deep-sea exploration theme. Old diving suits, bathysphere models and photographs of Old Earth's historic ocean expeditions decorate the walls. Researchers, extraction crews and visiting pilots mingle over drinks, with a popular choice being a particularly potent blue cocktail.",
+		"id": "varda_iii_bar",
+		"kind": "landmark",
+		"name": "The Bathysphere",
+		"short_desc": "Eccentric but popular pilots' bar.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/varda_belt_terminal.png",
@@ -2072,21 +2099,30 @@
 	},
 	{
 		"art": "res://assets/ui/locations/cressida_terminal.png",
-		"description": "Small customs desk for the research station at Cressida.",
+		"description": "Bay 1 handles a modest flow of research vessels, scientific supply ships and independent operators. Facilities are geared towards laboratory equipment, geological samples and the transport of volatile materials from the cryovolcanic plumes. The atmosphere is quiet and functional, with the constant hum of scientific equipment and telemetry displays monitoring activity on the planet below.",
 		"id": "cressida_terminal",
 		"kind": "terminal",
-		"name": "Cressida Terminal",
-		"short_desc": "Terminal for Cressida traffic.",
+		"name": "Cressida Habitat Bay 1",
+		"short_desc": "Terminal for Cressida civilian and scientific traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/cressida_exchange.png",
-		"description": "Commodity exchange for survey data and supply contracts at Cressida.",
+		"description": "Research institutions, extraction contractors and specialist industrial buyers negotiate supply contracts, although trading volumes remain modest. Much of the business revolves around research and bespoke extraction agreements rather than an active open market.",
 		"id": "cressida_exchange",
 		"kind": "merchant",
-		"name": "Cressida Exchange",
+		"name": "Cressida Depot",
 		"short_desc": "Exchange at Cressida.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This small, cosy bar is popular with the technical crews and visiting pilots. Subdued lighting, comfortable leather booths and well-stocked bar make it a quiet, unpretentious place where regulars and transients can unwind, debate scientific theories and forget how far they are from home.",
+		"id": "cressida_bar",
+		"kind": "landmark",
+		"name": "The White Dwarf",
+		"short_desc": "",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/scoria_terminal.png",
