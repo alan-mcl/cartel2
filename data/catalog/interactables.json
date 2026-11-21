@@ -520,8 +520,8 @@
 	},
 	{
 		"id": "scoria_habitat",
-		"title": "Scoria",
-		"inspect_text": "Docking at Scoria. Surface mining convoys use the outer lanes.",
+		"title": "Scoria Extraction Center",
+		"inspect_text": "Docking at Scoria Extraction Center.",
 		"kind": "dock",
 		"dock_location_id": "scoria_habitat"
 	},
@@ -559,8 +559,8 @@
 	},
 	{
 		"id": "ursa_xvi_habitat",
-		"title": "Ursa XVI",
-		"inspect_text": "Docking at Ursa XVI. Surface extraction traffic uses the outer lanes.",
+		"title": "Farwatch Station",
+		"inspect_text": "Docking at Farwatch Station. We see you.",
 		"kind": "dock",
 		"dock_location_id": "ursa_xvi_habitat"
 	},
@@ -572,7 +572,7 @@
 	},
 	{
 		"id": "ursa_xxix_habitat",
-		"title": "Ursa XXIX",
+		"title": "Farwatch Station",
 		"inspect_text": "Docking at Ursa XXIX. Chemical and tanker traffic use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "ursa_xxix_habitat"

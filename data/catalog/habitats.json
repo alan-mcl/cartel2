@@ -819,14 +819,15 @@
 		"art": "res://assets/ui/locations/scoria_habitat.png",
 		"buildings": [
 			"scoria_terminal",
-			"scoria_exchange"
+			"scoria_exchange",
+			"scoria_bar"
 		],
 		"default_building": "scoria_terminal",
-		"description": "Multiple orbitals above Scoria's dark volcanic surface. Surface mining convoys share the ring with supply traffic from Tokirev.",
+		"description": "Extensive surface mining operations on the scorched planet Scoria are supported by a network of orbital facilities. This main settlement serves as the principal hub. Mining contractors, engineers, freight operators and their families form most of the population.",
 		"id": "scoria_habitat",
-		"name": "Scoria",
+		"name": "Scoria Extraction Center",
 		"sector_id": "scoria",
-		"short_desc": "Surface mining orbitals at Scoria.",
+		"short_desc": "Surface mining orbital at Scoria.",
 		"type": "habitat",
 		"population_billions": 0.2
 	},
@@ -865,12 +866,13 @@
 		"art": "res://assets/ui/locations/ursa_xvi_habitat.png",
 		"buildings": [
 			"ursa_xvi_terminal",
-			"ursa_xvi_exchange"
+			"ursa_xvi_exchange",
+			"ursa_xvi_bar"
 		],
 		"default_building": "ursa_xvi_terminal",
-		"description": "Orbital docks above rocky Ursa XVI. Surface extraction traffic uses the outer lanes beneath the banded giant.",
+		"description": "Ursa XVI Habitat, better known as Farwatch, is the principal orbital settlement supporting resource extraction on the rocky moon below. The station serves as a busy logistics and processing hub for the moon's surface operations.",
 		"id": "ursa_xvi_habitat",
-		"name": "Ursa XVI",
+		"name": "Farwatch Station",
 		"sector_id": "ursa_xvi",
 		"short_desc": "Mining orbitals at Ursa XVI.",
 		"type": "habitat",

@@ -2153,21 +2153,30 @@
 	},
 	{
 		"art": "res://assets/ui/locations/scoria_terminal.png",
-		"description": "Customs for surface mining convoys and ore traffic at Scoria.",
+		"description": "Heavy-duty docking facilities here accommodate automated cargo shuttles and hardened mining equipment, while the passenger concourse caters primarily to mining crews, engineers and industrial contractors. Automated loading systems and the steady rumble of heavy transports fill the air, as does the pervasive burnt smell of silicon dust.",
 		"id": "scoria_terminal",
 		"kind": "terminal",
-		"name": "Scoria Terminal",
+		"name": "Scoria Main Terminal",
 		"short_desc": "Terminal for Scoria traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/scoria_exchange.png",
-		"description": "Commodity exchange for Scoria ore and raw-material contracts.",
+		"description": "Mining corporations, processing firms and independent contractors use the market here to negotiate supply contracts and arrange bulk shipments. The dusty trading floor is busy, with commodity prices, extraction reports and cargo schedules competing for attention on the displays.",
 		"id": "scoria_exchange",
 		"kind": "merchant",
-		"name": "Scoria Exchange",
+		"name": "Scoria Mineral Exchange",
 		"short_desc": "Exchange at Scoria.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "The interior of this small pilots' bar features dusty red lighting and photographs of the ubiquitous dust devils that haunt the planetside crews. Freight operators and visiting pilots mingle with extraction staff, enjoying the cold beer, hearty garlic pasta and the latest gossip.",
+		"id": "scoria_bar",
+		"kind": "landmark",
+		"name": "The Scoria Sprite",
+		"short_desc": "Dusty pilots' bar at Scoria Extraction Center",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_belt_terminal.png",
@@ -2220,21 +2229,30 @@
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_xvi_terminal.png",
-		"description": "Customs for surface extraction traffic at Ursa XVI.",
+		"description": "A steady flow of mining transports, ore carriers, industrial freighters and supply vessels pass through the terminal here. Large observation windows offer impressive views of both Ursa's bands and its procession of moons.",
 		"id": "ursa_xvi_terminal",
 		"kind": "terminal",
-		"name": "Ursa XVI Terminal",
-		"short_desc": "Terminal for Ursa XVI traffic.",
+		"name": "Farwatch Terminal",
+		"short_desc": "Terminal for Ursa XVI Habitat traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_xvi_exchange.png",
-		"description": "Commodity exchange for Ursa XVI ore contracts.",
+		"description": "Large overhead screens display commodity prices, extraction reports and shipping schedules alongside the latest orbital traffic and mining forecasts. Trading here is brisk and practical, with paperwork following after the handshake where possible.",
 		"id": "ursa_xvi_exchange",
 		"kind": "merchant",
-		"name": "Ursa XVI Exchange",
-		"short_desc": "Exchange at Ursa XVI.",
+		"name": "The Farwatch Desk",
+		"short_desc": "Exchange at Ursa XVI Habitat.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A rough-and-ready bar favoured by independent miners, contractors and passing pilots. It has a reputation for tall tales, quick deals and hot chili con carne. The walls are decorated with orbital charts, photos and memorabilia from all of Ursa's moons, and there's always a card game (or a small brawl) to join.",
+		"id": "ursa_xvi_bar",
+		"kind": "landmark",
+		"name": "The Forty Thieves",
+		"short_desc": "",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_xxix_terminal.png",
