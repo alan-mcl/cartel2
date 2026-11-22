@@ -572,8 +572,8 @@
 	},
 	{
 		"id": "ursa_xxix_habitat",
-		"title": "Farwatch Station",
-		"inspect_text": "Docking at Ursa XXIX. Chemical and tanker traffic use the outer lanes.",
+		"title": "Ursa Methane Station",
+		"inspect_text": "Docking at Ursa Methane Station. Chemical and tanker traffic use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "ursa_xxix_habitat"
 	},

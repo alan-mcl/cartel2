@@ -2251,12 +2251,12 @@
 		"id": "ursa_xvi_bar",
 		"kind": "landmark",
 		"name": "The Forty Thieves",
-		"short_desc": "",
+		"short_desc": "Rough-and-ready pilots' bar.",
 		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_xxix_terminal.png",
-		"description": "Customs for methane-ocean chemical traffic at Ursa XXIX.",
+		"description": "Dedicated loading facilities accommodate bulk hydrocarbon shipments and industrial equipment, while the passenger concourse caters primarily to extraction crews, engineers and chemical specialists. The terminal has a distinctly industrial atmosphere, with sealed cargo systems, the constant movement of tanker traffic, and of course the inescapable tang of mercaptan.",
 		"id": "ursa_xxix_terminal",
 		"kind": "terminal",
 		"name": "Ursa XXIX Terminal",
@@ -2265,12 +2265,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_xxix_exchange.png",
-		"description": "Commodity exchange for Ursa XXIX chemical contracts.",
+		"description": "Operated by a local co-op, this commodities exchange specialises in trading hydrocarbons and chemical feedstocks extracted from the oceans of Ursa XXIX. Major energy corporations, chemical manufacturers and independent operators mill around beneath the glowing screens. Trading is largely driven by long-term supply agreements and tanker schedules.",
 		"id": "ursa_xxix_exchange",
 		"kind": "merchant",
-		"name": "Ursa XXIX Exchange",
+		"name": "Blackwater Commodities Exchange",
 		"short_desc": "Exchange at Ursa XXIX.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A lively nautical-themed pub popular with extraction crews, tanker operators and visiting pilots. The walls are covered with sea-monster decorations juxtaposed with photographs of the (officially) lifeless methane oceans below. The kitchen serves hearty seafood dishes, while the bar is known for its strong rum and tall tales of strange things lurking beneath the dark waters of Ursa XXIX.",
+		"id": "ursa_xxix_bar",
+		"kind": "landmark",
+		"name": "The Kraken's Arms",
+		"short_desc": "Nautical themed pilots' bar at Ursa XXIX.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/long_drift_terminal.png",
