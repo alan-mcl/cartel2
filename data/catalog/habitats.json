@@ -835,12 +835,13 @@
 		"art": "res://assets/ui/locations/ursa_belt_habitat.png",
 		"buildings": [
 			"ursa_belt_terminal",
-			"ursa_belt_exchange"
+			"ursa_belt_exchange",
+			"ursa_belt_bar"
 		],
 		"default_building": "ursa_belt_terminal",
-		"description": "Central bases in the dense Ursa asteroid belt. Extraction traffic between Scoria and the gas giant never thins.",
+		"description": "A substantial industrial settlement serves the dense asteroid belt between Scoria and Ursa. Extensive resource extraction, mineral processing and specialist manufacturing support a large population. Habitat 1 is a busy centre of industrial activity, with a constant flow of ore carriers and freight vessels coming and going.",
 		"id": "ursa_belt_habitat",
-		"name": "Ursa Belt Bases",
+		"name": "Ursa Belt Bases / Habitat 1",
 		"sector_id": "ursa_belt",
 		"short_desc": "Mining bases in the Ursa belt.",
 		"type": "habitat",
@@ -851,10 +852,11 @@
 		"buildings": [
 			"ursa_belt_shipyard_terminal",
 			"ursa_belt_shipyard_exchange",
-			"ursa_belt_shipyard_yard"
+			"ursa_belt_shipyard_yard",
+			"ursa_belt_shipyard_bar"
 		],
 		"default_building": "ursa_belt_shipyard_terminal",
-		"description": "Construction and testing yards embedded in the Ursa belt. Hull cradles and trial lanes share the approaches with ore haulers.",
+		"description": "This major shipbuilding complex is located within the dense asteroid belt between Scoria and Ursa. Large construction docks and fabrication facilities dominate the complex, supported by a substantial workforce of engineers, technicians, contractors and shipyard personnel.",
 		"id": "ursa_belt_shipyard_habitat",
 		"name": "Ursa Belt Shipyard",
 		"sector_id": "ursa_belt_shipyard",
@@ -898,10 +900,11 @@
 		"art": "res://assets/ui/locations/long_drift_habitat.png",
 		"buildings": [
 			"long_drift_terminal",
-			"long_drift_exchange"
+			"long_drift_exchange",
+			"long_drift_bar"
 		],
 		"default_building": "long_drift_terminal",
-		"description": "Remote observatory orbiting an icy Kuiper-belt object. Supply runs from the inner system are long and infrequent.",
+		"description": "A remote scientific settlement orbits an icy Kuiper Belt object here. Its population of researchers and technical staff maintains a number of specialised laboratories and observation facilities, with occasional visits from scientific expeditions and long-haul supply vessels. The settlement is quiet and self-contained, with a distinctly intellectual atmosphere.",
 		"id": "long_drift_habitat",
 		"name": "Long Drift Observatory",
 		"sector_id": "long_drift",

@@ -533,8 +533,8 @@
 	},
 	{
 		"id": "ursa_belt_habitat",
-		"title": "Ursa Belt Bases",
-		"inspect_text": "Docking at Ursa Belt Bases. Extraction convoys use the outer lanes.",
+		"title": "Ursa Belt Bases / Habitat 1",
+		"inspect_text": "Docking at Ursa Belt Bases. Extraction and processing take priority.",
 		"kind": "dock",
 		"dock_location_id": "ursa_belt_habitat"
 	},
@@ -547,7 +547,7 @@
 	{
 		"id": "ursa_belt_shipyard_habitat",
 		"title": "Ursa Belt Shipyard",
-		"inspect_text": "Docking at Ursa Belt Shipyard. Construction trials and supply traffic use the outer lanes.",
+		"inspect_text": "Docking at Ursa Belt Shipyard. Civilian traffic to dedicated terminal.",
 		"kind": "dock",
 		"dock_location_id": "ursa_belt_shipyard_habitat"
 	},
@@ -586,7 +586,7 @@
 	{
 		"id": "long_drift_habitat",
 		"title": "Long Drift Observatory",
-		"inspect_text": "Docking at Long Drift Observatory. Supply and survey traffic use the outer lanes.",
+		"inspect_text": "Docking at Long Drift Observatory. Welcome.",
 		"kind": "dock",
 		"dock_location_id": "long_drift_habitat"
 	},

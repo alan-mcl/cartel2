@@ -2180,28 +2180,37 @@
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_belt_terminal.png",
-		"description": "Customs and convoy scheduling for the Ursa belt bases.",
+		"description": "Heavy-duty docking facilities here accommodate bulk mineral shipments, mining equipment and industrial components, with a passenger concourse that is unusually accomodating for a mining orbital. The atmosphere is brisk and informal.",
 		"id": "ursa_belt_terminal",
 		"kind": "terminal",
-		"name": "Ursa Belt Terminal",
+		"name": "Habitat 1 Terminal",
 		"short_desc": "Terminal for Ursa Belt Bases.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_belt_exchange.png",
-		"description": "Commodity exchange for belt ore and extraction contracts.",
+		"description": "Raw ores, refined metals and rare minerals drive most of the volume here. Mining corps, prospectors and industrial manufacturers negotiate supply contracts and arrange shipments. The vibe on the floor manages to be both brisk and casual at the same time.",
 		"id": "ursa_belt_exchange",
 		"kind": "merchant",
-		"name": "Ursa Belt Exchange",
+		"name": "Habitat 1 Commodities Exchange",
 		"short_desc": "Exchange at Ursa Belt Bases.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This no-nonsense spacers' bar is popular with ore haulers, mining crews and independent prospectors. The battered industrial interior is decorated with old mining equipment and gaudy pieces of gangue stone. The lager is cheap and the hearty lasagna is the safest bet from the kitchen.",
+		"id": "ursa_belt_bar",
+		"kind": "landmark",
+		"name": "The Asteroid",
+		"short_desc": "Spacers' bar at Ursa Belt Habitat 1.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/ursa_belt_shipyard_terminal.png",
-		"description": "Arrival terminal for the Ursa Belt Shipyard. Trial runs and fit-out traffic share the lanes with ore haulers.",
+		"description": "The shipyard has dedicated civilian facilities separate to the docking areas for test vessels and prototype craft. The passenger concourse is busy and rather shabby. Fabrication schedules, test-flight notices and shipyard activity updates are displayed alongside the usual arrivals and departures.",
 		"id": "ursa_belt_shipyard_terminal",
 		"kind": "terminal",
-		"name": "Ursa Belt Shipyard Terminal",
+		"name": "Shipyard Civilian Terminal",
 		"short_desc": "Terminal for Ursa Belt Shipyard traffic.",
 		"type": "terminal"
 	},
@@ -2215,8 +2224,17 @@
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A nightclub serving the shipyard's sizeable workforce and popular with visiting pilots. The industrial interior features exposed structural steel, illuminated ship schematics and a large dance floor. Local DJs and visiting acts keep the place busy, while the bar serves strong mixers and late-night food. Successful launches are always an excuse for a particularly lively night.",
+		"id": "ursa_belt_shipyard_bar",
+		"kind": "landmark",
+		"name": "Launch Window",
+		"short_desc": "Popular nightclub and pilots' bar.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/ursa_belt_shipyard_yard.png",
-		"description": "Heavy cradles and trial lanes in the Ursa belt. Hulls are built and tested before they join Tokirev's factory lanes.",
+		"description": "The shipyard complex is the principal attraction at this habitat. Extensive construction docks, fabrication halls and specialist engineering facilities span many levels. Engine trials, flight evaluations and commissioning of newly completed spacecraft are continually ongoing.",
 		"id": "ursa_belt_shipyard_yard",
 		"kind": "workshop",
 		"name": "Ursa Belt Construction Yards",
@@ -2283,7 +2301,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/long_drift_terminal.png",
-		"description": "Small customs desk for the Long Drift Observatory.",
+		"description": "Facilities here are small and functional, with dedicated handling areas for sensitive scientific equipment, laboratory supplies and geological samples. Sparse passenger foot traffic drifts through the echoing terminal halls.",
 		"id": "long_drift_terminal",
 		"kind": "terminal",
 		"name": "Long Drift Terminal",
@@ -2292,12 +2310,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/long_drift_exchange.png",
-		"description": "Commodity exchange for observatory data and supply contracts at Long Drift.",
+		"description": "Trading at this small botique exchange is focused on geological samples, rare ices, volatile compounds and specialist scientific data. Most transactions involve research institutions, expedition contractors and occasional independent operators. The exchange is quiet for much of the time, reflecting the station's remote location and limited commercial traffic.",
 		"id": "long_drift_exchange",
 		"kind": "merchant",
 		"name": "Long Drift Exchange",
 		"short_desc": "Exchange at Long Drift Observatory.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This wood-panelled pub is popular with station technicians and visiting pilots. It's rather eccentricly decorated with worn cricket equipment, Old Earth tea advertisements and vintage railway memorabilia. The bar serves mild & bitter and fish and chips. Conversations often drift towards the latest discoveries from the observatory, or cricket scores.",
+		"id": "long_drift_bar",
+		"kind": "landmark",
+		"name": "The Kuiper Club",
+		"short_desc": "Rather eccentric pilots' bar at Long Drift Observatory.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/junkers_world_terminal.png",
