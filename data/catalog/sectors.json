@@ -1153,7 +1153,7 @@
 		"orbit_name": "Junker's World high orbit",
 		"planet_name": "Junker's World",
 		"star_system": "18 Scorpii",
-		"description": "Rocky wasteland with a dense nitrogen atmosphere. Surface mineral extraction includes the renowned Junkers Emeralds.",
+		"description": "Rocky wasteland with a dense nitrogen atmosphere. Surface mineral extraction includes the renowned Junkers emeralds.",
 		"gravity": 0.88,
 		"population_billions": 0.28,
 		"play_bounds": 8000,
@@ -1170,7 +1170,7 @@
 		"star_distance_au": 2.1,
 		"surface_population_billions": 0.02,
 		"city_malls": [
-			"Emerald Camp"
+			"Emerald Ridge"
 		]
 	},
 	{

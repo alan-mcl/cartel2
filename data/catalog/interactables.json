@@ -598,8 +598,8 @@
 	},
 	{
 		"id": "junkers_world_habitat",
-		"title": "Junker's World",
-		"inspect_text": "Docking at Junker's World. Surface mining convoys use the outer lanes.",
+		"title": "Junker's Hab",
+		"inspect_text": "Docking at Junker's Hab.",
 		"kind": "dock",
 		"dock_location_id": "junkers_world_habitat"
 	},
@@ -611,7 +611,7 @@
 	},
 	{
 		"id": "swan_habitat",
-		"title": "Swan",
+		"title": "Cygnus Lab",
 		"inspect_text": "Docking at Swan. Extraction and research traffic use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "swan_habitat"

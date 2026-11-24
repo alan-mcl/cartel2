@@ -248,7 +248,7 @@ City Malls: New Belfast, Pioneer CM, Homestead CM, Greenbelt CM, Ash Stack, New 
 At 0.98 AU, Fennet is the inner planet of the 18 Scorpii system. Four other planets and some eccentric dwarfs complete the major orbital bodies, but an unusually dense comet cloud on a profusion of orbits fills the outer system. The skies of Fennet are famous for always showcasing a variety of passing cometary bodies.
 
 Planets and moons:
- - Junker's World (2.1 AU, 2nd planet): The only other non-gas giant in the system, Junker's World is a rocky wasteland with a dense Nitrogen atmosphere. Surface mineral extraction takes place, notably including the renowned Junkers Emeralds.
+ - Junker's World (2.1 AU, 2nd planet): The only other non-gas giant in the system, Junker's World is a rocky wasteland with a dense Nitrogen atmosphere. Surface mineral extraction takes place, notably including the renowned Junkers emeralds.
 
 Other:
  - Swan: a short period high-albedo comet so named for its opposed polar outgassing. Rare mineral extraction and research is supported by a small orbital.

@@ -916,12 +916,13 @@
 		"art": "res://assets/ui/locations/junkers_world_habitat.png",
 		"buildings": [
 			"junkers_world_terminal",
-			"junkers_world_exchange"
+			"junkers_world_exchange",
+			"junkers_world_bar"
 		],
 		"default_building": "junkers_world_terminal",
-		"description": "Orbitals above a nitrogen wasteland. Assay traffic for Junkers Emeralds shares the ring with surface mining convoys.",
+		"description": "Junker's World has extensive mineral extraction operations, which are supported by this orbital. Much processing and trading of mineral resources is centered here, particularly of the renowned Junkers emeralds which are sought after throughout human space.",
 		"id": "junkers_world_habitat",
-		"name": "Junker's World",
+		"name": "Junker's Hab",
 		"sector_id": "junkers_world",
 		"short_desc": "Mining orbitals at Junker's World.",
 		"type": "habitat",
@@ -931,12 +932,13 @@
 		"art": "res://assets/ui/locations/swan_habitat.png",
 		"buildings": [
 			"swan_terminal",
-			"swan_exchange"
+			"swan_exchange",
+			"swan_bar"
 		],
 		"default_building": "swan_terminal",
-		"description": "Small orbital on the high-albedo comet Swan. Opposed polar jets make the approaches lively; rare mineral work pays for the caution.",
+		"description": "Cygnus Lab is a small orbital habitat supporting scientific research and rare mineral extraction from the short-period comet Swan. The station is a quiet, composed settlement, with little of the commercial bustle found at larger mining hubs.",
 		"id": "swan_habitat",
-		"name": "Swan",
+		"name": "Cygnus Lab",
 		"sector_id": "swan",
 		"short_desc": "Research and extraction orbital at Swan.",
 		"type": "habitat",

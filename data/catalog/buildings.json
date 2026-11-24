@@ -2328,39 +2328,57 @@
 	},
 	{
 		"art": "res://assets/ui/locations/junkers_world_terminal.png",
-		"description": "Customs for surface mining and emerald assay traffic at Junker's World.",
+		"description": "A lively flow of mining transports, ore carriers, industrial freighters and specialist cargo vessels comes and goes here, mingled with the civilian traffic. Secure facilities for processing Junkers emeralds are clearly signposted.",
 		"id": "junkers_world_terminal",
 		"kind": "terminal",
-		"name": "Junker's World Terminal",
+		"name": "Hab Terminal 1",
 		"short_desc": "Terminal for Junker's World traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/junkers_world_exchange.png",
-		"description": "Commodity exchange for Junker's World ore and gem contracts.",
+		"description": "This private exchange specialises in the Junkers emeralds extracted planetside. Prospectors, gem merchants and industrial buyers trade raw ores, refined materials and specialist mineral products. There's a more commercial, speculative atmosphere than the usual mining exchange, with brokers negotiating supply contracts alongside dealers handling individual stones and unusual finds.",
 		"id": "junkers_world_exchange",
 		"kind": "merchant",
-		"name": "Junker's World Exchange",
+		"name": "Greenfire Emerald Exchange",
 		"short_desc": "Exchange at Junker's World.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A lively themed bar inspired by the famous Emerald City of Old Earth fiction. Green lighting and extravagant art deco furnishings give the interior a rather gaudy charm. Travellers visit for the mint cocktails and chicken-fried steak.",
+		"id": "junkers_world_bar",
+		"kind": "landmark",
+		"name": "The Emerald City",
+		"short_desc": "Lively themed bar at Junker's World Hab.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/swan_terminal.png",
-		"description": "Small customs desk for Swan comet traffic.",
+		"description": "This compact facility handles a modest flow of research vessels, specialist extraction craft and supply ships. Researchers, technical staff and extraction crews drift through the sparse passenger concourse, few paying attention to the rather good views of the nearby comet nucleous.",
 		"id": "swan_terminal",
 		"kind": "terminal",
-		"name": "Swan Terminal",
+		"name": "Cygnus Lab Arrivals",
 		"short_desc": "Terminal for Swan traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/swan_exchange.png",
-		"description": "Commodity exchange for rare mineral and research contracts at Swan.",
+		"description": "The specialised commodities market here serves the trade in rare minerals and unusual materials recovered from Swan's nucleus. Most transactions are handled through automated systems and longer-term contracts. It is a quiet, niche market with little speculative trading.",
 		"id": "swan_exchange",
 		"kind": "merchant",
-		"name": "Swan Exchange",
+		"name": "Swan Mineral Exchange",
 		"short_desc": "Exchange at Swan.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A hole-in-the-wall bar popular with the local materials science crowd and the default for what transient pilots there are. Its colourful cocktail menu features locally extracted comet compounds (and locally distilled spirits).",
+		"id": "swan_bar",
+		"kind": "landmark",
+		"name": "The Alchemist",
+		"short_desc": "Hole-in-the-wall bar popular with visiting pilots.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/freediver_terminal.png",
