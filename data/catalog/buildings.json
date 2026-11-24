@@ -2382,25 +2382,34 @@
 	},
 	{
 		"art": "res://assets/ui/locations/freediver_terminal.png",
-		"description": "Automated customs lane for Freediver core-extraction traffic.",
+		"description": "This is the tiny civilian terminal at Freediver; facilities at Terminal A being geared towards unmanned operations. A small passenger concourse serves engineers, technicians and visiting pilots. Traffic dwindles considerably as perihelion approaches and the station prepares for its prolonged shutdown.",
 		"id": "freediver_terminal",
 		"kind": "terminal",
-		"name": "Freediver Terminal",
+		"name": "Freediver Terminal B",
 		"short_desc": "Terminal for Freediver traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/freediver_exchange.png",
-		"description": "Commodity exchange for chemical and energy contracts at Freediver.",
+		"description": "Inter-perihelion Commodities Exchange is a small market mostly trading chemical feedstocks, volatile compounds and energy products extracted from the comet's core. Trading activity follows the comet's operational cycle, with contracts and deliveries carefully scheduled around the periodic shutdown ahead of perihelion.",
 		"id": "freediver_exchange",
 		"kind": "merchant",
-		"name": "Freediver Exchange",
+		"name": "Inter-perihelion Commodities Exchange",
 		"short_desc": "Exchange at Freediver.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A brightly lit, 24-hour diner-bar popular with station workers and visiting pilots. The kitchen serves generous all-day breakfasts and bottomless coffee, while the bar keeps pouring long after most people have gone to bed. Perihelion shutdowns see the stash of board games unpacked and the karaoke stage assembled.",
+		"id": "freediver_bar",
+		"kind": "landmark",
+		"name": "The Waiting Room",
+		"short_desc": "24/7 diner popular with passing pilots.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/nostromo_terminal.png",
-		"description": "Customs for Nostromo research station supply traffic.",
+		"description": "The small passenger concourse serves researchers, technical staff and occasional visiting specialists, and is generally quiet between scheduled arrivals. Decontamination facilities and equipment are prominently marked, and you are funnelled through a radiation sensor gate before being admitted into the station proper.",
 		"id": "nostromo_terminal",
 		"kind": "terminal",
 		"name": "Nostromo Terminal",
@@ -2409,12 +2418,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/nostromo_exchange.png",
-		"description": "Commodity exchange for survey data and station supply at Nostromo.",
+		"description": "This automated market handles lab supplies, scientific equipment and materials associated with research into Nostromo's radioactive core. Activity is limited, and most trading is conducted remotely rather than through a busy physical trading floor.",
 		"id": "nostromo_exchange",
 		"kind": "merchant",
-		"name": "Nostromo Exchange",
+		"name": "Radcliffe Research Exchange",
 		"short_desc": "Exchange at Nostromo.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A popular bar and meeting place for researchers, technicians and visiting pilots. Its clientele enjoys a cheerful, sociable atmosphere, with regular quiz nights and a good kitchen doing daily specials. Scientific humour and jokes about radiation are commonplace, and the bar is often the busiest place on the station.",
+		"id": "nostromo_bar",
+		"kind": "landmark",
+		"name": "Critical Mass",
+		"short_desc": "Sociable bar popular with both locals and visitors.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/eternum_terminal.png",

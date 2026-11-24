@@ -14,6 +14,7 @@ static func run(runner: TestRunner) -> void:
 	_test_habitat_scan_includes_inspect_text(runner, catalog)
 	_test_orbital_station_scan_lists_population(runner, catalog)
 	_test_debris_scan_includes_integrity(runner)
+	_test_format_population_billions(runner)
 	_test_scanned_contacts_save_round_trip(runner, catalog)
 
 
@@ -279,6 +280,13 @@ static func _test_scanned_contacts_save_round_trip(runner: TestRunner, catalog: 
 	var loaded := GameSession.new()
 	runner.check(loaded.from_save(catalog, saved), "target scan: session reloads")
 	runner.check(loaded.player.has_scanned("habitat"), "has_scanned survives save round-trip")
+
+
+static func _test_format_population_billions(runner: TestRunner) -> void:
+	runner.check_eq(TargetScan.format_population_billions(60.0), "60 billion", "population >= 10 bn")
+	runner.check_eq(TargetScan.format_population_billions(1.8), "1.8 billion", "population >= 1 bn")
+	runner.check_eq(TargetScan.format_population_billions(0.105), "105 million", "population < 1 bn")
+	runner.check_eq(TargetScan.format_population_billions(0.0), "0", "population zero")
 
 
 static func _rows_contain_label(rows: Array, label_text: String) -> bool:

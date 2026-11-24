@@ -232,6 +232,13 @@ func _update_habitat_header(habitat: Dictionary) -> void:
 	var art_path := _context.catalog.get_habitat_art(habitat)
 	var label := str(habitat.get("name", ""))
 	_habitat_art_frame.set_art_path(art_path, label)
+	var caption := ""
+	if habitat.has("population_billions"):
+		var pop := float(habitat.get("population_billions", 0.0))
+		if pop > 0.0:
+			caption = "pop: %s" % TargetScan.format_population_billions(pop)
+	if _habitat_art_frame.has_method("set_caption"):
+		_habitat_art_frame.set_caption(caption)
 
 
 func _update_building_header(habitat: Dictionary, building: Dictionary) -> void:

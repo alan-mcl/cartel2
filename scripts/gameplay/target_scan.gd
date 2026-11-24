@@ -181,7 +181,7 @@ static func _planet_setting_rows(session: GameSession, catalog: Catalog) -> Arra
 		var surface_pop := sector.surface_population_billions
 		if surface_pop > 0.0:
 			rows.append(
-				_row("Population", _format_population_billions(surface_pop))
+				_row("Population", format_population_billions(surface_pop))
 			)
 	if sector.has_source_key("ocean_coverage"):
 		rows.append(_row("Ocean coverage", "%.0f%%" % (sector.ocean_coverage * 100.0)))
@@ -255,7 +255,7 @@ static func _orbital_population_rows(
 	var pop := float(habitat.get("population_billions", 0.0))
 	if pop <= 0.0:
 		return rows
-	rows.append(_row("Population", _format_population_billions(pop)))
+	rows.append(_row("Population", format_population_billions(pop)))
 	return rows
 
 
@@ -290,7 +290,7 @@ static func _debris_detail_rows(contact: Dictionary) -> Array:
 	return [_row("Integrity", "%.0f%%" % (ratio * 100.0))]
 
 
-static func _format_population_billions(value: float) -> String:
+static func format_population_billions(value: float) -> String:
 	if value >= 10.0:
 		return "%.0f billion" % value
 	if value >= 1.0:

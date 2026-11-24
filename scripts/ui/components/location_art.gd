@@ -2,13 +2,16 @@ extends PanelContainer
 
 const HEADER_HEIGHT := 160.0
 const LEFT_FADE_WIDTH_PX := 72
+const CAPTION_MARGIN_PX := 8
 const BANNER_FADE_SHADER := preload("res://shaders/location_art_banner.gdshader")
 
+var _clip_root: Control
 var _frame: AspectRatioContainer
 var _texture: TextureRect
 var _placeholder: Label
 var _logo_host: Control
 var _logo: TextureRect
+var _caption: Label
 var _banner_fade_material: ShaderMaterial
 var _header_mode: bool = false
 
@@ -16,11 +19,13 @@ var _header_mode: bool = false
 func _bind_nodes() -> void:
 	if _texture != null:
 		return
-	_frame = $Frame
-	_texture = $Frame/TextureRect
-	_placeholder = $Frame/Placeholder
-	_logo_host = $LogoHost
-	_logo = $LogoHost/Logo
+	_clip_root = $ClipRoot
+	_frame = $ClipRoot/Frame
+	_texture = $ClipRoot/Frame/TextureRect
+	_placeholder = $ClipRoot/Frame/Placeholder
+	_logo_host = $ClipRoot/LogoHost
+	_logo = $ClipRoot/LogoHost/Logo
+	_caption = $ClipRoot/Caption
 
 
 func configure_header_mode(enabled: bool) -> void:
@@ -42,6 +47,8 @@ func configure_header_mode(enabled: bool) -> void:
 		_apply_full_rect_art()
 		_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		_apply_banner_fade(true)
+		_apply_clip_root_layout(true)
+		_apply_caption_layout()
 	else:
 		custom_minimum_size = Vector2(0, HEADER_HEIGHT)
 		size_flags_vertical = Control.SIZE_SHRINK_END
@@ -60,13 +67,62 @@ func configure_header_mode(enabled: bool) -> void:
 		_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_texture.material = null
 		_frame.stretch_mode = AspectRatioContainer.STRETCH_FIT
+		_apply_clip_root_layout(false)
 		_hide_logo()
+		set_caption("")
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED and _header_mode:
 		_update_banner_fade_width()
 		_update_logo_layout()
+		_apply_caption_layout()
+	if what == NOTIFICATION_THEME_CHANGED:
+		_apply_caption_outline()
+
+
+func set_caption(text: String) -> void:
+	_bind_nodes()
+	if not _header_mode or text.is_empty():
+		_caption.text = ""
+		_caption.visible = false
+		return
+	_caption.text = text
+	_caption.visible = true
+	_apply_caption_layout()
+	_apply_caption_outline()
+
+
+func _apply_clip_root_layout(header_mode: bool) -> void:
+	if _clip_root == null:
+		return
+	if header_mode:
+		_clip_root.custom_minimum_size = Vector2(0, HEADER_HEIGHT)
+		_clip_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_clip_root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	else:
+		_clip_root.custom_minimum_size = Vector2.ZERO
+		_clip_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_clip_root.size_flags_vertical = Control.SIZE_SHRINK_END
+
+
+func _apply_caption_layout() -> void:
+	if _caption == null:
+		return
+	_caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var margin := float(CAPTION_MARGIN_PX)
+	_caption.offset_left = margin
+	_caption.offset_top = margin
+	_caption.offset_right = -margin
+	_caption.offset_bottom = -margin
+
+
+func _apply_caption_outline() -> void:
+	if _caption == null or not _caption.visible:
+		return
+	var outline := get_theme_color(&"surface", &"Cartel")
+	_caption.add_theme_color_override(&"font_outline_color", outline)
+	_caption.add_theme_constant_override(&"outline_size", 2)
 
 
 func _apply_banner_fade(enabled: bool) -> void:

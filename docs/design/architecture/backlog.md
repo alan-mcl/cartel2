@@ -39,10 +39,9 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 |F5|ui|med|ship info dialog ('i' hotkey) is unusable|
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F7|systems|med|procedural starfield background|
-|F8|ui|low|display habitat population in the header bar|
 |F11|ui|low|tutorial mode|
 |F12|systems|med|more than just 1 surface hab in bigger locations like New Ceres|
-
+|F13|systems|med|simulated starfield vs textures|
 
 ## Addenda
 

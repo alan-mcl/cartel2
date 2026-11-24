@@ -948,12 +948,13 @@
 		"art": "res://assets/ui/locations/freediver_habitat.png",
 		"buildings": [
 			"freediver_terminal",
-			"freediver_exchange"
+			"freediver_exchange",
+			"freediver_bar"
 		],
 		"default_building": "freediver_terminal",
-		"description": "Automated infrastructure orbits the eccentric comet Freediver. Core extraction traffic thins when perihelion approaches.",
+		"description": "This modest industrial outpost supports automated chemical and energy extraction from the comet's core. Most extraction work is automated, and the station's operations are periodically suspended as the comet approaches perihelion and heavy shielding infrastructure is deployed. It's a famously dour place to get stuck at if you time your visit badly.",
 		"id": "freediver_habitat",
-		"name": "Freediver",
+		"name": "Inter-perihelion Station",
 		"sector_id": "freediver",
 		"short_desc": "Automated extraction at Freediver.",
 		"type": "habitat",
@@ -963,14 +964,15 @@
 		"art": "res://assets/ui/locations/nostromo_habitat.png",
 		"buildings": [
 			"nostromo_terminal",
-			"nostromo_exchange"
+			"nostromo_exchange",
+			"nostromo_bar"
 		],
 		"default_building": "nostromo_terminal",
-		"description": "Research station orbiting icy Nostromo. Survey teams monitor the comet's unusual radioactive core.",
+		"description": "Radcliffe Station grew from a research facility supporting the study of Nostromo's unusual radioactive core. The station maintains a cautious, controlled environment, with strict radiation safety protocols governing all operations near the comet.",
 		"id": "nostromo_habitat",
-		"name": "Nostromo",
+		"name": "Radcliffe Station",
 		"sector_id": "nostromo",
-		"short_desc": "Research station at Nostromo.",
+		"short_desc": "Research station at Nostromo comet.",
 		"type": "habitat",
 		"population_billions": 0.05
 	},
