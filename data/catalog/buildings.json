@@ -2436,7 +2436,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/eternum_terminal.png",
-		"description": "Arrival terminal for Eternum Resort. Adventure charter traffic shares the docks with ice haulers.",
+		"description": "Eon Station Terminal is modest but efficient and well maintained. Passenger shuttles, scientific research craft, long-range probes, and ice haulers from the nucleus come and go. The concourse has an unhurried atmosphere.",
 		"id": "eternum_terminal",
 		"kind": "terminal",
 		"name": "Eternum Terminal",
@@ -2445,16 +2445,25 @@
 	},
 	{
 		"art": "res://assets/ui/locations/eternum_exchange.png",
-		"description": "Commodity exchange for resort supply and comet-ice contracts at Eternum.",
+		"description": "The small commodity market here serves the community at Eon Station. The exchange also handles contracts for excursion operators and research organisations, although commercial activity is modest and largely driven by the visiting pilots.",
 		"id": "eternum_exchange",
 		"kind": "merchant",
-		"name": "Eternum Exchange",
+		"name": "Eon Station Marketplace",
 		"short_desc": "Exchange at Eternum Resort.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A popular bar and social hub for visiting pilots and the local scientific community. Panoramic windows offer views of Eternum's rather boring nucleus. Prominently displayed behind the bar is a clock counting down seconds to the next pass through 18 Scorpii's planetary disc. It's currently showing a thirteen digit number.",
+		"id": "eternum_bar",
+		"kind": "landmark",
+		"name": "The Countdown Bar",
+		"short_desc": "Popular bar at Eon Station.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/cocytus_terminal.png",
-		"description": "Customs for Cocytus ice and mineral traffic. High-gravity surface runs make every manifest interesting.",
+		"description": "Facilities at Cocytus Station are basic, with heavy-duty cargo handling equipment and dedicated storage for extracted materials taking up much of the footprint. The small passenger concourse is echoing and cold, and has limited amenities. People don't linger here.",
 		"id": "cocytus_terminal",
 		"kind": "terminal",
 		"name": "Cocytus Terminal",
@@ -2463,16 +2472,25 @@
 	},
 	{
 		"art": "res://assets/ui/locations/cocytus_exchange.png",
-		"description": "Commodity exchange for Cocytus ice and ore contracts.",
+		"description": "A small, specialised market trading the ores, minerals and other resources extracted from the planet below. Mining operators, independent prospectors and industrial buyers wander around the trading floor. Much of the activity revolves around established contracts rather than speculative trading.",
 		"id": "cocytus_exchange",
 		"kind": "merchant",
-		"name": "Cocytus Exchange",
+		"name": "Cocytus Mineral Exchange",
 		"short_desc": "Exchange at Cocytus.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This no-frills miners' bar is the best you can do here, despite the downbeat atmosphere. The walls are lined with hundreds of geological core samples displayed in racks or just stacked against the walls. Locals and transients sip cheap beer at battered stainless steel tables and contemplate their plates of hot chips.",
+		"id": "cocytus_bar",
+		"kind": "landmark",
+		"name": "Rock Bottom",
+		"short_desc": "Not a lot of options here, this is where most pilots end up.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/sapphire_xvi_terminal.png",
-		"description": "Customs for Sapphire XVI chemical and ice haulers.",
+		"description": "The terminal is busy with a constant flow of tankers, bulk carriers, and freighters. Robotic loading facilities accommodate large volumes of frozen methane and other chemical feedstocks, alongside specialist processing equipment and industrial supplies. The atmosphere in the narrow passenger concourse is bustling and functional.",
 		"id": "sapphire_xvi_terminal",
 		"kind": "terminal",
 		"name": "Sapphire XVI Terminal",
@@ -2481,12 +2499,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/sapphire_xvi_exchange.png",
-		"description": "Commodity exchange for methane ice and chemical contracts at Sapphire XVI.",
+		"description": "The busy commodities market here is dominated by chemical feedstocks and other resources extracted from Sapphire XVI. Energy corporations, chemical manufacturers, and independent traders argue good humouredly between the automated boards. Trading activity is brisk, with commodity prices, production volumes and tanker schedules closely watched by buyers and sellers.",
 		"id": "sapphire_xvi_exchange",
 		"kind": "merchant",
 		"name": "Sapphire XVI Exchange",
 		"short_desc": "Exchange at Sapphire XVI.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This is a vibey 24/7 bar popular with passing pilots. An ancient grand piano, allegedly from Old Earth itself, stands in one corner. Guests are invited to entertain each other and there's always a cheerful tune in the air. The bar serves hoppy beers on draught and coleslaw burgers.",
+		"id": "sapphire_xvi_bar",
+		"kind": "landmark",
+		"name": "The Piano Bar",
+		"short_desc": "Popular 24/7 pilots' bar.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/vesuvius_v_terminal.png",

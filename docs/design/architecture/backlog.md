@@ -41,7 +41,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 |F7|systems|med|procedural starfield background|
 |F11|ui|low|tutorial mode|
 |F12|systems|med|more than just 1 surface hab in bigger locations like New Ceres|
-|F13|systems|med|simulated starfield vs textures|
 
 ## Addenda
 

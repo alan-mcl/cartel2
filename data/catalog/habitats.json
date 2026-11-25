@@ -980,27 +980,29 @@
 		"art": "res://assets/ui/locations/eternum_habitat.png",
 		"buildings": [
 			"eternum_terminal",
-			"eternum_exchange"
+			"eternum_exchange",
+			"eternum_bar"
 		],
 		"default_building": "eternum_terminal",
-		"description": "Resort habitat on long-period comet Eternum. Charter traffic spikes when the nucleus swings back toward Fennet.",
+		"description": "This small resort habitat orbits the icy nucleus of the very long period comet Eternum. In addition to deep space science and research, it's visited by a steady trickle of dedicated adventure tourists who want to tick this one off their bucket lists. The comet is next expected to be visible from Fennet in 38046 years GST.",
 		"id": "eternum_habitat",
-		"name": "Eternum Resort",
+		"name": "Eon Station",
 		"sector_id": "eternum",
 		"short_desc": "Adventure resort at Eternum.",
 		"type": "habitat",
-		"population_billions": 0.07
+		"population_billions": 0.01
 	},
 	{
 		"art": "res://assets/ui/locations/cocytus_habitat.png",
 		"buildings": [
 			"cocytus_terminal",
-			"cocytus_exchange"
+			"cocytus_exchange",
+			"cocytus_bar"
 		],
 		"default_building": "cocytus_terminal",
-		"description": "Orbitals above frozen Cocytus. Ice-bound mining convoys share the ring with assay traffic that rarely pays for the gravity tax.",
+		"description": "High gravity, thick ice sheets and the absence of a magnetic field make surface operations difficult and expensive, keeping much of Cocytus' potential untapped. This station serves as a logistics and processing hub, with a handful of isolated surface habitations supporting the work below.",
 		"id": "cocytus_habitat",
-		"name": "Cocytus",
+		"name": "Cocytus Station",
 		"sector_id": "cocytus",
 		"short_desc": "Ice mining orbitals at Cocytus.",
 		"type": "habitat",
@@ -1010,12 +1012,13 @@
 		"art": "res://assets/ui/locations/sapphire_xvi_habitat.png",
 		"buildings": [
 			"sapphire_xvi_terminal",
-			"sapphire_xvi_exchange"
+			"sapphire_xvi_exchange",
+			"sapphire_xvi_bar"
 		],
 		"default_building": "sapphire_xvi_terminal",
-		"description": "Small orbital on Sapphire XVI. Frozen methane and chemical haulers use the outer lanes beneath the bluish gas giant.",
+		"description": "Sapphire XVI Habitat is a busy orbital settlement supporting the extraction of frozen methane and other chemical resources from the moon below. As the local industrial and logistics hub, most handling, processing and transport of extracted materials to markets elsewhere in the system is coordinated here.",
 		"id": "sapphire_xvi_habitat",
-		"name": "Sapphire XVI",
+		"name": "Sapphire XVI Habitat",
 		"sector_id": "sapphire_xvi",
 		"short_desc": "Chemical extraction at Sapphire XVI.",
 		"type": "habitat",

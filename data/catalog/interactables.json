@@ -650,8 +650,8 @@
 	},
 	{
 		"id": "eternum_habitat",
-		"title": "Eternum Resort",
-		"inspect_text": "Docking at Eternum Resort. Charter and ice traffic use the outer lanes.",
+		"title": "Eon Station",
+		"inspect_text": "Docking at Eon Station. Charter traffic uses the inner lane.",
 		"kind": "dock",
 		"dock_location_id": "eternum_habitat"
 	},
@@ -663,8 +663,8 @@
 	},
 	{
 		"id": "cocytus_habitat",
-		"title": "Cocytus",
-		"inspect_text": "Docking at Cocytus. Ice and mining convoys use the outer lanes.",
+		"title": "Cocytus Station",
+		"inspect_text": "Docking at Cocytus. Ice and mining vessels engage docking autopilot when instructed.",
 		"kind": "dock",
 		"dock_location_id": "cocytus_habitat"
 	},
@@ -676,8 +676,8 @@
 	},
 	{
 		"id": "sapphire_xvi_habitat",
-		"title": "Sapphire XVI",
-		"inspect_text": "Docking at Sapphire XVI. Chemical and ice haulers use the outer lanes.",
+		"title": "Sapphire XVI Habitat",
+		"inspect_text": "Docking at Sapphire XVI Habitat.",
 		"kind": "dock",
 		"dock_location_id": "sapphire_xvi_habitat"
 	},
