@@ -1028,12 +1028,13 @@
 		"art": "res://assets/ui/locations/vesuvius_v_habitat.png",
 		"buildings": [
 			"vesuvius_v_terminal",
-			"vesuvius_v_exchange"
+			"vesuvius_v_exchange",
+			"vesuvius_v_bar"
 		],
 		"default_building": "vesuvius_v_terminal",
-		"description": "Mining orbital at Vesuvius V. Ore convoys depart under the turbulent colours of the parent gas giant.",
+		"description": "Vesuvius V Habitat is a busy industrial settlement supporting extensive mineral extraction from the rich deposits of the moon below. The spectacular, ever-changing colours of the turbulent gas giant Vesuvius dominate the view from the station's observation decks, providing a dramatic backdrop to the otherwise hard-working atmosphere.",
 		"id": "vesuvius_v_habitat",
-		"name": "Vesuvius V",
+		"name": "Vesuvius V Habitat",
 		"sector_id": "vesuvius_v",
 		"short_desc": "Mineral mining at Vesuvius V.",
 		"type": "habitat",
@@ -1043,10 +1044,11 @@
 		"art": "res://assets/ui/locations/tc_inner_disc_habitat.png",
 		"buildings": [
 			"tc_inner_disc_terminal",
-			"tc_inner_disc_exchange"
+			"tc_inner_disc_exchange",
+			"tc_inner_disc_bar"
 		],
 		"default_building": "tc_inner_disc_terminal",
-		"description": "Hub for the dense inner Tau Ceti debris band. Assay and convoy traffic never quite clears the approach lanes.",
+		"description": "TC Inner Disc Station is a major industrial and commercial hub supporting extensive resource extraction across Tau Ceti's dense inner debris disc. Its population serves the numerous mining and processing operations throughout the very dense 11-19 AU region. The station is one of the system's principal centres of industrial activity.",
 		"id": "tc_inner_disc_habitat",
 		"name": "TC Inner Disc Station",
 		"sector_id": "tc_inner_disc",
@@ -1058,10 +1060,11 @@
 		"art": "res://assets/ui/locations/tc_outer_disc_habitat.png",
 		"buildings": [
 			"tc_outer_disc_terminal",
-			"tc_outer_disc_exchange"
+			"tc_outer_disc_exchange",
+			"tc_outer_disc_bar"
 		],
 		"default_building": "tc_outer_disc_terminal",
-		"description": "Hub for the sparser outer debris disc. Lower density extraction still feeds Fortuna's markets.",
+		"description": "The station acts as a hub for processing, storage and distribution of extracted materials from the sparse outer debris disc. Lower density extraction still feeds Fortuna's markets with important resources.",
 		"id": "tc_outer_disc_habitat",
 		"name": "TC Outer Disc Station",
 		"sector_id": "tc_outer_disc",

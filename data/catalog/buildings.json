@@ -2517,7 +2517,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/vesuvius_v_terminal.png",
-		"description": "Customs for Vesuvius V mineral convoys.",
+		"description": "The extensive docking facilities here are designed around bulk mineral shipments, with automated loading systems and dedicated handling areas for high-value ores. The smaller passenger concourse is a busy mix of mining crews, engineers, contractors and commercial operators. The terminal's public displays feature live feeds from atmospheric observation probes orbiting the gas giant.",
 		"id": "vesuvius_v_terminal",
 		"kind": "terminal",
 		"name": "Vesuvius V Terminal",
@@ -2526,16 +2526,25 @@
 	},
 	{
 		"art": "res://assets/ui/locations/vesuvius_v_exchange.png",
-		"description": "Commodity exchange for ore and concentrate contracts at Vesuvius V.",
+		"description": "Buyers and sellers rush around here, trading ores and refined metals. The exchange has a reputation for occasionally spectacular discoveries, and a dedicated auction floor handles particularly rare or high-value finds. Live market displays track extraction yields, cargo movements and mineral prices across the moon's various operations.",
 		"id": "vesuvius_v_exchange",
 		"kind": "merchant",
-		"name": "Vesuvius V Exchange",
+		"name": "The Vesuvius Exchange",
 		"short_desc": "Exchange at Vesuvius V.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "Supernova is a lively nightclub popular with visiting pilots. The dance floor is dominated by spectacular light displays inspired by the shifting bands of the gas giant Vesuvius, while local DJs and visiting acts keep the place busy throughout the week. The bar serves peanuts and colourful shooters, and stays open 24/7.",
+		"id": "vesuvius_v_bar",
+		"kind": "landmark",
+		"name": "Supernova",
+		"short_desc": "Nightclub popular with passing pilots.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/tc_inner_disc_terminal.png",
-		"description": "Customs for the inner Tau Ceti debris disc. Convoy traffic queues in the outer lanes.",
+		"description": "This is a busy facility, with extensive logistics infrastructure supporting the movement of materials throughout the inner disc. Miners, engineers, contractors and commercial operators clang through the well worn concourses, everyone in a hurry, everyone with somewhere to be.",
 		"id": "tc_inner_disc_terminal",
 		"kind": "terminal",
 		"name": "TC Inner Disc Terminal",
@@ -2544,7 +2553,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/tc_inner_disc_exchange.png",
-		"description": "Commodity exchange for inner disc ore and chemical contracts.",
+		"description": "This is the systems major commodities market outside of Fortuna orbit. Mining corporations, industrial manufacturers, independent prospectors and bulk materials traders deal in raw ores, refined metals, rare minerals and specialist industrial materials.",
 		"id": "tc_inner_disc_exchange",
 		"kind": "merchant",
 		"name": "TC Inner Disc Exchange",
@@ -2552,8 +2561,17 @@
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This exclusive nightclub and lifestyle venue is the place to see and be seen on the station. Designer furnishings and dramatic lighting cover every corner, and members enjoy premium experiences in private lounges. Visiting pilots are usually served at the bar.",
+		"id": "tc_inner_disc_bar",
+		"kind": "landmark",
+		"name": "Eclipse",
+		"short_desc": "Exclusive nightclub and lifestyle venue.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/tc_outer_disc_terminal.png",
-		"description": "Customs for the outer Tau Ceti debris disc.",
+		"description": "This facility serves the numerous mining installations scattered across the outer debris disc. Rather than handling the enormous volumes of traffic seen at the inner station, it deals with a more varied mix of smaller independent operators, specialist mining vessels and long-haul freight carriers. Transient crews and prospectors drift through the concourses, and contractors waiting for their next assignment watch the job boards fitfully.",
 		"id": "tc_outer_disc_terminal",
 		"kind": "terminal",
 		"name": "TC Outer Disc Terminal",
@@ -2562,12 +2580,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/tc_outer_disc_exchange.png",
-		"description": "Commodity exchange for outer disc extraction contracts.",
+		"description": "A regional trading centre serving the independent operators and smaller extraction companies scattered throughout the outer debris disc. The exchange specialises in consolidating smaller consignments of raw ores, rare minerals and specialist materials for onward shipment to the inner system. A specialist desk finds buyers for unusual discoveries.",
 		"id": "tc_outer_disc_exchange",
 		"kind": "merchant",
 		"name": "TC Outer Disc Exchange",
 		"short_desc": "Exchange at TC Outer Disc Station.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This restaurant is a popular meeting place for visiting pilots and others working the outer debris disc. Comfortable booths and a well-stocked bar support a relaxed vibe. It's a good spot for arranging transport, finding work and exchanging in-system news.",
+		"id": "tc_outer_disc_bar",
+		"kind": "landmark",
+		"name": "The Rendezvous",
+		"short_desc": "",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/terminary_terminal.png",

@@ -689,8 +689,8 @@
 	},
 	{
 		"id": "vesuvius_v_habitat",
-		"title": "Vesuvius V",
-		"inspect_text": "Docking at Vesuvius V. Mineral convoys use the outer lanes.",
+		"title": "Vesuvius V Habitat",
+		"inspect_text": "Docking at Vesuvius V, all terminals are open.",
 		"kind": "dock",
 		"dock_location_id": "vesuvius_v_habitat"
 	},
@@ -703,7 +703,7 @@
 	{
 		"id": "tc_inner_disc_habitat",
 		"title": "TC Inner Disc Station",
-		"inspect_text": "Docking at TC Inner Disc Station. Convoy and assay traffic uses the outer lanes.",
+		"inspect_text": "Docking at TC Inner Disc Station, take a number and wait in line.",
 		"kind": "dock",
 		"dock_location_id": "tc_inner_disc_habitat"
 	},
