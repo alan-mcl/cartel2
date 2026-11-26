@@ -2593,12 +2593,12 @@
 		"id": "tc_outer_disc_bar",
 		"kind": "landmark",
 		"name": "The Rendezvous",
-		"short_desc": "",
+		"short_desc": "Restaurant popluar with independent pilots.",
 		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/terminary_terminal.png",
-		"description": "Customs for Terminary Research Station supply and survey traffic.",
+		"description": "The terminal here is a maze-like sprawl of similar corridors, anonymous waiting areas and endless rows of sealed doors. The lighting is harsh, the furnishings institutional and the signage often confusing. With so few arrivals and departures, entire sections appear permanently abandoned. Visitors can find themselves wandering through eerily empty concourses for some time before locating the handful of operational facilities.",
 		"id": "terminary_terminal",
 		"kind": "terminal",
 		"name": "Terminary Terminal",
@@ -2607,12 +2607,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/terminary_exchange.png",
-		"description": "Commodity exchange for survey data and station supply at Terminary.",
+		"description": "A small, mostly automated supply depot serving the isolated research station. Its inventory covers scientific equipment, laboratory consumables, maintenance parts and everyday provisions, with occasional specialist items brought in by visiting research vessels. Its long, brightly lit aisles and neatly arranged shelves are often completely deserted, giving the place an oddly uncanny atmosphere.",
 		"id": "terminary_exchange",
 		"kind": "merchant",
-		"name": "Terminary Exchange",
+		"name": "Terminary Station Depot",
 		"short_desc": "Exchange at Terminary.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A popular social hub for the station's research community and visiting pilots. More akin to a university common room than a conventional pilots' bar, it has comfortable seating, bookshelves and noticeboards covered in expedition announcements and local gossip. Regulars gather over coffee, drinks and hot meals, and newcomers are usually welcomed into the conversation.",
+		"id": "terminary_bar",
+		"kind": "landmark",
+		"name": "The Common Room",
+		"short_desc": "Bar and canteen popluar with independent pilots.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/byrsa_terminal.png",

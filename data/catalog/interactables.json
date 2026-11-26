@@ -729,7 +729,7 @@
 	{
 		"id": "terminary_habitat",
 		"title": "Terminary Research Station",
-		"inspect_text": "Docking at Terminary. Research and supply traffic uses the outer lanes.",
+		"inspect_text": "Docking at Terminary. Do not preempt incoming research craft.",
 		"kind": "dock",
 		"dock_location_id": "terminary_habitat"
 	},

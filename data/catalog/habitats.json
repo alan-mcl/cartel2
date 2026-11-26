@@ -1076,10 +1076,11 @@
 		"art": "res://assets/ui/locations/terminary_habitat.png",
 		"buildings": [
 			"terminary_terminal",
-			"terminary_exchange"
+			"terminary_exchange",
+			"terminary_bar"
 		],
 		"default_building": "terminary_terminal",
-		"description": "Isolated research station beyond the debris disc. Supply runs and survey teams are the regular traffic.",
+		"description": "This isolated scientific outpost orbits Tau Ceti beyond the main debris disc. The station's remote location offers a good platform for deep space observations, making it a valuable place for research that would be difficult closer to the system's industrial centres.",
 		"id": "terminary_habitat",
 		"name": "Terminary Research Station",
 		"sector_id": "terminary",
