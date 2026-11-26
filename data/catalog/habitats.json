@@ -1108,10 +1108,11 @@
 		"art": "res://assets/ui/locations/depot_61c_habitat.png",
 		"buildings": [
 			"depot_61c_terminal",
-			"depot_61c_exchange"
+			"depot_61c_exchange",
+			"depot_61c_bar"
 		],
 		"default_building": "depot_61c_terminal",
-		"description": "Depot 61C in the inner asteroid belt. Convoy traffic never quite clears the approach lanes.",
+		"description": "This asteroid belt station is an important regional logistics centre, connecting numerous smaller mining installations with the wider system. Its busy commercial concourses reflect a settlement built around industry, trade and the constant movement of people and materials.",
 		"id": "depot_61c_habitat",
 		"name": "Depot 61C",
 		"sector_id": "depot_61c",
@@ -1123,12 +1124,13 @@
 		"art": "res://assets/ui/locations/tanit_xx_habitat.png",
 		"buildings": [
 			"tanit_xx_terminal",
-			"tanit_xx_exchange"
+			"tanit_xx_exchange",
+			"tanit_xx_bar"
 		],
 		"default_building": "tanit_xx_terminal",
-		"description": "Mining and energy orbital at Tanit XX. Warm subsurface work proceeds beneath the white-and-red bands of Tanit.",
+		"description": "This substantial orbital settlement supports mining and energy generation operations on the moon below. Facilities dedicated to processing and transporting the moon's valuable resources stud the visible surface of the ring.",
 		"id": "tanit_xx_habitat",
-		"name": "Tanit XX",
+		"name": "Tanit XX Habitat",
 		"sector_id": "tanit_xx",
 		"short_desc": "Mining and energy at Tanit XX.",
 		"type": "habitat",
@@ -1138,10 +1140,11 @@
 		"art": "res://assets/ui/locations/nightjar_habitat.png",
 		"buildings": [
 			"nightjar_terminal",
-			"nightjar_exchange"
+			"nightjar_exchange",
+			"nightjar_bar"
 		],
 		"default_building": "nightjar_terminal",
-		"description": "Orbitals above dark Nightjar, third planet of 61 Cygni B. Surface mining convoys use the outer lanes.",
+		"description": "The principal orbital settlement around a relatively remote planet of 61 Cygni B, Nightjar Habitat is a substantial mining settlement supporting the extensive resource extraction on the dark, rocky world below. The nearby orange companion star gives the habitat a distinctive backdrop.",
 		"id": "nightjar_habitat",
 		"name": "Nightjar",
 		"sector_id": "nightjar",
@@ -1168,12 +1171,13 @@
 		"art": "res://assets/ui/locations/cueball_habitat.png",
 		"buildings": [
 			"cueball_terminal",
-			"cueball_exchange"
+			"cueball_exchange",
+			"cueball_bar"
 		],
 		"default_building": "cueball_terminal",
-		"description": "Orbitals above the smooth ice moon The Cueball. Manufacturing, tourism, and ore traffic share the ring with gas giant B.",
+		"description": "'The Hab', as locals call it, is a large orbital settlement supporting extensive resource extraction, industrial processing and manufacturing on the smooth ice-covered moon below. The moon's striking surface also makes it a popular destination for visitors.",
 		"id": "cueball_habitat",
-		"name": "The Cueball",
+		"name": "Cueball Hab",
 		"sector_id": "cueball",
 		"short_desc": "Ice moon industry and tourism.",
 		"type": "habitat",

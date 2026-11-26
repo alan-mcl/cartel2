@@ -2652,7 +2652,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/depot_61c_terminal.png",
-		"description": "Customs for Depot 61C belt convoys.",
+		"description": "Large automated docking bays for mining convoys dominate this terminal. The prominent Depot Logistics Control Centre oversees cargo movements between the station and the numerous smaller mining installations scattered throughout the belt.",
 		"id": "depot_61c_terminal",
 		"kind": "terminal",
 		"name": "Depot 61C Terminal",
@@ -2661,7 +2661,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/depot_61c_exchange.png",
-		"description": "Commodity exchange for belt ore and assay contracts at Depot 61C.",
+		"description": "This is the major regional market serving the asteroid mining and industrial operations throughout the 61 Cygni A belt. Live market displays track commodity prices, extraction yields and shipping schedules throughout the belt.",
 		"id": "depot_61c_exchange",
 		"kind": "merchant",
 		"name": "Depot 61C Exchange",
@@ -2669,26 +2669,44 @@
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This is a large 24-hour bar and food hall near the habitat terminal. Screens showing departure boards and sports broadcasts dominate the walls. Visiting pilots lounge tiredly at the tables enjoying a pilsner and the 'best pretzels in the galaxy'. They're very salty.",
+		"id": "depot_61c_bar",
+		"kind": "landmark",
+		"name": "Gate 61",
+		"short_desc": "24h bar and food hall near the terminal.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/tanit_xx_terminal.png",
-		"description": "Customs for Tanit XX mining and energy traffic.",
+		"description": "Docking and cargo facilities here accommodate heavy mining equipment, energy infrastructure components and shipments of extracted minerals. The modern passenger concourse caters for a busy mix of industrial and technical traffic. Large observation windows offer impressive views of Tanit's enormous red and white bands.",
 		"id": "tanit_xx_terminal",
 		"kind": "terminal",
-		"name": "Tanit XX Terminal",
+		"name": "Tanit XX Habitat Terminal",
 		"short_desc": "Terminal for Tanit XX traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/tanit_xx_exchange.png",
-		"description": "Commodity exchange for subsurface mining and power contracts at Tanit XX.",
+		"description": "Mining reps, energy corps, industrial manufacturers and independent operators use the exchange here to negotiate supply contracts, bulk shipments and long-term energy agreements. Live displays on overhead screens track production volumes, energy output and shipping schedules across the moon's operations.",
 		"id": "tanit_xx_exchange",
 		"kind": "merchant",
-		"name": "Tanit XX Exchange",
+		"name": "Tanit XX Commodities",
 		"short_desc": "Exchange at Tanit XX.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A popular bar with a striking red-and-white colour scheme inspired by the spectacular upper atmosphere of Tanit. Panoramic displays show the gas giant's turbulent cloud bands, while deep red lighting gives the interior a distinctive atmosphere. Extraction crews, energy specialists and transient pilots gather over beer and stew.",
+		"id": "tanit_xx_bar",
+		"kind": "landmark",
+		"name": "The Red Tide",
+		"short_desc": "Popular bar at Tanit XX Habitat.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/nightjar_terminal.png",
-		"description": "Customs for Nightjar surface mining convoys.",
+		"description": "The dim orange glow of 61 Cygni B illuminates the industrial docking bays and cargo systems here. Large observation windows look out towards the rugged world below, while mining crews, engineers, and contractors pass quietly down the carpeted concourses.",
 		"id": "nightjar_terminal",
 		"kind": "terminal",
 		"name": "Nightjar Terminal",
@@ -2697,12 +2715,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/nightjar_exchange.png",
-		"description": "Commodity exchange for ore contracts at Nightjar.",
+		"description": "The remote location here makes reliable freight capacity and supply-chain coordination particularly important to local operators. The Commodities Exchange handles supply contracts and bulk shipments, with trading floors and automated market systems tracking extraction yields, commodity prices and cargo schedules.",
 		"id": "nightjar_exchange",
 		"kind": "merchant",
-		"name": "Nightjar Exchange",
+		"name": "Nightjar Commodities Exchange",
 		"short_desc": "Exchange at Nightjar.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A dimly lit bar popular with contractors and independents. The interior is deliberately kept dark, with black furnishings and subdued lighting, while antique space suits and photographs of Nightjar's surface operations decorate the walls. Patrons gather at standing tables to enjoy the cheap wine and hot onion soup.",
+		"id": "nightjar_bar",
+		"kind": "landmark",
+		"name": "The Blackout",
+		"short_desc": "Dimly lit pilots' bar at Nightjar.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/alpha_disc_terminal.png",
@@ -2724,21 +2751,30 @@
 	},
 	{
 		"art": "res://assets/ui/locations/cueball_terminal.png",
-		"description": "Customs for The Cueball manufacturing and tourism traffic.",
+		"description": "Cueball Terminal handles the expected busy mix of ore carriers, industrial freighters, mining transports, manufacturing supplies and passenger vessels. The concourse has a cosmopolitan character, combining the practical bustle of a major industrial port with the amenities of a popular visitor destination.",
 		"id": "cueball_terminal",
 		"kind": "terminal",
-		"name": "The Cueball Terminal",
+		"name": "Cueball Terminal A",
 		"short_desc": "Terminal for Cueball traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/cueball_exchange.png",
-		"description": "Commodity exchange for ice, components, and charter contracts at The Cueball.",
+		"description": "This is the main market for ice, minerals, and supplies at The Cueball. The exchange handles substantial volumes of bulk contracts and shipments, making it an important link between the moon's industrial economy and the wider Horizon system.",
 		"id": "cueball_exchange",
 		"kind": "merchant",
 		"name": "The Cueball Exchange",
 		"short_desc": "Exchange at The Cueball.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This social hub caters to the Cueball Habitat's diverse population. The spacious, contemporary interior combines a large central bar with comfortable seating areas, private booths and a lively events space. Live music and regular entertainment keep things busy throughout the week.",
+		"id": "cueball_bar",
+		"kind": "landmark",
+		"name": "Orbital Social Club",
+		"short_desc": "Social hub, bar and restaurant.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/halo_station_terminal.png",

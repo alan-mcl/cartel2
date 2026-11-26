@@ -755,7 +755,7 @@
 	{
 		"id": "depot_61c_habitat",
 		"title": "Depot 61C",
-		"inspect_text": "Docking at Depot 61C. Belt convoys use the outer lanes.",
+		"inspect_text": "Docking at Depot 61C. Belt convoys to download latest docking algo.",
 		"kind": "dock",
 		"dock_location_id": "depot_61c_habitat"
 	},
@@ -767,8 +767,8 @@
 	},
 	{
 		"id": "tanit_xx_habitat",
-		"title": "Tanit XX",
-		"inspect_text": "Docking at Tanit XX. Mining and energy traffic uses the outer lanes.",
+		"title": "Tanit XX Habitat",
+		"inspect_text": "Docking at Tanit XX, stand by for routing from control.",
 		"kind": "dock",
 		"dock_location_id": "tanit_xx_habitat"
 	},
@@ -780,7 +780,7 @@
 	},
 	{
 		"id": "nightjar_habitat",
-		"title": "Nightjar",
+		"title": "Nightjar Habitat",
 		"inspect_text": "Docking at Nightjar. Surface mining convoys use the outer lanes under 61 Cygni B.",
 		"kind": "dock",
 		"dock_location_id": "nightjar_habitat"
@@ -806,8 +806,8 @@
 	},
 	{
 		"id": "cueball_habitat",
-		"title": "The Cueball",
-		"inspect_text": "Docking at The Cueball. Industry and tourism traffic uses the outer lanes.",
+		"title": "Cueball Hab",
+		"inspect_text": "Docking at The Cueball, land in the pocket. ",
 		"kind": "dock",
 		"dock_location_id": "cueball_habitat"
 	},
