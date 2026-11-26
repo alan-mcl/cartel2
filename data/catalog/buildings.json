@@ -2625,7 +2625,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/byrsa_terminal.png",
-		"description": "Customs for Byrsa orbital and component traffic.",
+		"description": "Byrsa Terminal handles a busy mix of passenger liners, commercial freighters, mining transports and industrial supply vessels serving the extensive orbital infrastructure around New Carthage's moon. The large docking complex bustles with ships, and the concourses swarm with with shipping agents, traders, corporate representatives and travellers going rapidly about their business.",
 		"id": "byrsa_terminal",
 		"kind": "terminal",
 		"name": "Byrsa Terminal",
@@ -2634,12 +2634,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/byrsa_exchange.png",
-		"description": "Commodity exchange for industrial components and tidal-yard contracts at Byrsa.",
+		"description": "This major regional trading centre handles a broad range of commodities, including raw minerals, refined materials, agricultural products, industrial components and specialist goods. Major shipping companies, mining corporations, manufacturers and independent traders maintain a strong presence on the noisy, chaotic trading floor.",
 		"id": "byrsa_exchange",
 		"kind": "merchant",
-		"name": "Byrsa Exchange",
+		"name": "Byrsa Central Exchange",
 		"short_desc": "Exchange at Byrsa.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "An upmarket club with a maritime theme. Dark wood panelling, polished brass fittings and leather seating create an atmosphere of established privilege. Popular with shipping executives, senior traders and independent operators, it's a favourite venue for business entertaining. The bar maintains an extensive collection of premium spirits, and the kitchen serves an excellent seafood menu.",
+		"id": "byrsa_bar",
+		"kind": "landmark",
+		"name": "The Commodore",
+		"short_desc": "An upmarket club with a maritime theme.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/depot_61c_terminal.png",

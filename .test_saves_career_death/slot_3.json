@@ -8,7 +8,7 @@
 		"reputation": 0,
 		"sanctions": []
 	},
-	"saved_at": "2026-11-17T10:11:36",
+	"saved_at": "2026-11-26T08:18:03",
 	"session": {
 		"bounty_contract_sectors": {},
 		"building_id": "proxima_habitat_terminal",
@@ -47,14 +47,14 @@
 		"missions_completed_on_time": 0,
 		"missions_late": 0,
 		"missions_missed_deadline": 0,
-		"objective": "Explore Proxima near orbit",
+		"objective": "Explore Proxima high orbit",
 		"orbital_phase_by_sector": {},
 		"pending_destination_id": "",
 		"played_seconds": 0.0,
 		"power_integrity_lost": 0.0,
 		"revenue_by_source": {},
 		"route_friction_delta": {},
-		"run_seed": 492366947,
+		"run_seed": 2644290605,
 		"salvage_count": 0,
 		"salvaged_ids": [],
 		"sanctions_paid_total": 0,
@@ -148,7 +148,7 @@
 				}
 			],
 			"name": "Pegasus P101",
-			"registration": "VR-PGS-8153",
+			"registration": "VR-PGS-6489",
 			"template_id": "pegasus_p101",
 			"transponder_enabled": true
 		}

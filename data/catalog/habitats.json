@@ -1092,12 +1092,13 @@
 		"art": "res://assets/ui/locations/byrsa_habitat.png",
 		"buildings": [
 			"byrsa_terminal",
-			"byrsa_exchange"
+			"byrsa_exchange",
+			"byrsa_bar"
 		],
 		"default_building": "byrsa_terminal",
-		"description": "Orbitals above Byrsa. Tidal yards and component traffic share the sky with New Carthage and 61 Cygni B.",
+		"description": "This large habitat is an important hub for trade and logistics in the 61 Cygni system, with a constant flow of freight and passenger traffic. Its position also affords impressive views of New Carthage and the orange companion star 61 Cygni B.",
 		"id": "byrsa_habitat",
-		"name": "Byrsa",
+		"name": "Byrsa Habitat",
 		"sector_id": "byrsa",
 		"short_desc": "Industrial orbitals at Byrsa.",
 		"type": "habitat",

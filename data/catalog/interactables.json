@@ -741,8 +741,8 @@
 	},
 	{
 		"id": "byrsa_habitat",
-		"title": "Byrsa",
-		"inspect_text": "Docking at Byrsa. Component and yard traffic uses the outer lanes beneath New Carthage.",
+		"title": "Byrsa Habitat",
+		"inspect_text": "Docking at Byrsa Habitat.",
 		"kind": "dock",
 		"dock_location_id": "byrsa_habitat"
 	},

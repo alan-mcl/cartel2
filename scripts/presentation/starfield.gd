@@ -1,5 +1,6 @@
 extends Node2D
 
+const StarfieldTilingScript := preload("res://scripts/presentation/starfield_tiling.gd")
 const STARS_FAR_PATH := "res://assets/space/stars_far.png"
 const STARS_NEAR_PATH := "res://assets/space/stars_near.png"
 const _TILE_MARGIN := 1
@@ -29,9 +30,9 @@ func _ready() -> void:
 	var far_tex := load(STARS_FAR_PATH) as Texture2D
 	var near_tex := load(STARS_NEAR_PATH) as Texture2D
 	if far_tex != null:
-		_far_tile_size = StarfieldTiling.tile_size(far_tex.get_size(), 1.0)
+		_far_tile_size = StarfieldTilingScript.tile_size(far_tex.get_size(), 1.0)
 	if near_tex != null:
-		_near_tile_size = StarfieldTiling.tile_size(near_tex.get_size(), 1.15)
+		_near_tile_size = StarfieldTilingScript.tile_size(near_tex.get_size(), 1.15)
 
 	_apply_tint()
 
@@ -125,11 +126,11 @@ func _update_layer_tiles(
 	if tile_size.x <= 0.0 or tile_size.y <= 0.0:
 		return
 
-	layer.position = StarfieldTiling.layer_offset(anchor, parallax)
-	var indices := StarfieldTiling.compute_tile_indices(
+	layer.position = StarfieldTilingScript.layer_offset(anchor, parallax)
+	var indices := StarfieldTilingScript.compute_tile_indices(
 		anchor, half_visible, parallax, tile_size, _TILE_MARGIN
 	)
-	var tiles := StarfieldTiling.enumerate_tiles(indices, tile_size)
+	var tiles := StarfieldTilingScript.enumerate_tiles(indices, tile_size)
 	var needed := tiles.size()
 	_ensure_sprite_pool(sprite_pool, layer, texture_path, scale_multiplier, needed)
 
