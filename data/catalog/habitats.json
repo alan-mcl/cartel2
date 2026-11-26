@@ -1187,10 +1187,11 @@
 		"art": "res://assets/ui/locations/halo_station_habitat.png",
 		"buildings": [
 			"halo_station_terminal",
-			"halo_station_exchange"
+			"halo_station_exchange",
+			"halo_station_bar"
 		],
 		"default_building": "halo_station_terminal",
-		"description": "Halo Station rides a clear gap in the dusty rings of B. Research charters and tourism share the docks.",
+		"description": "This orbital settlement occupies a relatively clear gap in the extensive dusty rings of gas giant B. Its facilities support ongoing scientific research into the planet's ring system, alongside a modest but well-established tourism industry. Observation facilities and visitor amenities sit alongside the laboratories and operational infrastructure.",
 		"id": "halo_station_habitat",
 		"name": "Halo Station",
 		"sector_id": "halo_station",

@@ -820,7 +820,7 @@
 	{
 		"id": "halo_station_habitat",
 		"title": "Halo Station",
-		"inspect_text": "Docking at Halo Station. Research and tourism traffic uses the outer lanes.",
+		"inspect_text": "Docking at Halo Station, hold course and await control instructions.",
 		"kind": "dock",
 		"dock_location_id": "halo_station_habitat"
 	},

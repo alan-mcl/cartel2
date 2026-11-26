@@ -2778,7 +2778,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/halo_station_terminal.png",
-		"description": "Customs for Halo Station research and tourism traffic.",
+		"description": "Facilities for scientific equipment and research supplies are prominent, while the passenger concourse caters to tourists arriving for ring excursions and observation tours. The atmosphere is more relaxed than a conventional industrial port, though the station's operational staff keep everything running to a tight schedule.",
 		"id": "halo_station_terminal",
 		"kind": "terminal",
 		"name": "Halo Station Terminal",
@@ -2787,12 +2787,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/halo_station_exchange.png",
-		"description": "Commodity exchange for ring-gap tourism and survey data at Halo Station.",
+		"description": "Research organisations, equipment suppliers and commercial tourism operators maintain a regular presence at this exchange, while much of the routine trading is handled through automated systems. The market is relatively small, but its position in the ring system makes it an important centre for specialist services and research logistics.",
 		"id": "halo_station_exchange",
 		"kind": "merchant",
 		"name": "Halo Station Exchange",
 		"short_desc": "Exchange at Halo Station.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "An unpretentious spacers' bar with a deliberately scruffy atmosphere well known in the pilot community. The walls are decorated with astronomical images and the usual collection of battered flight memorabilia. It's a welcome escape from the more polished tourist venues.",
+		"id": "halo_station_bar",
+		"kind": "landmark",
+		"name": "Dusty's",
+		"short_desc": "An unpretentious spacers' bar.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/kb_station_i_terminal.png",
