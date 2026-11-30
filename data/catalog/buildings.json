@@ -2913,7 +2913,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/titania_v_terminal.png",
-		"description": "Customs for Titania V orbital industry and supply traffic.",
+		"description": "Cargo operations dominate the main docks here as heavy equipment, industrial components and materials move between the various facilities. The passenger concourse is a abustle with regular shuttle connections to nearby installations. Prominent traffic displays track the movements of vessels navigating the surrounding orbital environment.",
 		"id": "titania_v_terminal",
 		"kind": "terminal",
 		"name": "Titania V Terminal",
@@ -2922,16 +2922,25 @@
 	},
 	{
 		"art": "res://assets/ui/locations/titania_v_exchange.png",
-		"description": "Commodity exchange for components and ore at Titania V.",
+		"description": "A substantial trading floor serving the extensive industrial operations around Titania V and the neighbouring moons. Live market displays track commodity prices, production figures and shipping schedules, while brokers work the floor negotiating deals across the system.",
 		"id": "titania_v_exchange",
 		"kind": "merchant",
-		"name": "Titania V Exchange",
+		"name": "Titania V Commodities",
 		"short_desc": "Exchange at Titania V.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "Large screens at this lively sports bar show events from across the systems, while a central viewing area draws a crowd for the big fixtures. The atmosphere is noisy and sociable, with a good selection of beers, generous burgers and regular specials. It's particularly busy whenever a local team is playing.",
+		"id": "titania_v_bar",
+		"kind": "landmark",
+		"name": "The Moonshot",
+		"short_desc": "Lively sports bar showing events from across the systems.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/titania_ixx_terminal.png",
-		"description": "Customs for Titania IXX extraction and manufacturing traffic.",
+		"description": "Cargo handling takes priority at this modest and functional terminal. The atmosphere is unhurried, with departures often dictated by production schedules rather than fixed passenger timetables.",
 		"id": "titania_ixx_terminal",
 		"kind": "terminal",
 		"name": "Titania IXX Terminal",
@@ -2940,7 +2949,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/titania_ixx_exchange.png",
-		"description": "Commodity exchange for ice, minerals, and components at Titania IXX.",
+		"description": "The modest trading desk here supports the moon's resource extraction and orbital manufacturing industries. Reps from mining operators, manufacturing contractors and freight companies use the exchange to arrange supply contracts and coordinate shipments.",
 		"id": "titania_ixx_exchange",
 		"kind": "merchant",
 		"name": "Titania IXX Exchange",
@@ -2948,8 +2957,17 @@
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A trendy bar named after the delicate bacterial ice formations found across Titania IXX's frozen surface. The interior features pale blue lighting, intricate crystalline decorations, and a relaxed atmosphere.",
+		"id": "titania_ixx_bar",
+		"kind": "landmark",
+		"name": "Frost Coral Bar",
+		"short_desc": "Trendy bar at Titania IXX Station.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/tartarus_terminal.png",
-		"description": "Customs for Tartarus Research Station supply traffic.",
+		"description": "Traffic at Tartarus is relatively light. The passenger concourse is quiet and functional, with scientific equipment and specialist cargo taking priority over passenger amenities.",
 		"id": "tartarus_terminal",
 		"kind": "terminal",
 		"name": "Tartarus Terminal",
@@ -2958,12 +2976,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/tartarus_exchange.png",
-		"description": "Commodity exchange for survey data and station supply at Tartarus.",
+		"description": "This is a small, specialised market serving the station's scientific and technical operations. The exchange sees little walk-in traffic, and much of its business is handled electronically. Its importance lies less in trading volume than in keeping the station's research programme supplied and operational.",
 		"id": "tartarus_exchange",
 		"kind": "merchant",
-		"name": "Tartarus Exchange",
+		"name": "Tartarus Depot",
 		"short_desc": "Exchange at Tartarus Research Station.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This blues club is popular with researchers, technical staff and visiting pilots. Live bands and impromptu jam sessions usually occupy the small stage. Lighting is low and the walls covered in photographs of legendary Old Earth performers. The bar serves a good G&T and the late sessions are a fixture of social life at Tartarus Station.",
+		"id": "tartarus_bar",
+		"kind": "landmark",
+		"name": "Redshift Blues",
+		"short_desc": "Popular blues bar.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/janus_ii_terminal.png",

@@ -1267,12 +1267,13 @@
 		"art": "res://assets/ui/locations/titania_v_habitat.png",
 		"buildings": [
 			"titania_v_terminal",
-			"titania_v_exchange"
+			"titania_v_exchange",
+			"titania_v_bar"
 		],
 		"default_building": "titania_v_terminal",
-		"description": "Titania V is uninhabitable on the surface, but orbital yards and platforms serve the high-G moon and its tidal neighbourhood.",
+		"description": "Titania V Habitat supports the industrial and commercial activity around the large, rocky moon below. The habitat accommodates mining companies, industrial operators, engineers and shipping interests, with facilities for manufacturing, logistics and the transfer of materials between nearby moons.",
 		"id": "titania_v_habitat",
-		"name": "Titania V",
+		"name": "Titania V Habitat",
 		"sector_id": "titania_v",
 		"short_desc": "High-G moon orbital industry.",
 		"type": "habitat",
@@ -1282,12 +1283,13 @@
 		"art": "res://assets/ui/locations/titania_ixx_habitat.png",
 		"buildings": [
 			"titania_ixx_terminal",
-			"titania_ixx_exchange"
+			"titania_ixx_exchange",
+			"titania_ixx_bar"
 		],
 		"default_building": "titania_ixx_terminal",
-		"description": "Titania IXX combines frozen-surface extraction with orbital manufacturing on the outer regular moon of the gas giant Titania.",
+		"description": "Titania IXX is a small orbital settlement supporting surface resource extraction and industrial manufacturing on the frozen moon below. It's a quieter place than most resource hubs, though much of the settlement's activity is still centred on the production and maintenance of equipment for the local operations.",
 		"id": "titania_ixx_habitat",
-		"name": "Titania IXX",
+		"name": "Titania IXX Station",
 		"sector_id": "titania_ixx",
 		"short_desc": "Frozen outer moon hub.",
 		"type": "habitat",
@@ -1297,10 +1299,11 @@
 		"art": "res://assets/ui/locations/tartarus_habitat.png",
 		"buildings": [
 			"tartarus_terminal",
-			"tartarus_exchange"
+			"tartarus_exchange",
+			"tartarus_bar"
 		],
 		"default_building": "tartarus_terminal",
-		"description": "Tartarus Research Station orbits the dim outer sub-giant. Supply and survey traffic uses the local lanes.",
+		"description": "Originally founded to study Tartarus's dense, semi-frozen atmosphere and unusual planetary structure, the habitat here maintains a small but established population, with most activity centred on scientific work and the support infrastructure needed to sustain it so far from the inner system. The distant orange sun and the planet's imposing presence make for a rather austere working environment.",
 		"id": "tartarus_habitat",
 		"name": "Tartarus Research Station",
 		"sector_id": "tartarus",

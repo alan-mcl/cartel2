@@ -506,7 +506,7 @@
 	},
 	{
 		"id": "centauri_a_beltworks",
-		"name": "Centauri A Beltworks Sector",
+		"name": "Centauri A Beltworks",
 		"orbit_name": "Centauri A Beltworks high orbit",
 		"star": "Alpha Centauri A",
 		"star_system": "Alpha Centauri",
@@ -651,7 +651,7 @@
 	},
 	{
 		"id": "regulus_belt",
-		"name": "Regulus Belt Station Sector",
+		"name": "Regulus Belt Station",
 		"orbit_name": "Regulus Belt Station high orbit",
 		"star": "Regulus A",
 		"star_system": "Regulus",
@@ -728,7 +728,7 @@
 	},
 	{
 		"id": "pelagos_belt",
-		"name": "Pelagos Belt Station Sector",
+		"name": "Pelagos Belt Station",
 		"orbit_name": "Pelagos Belt Station high orbit",
 		"star_system": "Kepler-35",
 		"description": "Asteroid belt in the Kepler-35 system after Caldera. Mining convoys and cooperative haulage share the lanes.",
@@ -917,7 +917,7 @@
 	},
 	{
 		"id": "virginis_belt",
-		"name": "Virginis Asteroid Station Sector",
+		"name": "Virginis Asteroid Station",
 		"orbit_name": "Virginis Asteroid Station high orbit",
 		"star_system": "61 Virginis",
 		"description": "Central habitat for mining the asteroid belt beyond New Ceres. Rich in exotic minerals, crystals, and chemicals.",
@@ -962,7 +962,7 @@
 	},
 	{
 		"id": "varda_belt",
-		"name": "Varda Asteroid Station Sector",
+		"name": "Varda Asteroid Station",
 		"orbit_name": "Varda Asteroid Station high orbit",
 		"star_system": "61 Virginis",
 		"description": "Habitat at a sparser asteroid belt beyond Varda. Resource extraction and ore convoys share the lanes.",
@@ -1055,7 +1055,7 @@
 	},
 	{
 		"id": "ursa_belt_shipyard",
-		"name": "Ursa Belt Shipyard Sector",
+		"name": "Ursa Belt Shipyard",
 		"orbit_name": "Ursa Belt Shipyard high orbit",
 		"star_system": "61 Ursae Majoris",
 		"description": "Ship construction and testing facility in the Ursa asteroid belt.",
@@ -1126,7 +1126,7 @@
 	},
 	{
 		"id": "long_drift",
-		"name": "Long Drift Observatory Sector",
+		"name": "Long Drift Observatory",
 		"orbit_name": "Long Drift Observatory high orbit",
 		"planet_name": "Long Drift",
 		"star_system": "61 Ursae Majoris",
@@ -1339,7 +1339,7 @@
 	},
 	{
 		"id": "tc_inner_disc",
-		"name": "TC Inner Disc Station Sector",
+		"name": "TC Inner Disc Station",
 		"orbit_name": "TC Inner Disc Station high orbit",
 		"star_system": "Tau Ceti",
 		"description": "Hub for resource extraction in the dense inner debris disc between 11 and 19 AU. Convoys and assay traffic tie the belt to Fortuna's markets.",
@@ -1361,7 +1361,7 @@
 	},
 	{
 		"id": "tc_outer_disc",
-		"name": "TC Outer Disc Station Sector",
+		"name": "TC Outer Disc Station",
 		"orbit_name": "TC Outer Disc Station high orbit",
 		"star_system": "Tau Ceti",
 		"description": "Hub for the sparser outer debris disc. Extraction runs at lower density than the inner band but still feeds Fortuna's industrial appetite.",
@@ -1383,7 +1383,7 @@
 	},
 	{
 		"id": "terminary",
-		"name": "Terminary Research Station Sector",
+		"name": "Terminary Research Station",
 		"orbit_name": "Terminary Research Station high orbit",
 		"star_system": "Tau Ceti",
 		"description": "Isolated research station just beyond the debris disc. Survey teams and supply runs are the only regular traffic.",
@@ -1432,7 +1432,7 @@
 	},
 	{
 		"id": "depot_61c",
-		"name": "Depot 61C Sector",
+		"name": "Depot 61C",
 		"orbit_name": "Depot 61C high orbit",
 		"star": "61 Cygni A",
 		"star_system": "61 Cygni",
@@ -1506,7 +1506,7 @@
 	},
 	{
 		"id": "alpha_disc",
-		"name": "Alpha Disc Hub Sector",
+		"name": "Alpha Disc Hub",
 		"orbit_name": "Alpha Disc Hub high orbit",
 		"star_system": "Epsilon Eridani",
 		"description": "Populated hub for resource extraction and industrial processing in the warm debris disc between Horizon and the gas giant B.",
@@ -1551,7 +1551,7 @@
 	},
 	{
 		"id": "halo_station",
-		"name": "Halo Station Sector",
+		"name": "Halo Station",
 		"orbit_name": "Halo Station high orbit",
 		"star_system": "Epsilon Eridani",
 		"description": "Research and tourism station in a relatively clear gap in the dusty rings of gas giant B.",
@@ -1573,7 +1573,7 @@
 	},
 	{
 		"id": "kb_station_i",
-		"name": "KB Station I Sector",
+		"name": "KB Station I",
 		"orbit_name": "KB Station I high orbit",
 		"star_system": "Epsilon Eridani",
 		"description": "Extraction and processing hub in the distant outer planetesimal belt.",
@@ -1595,7 +1595,7 @@
 	},
 	{
 		"id": "kb_station_ii",
-		"name": "KB Station II Sector",
+		"name": "KB Station II",
 		"orbit_name": "KB Station II high orbit",
 		"star_system": "Epsilon Eridani",
 		"description": "Second extraction hub in the cold outer belt, farther from the inner system than KB Station I.",
@@ -1617,7 +1617,7 @@
 	},
 	{
 		"id": "kb_station_iii",
-		"name": "KB Station III Sector",
+		"name": "KB Station III",
 		"orbit_name": "KB Station III high orbit",
 		"star_system": "Epsilon Eridani",
 		"description": "Outermost of the three Kuiper-belt extraction hubs, on the edge of the 50–90 AU planetesimal swarm.",
@@ -1639,7 +1639,7 @@
 	},
 	{
 		"id": "nocturn",
-		"name": "Nocturn Research Lab Sector",
+		"name": "Nocturn Research Lab",
 		"orbit_name": "Nocturn Research Lab high orbit",
 		"planet_name": "Nocturn",
 		"star_system": "Epsilon Eridani",
@@ -1711,7 +1711,7 @@
 	},
 	{
 		"id": "tartarus",
-		"name": "Tartarus Research Station Sector",
+		"name": "Tartarus Research Station",
 		"orbit_name": "Tartarus Research Station high orbit",
 		"star_system": "Epsilon Reticuli",
 		"description": "Well-known research station orbiting Tartarus, the outermost sub-giant in the Epsilon Reticuli system, where the orange primary is a small distant disc.",
