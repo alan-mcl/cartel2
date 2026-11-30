@@ -2805,7 +2805,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/kb_station_i_terminal.png",
-		"description": "Customs for KB Station I belt convoys.",
+		"description": "KB Station I Terminal is the principal transit point for the EE Kuiper Belt operations. The concourse is relatively well developed, with shipping offices, commercial services and a good range of amenities for crews passing through. Cargo operations are extensive, and frequent shipments come and go between the outer belt and the inner system.",
 		"id": "kb_station_i_terminal",
 		"kind": "terminal",
 		"name": "KB Station I Terminal",
@@ -2814,7 +2814,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/kb_station_i_exchange.png",
-		"description": "Commodity exchange for outer belt ice and ore at KB Station I.",
+		"description": "The principal trading floor for commercial activity across the Kuiper Belt handles the consolidation and onward sale of materials extracted throughout the outer belt. Its market covers a broad range of raw resources, and the exchange coordinates bulk contracts and shipping schedules.",
 		"id": "kb_station_i_exchange",
 		"kind": "merchant",
 		"name": "KB Station I Exchange",
@@ -2822,8 +2822,17 @@
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This eclectic bar is popular with visiting researchers and other transients. Astronomical charts and images of distant planetesimals decorate the walls, while the wine menu is surprisingly extensive and sophisticated. It's a relaxed, sociable venue with a good kitchen and a reputation for long evenings.",
+		"id": "kb_station_i_bar",
+		"kind": "landmark",
+		"name": "The Oort Cloud",
+		"short_desc": "Eclectic bar is popular with transients.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/kb_station_ii_terminal.png",
-		"description": "Customs for KB Station II convoys.",
+		"description": "This is a functional industrial facility built around the demands of extraction and processing operations. Ore carriers, bulk freighters and specialist industrial vessels make up most of the traffic. Much of the terminal is given over to cargo handling and logistics, and the atmosphere is brisk and work-focused.",
 		"id": "kb_station_ii_terminal",
 		"kind": "terminal",
 		"name": "KB Station II Terminal",
@@ -2832,7 +2841,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/kb_station_ii_exchange.png",
-		"description": "Commodity exchange for outer belt contracts at KB Station II.",
+		"description": "A busy, commodity-focused market serving the extraction and processing industries of the EE Kuiper Belt. Activity is closely tied to production and shipping schedules. It has a practical reputation, with little interest in speculation or showmanship.",
 		"id": "kb_station_ii_exchange",
 		"kind": "merchant",
 		"name": "KB Station II Exchange",
@@ -2840,8 +2849,17 @@
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This is a 24/7 working class bar with an industrial interior and a rather literal approach to its name. Popular with extraction crews, engineers and freight operators, it serves up cold beer, pizza and little in the way of ceremony. The atmosphere is lively around the clock, as regulars gather to unwind and trade stories from the belt.",
+		"id": "kb_station_ii_bar",
+		"kind": "landmark",
+		"name": "Cold Storage",
+		"short_desc": "24/7 bar and restaurant.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/kb_station_iii_terminal.png",
-		"description": "Customs for KB Station III convoys.",
+		"description": "This modest facility serves the most remote of the Kuiper Belt stations. Traffic is mainly of supply ships, industrial freighters and vessels supporting nearby extraction operations. The passenger concourse is small and functional, with most arrivals consisting of contractors, technical specialists and occasional visitors.",
 		"id": "kb_station_iii_terminal",
 		"kind": "terminal",
 		"name": "KB Station III Terminal",
@@ -2850,7 +2868,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/kb_station_iii_exchange.png",
-		"description": "Commodity exchange for the outermost belt hub at KB Station III.",
+		"description": "This small trading desk serves the remote extraction sites of the outer Kuiper Belt. Much of the trading is conducted through established contracts and remote commercial links. The exchange is modest by inner-system standards, but plays an important role in connecting isolated operations with buyers and suppliers further in-system.",
 		"id": "kb_station_iii_exchange",
 		"kind": "merchant",
 		"name": "KB Station III Exchange",
@@ -2858,8 +2876,17 @@
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A cheerful, slightly shabby establishment that makes no pretence about its remoteness. The small but welcoming bar is a natural meeting place for station residents and visiting pilots, who are always a source of news from the inner system. The kitchen serves reliable comfort food, and the regulars have developed a strong sense of humour about life so far from anywhere.",
+		"id": "kb_station_iii_bar",
+		"kind": "landmark",
+		"name": "The End of the Line",
+		"short_desc": "Shabby but cheerful bar at KB Station III.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/nocturn_terminal.png",
-		"description": "Customs for Nocturn Research Lab supply traffic.",
+		"description": "Traffic here is infrequent, consisting mainly of research vessels, supply ships and transfers from the nearby KB stations. The passenger concourse is quiet and the the decor has seen better days.",
 		"id": "nocturn_terminal",
 		"kind": "terminal",
 		"name": "Nocturn Terminal",
@@ -2868,12 +2895,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/nocturn_exchange.png",
-		"description": "Commodity exchange for survey data and station supply at Nocturn.",
+		"description": "Research organisations and equipment suppliers arrange most transactions here remotely, with occasional visiting specialists handling more unusual requirements in person. The exchange is largely automated and sees little walk-in traffic, but plays an important role in keeping the isolated settlement supplied.",
 		"id": "nocturn_exchange",
 		"kind": "merchant",
 		"name": "Nocturn Exchange",
 		"short_desc": "Exchange at Nocturn Research Lab.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A comfortable little lounge popular with visiting pilots. Large observation windows offer uninterrupted views of the distant stars. The atmosphere is relaxed and unhurried, with comfortable leather couches and a small bar and kitchen.",
+		"id": "nocturn_bar",
+		"kind": "landmark",
+		"name": "The Last Light",
+		"short_desc": "Comfortable lounge to pass some time.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/titania_v_terminal.png",

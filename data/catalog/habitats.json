@@ -1203,10 +1203,11 @@
 		"art": "res://assets/ui/locations/kb_station_i_habitat.png",
 		"buildings": [
 			"kb_station_i_terminal",
-			"kb_station_i_exchange"
+			"kb_station_i_exchange",
+			"kb_station_i_bar"
 		],
 		"default_building": "kb_station_i_terminal",
-		"description": "KB Station I anchors extraction in the outer planetesimal belt.",
+		"description": "This is most established of the three Kuiper Belt stations in the Epsilon Eridani system. Its facilities handle the consolidation and onward shipment of materials, alongside the administration and technical support. The population includes a substantial civilian workforce, commercial operators and long-term residents. Industrial activity remains very much at its heart.",
 		"id": "kb_station_i_habitat",
 		"name": "KB Station I",
 		"sector_id": "kb_station_i",
@@ -1218,10 +1219,11 @@
 		"art": "res://assets/ui/locations/kb_station_ii_habitat.png",
 		"buildings": [
 			"kb_station_ii_terminal",
-			"kb_station_ii_exchange"
+			"kb_station_ii_exchange",
+			"kb_station_ii_bar"
 		],
 		"default_building": "kb_station_ii_terminal",
-		"description": "KB Station II serves the cold outer belt farther from Epsilon Eridani.",
+		"description": "KB Station II is a working industrial hub focused on extraction, processing and freight operations across the EE Kuiper Belt. The facilities are practical and purpose-built, with extensive processing infrastructure and cargo handling systems. There's little in the way of luxury, but the station has a reputation for getting the job done.",
 		"id": "kb_station_ii_habitat",
 		"name": "KB Station II",
 		"sector_id": "kb_station_ii",
@@ -1233,10 +1235,11 @@
 		"art": "res://assets/ui/locations/kb_station_iii_habitat.png",
 		"buildings": [
 			"kb_station_iii_terminal",
-			"kb_station_iii_exchange"
+			"kb_station_iii_exchange",
+			"kb_station_iii_bar"
 		],
 		"default_building": "kb_station_iii_terminal",
-		"description": "KB Station III is the outermost of the three belt hubs, on the edge of the swarm.",
+		"description": "The most remote of the three Kuiper Belt stations, KB Station III supports extraction operations in the outer reaches of the belt. Supply shipments are less frequent, and visiting vessels are always a welcome change to the routine. The station has a distinctly frontier character, where people tend to know one another and make the most of what they have.",
 		"id": "kb_station_iii_habitat",
 		"name": "KB Station III",
 		"sector_id": "kb_station_iii",
@@ -1248,10 +1251,11 @@
 		"art": "res://assets/ui/locations/nocturn_habitat.png",
 		"buildings": [
 			"nocturn_terminal",
-			"nocturn_exchange"
+			"nocturn_exchange",
+			"nocturn_bar"
 		],
 		"default_building": "nocturn_terminal",
-		"description": "Nocturn Research Lab orbits a large outer-belt planetesimal. Supply runs are the regular traffic.",
+		"description": "Nocturn Research Lab was originally a research facility orbiting one of the larger planetesimals in Epsilon Eridani's distant Kuiper Belt.  Far from the bustle of Horizon, Nocturn offers a quiet and rather isolated environment, with the occasional visiting pilot providing a welcome change of company.",
 		"id": "nocturn_habitat",
 		"name": "Nocturn Research Lab",
 		"sector_id": "nocturn",
