@@ -1578,6 +1578,9 @@ def check_chassis_ui_headers(chassis: dict[str, dict]) -> list[str]:
     return errors
 
 
+BAR_SHARED_PLACEHOLDER_ART = "res://assets/ui/locations/bar_placeholder.png"
+
+
 def check_habitat_building_uniqueness(
     habitats: dict[str, dict],
     buildings: dict[str, dict],
@@ -1586,15 +1589,16 @@ def check_habitat_building_uniqueness(
     building_owner: dict[str, str] = {}
     art_owner: dict[str, str] = {}
 
-    def register_art(art: str, label: str) -> None:
+    def register_art(art: str, label: str, *, allow_duplicate: bool = False) -> None:
         if not art:
             errors.append(f"{label}: missing art path")
             return
-        prior = art_owner.get(art)
-        if prior and prior != label:
-            errors.append(f"{label}: art '{art}' already used by {prior}")
-        else:
-            art_owner[art] = label
+        if not allow_duplicate:
+            prior = art_owner.get(art)
+            if prior and prior != label:
+                errors.append(f"{label}: art '{art}' already used by {prior}")
+            else:
+                art_owner[art] = label
         path = catalog_art_to_path(art)
         if path is None:
             errors.append(f"{label}: art must be under res://assets/ui/locations/")
@@ -1629,8 +1633,16 @@ def check_habitat_building_uniqueness(
             building = buildings.get(building_id)
             if not building:
                 continue
-            register_art(str(building.get("art", "")), f"building {building_id}")
             building_type = str(building.get("type", ""))
+            building_art = str(building.get("art", ""))
+            shared_bar_placeholder = (
+                building_type == "bar" and building_art == BAR_SHARED_PLACEHOLDER_ART
+            )
+            register_art(
+                building_art,
+                f"building {building_id}",
+                allow_duplicate=shared_bar_placeholder,
+            )
             if building_type == "shipyard":
                 shipyard_count += 1
             elif building_type == "chassis_dealer":

@@ -1250,7 +1250,7 @@
 		"star_system": "18 Scorpii",
 		"description": "Very long-period icy comet. A small resort habitat serves adventure tourists on rare visits to the inner system.",
 		"gravity": 0.06,
-		"population_billions": 0.07,
+		"population_billions": 0.01,
 		"play_bounds": 8000,
 		"objective": "Explore Eternum high orbit",
 		"mappings": [],

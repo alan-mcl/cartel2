@@ -3,6 +3,7 @@ extends RefCounted
 
 
 const MODULE_RULES_PATH := "res://data/validation/module_rules.json"
+const BAR_SHARED_PLACEHOLDER_ART := "res://assets/ui/locations/bar_placeholder.png"
 
 
 static func _rule_ids(group: String, key: String) -> Array:
@@ -174,11 +175,18 @@ static func _validate_habitat_buildings(runner: TestRunner, catalog: Catalog) ->
 			var building := catalog.get_building(building_id)
 			runner.check(not building.is_empty(), "habitat building %s exists" % building_id)
 			var building_art := catalog.get_building_art(building)
-			runner.check(
-				not art_paths.has(building_art),
-				"building %s art path unique" % building_id
+			var shared_bar_placeholder := (
+				catalog.get_building_type(building) == "bar"
+				and building_art == BAR_SHARED_PLACEHOLDER_ART
 			)
-			art_paths[building_art] = building_id
+			if shared_bar_placeholder:
+				pass
+			else:
+				runner.check(
+					not art_paths.has(building_art),
+					"building %s art path unique" % building_id
+				)
+				art_paths[building_art] = building_id
 			if catalog.get_building_type(building) == "shipyard":
 				shipyard_count += 1
 		runner.check(
@@ -709,6 +717,10 @@ static func _test_neighbourhood_beacon_sectors(runner: TestRunner, catalog: Cata
 		_test_beacon_outpost_route(runner, catalog, sector_id, "titania")
 
 
+static func _is_hq_building(building: Dictionary) -> bool:
+	return bool(building.get("headquarters", false) or building.get("HQ", false))
+
+
 static func _validate_corporate_headquarters(runner: TestRunner, catalog: Catalog) -> void:
 	for corp_variant in catalog.list_corporations():
 		if typeof(corp_variant) != TYPE_DICTIONARY:
@@ -737,7 +749,7 @@ static func _validate_corporate_headquarters(runner: TestRunner, catalog: Catalo
 			var building := catalog.get_building(building_id)
 			if str(building.get("corporation_id", "")) != corp_id:
 				continue
-			if building.get("headquarters", false):
+			if _is_hq_building(building):
 				hq_building_id = building_id
 				break
 		runner.check(
@@ -753,7 +765,7 @@ static func _validate_corporate_headquarters(runner: TestRunner, catalog: Catalo
 					"terminal":
 						terminal_count += 1
 					"corporate_office":
-						if building.get("headquarters", false):
+						if _is_hq_building(building):
 							hq_count += 1
 			runner.check(terminal_count >= 1, "station %s has a terminal" % location_id)
 			runner.check(hq_count >= 1, "station %s has an hq desk" % location_id)

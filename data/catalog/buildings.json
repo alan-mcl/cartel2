@@ -678,7 +678,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "Once a fashionable haunt for pilots and travellers, this café and dance club has acquired a faded, slightly shabby atmosphere. Its reputation and central location keep people coming despite the worn furnishings, cheap drinks and décor that hasn't been updated in decades.",
 		"id": "centauri_a_beltworks_bar",
 		"kind": "landmark",
@@ -705,7 +705,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "The Hot Rock Cafe is a popular watering hole at ACB1 Station, frequented by mining crews, industrial workers and independent pilots. Known for its lively atmosphere, strong drinks and no-nonsense hospitality.",
 		"id": "acb1_bar",
 		"kind": "landmark",
@@ -732,7 +732,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This popular watering hole is named after the hardy insectiles that survive the harsh environment of the planet below. The no-frills atmosphere serves a clientele full of local knowledge. Try the scarab-shell mocktail.",
 		"id": "acb2_bar",
 		"kind": "landmark",
@@ -759,12 +759,12 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This is a lively little watering hole popular with ice haulers, research crews and independent operators passing through ACB3 Outpost. The carpet-walled booths and low cushions hold a colourful crowd enjoying hot spiced wine telling tall tales from the outer system.",
 		"id": "acb3_bar",
 		"kind": "landmark",
 		"name": "Whiteout",
-		"short_desc": "ACB3 Output pilots' bar.",
+		"short_desc": "ACB3 Outpost pilots' bar.",
 		"type": "bar"
 	},
 	{
@@ -786,12 +786,12 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "Bland signage and a drab exterior hide a surprisingly vibrant establishment. Soft lighting, comfortable seating and live jazz recordings from Old Earth draw a diverse crowd, while the well-stocked kitchen and bar keep the regulars happy.",
 		"id": "terminus_bar",
 		"kind": "landmark",
 		"name": "Jazz Café",
-		"short_desc": "ACB3 Output pilots' bar.",
+		"short_desc": "Jazz bar at Terminus Habitat.",
 		"type": "bar"
 	},
 	{
@@ -813,7 +813,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A popular watering hole at Vulcan Research Station. Observation crews and scientific staff mingle with visiting pilots in a no-nonsense spaceport canteen. There's strong coffee and a 24/7 buffet from the kitchen, and locally distilled spirits from the lab.",
 		"id": "vulcan_bar",
 		"kind": "landmark",
@@ -840,7 +840,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A dive bar at Regulus Belt Station, frequented by independent miners, traders, freight crews and people with little interest in corporate oversight. The clientele has a reputation for tall tales and practical jokes. The lighting is dim and the fishbowls are legendary.",
 		"id": "regulus_belt_bar",
 		"kind": "landmark",
@@ -867,7 +867,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This popular watering hole is well known with independent operators. Mining crews, ore haulers and independent prospectors mingle with visiting pilots over hearty drinks and cheap food. The walls are decorated with battered mining equipment and old lunar maps, and there's always a lively debate about the latest deal.",
 		"id": "denarius_ii_bar",
 		"kind": "landmark",
@@ -894,12 +894,12 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This rowdy bar is about the best you can do around here. The regulars joke about the shabby interior and broken glass under the stools, but the beer is cold and steak-egg-and-chips is on special for pilots. Just try to stay out of a fight.",
 		"id": "typhon_xvi_bar",
 		"kind": "landmark",
 		"name": "3.6 Röntgen",
-		"short_desc": "",
+		"short_desc": "Rowdy pilots' bar at Typhon XVI.",
 		"type": "bar"
 	},
 	{
@@ -1827,7 +1827,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/pelagos_belt_exchange.png",
-		"description": "This is a sprawling, high-energy marketplace at the centre of the system's mining industry. Ore, refined metals and specialist materials change hands in serious volumes. The trading floor is packed with agents from across settled space. Live market displays, cargo schedules and commodity forecasts fill the walls.  There's always someone looking to sell you something.",
+		"description": "This is a sprawling, high-energy marketplace at the centre of the system's mining industry. Ore, refined metals and specialist materials change hands in serious volumes. The trading floor is packed with agents from across settled space. Live market displays, cargo schedules and commodity forecasts fill the walls. There's always someone looking to sell you something.",
 		"id": "pelagos_belt_exchange",
 		"kind": "merchant",
 		"name": "Pelagos Belt Exchange",
@@ -1835,12 +1835,12 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A lively venue popular with flight crews, independent traders and visiting spacers. Ship models, flight memorabilia and navigation charts cover the walls, while large displays track arrivals and departures from the station's busy docks. The atmosphere is noisy and sociable, with guests swapping stories, exchanging rumours and newcomers quickly drawn in.",
 		"id": "pelagos_belt_bar",
 		"kind": "landmark",
 		"name": "The Beltway Pilots' Bar",
-		"short_desc": "",
+		"short_desc": "Lively pilots' bar at Pelagos Belt Terminal A.",
 		"type": "bar"
 	},
 	{
@@ -1873,8 +1873,8 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
-		"description": "This popular pub and hostel serves as the unofficial center of the planet's adventuring community. Pilots are a minority amongst the visiting jumpers, climbing guides and adventurous tourists who gather to exchange route information, check conditions and share stories. The walls are covered in jump photographs, expedition maps and way too many memorials.",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
+		"description": "This popular pub and hostel serves as the unofficial centre of the planet's adventuring community. Pilots are a minority amongst the visiting jumpers, climbing guides and adventurous tourists who gather to exchange route information, check conditions and share stories. The walls are covered in jump photographs, expedition maps and way too many memorials.",
 		"id": "aurelia_bar",
 		"kind": "landmark",
 		"name": "Exit Point",
@@ -1900,11 +1900,11 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This quiet, well-established pilots' bar is tucked away from the busy mining concourses of Boreas Habitat. The regulars prefer a relaxed drink and spacer talk to the rowdier atmosphere elsewhere on the station. Old Earth nautical charts, archaic flight instruments and sailing ship models in glass bottles cover the walls.",
 		"id": "boreas_bar",
 		"kind": "landmark",
-		"name": "Dead Reckoning",
+		"name": "The Glass Bottle",
 		"short_desc": "Quiet pilots' bar away from the mining crowd pubs and clubs.",
 		"type": "bar"
 	},
@@ -1927,7 +1927,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A relaxed, upmarket pilots' bar with panoramic windows overlooking Calypso's rings. Popular with independent operators, it's a good spot to unwind and mingle away from tourists. The drinks aren't cheap, but the views are hard to beat.",
 		"id": "calypso_vi_bar",
 		"kind": "landmark",
@@ -1954,7 +1954,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "Tucked away in Hesper Station's dingier levels, Event Horizon hosts both pilots and the local metal scene. Live bands every night shift attract a crowd of researchers, engineers and transients. The industrial interior is covered in band posters and battered instruments, while the bar stays busy serving draught beer and loaded burgers.",
 		"id": "hesper_bar",
 		"kind": "landmark",
@@ -1981,12 +1981,12 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A secluded establishment popular with permanent residents and experienced pilots looking for refuge from the seasonal tourist crowds. Floor-to-ceiling windows offer views of Kestrel's icy nucleus, while comfortable booths, a well-stocked bar and attentive service make it a good spot for doing some business over a drink.",
 		"id": "kestrel_bar",
 		"kind": "landmark",
 		"name": "The Aphelion Lounge",
-		"short_desc": "Secluded pilots' bar at Kestrell Comet Station.",
+		"short_desc": "Secluded pilots' bar at Kestrel Comet Hotel.",
 		"type": "bar"
 	},
 	{
@@ -2008,7 +2008,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This 24/7 bar and canteen has a rather grimy, industrial atmosphere. Iced wine and tapas is the house specialty, and there's always someone coming off shift or waiting for the next departure. It's named after the planet's eponymous Fury, whose anger never relents.",
 		"id": "alecto_bar",
 		"kind": "landmark",
@@ -2035,7 +2035,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This lively if cliched dance hall is popular with local workers and crews as well as visiting pilots. Country bands keep the line dancing going strong. The kitchen serves generous portions of fried food and the bar pours local bourbon by the glass.",
 		"id": "new_ceres_bar",
 		"kind": "landmark",
@@ -2062,7 +2062,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This lively watering hole is frequented by miners, prospectors, traders and pilots passing through. Regulars swap stories of spectacular finds and spectacular failures. You're supposed to buy a round if you've made a particularly lucrative strike.",
 		"id": "virginis_belt_bar",
 		"kind": "landmark",
@@ -2089,7 +2089,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This eccentric pilots' bar has a retro deep-sea exploration theme. Old diving suits, bathysphere models and photographs of Old Earth's historic ocean expeditions decorate the walls. Researchers, extraction crews and visiting pilots mingle over drinks, with a popular choice being a particularly potent blue cocktail.",
 		"id": "varda_iii_bar",
 		"kind": "landmark",
@@ -2116,21 +2116,12 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This no-frills canteen is adjacent to Terminal 2. It serves as a meeting place for visiting crews, independent prospectors and itinerant traders. Locals don't come here, so it's one of the few places where strangers can expect a friendly welcome. The walls are covered in faded travel posters and flight patches from settlements far away.",
 		"id": "varda_belt_bar",
 		"kind": "landmark",
 		"name": "Varda Station Transit Lounge",
 		"short_desc": "Everyone visiting Varda Station ends up here.",
-		"type": "bar"
-	},
-	{
-		"art": "res://assets/ui/locations/davidsons.png",
-		"description": "",
-		"id": "xxx",
-		"kind": "landmark",
-		"name": "",
-		"short_desc": "",
 		"type": "bar"
 	},
 	{
@@ -2152,7 +2143,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This small, cosy bar is popular with the technical crews and visiting pilots. Subdued lighting, comfortable leather booths and well-stocked bar make it a quiet, unpretentious place where regulars and transients can unwind, debate scientific theories and forget how far they are from home.",
 		"id": "cressida_bar",
 		"kind": "landmark",
@@ -2179,17 +2170,17 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "The interior of this small pilots' bar features dusty red lighting and photographs of the ubiquitous dust devils that haunt the planetside crews. Freight operators and visiting pilots mingle with extraction staff, enjoying the cold beer, hearty garlic pasta and the latest gossip.",
 		"id": "scoria_bar",
 		"kind": "landmark",
 		"name": "The Scoria Sprite",
-		"short_desc": "Dusty pilots' bar at Scoria Extraction Center",
+		"short_desc": "Dusty pilots' bar at Scoria Extraction Centre",
 		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/ursa_belt_terminal.png",
-		"description": "Heavy-duty docking facilities here accommodate bulk mineral shipments, mining equipment and industrial components, with a passenger concourse that is unusually accomodating for a mining orbital. The atmosphere is brisk and informal.",
+		"description": "Heavy-duty docking facilities here accommodate bulk mineral shipments, mining equipment and industrial components, with a passenger concourse that is unusually accommodating for a mining orbital. The atmosphere is brisk and informal.",
 		"id": "ursa_belt_terminal",
 		"kind": "terminal",
 		"name": "Habitat 1 Terminal",
@@ -2206,7 +2197,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This no-nonsense spacers' bar is popular with ore haulers, mining crews and independent prospectors. The battered industrial interior is decorated with old mining equipment and gaudy pieces of gangue stone. The lager is cheap and the hearty lasagna is the safest bet from the kitchen.",
 		"id": "ursa_belt_bar",
 		"kind": "landmark",
@@ -2233,7 +2224,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A nightclub serving the shipyard's sizeable workforce and popular with visiting pilots. The industrial interior features exposed structural steel, illuminated ship schematics and a large dance floor. Local DJs and visiting acts keep the place busy, while the bar serves strong mixers and late-night food. Successful launches are always an excuse for a particularly lively night.",
 		"id": "ursa_belt_shipyard_bar",
 		"kind": "landmark",
@@ -2273,7 +2264,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A rough-and-ready bar favoured by independent miners, contractors and passing pilots. It has a reputation for tall tales, quick deals and hot chili con carne. The walls are decorated with orbital charts, photos and memorabilia from all of Ursa's moons, and there's always a card game (or a small brawl) to join.",
 		"id": "ursa_xvi_bar",
 		"kind": "landmark",
@@ -2300,7 +2291,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A lively nautical-themed pub popular with extraction crews, tanker operators and visiting pilots. The walls are covered with sea-monster decorations juxtaposed with photographs of the (officially) lifeless methane oceans below. The kitchen serves hearty seafood dishes, while the bar is known for its strong rum and tall tales of strange things lurking beneath the dark waters of Ursa XXIX.",
 		"id": "ursa_xxix_bar",
 		"kind": "landmark",
@@ -2327,7 +2318,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This wood-panelled pub is popular with station technicians and visiting pilots. It's rather eccentricly decorated with worn cricket equipment, Old Earth tea advertisements and vintage railway memorabilia. The bar serves mild & bitter and fish and chips. Conversations often drift towards the latest discoveries from the observatory, or cricket scores.",
 		"id": "long_drift_bar",
 		"kind": "landmark",
@@ -2354,7 +2345,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A lively themed bar inspired by the famous Emerald City of Old Earth fiction. Green lighting and extravagant art deco furnishings give the interior a rather gaudy charm. Travellers visit for the mint cocktails and chicken-fried steak.",
 		"id": "junkers_world_bar",
 		"kind": "landmark",
@@ -2381,7 +2372,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A hole-in-the-wall bar popular with the local materials science crowd and the default for what transient pilots there are. Its colourful cocktail menu features locally extracted comet compounds (and locally distilled spirits).",
 		"id": "swan_bar",
 		"kind": "landmark",
@@ -2408,7 +2399,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A brightly lit, 24-hour diner-bar popular with station workers and visiting pilots. The kitchen serves generous all-day breakfasts and bottomless coffee, while the bar keeps pouring long after most people have gone to bed. Perihelion shutdowns see the stash of board games unpacked and the karaoke stage assembled.",
 		"id": "freediver_bar",
 		"kind": "landmark",
@@ -2435,7 +2426,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A popular bar and meeting place for researchers, technicians and visiting pilots. Its clientele enjoys a cheerful, sociable atmosphere, with regular quiz nights and a good kitchen doing daily specials. Scientific humour and jokes about radiation are commonplace, and the bar is often the busiest place on the station.",
 		"id": "nostromo_bar",
 		"kind": "landmark",
@@ -2462,7 +2453,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A popular bar and social hub for visiting pilots and the local scientific community. Panoramic windows offer views of Eternum's rather boring nucleus. Prominently displayed behind the bar is a clock counting down seconds to the next pass through 18 Scorpii's planetary disc. It's currently showing a thirteen digit number.",
 		"id": "eternum_bar",
 		"kind": "landmark",
@@ -2489,7 +2480,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This no-frills miners' bar is the best you can do here, despite the downbeat atmosphere. The walls are lined with hundreds of geological core samples displayed in racks or just stacked against the walls. Locals and transients sip cheap beer at battered stainless steel tables and contemplate their plates of hot chips.",
 		"id": "cocytus_bar",
 		"kind": "landmark",
@@ -2516,7 +2507,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This is a vibey 24/7 bar popular with passing pilots. An ancient grand piano, allegedly from Old Earth itself, stands in one corner. Guests are invited to entertain each other and there's always a cheerful tune in the air. The bar serves hoppy beers on draught and coleslaw burgers.",
 		"id": "sapphire_xvi_bar",
 		"kind": "landmark",
@@ -2543,7 +2534,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "Supernova is a lively nightclub popular with visiting pilots. The dance floor is dominated by spectacular light displays inspired by the shifting bands of the gas giant Vesuvius, while local DJs and visiting acts keep the place busy throughout the week. The bar serves peanuts and colourful shooters, and stays open 24/7.",
 		"id": "vesuvius_v_bar",
 		"kind": "landmark",
@@ -2570,7 +2561,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This exclusive nightclub and lifestyle venue is the place to see and be seen on the station. Designer furnishings and dramatic lighting cover every corner, and members enjoy premium experiences in private lounges. Visiting pilots are usually served at the bar.",
 		"id": "tc_inner_disc_bar",
 		"kind": "landmark",
@@ -2597,12 +2588,12 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This restaurant is a popular meeting place for visiting pilots and others working the outer debris disc. Comfortable booths and a well-stocked bar support a relaxed vibe. It's a good spot for arranging transport, finding work and exchanging in-system news.",
 		"id": "tc_outer_disc_bar",
 		"kind": "landmark",
 		"name": "The Rendezvous",
-		"short_desc": "Restaurant popluar with independent pilots.",
+		"short_desc": "Restaurant popular with independent pilots.",
 		"type": "bar"
 	},
 	{
@@ -2624,17 +2615,17 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A popular social hub for the station's research community and visiting pilots. More akin to a university common room than a conventional pilots' bar, it has comfortable seating, bookshelves and noticeboards covered in expedition announcements and local gossip. Regulars gather over coffee, drinks and hot meals, and newcomers are usually welcomed into the conversation.",
 		"id": "terminary_bar",
 		"kind": "landmark",
 		"name": "The Common Room",
-		"short_desc": "Bar and canteen popluar with independent pilots.",
+		"short_desc": "Bar and canteen popular with independent pilots.",
 		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/byrsa_terminal.png",
-		"description": "Byrsa Terminal handles a busy mix of passenger liners, commercial freighters, mining transports and industrial supply vessels serving the extensive orbital infrastructure around New Carthage's moon. The large docking complex bustles with ships, and the concourses swarm with with shipping agents, traders, corporate representatives and travellers going rapidly about their business.",
+		"description": "Byrsa Terminal handles a busy mix of passenger liners, commercial freighters, mining transports and industrial supply vessels serving the extensive orbital infrastructure around New Carthage's moon. The large docking complex bustles with ships, and the concourses swarm with shipping agents, traders, corporate representatives and travellers going rapidly about their business.",
 		"id": "byrsa_terminal",
 		"kind": "terminal",
 		"name": "Byrsa Terminal",
@@ -2651,7 +2642,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "An upmarket club with a maritime theme. Dark wood panelling, polished brass fittings and leather seating create an atmosphere of established privilege. Popular with shipping executives, senior traders and independent operators, it's a favourite venue for business entertaining. The bar maintains an extensive collection of premium spirits, and the kitchen serves an excellent seafood menu.",
 		"id": "byrsa_bar",
 		"kind": "landmark",
@@ -2678,7 +2669,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This is a large 24-hour bar and food hall near the habitat terminal. Screens showing departure boards and sports broadcasts dominate the walls. Visiting pilots lounge tiredly at the tables enjoying a pilsner and the 'best pretzels in the galaxy'. They're very salty.",
 		"id": "depot_61c_bar",
 		"kind": "landmark",
@@ -2705,7 +2696,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A popular bar with a striking red-and-white colour scheme inspired by the spectacular upper atmosphere of Tanit. Panoramic displays show the gas giant's turbulent cloud bands, while deep red lighting gives the interior a distinctive atmosphere. Extraction crews, energy specialists and transient pilots gather over beer and stew.",
 		"id": "tanit_xx_bar",
 		"kind": "landmark",
@@ -2732,7 +2723,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A dimly lit bar popular with contractors and independents. The interior is deliberately kept dark, with black furnishings and subdued lighting, while antique space suits and photographs of Nightjar's surface operations decorate the walls. Patrons gather at standing tables to enjoy the cheap wine and hot onion soup.",
 		"id": "nightjar_bar",
 		"kind": "landmark",
@@ -2777,7 +2768,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This social hub caters to the Cueball Habitat's diverse population. The spacious, contemporary interior combines a large central bar with comfortable seating areas, private booths and a lively events space. Live music and regular entertainment keep things busy throughout the week.",
 		"id": "cueball_bar",
 		"kind": "landmark",
@@ -2804,7 +2795,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "An unpretentious spacers' bar with a deliberately scruffy atmosphere well known in the pilot community. The walls are decorated with astronomical images and the usual collection of battered flight memorabilia. It's a welcome escape from the more polished tourist venues.",
 		"id": "halo_station_bar",
 		"kind": "landmark",
@@ -2831,7 +2822,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This eclectic bar is popular with visiting researchers and other transients. Astronomical charts and images of distant planetesimals decorate the walls, while the wine menu is surprisingly extensive and sophisticated. It's a relaxed, sociable venue with a good kitchen and a reputation for long evenings.",
 		"id": "kb_station_i_bar",
 		"kind": "landmark",
@@ -2858,7 +2849,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This is a 24/7 working class bar with an industrial interior and a rather literal approach to its name. Popular with extraction crews, engineers and freight operators, it serves up cold beer, pizza and little in the way of ceremony. The atmosphere is lively around the clock, as regulars gather to unwind and trade stories from the belt.",
 		"id": "kb_station_ii_bar",
 		"kind": "landmark",
@@ -2885,7 +2876,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A cheerful, slightly shabby establishment that makes no pretence about its remoteness. The small but welcoming bar is a natural meeting place for station residents and visiting pilots, who are always a source of news from the inner system. The kitchen serves reliable comfort food, and the regulars have developed a strong sense of humour about life so far from anywhere.",
 		"id": "kb_station_iii_bar",
 		"kind": "landmark",
@@ -2912,7 +2903,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A comfortable little lounge popular with visiting pilots. Large observation windows offer uninterrupted views of the distant stars. The atmosphere is relaxed and unhurried, with comfortable leather couches and a small bar and kitchen.",
 		"id": "nocturn_bar",
 		"kind": "landmark",
@@ -2939,7 +2930,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "Large screens at this lively sports bar show events from across the systems, while a central viewing area draws a crowd for the big fixtures. The atmosphere is noisy and sociable, with a good selection of beers, generous burgers and regular specials. It's particularly busy whenever a local team is playing.",
 		"id": "titania_v_bar",
 		"kind": "landmark",
@@ -2966,7 +2957,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "A trendy bar named after the delicate bacterial ice formations found across Titania IXX's frozen surface. The interior features pale blue lighting, intricate crystalline decorations, and a relaxed atmosphere.",
 		"id": "titania_ixx_bar",
 		"kind": "landmark",
@@ -2993,7 +2984,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This blues club is popular with researchers, technical staff and visiting pilots. Live bands and impromptu jam sessions usually occupy the small stage. Lighting is low and the walls covered in photographs of legendary Old Earth performers. The bar serves a good G&T and the late sessions are a fixture of social life at Tartarus Station.",
 		"id": "tartarus_bar",
 		"kind": "landmark",
@@ -3020,7 +3011,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "The Hot Spot is a large bar popular with mining crews, engineers and visiting pilots. Dark stone finishes, glowing red lighting and volcanic-themed décor give the interior a distinctive atmosphere. The bar serves flaming cocktails and curry loaves, and the place gets particularly busy after dark.",
 		"id": "janus_ii_bar",
 		"kind": "landmark",
@@ -3047,7 +3038,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "The Red Rock Pub is a popular pilots' bar named after the vivid red lichen found on Caldera's surface. Photographs and colourful murals of the unusual growth decorate the walls. Visiting pilots mingle with locals over cold beer and bangers and mash. Someone looking for a pilot has usually left word at the bar.",
 		"id": "caldera_bar",
 		"kind": "landmark",
@@ -3074,7 +3065,7 @@
 		"type": "market"
 	},
 	{
-		"art": "res://assets/ui/locations/davidsons.png",
+		"art": "res://assets/ui/locations/bar_placeholder.png",
 		"description": "This is a smart, modern bar with cool blue lighting, sleek metallic finishes and translucent wall panels that give the interior an icy feel. Displays show live images of Tulima's frozen surface. The drinks menu features liquers imported from the inner system. It's a good spot to catch up on the latest news from beyond the jump gates.",
 		"id": "tulima_bar",
 		"kind": "landmark",

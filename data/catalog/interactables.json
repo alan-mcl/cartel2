@@ -520,8 +520,8 @@
 	},
 	{
 		"id": "scoria_habitat",
-		"title": "Scoria Extraction Center",
-		"inspect_text": "Docking at Scoria Extraction Center.",
+		"title": "Scoria Extraction Centre",
+		"inspect_text": "Docking at Scoria Extraction Centre.",
 		"kind": "dock",
 		"dock_location_id": "scoria_habitat"
 	},
