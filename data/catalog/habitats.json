@@ -1315,12 +1315,13 @@
 		"art": "res://assets/ui/locations/janus_ii_habitat.png",
 		"buildings": [
 			"janus_ii_terminal",
-			"janus_ii_exchange"
+			"janus_ii_exchange",
+			"janus_ii_bar"
 		],
 		"default_building": "janus_ii_terminal",
-		"description": "Janus II is a hot barren moon of the inner gas giant. Mineral extraction runs through the fast orbital lanes.",
+		"description": "This is a compact but energetic settlement orbiting the scorched, volcanic second moon. Ancient eruptions have left rich mineral deposits, drawing many to this inhospitable corner of the system. The habitat is a jumble of refineries, workshops, cargo terminals and residential blocks. Janus hangs overhead, its cloud bands a dramatic backdrop to the industrial activity below.",
 		"id": "janus_ii_habitat",
-		"name": "Janus II",
+		"name": "Janus II Habitat",
 		"sector_id": "janus_ii",
 		"short_desc": "Hot moon mineral hub.",
 		"type": "habitat",
@@ -1330,12 +1331,13 @@
 		"art": "res://assets/ui/locations/caldera_habitat.png",
 		"buildings": [
 			"caldera_terminal",
-			"caldera_exchange"
+			"caldera_exchange",
+			"caldera_bar"
 		],
 		"default_building": "caldera_terminal",
-		"description": "Caldera combines dusty surface geology with yards and platforms for extraction and manufacturing.",
+		"description": "Caldera Station is a large orbital settlement supporting extensive mining and manufacturing operations on the dusty planet below. Refineries, fabrication plants and cargo terminals fill the industrial districts, while a lively commercial centre serves to the permanent population. The atmosphere is energetic and enterprising with plenty of opportunity for those willing to do business.",
 		"id": "caldera_habitat",
-		"name": "Caldera",
+		"name": "Caldera Station",
 		"sector_id": "caldera",
 		"short_desc": "Geologically active world hub.",
 		"type": "habitat",

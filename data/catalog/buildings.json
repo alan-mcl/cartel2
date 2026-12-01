@@ -2994,7 +2994,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/janus_ii_terminal.png",
-		"description": "Customs for Janus II mineral extraction traffic.",
+		"description": "The atmosphere at the terminal is brisk and practical, with shipping agents competing for attention and crews grabbing a meal before their next departure. Large observation windows look out towards the volcanic moon below, while the cargo docks are crowded with mineral shipments, processing equipment and supplies.",
 		"id": "janus_ii_terminal",
 		"kind": "terminal",
 		"name": "Janus II Terminal",
@@ -3003,30 +3003,48 @@
 	},
 	{
 		"art": "res://assets/ui/locations/janus_ii_exchange.png",
-		"description": "Commodity exchange for ore and supply at Janus II.",
+		"description": "The concourse is crowded with mining representatives, freight operators and prospectors hoping to turn a promising find into a profitable shipment. Live market displays track commodity prices, production volumes and cargo movements. It feels like a place where fortunes can be made quickly, though not everyone leaves with what they came for.",
 		"id": "janus_ii_exchange",
 		"kind": "merchant",
-		"name": "Janus II Exchange",
+		"name": "Janus II Minerals Exchange",
 		"short_desc": "Exchange at Janus II.",
 		"type": "market"
 	},
 	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "The Hot Spot is a large bar popular with mining crews, engineers and visiting pilots. Dark stone finishes, glowing red lighting and volcanic-themed décor give the interior a distinctive atmosphere. The bar serves flaming cocktails and curry loaves, and the place gets particularly busy after dark.",
+		"id": "janus_ii_bar",
+		"kind": "landmark",
+		"name": "The Hot Spot",
+		"short_desc": "Large bar popular with pilots.",
+		"type": "bar"
+	},
+	{
 		"art": "res://assets/ui/locations/caldera_terminal.png",
-		"description": "Customs for Caldera extraction and manufacturing traffic.",
+		"description": "The docks here are busy with mineral shipments, heavy machinery and industrial components, while the passenger concourse sees a constant turnover of engineers, contractors, shipping crews and business travellers. A bustling commercial strip offers everything from equipment suppliers to restaurants and crew services.",
 		"id": "caldera_terminal",
 		"kind": "terminal",
-		"name": "Caldera Terminal",
+		"name": "Caldera Terminal 3",
 		"short_desc": "Terminal for Caldera traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/caldera_exchange.png",
-		"description": "Commodity exchange for minerals and components at Caldera.",
+		"description": "This large exchange serves the planet's extensive mining and manufacturing industries. The trading floor is crowded with mining representatives, manufacturers, freight operators and prospectors, while private offices handle larger transactions and long-term supply agreements.",
 		"id": "caldera_exchange",
 		"kind": "merchant",
-		"name": "Caldera Exchange",
+		"name": "Caldera Station Commodities",
 		"short_desc": "Exchange at Caldera.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "The Red Rock Pub is a popular pilots' bar named after the vivid red lichen found on Caldera's surface. Photographs and colourful murals of the unusual growth decorate the walls. Visiting pilots mingle with locals over cold beer and bangers and mash. Someone looking for a pilot has usually left word at the bar.",
+		"id": "caldera_bar",
+		"kind": "landmark",
+		"name": "The Red Rock Pub",
+		"short_desc": "Popular pilots' bar named after the vivid red lichen found on Caldera's surface.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/tulima_terminal.png",

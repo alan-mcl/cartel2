@@ -923,8 +923,8 @@
 	},
 	{
 		"id": "janus_ii_habitat",
-		"title": "Janus II",
-		"inspect_text": "Docking at Janus II. Hot moon extraction traffic uses the inner lanes.",
+		"title": "Janus II Habitat",
+		"inspect_text": "Docking at Janus II. Hot moon extraction traffic uses the lower bays.",
 		"kind": "dock",
 		"dock_location_id": "janus_ii_habitat"
 	},
@@ -936,8 +936,8 @@
 	},
 	{
 		"id": "caldera_habitat",
-		"title": "Caldera",
-		"inspect_text": "Docking at Caldera orbital infrastructure. Extraction and manufacturing share the dusty lanes.",
+		"title": "Caldera Station",
+		"inspect_text": "Docking at Caldera orbital infrastructure. Extraction: Terminal 1. Other cargo Terminal 2. Civilians Terminal 3",
 		"kind": "dock",
 		"dock_location_id": "caldera_habitat"
 	},
