@@ -433,10 +433,11 @@
 		"buildings": [
 			"pelagos_belt_terminal",
 			"pelagos_belt_exchange",
+			"pelagos_belt_bar",
 			"corp_hq_deepspace_pelagos_belt"
 		],
 		"default_building": "pelagos_belt_terminal",
-		"description": "Central habitat for the asteroid belt beyond Pelagos. Cooperative haulage and mining convoys share the lanes.",
+		"description": "This bustling habitat is at the heart of the system's asteroid mining industry. The station's commercial districts are a riot of cuisines and cultures, with markets, restaurants, entertainment venues and trading houses packed into narrow concourses. Despite its industrial origins, Pelagos Belt Station has grown into a teeming melting pot: noisy, colourful, relentlessly busy and full of opportunity.",
 		"id": "pelagos_belt_habitat",
 		"name": "Pelagos Belt Station",
 		"sector_id": "pelagos_belt",
@@ -1347,12 +1348,13 @@
 		"art": "res://assets/ui/locations/tulima_habitat.png",
 		"buildings": [
 			"tulima_terminal",
-			"tulima_exchange"
+			"tulima_exchange",
+			"tulima_bar"
 		],
 		"default_building": "tulima_terminal",
-		"description": "Tulima station serves mining and research on this isolated airless world of frozen volatiles.",
+		"description": "Tulima Base is a remote settlement supporting resource extraction and scientific research. The frozen world below is a constant presence: vast white plains and dark ridges catching the light of the distant star. There is a strong sense of community among the residents, who make the most of a remote posting with lively social spaces and a fiercely independent streak.",
 		"id": "tulima_habitat",
-		"name": "Tulima",
+		"name": "Tulima Base",
 		"sector_id": "tulima",
 		"short_desc": "Outer ice-world station.",
 		"type": "habitat",

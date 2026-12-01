@@ -1818,21 +1818,30 @@
 	},
 	{
 		"art": "res://assets/ui/locations/pelagos_belt_terminal.png",
-		"description": "Customs and convoy scheduling for Pelagos Belt Station.",
+		"description": "Terminal A is one of the busiest transport hubs in the Kepler-35 system. Its crowded docking complex is a constant spectacle of arriving ships, bustling cargo crews and passengers from every corner of settled space. The concourses are crowded with travellers, merchants and mining personnel. Announcements echo above the crowds, and the bars and restaurants are rarely quiet.",
 		"id": "pelagos_belt_terminal",
 		"kind": "terminal",
-		"name": "Pelagos Belt Terminal",
+		"name": "Pelagos Belt Terminal A",
 		"short_desc": "Terminal for Pelagos Belt traffic.",
 		"type": "terminal"
 	},
 	{
 		"art": "res://assets/ui/locations/pelagos_belt_exchange.png",
-		"description": "Commodity exchange for Pelagos Belt contracts and hub supply runs.",
+		"description": "This is a sprawling, high-energy marketplace at the centre of the system's mining industry. Ore, refined metals and specialist materials change hands in serious volumes. The trading floor is packed with agents from across settled space. Live market displays, cargo schedules and commodity forecasts fill the walls.  There's always someone looking to sell you something.",
 		"id": "pelagos_belt_exchange",
 		"kind": "merchant",
 		"name": "Pelagos Belt Exchange",
 		"short_desc": "Exchange at Pelagos Belt Station.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "A lively venue popular with flight crews, independent traders and visiting spacers. Ship models, flight memorabilia and navigation charts cover the walls, while large displays track arrivals and departures from the station's busy docks. The atmosphere is noisy and sociable, with guests swapping stories, exchanging rumours and newcomers quickly drawn in.",
+		"id": "pelagos_belt_bar",
+		"kind": "landmark",
+		"name": "The Beltway Pilots' Bar",
+		"short_desc": "",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/corp_hq_deepspace_pelagos_belt.png",
@@ -3048,7 +3057,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/tulima_terminal.png",
-		"description": "Customs for Tulima mining and research traffic.",
+		"description": "The well-equipped port here serves the extraction and research operations on the frozen world below. Its docks handle cargo ranging from heavy extraction machinery to laboratory equipment and provisions for the settlement. The passenger concourse is a lively meeting point for researchers, miners, engineers and the occasional visitor from the inner system.",
 		"id": "tulima_terminal",
 		"kind": "terminal",
 		"name": "Tulima Terminal",
@@ -3057,12 +3066,21 @@
 	},
 	{
 		"art": "res://assets/ui/locations/tulima_exchange.png",
-		"description": "Commodity exchange for ice, minerals, and survey data at Tulima.",
+		"description": "Frozen volatiles from the planet below are bought and sold here, alongside the equipment, machinery and technical supplies. Mining companies, research organisations and independent freight operators negotiate contracts and arrange shipments, often working around the limited schedules of vessels travelling this far out-system.",
 		"id": "tulima_exchange",
 		"kind": "merchant",
 		"name": "Tulima Exchange",
 		"short_desc": "Exchange at Tulima.",
 		"type": "market"
+	},
+	{
+		"art": "res://assets/ui/locations/davidsons.png",
+		"description": "This is a smart, modern bar with cool blue lighting, sleek metallic finishes and translucent wall panels that give the interior an icy feel. Displays show live images of Tulima's frozen surface. The drinks menu features liquers imported from the inner system. It's a good spot to catch up on the latest news from beyond the jump gates.",
+		"id": "tulima_bar",
+		"kind": "landmark",
+		"name": "Frostline",
+		"short_desc": "This is a smart pilots' bar at Tulima Base.",
+		"type": "bar"
 	},
 	{
 		"art": "res://assets/ui/locations/the_alexandria_center.png",

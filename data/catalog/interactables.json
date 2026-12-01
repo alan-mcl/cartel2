@@ -949,8 +949,8 @@
 	},
 	{
 		"id": "tulima_habitat",
-		"title": "Tulima",
-		"inspect_text": "Docking at Tulima station. Mining and research traffic uses the outer lanes.",
+		"title": "Tulima Base",
+		"inspect_text": "Docking at Tulima Base. Freighters on the right.",
 		"kind": "dock",
 		"dock_location_id": "tulima_habitat"
 	},
