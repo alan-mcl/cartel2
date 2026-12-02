@@ -25,7 +25,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 |F10|npc|med|NPC pilots to use hyperdrives if equipped (escape notification is in gameplay)|
 |F1|art|low|irregularly shaped planet renderer (for comets, KBOs, etc)|
 |F2|systems|med|asteroid/debris placement around maps and vectors (entity spawn registration is landed)|
-|F4|gameplay|med|In-system interactables: always draw the octagon when in interactable range|
 |F5|ui|med|ship info dialog ('i' hotkey) is unusable|
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F7|systems|med|procedural starfield background|

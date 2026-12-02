@@ -138,7 +138,7 @@ For tuning **`parent_body`** appearance and rings before editing catalog JSON, r
 - Hold **Space** (`fire`) to discharge the **selected** weapon along ship facing. Keys **1–9** and HUD chits pick the active mount (hover a chit for module specs); NPCs rotate one weapon per new fire press with a short stagger before the first shot. `ShipWeapons` handles per-slot cooldowns and ammo; `ShipOperations` allocates power for the active weapon only while firing.
 - **Autopilot** (`autopilot_basic` on navigation computers except Section): **F1–F9** modes via [`Autopilot`](../../../scripts/gameplay/autopilot.gd) on the player ship. Uses world-space Newtonian motion, the current target lock for align/pursuit/velocity modes, and the right-edge autopilot chit. Temporary modes (align with velocity, reverse align, full stop) return to manual when complete; stick input cancels most automated modes.
 - Sector **`play_bounds`** is still catalogued for volatile sites, unspace scale, and charter layouts; 3-space flight has no radial boundary (starfield scrolls with the camera).
-- `Interactable` areas on world objects; player `InteractSensor` picks nearest valid target.
+- `Interactable` areas on world objects; player `InteractSensor` picks nearest valid target. The in-system cyan octagon matches that sensor overlap (interactable plus sensor radii) and stays visible whenever `[E]` would fire; unspace exit portals keep the default ring.
 - Flight HUD elements require installed module capabilities (`basic_hud`, `local_sensor`, `local_system_waypoints`, `sensor_read_beacons`, `basic_target_lock`, `4_space_topology` for unspace exit labelling). In-system ships require a powered `vessel_registration_beacon` (Commercial Article 19).
 
 ### Interaction kinds

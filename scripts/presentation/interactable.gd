@@ -8,8 +8,10 @@ var definition: InteractableDef = null
 var is_focused: bool = false
 var is_consumed: bool = false
 
+var _range_indicator_active: bool = false
+
 @onready var _prompt: Label = $Prompt
-@onready var _ring: Node2D = $RangeRing
+@onready var _collision: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
@@ -56,6 +58,74 @@ func mark_consumed() -> void:
 	is_consumed = true
 	_set_focused(false)
 	_update_prompt()
+	_apply_range_ring_visibility()
+
+
+func interaction_circle_world_radius() -> float:
+	var collision := _collision_shape()
+	if collision == null or collision.shape == null:
+		return 90.0
+	if not collision.shape is CircleShape2D:
+		return 90.0
+	var circle := collision.shape as CircleShape2D
+	var shape_scale := maxf(collision.scale.x, collision.scale.y)
+	var node_scale := maxf(global_scale.x, global_scale.y)
+	return circle.radius * shape_scale * node_scale
+
+
+func _collision_shape() -> CollisionShape2D:
+	if _collision != null:
+		return _collision
+	return get_node_or_null("CollisionShape2D") as CollisionShape2D
+
+
+func fit_range_octagon(sensor_world_radius: float) -> void:
+	if _is_portal_kind():
+		return
+	var ring := _range_ring()
+	if ring == null:
+		return
+	var world_radius := interaction_circle_world_radius() + maxf(sensor_world_radius, 0.0)
+	var local_scale := maxf(global_scale.x, global_scale.y)
+	if local_scale < 0.001:
+		local_scale = 1.0
+	var local_radius := world_radius / local_scale
+	ring.points = _octagon_points(local_radius)
+
+
+func set_range_indicator(active: bool) -> void:
+	if _is_portal_kind():
+		_range_indicator_active = false
+		var ring := _range_ring()
+		if ring != null:
+			ring.visible = false
+		return
+	_range_indicator_active = active
+	_apply_range_ring_visibility()
+
+
+func _is_portal_kind() -> bool:
+	return definition != null and definition.kind == InteractableDef.Kind.ARRIVE
+
+
+static func _octagon_points(radius: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	points.resize(9)
+	for i in range(9):
+		var angle := TAU * float(i) / 8.0
+		points[i] = Vector2(cos(angle), sin(angle)) * radius
+	return points
+
+
+func _range_ring() -> Line2D:
+	return get_node_or_null("RangeRing") as Line2D
+
+
+func _apply_range_ring_visibility() -> void:
+	var ring := _range_ring()
+	if ring == null:
+		return
+	ring.visible = _range_indicator_active and not is_consumed
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -97,5 +167,3 @@ func _update_prompt() -> void:
 		_prompt.visible = false
 		_prompt.text = ""
 
-	if _ring:
-		_ring.visible = is_focused and not is_consumed

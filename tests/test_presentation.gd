@@ -6,6 +6,7 @@ extends RefCounted
 ## nodes and verifies the presentation boundary.
 
 const TrafficActorScript := preload("res://scripts/gameplay/traffic_actor.gd")
+const InteractableScene := preload("res://scenes/world/interactable_marker.tscn")
 
 
 static func run(runner: TestRunner, tree: SceneTree = null) -> void:
@@ -17,6 +18,7 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_traffic_destroy_breakup(runner)
 	_test_npc_play_destroyed_breakup(runner)
 	_test_traffic_detection_fade(runner)
+	_test_interactable_range_octagon(runner, tree)
 
 
 static func _test_sector_nav_adapter(runner: TestRunner, tree: SceneTree) -> void:
@@ -270,3 +272,37 @@ static func _actor(catalog: Catalog, actor_id: String):
 	)
 	actor.id = actor_id
 	return actor
+
+
+static func _test_interactable_range_octagon(runner: TestRunner, tree: SceneTree) -> void:
+	if tree == null or tree.root == null:
+		runner.check(false, "interact octagon: SceneTree available")
+		return
+	var interactable: Interactable = InteractableScene.instantiate()
+	tree.root.add_child(interactable)
+	var dock_def := InteractableDef.new()
+	dock_def.kind = InteractableDef.Kind.DOCK
+	interactable.definition = dock_def
+	interactable.fit_range_octagon(120.0)
+	var ring: Line2D = interactable.get_node_or_null("RangeRing")
+	runner.check(ring != null, "interact octagon: ring node")
+	var max_len := 0.0
+	if ring != null:
+		for pt in ring.points:
+			max_len = maxf(max_len, pt.length())
+	runner.check(absf(max_len - 210.0) < 0.05, "interact octagon: dock ring at combined radius")
+	interactable.set_range_indicator(true)
+	runner.check(ring != null and ring.visible, "interact octagon: dock indicator visible")
+	var portal_points := ring.points.duplicate() if ring != null else PackedVector2Array()
+	var portal_def := InteractableDef.new()
+	portal_def.kind = InteractableDef.Kind.ARRIVE
+	interactable.definition = portal_def
+	interactable.fit_range_octagon(120.0)
+	if ring != null:
+		runner.check(
+			absf(ring.points[0].length() - portal_points[0].length()) < 0.001,
+			"interact octagon: portal skips resize"
+		)
+	interactable.set_range_indicator(true)
+	runner.check(ring != null and not ring.visible, "interact octagon: portal indicator inactive")
+	interactable.queue_free()

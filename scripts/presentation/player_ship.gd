@@ -238,6 +238,7 @@ func _ready() -> void:
 func register_world_interactables() -> void:
 	for node in get_tree().get_nodes_in_group("interactable"):
 		_register_interactable(node as Interactable)
+	_sync_interact_range_indicators()
 
 
 func _physics_process(delta: float) -> void:
@@ -657,16 +658,45 @@ func _report_slide_collisions() -> void:
 
 func _on_interact_area_entered(area: Area2D) -> void:
 	var interactable := area as Interactable
-	if interactable and interactable not in _focused_interactables:
+	if interactable == null:
+		return
+	interactable.fit_range_octagon(_interact_sensor_world_radius())
+	interactable.set_range_indicator(true)
+	if interactable not in _focused_interactables:
 		_focused_interactables.append(interactable)
 		_refresh_target()
 
 
 func _on_interact_area_exited(area: Area2D) -> void:
 	var interactable := area as Interactable
-	if interactable and interactable in _focused_interactables:
+	if interactable == null:
+		return
+	interactable.set_range_indicator(false)
+	if interactable in _focused_interactables:
 		_focused_interactables.erase(interactable)
 		_refresh_target()
+
+
+func _interact_sensor_world_radius() -> float:
+	var collision := _interact_area.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if collision == null or collision.shape == null or not collision.shape is CircleShape2D:
+		return 120.0
+	var circle := collision.shape as CircleShape2D
+	var shape_scale := maxf(collision.scale.x, collision.scale.y)
+	var node_scale := maxf(_interact_area.global_scale.x, _interact_area.global_scale.y)
+	return circle.radius * shape_scale * node_scale
+
+
+func _sync_interact_range_indicators() -> void:
+	if _interact_area == null:
+		return
+	var sensor_radius := _interact_sensor_world_radius()
+	for area in _interact_area.get_overlapping_areas():
+		var interactable := area as Interactable
+		if interactable == null:
+			continue
+		interactable.fit_range_octagon(sensor_radius)
+		interactable.set_range_indicator(true)
 
 
 func _on_interactable_focus_changed(interactable: Interactable, focused: bool) -> void:
@@ -674,8 +704,18 @@ func _on_interactable_focus_changed(interactable: Interactable, focused: bool) -
 		if interactable not in _focused_interactables:
 			_focused_interactables.append(interactable)
 	else:
-		_focused_interactables.erase(interactable)
+		if not _interact_area_overlaps(interactable):
+			_focused_interactables.erase(interactable)
 	_refresh_target()
+
+
+func _interact_area_overlaps(interactable: Interactable) -> bool:
+	if _interact_area == null or interactable == null:
+		return false
+	for area in _interact_area.get_overlapping_areas():
+		if area == interactable:
+			return true
+	return false
 
 
 func _refresh_target() -> void:
