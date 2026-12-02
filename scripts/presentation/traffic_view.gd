@@ -81,6 +81,12 @@ func get_ship_node(actor_id: String) -> Node2D:
 	return _nodes_by_id.get(actor_id) as Node2D
 
 
+func remove_actor(actor_id: String) -> void:
+	if actor_id.is_empty():
+		return
+	_release_actor_visual(actor_id)
+
+
 func sync(actors: Array, catalog: Catalog, delta: float = 0.0) -> void:
 	if _traffic_root == null or not is_instance_valid(_traffic_root):
 		return
@@ -202,17 +208,23 @@ func _prune_stale_nodes(active_ids: Dictionary) -> void:
 			stale_ids.append(actor_id)
 
 	for actor_id in stale_ids:
-		var node: Node2D = _nodes_by_id.get(actor_id)
-		var was_near := bool(_near_lod_by_id.get(actor_id, false))
-		if node != null and is_instance_valid(node):
-			_release_lod_node(node, was_near)
-		_nodes_by_id.erase(actor_id)
-		_far_thrust_by_id.erase(actor_id)
-		_far_exhaust_by_id.erase(actor_id)
-		_near_lod_by_id.erase(actor_id)
-		_destroy_fx_started.erase(actor_id)
-		_opacity_by_id.erase(actor_id)
-		_hide_actor_drone_visual(actor_id)
+		_release_actor_visual(str(actor_id))
+
+
+func _release_actor_visual(actor_id: String) -> void:
+	if actor_id.is_empty():
+		return
+	var node: Node2D = _nodes_by_id.get(actor_id)
+	var was_near := bool(_near_lod_by_id.get(actor_id, false))
+	if node != null and is_instance_valid(node):
+		_release_lod_node(node, was_near)
+	_nodes_by_id.erase(actor_id)
+	_far_thrust_by_id.erase(actor_id)
+	_far_exhaust_by_id.erase(actor_id)
+	_near_lod_by_id.erase(actor_id)
+	_destroy_fx_started.erase(actor_id)
+	_opacity_by_id.erase(actor_id)
+	_hide_actor_drone_visual(actor_id)
 
 
 static func advance_detection_opacity(

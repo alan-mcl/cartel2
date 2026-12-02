@@ -4,14 +4,13 @@ extends RefCounted
 const TARGET_BEACON_MIN_DIST := 2000.0
 const WANDER_RADIUS := 1200.0
 const STEALTHY_COMMIT_RANGE := 1000.0
-const DEEP_SPACE_MARGIN := 400.0
 const PURSUIT_UNSPACE_SECONDS := 90.0
 const PURSUIT_ORIGIN_DOCK_SECONDS := 60.0
 
 const POSTURES: Array[String] = ["stealthy", "aggressive", "oblivious"]
 const RESOLVES: Array[String] = ["fight", "flee"]
 const STATIONS: Array[String] = ["hold", "wander"]
-const FLEE_ROUTES: Array[String] = ["beacon", "hyperdrive", "deep_space"]
+const FLEE_ROUTES: Array[String] = ["beacon", "hyperdrive", "stand"]
 const SKILLS: Array[String] = ["novice", "experienced", "elite"]
 
 
@@ -322,14 +321,16 @@ static func _roll_pilot_skill(
 	return SKILLS[rng.randi_range(0, SKILLS.size() - 1)]
 
 
-static func _roll_flee_route(catalog: Catalog, template_id: String, rng: RandomNumberGenerator) -> String:
-	var can_hd := _template_has_hyperdrive(catalog, template_id)
-	var roll := rng.randf()
-	if can_hd and roll < 0.28:
+static func roll_flee_route(catalog: Catalog, template_id: String, rng: RandomNumberGenerator) -> String:
+	if _template_has_hyperdrive(catalog, template_id):
 		return "hyperdrive"
-	if roll < 0.62:
+	if rng.randf() < 0.5:
 		return "beacon"
-	return "deep_space"
+	return "stand"
+
+
+static func _roll_flee_route(catalog: Catalog, template_id: String, rng: RandomNumberGenerator) -> String:
+	return roll_flee_route(catalog, template_id, rng)
 
 
 static func _template_has_hyperdrive(catalog: Catalog, template_id: String) -> bool:

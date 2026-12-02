@@ -24,6 +24,7 @@ static func run(runner: TestRunner) -> void:
 	_test_randomised_site_layout(runner, catalog)
 	_test_hidden_behaviour_not_in_description(runner, catalog)
 	_test_off_site_kill_credit(runner, catalog)
+	_test_flee_route_rolls(runner, catalog)
 
 
 static func _test_harness_seed_pins_contract(runner: TestRunner, catalog: Catalog) -> void:
@@ -523,6 +524,31 @@ static func _test_off_site_kill_credit(runner: TestRunner, catalog: Catalog) -> 
 		),
 		"bounty: kill credits against contract volatile sector while elsewhere"
 	)
+
+
+static func _test_flee_route_rolls(runner: TestRunner, catalog: Catalog) -> void:
+	var hd_rng := RandomNumberGenerator.new()
+	hd_rng.seed = 42
+	for _i in 20:
+		runner.check_eq(
+			BountyBehavior.roll_flee_route(catalog, "dragon_gold", hd_rng),
+			"hyperdrive",
+			"bounty flee: hyperdrive hull always hyperdrive"
+		)
+	var no_hd_rng := RandomNumberGenerator.new()
+	no_hd_rng.seed = 7
+	var saw_beacon := false
+	var saw_stand := false
+	for _i in 40:
+		var route := BountyBehavior.roll_flee_route(catalog, "dragon_bronze", no_hd_rng)
+		runner.check(
+			route in ["beacon", "stand"],
+			"bounty flee: unarmed hull only beacon or stand"
+		)
+		saw_beacon = saw_beacon or route == "beacon"
+		saw_stand = saw_stand or route == "stand"
+	runner.check(saw_beacon, "bounty flee: bronze can roll beacon")
+	runner.check(saw_stand, "bounty flee: bronze can roll stand")
 
 
 static func _test_no_sanction_in_volatile(runner: TestRunner, catalog: Catalog) -> void:

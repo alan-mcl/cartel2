@@ -494,9 +494,9 @@ func _tick_volatile_site_traffic(delta: float, physics_frame: int) -> void:
 		_main.session.world,
 		_main.session.get_current_owned_ship()
 	)
+	_process_bounty_escapes()
 	if _traffic_view != null:
 		_traffic_view.sync(_traffic_director.actors, _catalog, delta)
-	_process_bounty_escapes()
 
 
 func _ensure_traffic_director() -> void:
@@ -543,6 +543,8 @@ func _process_bounty_escapes() -> void:
 		if not pending.is_empty():
 			escapes.append(pending)
 		if actor.bounty_remove_after_tick:
+			if _traffic_view != null:
+				_traffic_view.remove_actor(str(actor.id))
 			continue
 		kept.append(actor)
 	if not escapes.is_empty():

@@ -995,13 +995,7 @@ func notify_bounty_ship_escaped(
 	if charter.is_empty():
 		return
 	var charter_id := str(charter.get("charter_id", ""))
-	if flee_route == "deep_space":
-		_fail_bounty_escape(
-			session,
-			catalog,
-			charter_id,
-			"Target escaped into deep space. Bounty closed."
-		)
+	if flee_route == "stand":
 		return
 	charter["bounty_pursuit"] = BountyBehavior.start_pursuit(charter, flee_route)
 	_upsert_bounty_accepted(charter)

@@ -245,9 +245,12 @@ func begin_flee(traffic_config: Dictionary) -> void:
 	flee_anchor_id = ""
 
 
-func begin_bounty_flee(_traffic_config: Dictionary) -> void:
+func begin_bounty_flee(traffic_config: Dictionary) -> void:
 	ai_state = AiState.FLEE
-	flee_timer = 9999.0
+	if bounty_flee_route == "stand":
+		flee_timer = float(traffic_config.get("flee_timeout_seconds", 20.0))
+	else:
+		flee_timer = 9999.0
 	flee_anchor_id = ""
 
 
@@ -926,9 +929,7 @@ func take_pending_escape() -> Dictionary:
 
 
 func _bounty_commit_after_notice(traffic_config: Dictionary) -> void:
-	if bounty_resolve == "fight" or (
-		bounty_resolve == "flee" and bounty_posture == "aggressive" and should_engage(traffic_config)
-	):
+	if bounty_resolve == "fight":
 		ai_state = AiState.ENGAGE
 		if combat_attitude == CombatAttitude.FIGHT_TO_DEATH:
 			engage_timer = 9999.0
@@ -974,10 +975,6 @@ func _tick_bounty_escape(catalog: Catalog, traffic_config: Dictionary) -> void:
 	if route.is_empty():
 		return
 	match route:
-		"deep_space":
-			var limit := bounty_play_bounds + BountyBehavior.DEEP_SPACE_MARGIN
-			if position.length() >= limit:
-				bounty_pending_escape = route
 		"beacon":
 			if bounty_entry_beacon.length_squared() > 1.0 and position.distance_to(bounty_entry_beacon) <= 320.0:
 				bounty_pending_escape = route
@@ -998,6 +995,13 @@ func _handle_combat_timeout(delta: float, player_pos: Vector2, _traffic_config: 
 			ai_state = AiState.TRAFFIC
 	elif ai_state == AiState.FLEE:
 		flee_timer -= delta
+		if role == "bounty":
+			if bounty_flee_route == "stand" and flee_timer <= 0.0:
+				ai_state = AiState.ENGAGE
+				combat_attitude = CombatAttitude.FIGHT_TO_DEATH
+				engage_timer = 9999.0
+				begin_combat_pilot()
+			return
 		if flee_timer <= 0.0 or position.distance_to(player_pos) > 2200.0:
 			ai_state = AiState.TRAFFIC
 			flee_anchor_id = ""

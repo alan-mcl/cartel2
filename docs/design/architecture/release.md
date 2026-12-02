@@ -69,7 +69,7 @@ Copy the current facts into each GA or patch note in CHANGELOG; adjust only when
 |-------|---------|
 | Placeholder art and silent audio | [asset_backlog.md](asset_backlog.md) |
 | Not yet implemented | [architecture.md](architecture.md#not-yet-implemented) |
-| Known bugs | [backlog.md](backlog.md) (for example bounty flee behaviour) |
+| Known bugs | [backlog.md](backlog.md) |
 | Save compatibility | Catalog module and ammunition ids are stored verbatim; renaming or removing a SKU invalidates old slots. Subsystem `version` migration under `subsystems` is the only automated save envelope migration. |
 | Run requirements | Godot **4.7.2+**, GL Compatibility; check out git tag `vX.Y.Z` |
 | Licences | [AGPL-3.0](../../../LICENSE); IBM Plex fonts under [SIL OFL 1.1](../../../assets/ui/fonts/LICENSE.txt) |

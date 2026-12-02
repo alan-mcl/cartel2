@@ -526,6 +526,11 @@ static func bounty_flee_inputs(actor, player_pos: Vector2, _catalog: Catalog) ->
 				outward = Vector2.RIGHT
 			var rim: Vector2 = outward * maxf(4200.0, actor.bounty_play_bounds * 0.78)
 			return steer_toward(actor, rim, true, true)
+		"stand":
+			var away_stand: Vector2 = (actor.position - player_pos).normalized()
+			if away_stand.length_squared() < 0.001:
+				away_stand = Vector2.from_angle(actor.motion.facing)
+			return steer_toward(actor, actor.position + away_stand * 1200.0, true, true)
 		_:
 			var away: Vector2 = (actor.position - player_pos).normalized()
 			if away.length_squared() < 0.001:

@@ -7,7 +7,7 @@ const TrafficActorScript := preload("res://scripts/gameplay/traffic_actor.gd")
 static func run(runner: TestRunner) -> void:
 	var catalog := Catalog.load_default()
 	_test_unspace_hazard_hull_stress(runner, catalog)
-	_test_bounty_deep_space_escape(runner, catalog)
+	_test_bounty_stand_escape_ignored(runner, catalog)
 	_test_take_pending_escape_batch(runner, catalog)
 
 
@@ -91,7 +91,7 @@ static func _test_unspace_hazard_hull_stress(runner: TestRunner, _catalog: Catal
 	runner.check(session.combat.hull <= 0.0, "flight rules: hull at or below zero")
 
 
-static func _test_bounty_deep_space_escape(runner: TestRunner, catalog: Catalog) -> void:
+static func _test_bounty_stand_escape_ignored(runner: TestRunner, catalog: Catalog) -> void:
 	var simulation := _simulation()
 	var missions := _missions(simulation)
 	var session := _session(runner, catalog, "FLT-BNT-ESC")
@@ -111,13 +111,9 @@ static func _test_bounty_deep_space_escape(runner: TestRunner, catalog: Catalog)
 	missions.notify_pending_bounty_escapes(
 		session,
 		catalog,
-		[{"actor_id": target_id, "named_target": true, "route": "deep_space"}]
+		[{"actor_id": target_id, "named_target": true, "route": "stand"}]
 	)
-	runner.check(missions.list_bounty_accepted().is_empty(), "flight rules: deep space escape closes bounty")
-	runner.check(
-		session.last_log.find("deep space") >= 0,
-		"flight rules: deep space escape log"
-	)
+	runner.check_eq(missions.list_bounty_accepted().size(), 1, "flight rules: stand escape leaves bounty active")
 
 
 static func _test_take_pending_escape_batch(runner: TestRunner, catalog: Catalog) -> void:
@@ -135,9 +131,13 @@ static func _test_take_pending_escape_batch(runner: TestRunner, catalog: Catalog
 	var actor = TrafficActorScript.new()
 	actor.id = target_id
 	actor.bounty_is_named_target = true
-	actor.bounty_pending_escape = "deep_space"
+	actor.bounty_pending_escape = "beacon"
 	var pending: Dictionary = actor.take_pending_escape()
 	runner.check(not pending.is_empty(), "flight rules: take_pending_escape returns payload")
 	runner.check(actor.bounty_remove_after_tick, "flight rules: actor marked for removal")
 	missions.notify_pending_bounty_escapes(session, catalog, [pending])
-	runner.check(missions.list_bounty_accepted().is_empty(), "flight rules: batch notify closes bounty")
+	runner.check_eq(missions.list_bounty_accepted().size(), 1, "flight rules: beacon escape starts pursuit")
+	runner.check(
+		not (missions.list_bounty_accepted()[0].get("bounty_pursuit", {}) as Dictionary).is_empty(),
+		"flight rules: pursuit recorded"
+	)
