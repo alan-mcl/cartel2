@@ -22,7 +22,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |F3|gameplay|med|Plotlines: authored arc content in `plotlines.json` now that desk wiring is landed|
-|F9|modules|med|Scatter cannon: tighten the spread and increase the range a bit|
 |F10|npc|med|NPC pilots to use hyperdrives if equipped (escape notification is in gameplay)|
 |F1|art|low|irregularly shaped planet renderer (for comets, KBOs, etc)|
 |F2|systems|med|asteroid/debris placement around maps and vectors (entity spawn registration is landed)|
