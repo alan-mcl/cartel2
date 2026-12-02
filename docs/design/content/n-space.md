@@ -96,8 +96,6 @@ Implemented in `scripts/presentation/nspace_field.gd`, configured from the catal
 
 - Isolated `SubViewport` (`own_world_3d`) composited behind the 2D ship.
 - Orthographic camera tracks `Camera2D`; palette from catalog `field.palette`.
-- No orbital dust ring in Unspace (unlike 3-space sectors).
-
 ### Play bounds
 
 `WorldController` sets `Main.play_bounds` from the loaded unspace entry. Local radar scales to this radius. Gameplay hazards and shard despawn still key off this disc. The visible topo extends to **1.25 × play_bounds** (rim guard) plus FOV margin; rim folds reorient the field about the ship before the clear colour appears.

@@ -519,6 +519,10 @@ static func _assert_world(
 	var loader := WorldLoader.new()
 	loader.load_sector(host, catalog, session, sector_id)
 	runner.check(
+		host.get_node_or_null("DustRing") == null,
+		"sky backdrop: %s has no DustRing boundary" % sector_id
+	)
+	runner.check(
 		loader.spawned_by_id.has("parent_body") == expect_parent,
 		"sky backdrop: %s parent_body spawn" % sector_id
 	)

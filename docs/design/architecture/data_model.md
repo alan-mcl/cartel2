@@ -331,7 +331,7 @@ Ephemeral civilian ships in sector orbit only (not Unspace). Implemented by `Tra
 | `near_lod_radius` | number | Legacy distance hint; presentation and full sim follow `sim_slot_max` |
 | `sim_slot_max` | number | Max ships with full systems tick + `NpcShip` physics (default ~20) |
 | `sim_slot_hysteresis` | number | Distance grace (m) to keep a slot when a ship was previously slotted |
-| `sensor_contact_radius` | number | Minimap blip range for NPC ships (typically ~gate radius; independent of dust ring) |
+| `sensor_contact_radius` | number | Minimap blip range for NPC ships (typically ~gate radius) |
 | `cruise_speed_fraction` | number | Peaceful cruise cap as fraction of assembled hull `max_speed` (e.g. 0.33) |
 | `cruise_speed_jitter` | number | Per-ship multiplier spread around cruise fraction (e.g. 0.2 → ~26–40% of max) |
 | `waypoint_weight_habitat` / `jump_gate` / `orbital_each` | number | Weighted pick for trip origin/destination and loiter/runabout anchor bias |

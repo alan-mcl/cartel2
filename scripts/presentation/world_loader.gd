@@ -100,8 +100,6 @@ func load_sector(
 		play_bounds = sector.play_bounds
 	var world_data := catalog.get_world(sector_id)
 
-	_spawn_dust_ring(world_root, play_bounds)
-
 	if world_data.has("planet"):
 		_sector_id = sector_id
 		_spawn_planetary_layout(world_root, world_data, catalog, session, sector_id)
@@ -134,7 +132,6 @@ func _load_volatile_sector(
 	_sector_id = sector_id
 	var setup: Dictionary = record.get("setup", {})
 	var play_bounds := VolatileTranslation.play_bounds_for(record)
-	_spawn_dust_ring(world_root, play_bounds)
 
 	var entry_pos := _entry_position_from_setup(setup)
 	if entry_pos.length_squared() > 1.0:
@@ -1107,27 +1104,6 @@ func _spawn_translate_structure(
 func _gate_angle_for_sector(sector_id: String) -> float:
 	var hash_value := absi(sector_id.hash())
 	return float(hash_value % 10000) / 10000.0 * TAU
-
-
-func _spawn_dust_ring(
-	world_root: Node2D,
-	radius: float,
-	color: Color = Color(0.35, 0.38, 0.45, 0.35)
-) -> void:
-	var ring := Line2D.new()
-	ring.name = "DustRing"
-	ring.width = 2.0
-	ring.default_color = color
-
-	var points := PackedVector2Array()
-	var segments := 8
-	for i in range(segments + 1):
-		var angle := TAU * float(i) / float(segments)
-		points.append(Vector2(cos(angle), sin(angle)) * radius)
-	ring.points = points
-	world_root.add_child(ring)
-
-
 
 
 func _spawn_entity(
