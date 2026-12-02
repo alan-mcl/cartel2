@@ -198,7 +198,7 @@ Logical ids stay fixed when swapping files. Placeholder policy: [audio.md](audio
 | `habitat` | `music/habitat/habitat_01.ogg` | Silent placeholder |
 | `shipyard` | `music/shipyard/shipyard_01.ogg` | Silent placeholder |
 | `market` | `music/market/market_01.ogg` | Silent placeholder |
-| `unspace` | `music/unspace/unspace_01.ogg`, `_02`, `_03` | Silent placeholders (playlist randomises) |
+| `unspace` | `music/unspace/unspace_01.ogg`, `_02` | **Authored** (playlist randomises between the two tracks) |
 
 ### Ambience
 

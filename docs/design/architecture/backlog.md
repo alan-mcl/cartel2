@@ -13,7 +13,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |B6 | missions | med | bounty target "run away" behaviour isn't fun, should be reworked |
-|B1|sound|high|missing unspace3.ogg|
 |B5|tools|med|bgremove tool: use APIs which work better, also include an XCF layer with the original size image|
 |B8|unspace|med|shards hitting the ship have no impact or no animation/sound effect|
 

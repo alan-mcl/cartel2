@@ -13,7 +13,7 @@ static func _test_library(runner: TestRunner) -> void:
 	var lib := AudioLibrary.load_default()
 	runner.check(lib.has_music_context("exploration"), "audio: exploration music context")
 	runner.check(lib.has_music_context("unspace"), "audio: unspace music context")
-	runner.check_eq(lib.music_track_count("unspace"), 3, "audio: unspace track count")
+	runner.check_eq(lib.music_track_count("unspace"), 2, "audio: unspace track count")
 	runner.check(lib.has_ambience_context("space"), "audio: space ambience context")
 	runner.check(lib.has_ambience_context("unspace"), "audio: unspace ambience context")
 	var rng := RandomNumberGenerator.new()

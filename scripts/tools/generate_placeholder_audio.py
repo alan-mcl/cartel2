@@ -123,7 +123,6 @@ def main() -> int:
         ("music/exploration/danger_01.ogg", 8.0),
         ("music/unspace/unspace_01.ogg", 8.0),
         ("music/unspace/unspace_02.ogg", 8.0),
-        ("music/unspace/unspace_03.ogg", 8.0),
         ("ambience/space/space_ambience_01.ogg", 6.0),
         ("ambience/habitat/habitat_ambience_01.ogg", 6.0),
         ("ambience/unspace/unspace_ambience_01.ogg", 6.0),
