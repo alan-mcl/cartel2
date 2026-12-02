@@ -206,6 +206,26 @@ static func list_volatile_site_offers(
 	}]
 
 
+static func filter_beacon_offers(offers: Array, beacon_destination: String) -> Array:
+	if beacon_destination.is_empty():
+		return offers
+	var filtered: Array = []
+	for offer_variant in offers:
+		if typeof(offer_variant) != TYPE_DICTIONARY:
+			continue
+		var offer: Dictionary = offer_variant
+		if bool(offer.get("volatile", false)):
+			filtered.append(offer)
+			continue
+		var translation: Dictionary = offer.get("translation", {})
+		if int(translation.get("n", 0)) != 4:
+			continue
+		if str(translation.get("target", "")) != beacon_destination:
+			continue
+		filtered.append(offer)
+	return filtered
+
+
 static func translation_duration_seconds(translation: Dictionary) -> float:
 	if translation.is_empty():
 		return 0.0

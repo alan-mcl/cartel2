@@ -55,16 +55,6 @@ func _refresh() -> void:
 		return
 
 	var beacon_destination := _translation_beacon_destination()
-	if beacon_destination.is_empty():
-		_description.text = (
-			"Higher N-space is faster but less accurate. Pick a destination and depth, then confirm."
-		)
-	else:
-		var dest_label := TranslationNav.destination_display_label(_catalog, beacon_destination)
-		_description.text = (
-			"This translation beacon is tuned to %s. Only the public 4-space hop is available."
-			% dest_label
-		)
 
 	var on_volatile_site := VolatileTranslation.is_volatile_sector_id(_session.world.sector_id)
 	var all_offers: Array = []
@@ -87,7 +77,11 @@ func _refresh() -> void:
 			library,
 			_session
 		)
-	var offers := all_offers if on_volatile_site else _filter_beacon_offers(all_offers, beacon_destination)
+	var offers := (
+		all_offers
+		if on_volatile_site
+		else TranslationNav.filter_beacon_offers(all_offers, beacon_destination)
+	)
 	var partitioned := TranslationNav.partition_jump_offers(offers)
 	var public_offers: Array = partitioned.get("public", [])
 	var private_offers: Array = partitioned.get("private", [])
@@ -95,6 +89,21 @@ func _refresh() -> void:
 	var local_rows: Array = grouped.get("local", [])
 	var other_rows: Array = grouped.get("other", [])
 	var volatile_rows: Array = grouped.get("volatile", [])
+
+	if not on_volatile_site:
+		if beacon_destination.is_empty():
+			_description.text = (
+				"Higher N-space is faster but less accurate. Pick a destination and depth, then confirm."
+			)
+		else:
+			var dest_label := TranslationNav.destination_display_label(_catalog, beacon_destination)
+			var desc := (
+				"This translation beacon is tuned to %s. The public 4-space hop is available."
+				% dest_label
+			)
+			if not volatile_rows.is_empty():
+				desc += " Temporary charter translations from this sector are also listed."
+			_description.text = desc
 
 	_route_panel.populate(local_rows, other_rows, volatile_rows, private_offers)
 
@@ -115,23 +124,6 @@ func _refresh() -> void:
 		return
 
 	_update_selection_ui()
-
-
-func _filter_beacon_offers(all_offers: Array, beacon_destination: String) -> Array:
-	if beacon_destination.is_empty():
-		return all_offers
-	var filtered: Array = []
-	for offer_variant in all_offers:
-		if typeof(offer_variant) != TYPE_DICTIONARY:
-			continue
-		var offer: Dictionary = offer_variant
-		var translation: Dictionary = offer.get("translation", {})
-		if int(translation.get("n", 0)) != 4:
-			continue
-		if str(translation.get("target", "")) != beacon_destination:
-			continue
-		filtered.append(offer)
-	return filtered
 
 
 func _on_route_selection_changed(_offer: Dictionary) -> void:

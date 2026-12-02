@@ -14,7 +14,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 |----|------|-----|------|
 |B6 | missions | med | bounty target "run away" behaviour isn't fun, should be reworked |
 |B1|sound|high|missing unspace3.ogg|
-|B3|missions|high|volatile translations picked up in the sector should be available at the translation beacon|
 |B4|catalog|med|Redundancy in labels/name/etc across habitats, interactables, worlds. (e.g. "label": "ACB1 Station",)|
 |B5|tools|med|bgremove tool: use APIs which work better, also include an XCF layer with the original size image|
 |B8|unspace|med|shards hitting the ship have no impact or no animation/sound effect|

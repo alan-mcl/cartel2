@@ -15,6 +15,7 @@ static func run(runner: TestRunner) -> void:
 	_test_volatile_site_stars(runner, catalog)
 	_test_charter_pay_multiplier(runner)
 	_test_roll_charter_n_by_population(runner)
+	_test_beacon_filter_keeps_volatile(runner, catalog)
 
 
 static func _assembled_with_nav(catalog: Catalog) -> AssembledShip:
@@ -80,6 +81,56 @@ static func _test_grant_validation(runner: TestRunner, catalog: Catalog) -> void
 	})
 	runner.check(not record_id.is_empty(), "volatile: grant succeeds")
 	runner.check_eq(session.player.volatile_translations.size(), 1, "volatile: one record stored")
+
+
+static func _test_beacon_filter_keeps_volatile(runner: TestRunner, catalog: Catalog) -> void:
+	var session := GameSession.new()
+	if not session.start_new_game(catalog, "VT-B3", "tester"):
+		runner.check(false, "volatile: beacon filter session starts")
+		return
+	session.sector_id = "centauri_a_beltworks"
+	session.docked = false
+	var assembled := _assembled_with_nav(catalog)
+	var beacon_destination := "proxima"
+	VolatileTranslation.grant(session, catalog, {
+		"source_sector_id": "centauri_a_beltworks",
+		"label": "Beacon charter site",
+		"duration_hours": 8,
+		"n": 6,
+	})
+	var offers := TranslationNav.list_offered_translations(
+		catalog, "centauri_a_beltworks", assembled, [], session
+	)
+	var filtered := TranslationNav.filter_beacon_offers(offers, beacon_destination)
+	var kept_volatile := false
+	for offer_variant in filtered:
+		if typeof(offer_variant) != TYPE_DICTIONARY:
+			continue
+		var offer: Dictionary = offer_variant
+		if bool(offer.get("volatile", false)):
+			kept_volatile = true
+			runner.check_eq(
+				int(offer.get("translation", {}).get("n", 0)),
+				6,
+				"volatile: beacon filter keeps granted n6 charter"
+			)
+			break
+	runner.check(kept_volatile, "volatile: beacon filter retains sector charter hop")
+	if offers.is_empty():
+		runner.check(false, "volatile: beacon filter has catalog offers to test")
+		return
+	var dropped_non_matching := true
+	for offer_variant in filtered:
+		if typeof(offer_variant) != TYPE_DICTIONARY:
+			continue
+		var offer: Dictionary = offer_variant
+		if bool(offer.get("volatile", false)):
+			continue
+		var translation: Dictionary = offer.get("translation", {})
+		if int(translation.get("n", 0)) == 4 and str(translation.get("target", "")) != beacon_destination:
+			dropped_non_matching = false
+			break
+	runner.check(dropped_non_matching, "volatile: beacon filter drops non-tuned public hops")
 
 
 static func _test_outbound_offer_and_n6_accuracy(runner: TestRunner, catalog: Catalog) -> void:
