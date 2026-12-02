@@ -55,7 +55,7 @@ func configure(entity: Dictionary, catalog: Catalog, session: GameSession) -> vo
 		interactable.visible = false
 		return
 
-	interactable.definition = InteractableDef.from_dict(data)
+	interactable.definition = InteractableDef.from_dict(data, catalog)
 	interactable.visible = true
 	apply_salvage_state(session)
 

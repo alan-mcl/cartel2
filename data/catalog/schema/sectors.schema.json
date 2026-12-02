@@ -22,7 +22,6 @@
     "climate": { "type": "string", "default": "" },
     "city_malls": { "type": "array", "items": { "type": "string" }, "default": [] },
     "play_bounds": { "type": "number" },
-    "objective": { "type": "string", "default": "" },
     "mappings": { "type": "array", "items": { "type": "object" }, "default": [] },
     "neighborhood": { "$ref": "#/$defs/neighborhood" }
   },

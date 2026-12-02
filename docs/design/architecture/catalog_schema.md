@@ -195,7 +195,6 @@ Source: `data/catalog/schema/sectors.schema.json` → `sectors.json`
 | `climate` | string | no | `` |  |
 | `city_malls` | array | no | `[]` |  |
 | `play_bounds` | number | yes | `` |  |
-| `objective` | string | no | `` |  |
 | `mappings` | array | no | `[]` |  |
 | `neighborhood` | CatalogNeighborhood | no | `` |  |
 
@@ -223,7 +222,6 @@ Source: `data/catalog/schema/unspaces.schema.json` → `unspaces.json`
 | `name` | string | yes | `` |  |
 | `orbit_name` | string | no | `` |  |
 | `play_bounds` | number | yes | `` |  |
-| `objective` | string | no | `` |  |
 | `spawn` | object | yes | `` |  |
 | `gst` | object | yes | `` |  |
 | `field` | object | yes | `` |  |

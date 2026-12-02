@@ -23,7 +23,6 @@
 		"id": "proxima_habitat",
 		"name": "Proxima Habitat",
 		"sector_id": "proxima",
-		"short_desc": "Orbital city hub.",
 		"type": "habitat",
 		"population_billions": 1.8
 	},
@@ -49,7 +48,6 @@
 		"id": "tycho_habitat",
 		"name": "Tycho Habitat",
 		"sector_id": "tycho",
-		"short_desc": "Industrial orbital above a restless, resource-rich world.",
 		"type": "habitat",
 		"population_billions": 0.105
 	},
@@ -74,7 +72,6 @@
 		"id": "bela_orbital_habitat",
 		"name": "La Bella Vista Habitat",
 		"sector_id": "bela",
-		"short_desc": "Resort orbital city above La Bella Vista's warm oceans.",
 		"type": "habitat",
 		"population_billions": 0.6
 	},
@@ -100,7 +97,6 @@
 		"id": "irasia_habitat",
 		"name": "Irasia Habitat",
 		"sector_id": "irasia",
-		"short_desc": "Busy commercial orbital on a major trade spine.",
 		"type": "habitat",
 		"population_billions": 1.38
 	},
@@ -125,7 +121,6 @@
 		"id": "tokirev_habitat",
 		"name": "Tokirev Habitat",
 		"sector_id": "tokirev",
-		"short_desc": "Utilitarian orbital city above a cold factory world.",
 		"type": "habitat",
 		"population_billions": 2.24
 	},
@@ -149,7 +144,6 @@
 		"id": "fennet_habitat",
 		"name": "Fennet Habitat",
 		"sector_id": "fennet",
-		"short_desc": "Rim orbital that grew from a frontier stop into a regional hub.",
 		"type": "habitat",
 		"population_billions": 1.16
 	},
@@ -175,7 +169,6 @@
 		"id": "fortuna_habitat",
 		"name": "Fortuna Habitat",
 		"sector_id": "fortuna",
-		"short_desc": "Polished orbital above a finance world.",
 		"type": "habitat",
 		"population_billions": 1.02
 	},
@@ -200,7 +193,6 @@
 		"id": "new_carthage_habitat",
 		"name": "New Carthage Habitat",
 		"sector_id": "new_carthage",
-		"short_desc": "Mercantile orbital above an oceanic mercantile hub.",
 		"type": "habitat",
 		"population_billions": 0.81
 	},
@@ -228,7 +220,6 @@
 		"id": "horizon_habitat",
 		"name": "Horizon Habitat",
 		"sector_id": "horizon",
-		"short_desc": "Spacious orbital above a fast-paced population centre.",
 		"type": "habitat",
 		"population_billions": 1.72
 	},
@@ -254,7 +245,6 @@
 		"id": "titania_habitat",
 		"name": "Titania Habitat",
 		"sector_id": "titania",
-		"short_desc": "Low-gravity tourist orbital above Titania IX.",
 		"type": "habitat",
 		"population_billions": 0.195
 	},
@@ -279,7 +269,6 @@
 		"id": "concordia_habitat",
 		"name": "Pelagos Habitat",
 		"sector_id": "pelagos",
-		"short_desc": "Commerce and manufacturing orbital above Pelagos.",
 		"type": "habitat",
 		"population_billions": 0.63
 	},
@@ -295,7 +284,6 @@
 		"id": "centauri_a_beltworks_habitat",
 		"name": "Beltworks A Habitat",
 		"sector_id": "centauri_a_beltworks",
-		"short_desc": "Mining habitat in the Alpha Centauri A belt.",
 		"type": "habitat",
 		"population_billions": 0.5
 	},
@@ -311,7 +299,6 @@
 		"id": "acb1_habitat",
 		"name": "ACB1 Station",
 		"sector_id": "acb1",
-		"short_desc": "Volcanic inner-world mining orbitals.",
 		"type": "habitat",
 		"population_billions": 0.15
 	},
@@ -327,7 +314,6 @@
 		"id": "acb2_habitat",
 		"name": "Scar Station",
 		"sector_id": "acb2",
-		"short_desc": "Mining orbitals at Scar.",
 		"type": "habitat",
 		"population_billions": 0.33
 	},
@@ -343,7 +329,6 @@
 		"id": "acb3_habitat",
 		"name": "ACB3 Outpost",
 		"sector_id": "acb3",
-		"short_desc": "Ice-world mining habitat.",
 		"type": "habitat",
 		"population_billions": 0.12
 	},
@@ -359,7 +344,6 @@
 		"id": "terminus_habitat",
 		"name": "Terminus Habitat",
 		"sector_id": "terminus",
-		"short_desc": "Circumbinary ice-world station.",
 		"type": "habitat",
 		"population_billions": 0.08
 	},
@@ -375,7 +359,6 @@
 		"id": "vulcan_research_habitat",
 		"name": "Vulcan Research Station",
 		"sector_id": "vulcan_research",
-		"short_desc": "Shielded research habitat at Vulcan.",
 		"type": "habitat",
 		"population_billions": 0.06
 	},
@@ -392,7 +375,6 @@
 		"id": "regulus_belt_habitat",
 		"name": "Regulus Belt Station",
 		"sector_id": "regulus_belt",
-		"short_desc": "Belt mining habitat beyond Tycho.",
 		"type": "habitat",
 		"population_billions": 0.4
 	},
@@ -408,7 +390,6 @@
 		"id": "denarius_ii_habitat",
 		"name": "Denarius II Habitat",
 		"sector_id": "denarius_ii",
-		"short_desc": "Mining moon orbitals at Denarius II.",
 		"type": "habitat",
 		"population_billions": 0.21
 	},
@@ -424,7 +405,6 @@
 		"id": "typhon_xvi_habitat",
 		"name": "Typhon XVI Habitat",
 		"sector_id": "typhon_xvi",
-		"short_desc": "Mining orbital habitat at Typhon XVI.",
 		"type": "habitat",
 		"population_billions": 0.17
 	},
@@ -441,7 +421,6 @@
 		"id": "pelagos_belt_habitat",
 		"name": "Pelagos Belt Station",
 		"sector_id": "pelagos_belt",
-		"short_desc": "Belt mining habitat beyond Pelagos.",
 		"type": "habitat",
 		"population_billions": 0.35
 	},
@@ -454,9 +433,8 @@
 		"default_building": "sta_galactic_outcomes_tycho_terminal",
 		"description": "Dedicated corporate orbital above the sector. Galactic Outcomes maintains its own docks.",
 		"id": "sta_galactic_outcomes_tycho",
-		"name": "Galactic Outcomes",
+		"name": "Galactic Outcomes HQ",
 		"sector_id": "tycho",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.017
 	},
@@ -469,9 +447,8 @@
 		"default_building": "sta_grc_fortuna_terminal",
 		"description": "Dedicated corporate orbital above the sector. GRC Inc maintains its own docks.",
 		"id": "sta_grc_fortuna",
-		"name": "GRC Inc",
+		"name": "GRC Inc HQ",
 		"sector_id": "fortuna",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.17
 	},
@@ -484,9 +461,8 @@
 		"default_building": "sta_creus_proxima_terminal",
 		"description": "Dedicated corporate orbital above the sector. Creus Corporation maintains its own docks.",
 		"id": "sta_creus_proxima",
-		"name": "Creus Corporation",
+		"name": "Creus Corporation HQ",
 		"sector_id": "proxima",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.15
 	},
@@ -499,9 +475,8 @@
 		"default_building": "sta_snedecorp_proxima_terminal",
 		"description": "Dedicated corporate orbital above the sector. SnedeCorp maintains its own docks.",
 		"id": "sta_snedecorp_proxima",
-		"name": "SnedeCorp",
+		"name": "SnedeCorp HQ",
 		"sector_id": "proxima",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.15
 	},
@@ -514,9 +489,8 @@
 		"default_building": "sta_cult_of_apex_titania_terminal",
 		"description": "Dedicated corporate orbital above the sector. Fellowship of Apex maintains its own docks.",
 		"id": "sta_cult_of_apex_titania",
-		"name": "Fellowship of Apex",
+		"name": "Fellowship of Apex HQ",
 		"sector_id": "titania",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.033
 	},
@@ -529,9 +503,8 @@
 		"default_building": "sta_general_industrial_tycho_terminal",
 		"description": "Dedicated corporate orbital above the sector. General Industrial maintains its own docks.",
 		"id": "sta_general_industrial_tycho",
-		"name": "General Industrial",
+		"name": "General Industrial HQ",
 		"sector_id": "tycho",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.018
 	},
@@ -544,9 +517,8 @@
 		"default_building": "sta_morrow_and_sons_proxima_terminal",
 		"description": "Dedicated corporate orbital above the sector. Morrow & Sons maintains its own docks.",
 		"id": "sta_morrow_and_sons_proxima",
-		"name": "Morrow & Sons",
+		"name": "Morrow & Sons HQ",
 		"sector_id": "proxima",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.15
 	},
@@ -559,9 +531,8 @@
 		"default_building": "sta_octagon_fortuna_terminal",
 		"description": "Dedicated corporate orbital above the sector. The Octagon maintains its own docks.",
 		"id": "sta_octagon_fortuna",
-		"name": "The Octagon",
+		"name": "The Octagon HQ",
 		"sector_id": "fortuna",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.17
 	},
@@ -574,9 +545,8 @@
 		"default_building": "sta_crown_and_anchor_new_carthage_terminal",
 		"description": "Dedicated corporate orbital above the sector. Crown & Anchor maintains its own docks.",
 		"id": "sta_crown_and_anchor_new_carthage",
-		"name": "Crown & Anchor",
+		"name": "Crown & Anchor HQ",
 		"sector_id": "new_carthage",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.27
 	},
@@ -589,9 +559,8 @@
 		"default_building": "sta_mercury_communications_proxima_terminal",
 		"description": "Dedicated corporate orbital above the sector. Mercury Communications maintains its own docks.",
 		"id": "sta_mercury_communications_proxima",
-		"name": "Mercury Communications",
+		"name": "Mercury Communications HQ",
 		"sector_id": "proxima",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.15
 	},
@@ -604,9 +573,8 @@
 		"default_building": "sta_orion_aerospace_irasia_terminal",
 		"description": "Dedicated corporate orbital above the sector. Orion Aerospace maintains its own docks.",
 		"id": "sta_orion_aerospace_irasia",
-		"name": "Orion Aerospace",
+		"name": "Orion Aerospace HQ",
 		"sector_id": "irasia",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.46
 	},
@@ -619,9 +587,8 @@
 		"default_building": "sta_chimera_titania_terminal",
 		"description": "Dedicated corporate orbital above the sector. Chimera Corporation maintains its own docks.",
 		"id": "sta_chimera_titania",
-		"name": "Chimera Corporation",
+		"name": "Chimera Corporation HQ",
 		"sector_id": "titania",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.032
 	},
@@ -634,9 +601,8 @@
 		"default_building": "sta_terra_nova_pelagos_terminal",
 		"description": "Dedicated corporate orbital above the sector. Terra Nova maintains its own docks.",
 		"id": "sta_terra_nova_pelagos",
-		"name": "Terra Nova",
+		"name": "Terra Nova HQ",
 		"sector_id": "pelagos",
-		"short_desc": "Corporate headquarters orbital.",
 		"type": "station",
 		"population_billions": 0.21
 	},
@@ -652,7 +618,6 @@
 		"id": "aurelia_habitat",
 		"name": "Aurelia Heights",
 		"sector_id": "aurelia",
-		"short_desc": "Mining and hab-suit tourism at Aurelia.",
 		"type": "habitat",
 		"population_billions": 0.23
 	},
@@ -668,7 +633,6 @@
 		"id": "boreas_habitat",
 		"name": "Boreas Habitat",
 		"sector_id": "boreas",
-		"short_desc": "High-gravity mining orbitals at Boreas.",
 		"type": "habitat",
 		"population_billions": 0.12
 	},
@@ -684,7 +648,6 @@
 		"id": "calypso_vi_habitat",
 		"name": "Calypso VI Resort",
 		"sector_id": "calypso_vi",
-		"short_desc": "Ring-view resort on Calypso VI.",
 		"type": "habitat",
 		"population_billions": 0.2
 	},
@@ -700,7 +663,6 @@
 		"id": "hesper_habitat",
 		"name": "Hesper Station",
 		"sector_id": "hesper",
-		"short_desc": "Orbital station at the ice giant Hesper.",
 		"type": "habitat",
 		"population_billions": 0.04
 	},
@@ -716,7 +678,6 @@
 		"id": "kestrel_habitat",
 		"name": "Kestrel Comet Hotel",
 		"sector_id": "kestrel",
-		"short_desc": "Resort habitat at the comet Kestrel.",
 		"type": "habitat",
 		"population_billions": 0.08
 	},
@@ -732,7 +693,6 @@
 		"id": "alecto_habitat",
 		"name": "Alecto Orbital Habitat",
 		"sector_id": "alecto",
-		"short_desc": "Darkside mining orbital at Alecto.",
 		"type": "habitat",
 		"population_billions": 0.12
 	},
@@ -748,7 +708,6 @@
 		"id": "new_ceres_habitat",
 		"name": "New Ceres Habitat",
 		"sector_id": "new_ceres",
-		"short_desc": "Agriculture orbital at New Ceres.",
 		"type": "habitat",
 		"population_billions": 0.43
 	},
@@ -764,7 +723,6 @@
 		"id": "virginis_belt_habitat",
 		"name": "Virginis Asteroid Station",
 		"sector_id": "virginis_belt",
-		"short_desc": "Mining habitat in the Virginis belt.",
 		"type": "habitat",
 		"population_billions": 0.38
 	},
@@ -780,7 +738,6 @@
 		"id": "varda_iii_habitat",
 		"name": "Varda III Habitat",
 		"sector_id": "varda_iii",
-		"short_desc": "Subsurface-ocean extraction at Varda III.",
 		"type": "habitat",
 		"population_billions": 0.2
 	},
@@ -796,7 +753,6 @@
 		"id": "varda_belt_habitat",
 		"name": "Varda Asteroid Station",
 		"sector_id": "varda_belt",
-		"short_desc": "Mining habitat in the outer Virginis belt.",
 		"type": "habitat",
 		"population_billions": 0.28
 	},
@@ -812,7 +768,6 @@
 		"id": "cressida_habitat",
 		"name": "Cressida Research Station",
 		"sector_id": "cressida",
-		"short_desc": "Research station at Cressida.",
 		"type": "habitat",
 		"population_billions": 0.05
 	},
@@ -828,7 +783,6 @@
 		"id": "scoria_habitat",
 		"name": "Scoria Extraction Centre",
 		"sector_id": "scoria",
-		"short_desc": "Surface mining orbital at Scoria.",
 		"type": "habitat",
 		"population_billions": 0.2
 	},
@@ -844,7 +798,6 @@
 		"id": "ursa_belt_habitat",
 		"name": "Ursa Belt Bases / Habitat 1",
 		"sector_id": "ursa_belt",
-		"short_desc": "Mining bases in the Ursa belt.",
 		"type": "habitat",
 		"population_billions": 0.42
 	},
@@ -861,7 +814,6 @@
 		"id": "ursa_belt_shipyard_habitat",
 		"name": "Ursa Belt Shipyard",
 		"sector_id": "ursa_belt_shipyard",
-		"short_desc": "Belt shipyard between Scoria and Ursa.",
 		"type": "habitat",
 		"population_billions": 0.35
 	},
@@ -877,7 +829,6 @@
 		"id": "ursa_xvi_habitat",
 		"name": "Farwatch Station",
 		"sector_id": "ursa_xvi",
-		"short_desc": "Mining orbitals at Ursa XVI.",
 		"type": "habitat",
 		"population_billions": 0.17
 	},
@@ -893,7 +844,6 @@
 		"id": "ursa_xxix_habitat",
 		"name": "Ursa Methane Station",
 		"sector_id": "ursa_xxix",
-		"short_desc": "Chemical extraction at Ursa XXIX.",
 		"type": "habitat",
 		"population_billions": 0.14
 	},
@@ -909,7 +859,6 @@
 		"id": "long_drift_habitat",
 		"name": "Long Drift Observatory",
 		"sector_id": "long_drift",
-		"short_desc": "Distant observatory at Long Drift.",
 		"type": "habitat",
 		"population_billions": 0.04
 	},
@@ -925,7 +874,6 @@
 		"id": "junkers_world_habitat",
 		"name": "Junker's Hab",
 		"sector_id": "junkers_world",
-		"short_desc": "Mining orbitals at Junker's World.",
 		"type": "habitat",
 		"population_billions": 0.26
 	},
@@ -941,7 +889,6 @@
 		"id": "swan_habitat",
 		"name": "Cygnus Lab",
 		"sector_id": "swan",
-		"short_desc": "Research and extraction orbital at Swan.",
 		"type": "habitat",
 		"population_billions": 0.06
 	},
@@ -957,7 +904,6 @@
 		"id": "freediver_habitat",
 		"name": "Inter-perihelion Station",
 		"sector_id": "freediver",
-		"short_desc": "Automated extraction at Freediver.",
 		"type": "habitat",
 		"population_billions": 0.08
 	},
@@ -973,7 +919,6 @@
 		"id": "nostromo_habitat",
 		"name": "Radcliffe Station",
 		"sector_id": "nostromo",
-		"short_desc": "Research station at Nostromo comet.",
 		"type": "habitat",
 		"population_billions": 0.05
 	},
@@ -989,7 +934,6 @@
 		"id": "eternum_habitat",
 		"name": "Eon Station",
 		"sector_id": "eternum",
-		"short_desc": "Adventure resort at Eternum.",
 		"type": "habitat",
 		"population_billions": 0.01
 	},
@@ -1005,7 +949,6 @@
 		"id": "cocytus_habitat",
 		"name": "Cocytus Station",
 		"sector_id": "cocytus",
-		"short_desc": "Ice mining orbitals at Cocytus.",
 		"type": "habitat",
 		"population_billions": 0.11
 	},
@@ -1021,7 +964,6 @@
 		"id": "sapphire_xvi_habitat",
 		"name": "Sapphire XVI Habitat",
 		"sector_id": "sapphire_xvi",
-		"short_desc": "Chemical extraction at Sapphire XVI.",
 		"type": "habitat",
 		"population_billions": 0.09
 	},
@@ -1037,7 +979,6 @@
 		"id": "vesuvius_v_habitat",
 		"name": "Vesuvius V Habitat",
 		"sector_id": "vesuvius_v",
-		"short_desc": "Mineral mining at Vesuvius V.",
 		"type": "habitat",
 		"population_billions": 0.15
 	},
@@ -1053,7 +994,6 @@
 		"id": "tc_inner_disc_habitat",
 		"name": "TC Inner Disc Station",
 		"sector_id": "tc_inner_disc",
-		"short_desc": "Inner debris-disc extraction hub.",
 		"type": "habitat",
 		"population_billions": 0.38
 	},
@@ -1069,7 +1009,6 @@
 		"id": "tc_outer_disc_habitat",
 		"name": "TC Outer Disc Station",
 		"sector_id": "tc_outer_disc",
-		"short_desc": "Outer debris-disc extraction hub.",
 		"type": "habitat",
 		"population_billions": 0.22
 	},
@@ -1085,7 +1024,6 @@
 		"id": "terminary_habitat",
 		"name": "Terminary Research Station",
 		"sector_id": "terminary",
-		"short_desc": "Research station at Terminary.",
 		"type": "habitat",
 		"population_billions": 0.04
 	},
@@ -1101,7 +1039,6 @@
 		"id": "byrsa_habitat",
 		"name": "Byrsa Habitat",
 		"sector_id": "byrsa",
-		"short_desc": "Industrial orbitals at Byrsa.",
 		"type": "habitat",
 		"population_billions": 0.8
 	},
@@ -1117,7 +1054,6 @@
 		"id": "depot_61c_habitat",
 		"name": "Depot 61C",
 		"sector_id": "depot_61c",
-		"short_desc": "Belt depot near New Carthage.",
 		"type": "habitat",
 		"population_billions": 0.35
 	},
@@ -1133,7 +1069,6 @@
 		"id": "tanit_xx_habitat",
 		"name": "Tanit XX Habitat",
 		"sector_id": "tanit_xx",
-		"short_desc": "Mining and energy at Tanit XX.",
 		"type": "habitat",
 		"population_billions": 0.18
 	},
@@ -1147,9 +1082,8 @@
 		"default_building": "nightjar_terminal",
 		"description": "The principal orbital settlement around a relatively remote planet of 61 Cygni B, Nightjar Habitat is a substantial mining settlement supporting the extensive resource extraction on the dark, rocky world below. The nearby orange companion star gives the habitat a distinctive backdrop.",
 		"id": "nightjar_habitat",
-		"name": "Nightjar",
+		"name": "Nightjar Habitat",
 		"sector_id": "nightjar",
-		"short_desc": "Mining orbitals at Nightjar.",
 		"type": "habitat",
 		"population_billions": 0.13
 	},
@@ -1164,7 +1098,6 @@
 		"id": "alpha_disc_habitat",
 		"name": "Alpha Disc Hub",
 		"sector_id": "alpha_disc",
-		"short_desc": "Warm disc extraction hub.",
 		"type": "habitat",
 		"population_billions": 0.41
 	},
@@ -1180,7 +1113,6 @@
 		"id": "cueball_habitat",
 		"name": "Cueball Hab",
 		"sector_id": "cueball",
-		"short_desc": "Ice moon industry and tourism.",
 		"type": "habitat",
 		"population_billions": 0.52
 	},
@@ -1196,7 +1128,6 @@
 		"id": "halo_station_habitat",
 		"name": "Halo Station",
 		"sector_id": "halo_station",
-		"short_desc": "Ring-gap research and tourism.",
 		"type": "habitat",
 		"population_billions": 0.19
 	},
@@ -1212,7 +1143,6 @@
 		"id": "kb_station_i_habitat",
 		"name": "KB Station I",
 		"sector_id": "kb_station_i",
-		"short_desc": "Outer belt extraction hub.",
 		"type": "habitat",
 		"population_billions": 0.11
 	},
@@ -1228,7 +1158,6 @@
 		"id": "kb_station_ii_habitat",
 		"name": "KB Station II",
 		"sector_id": "kb_station_ii",
-		"short_desc": "Mid outer belt hub.",
 		"type": "habitat",
 		"population_billions": 0.08
 	},
@@ -1244,7 +1173,6 @@
 		"id": "kb_station_iii_habitat",
 		"name": "KB Station III",
 		"sector_id": "kb_station_iii",
-		"short_desc": "Outermost belt hub.",
 		"type": "habitat",
 		"population_billions": 0.06
 	},
@@ -1260,7 +1188,6 @@
 		"id": "nocturn_habitat",
 		"name": "Nocturn Research Lab",
 		"sector_id": "nocturn",
-		"short_desc": "Outer belt research lab.",
 		"type": "habitat",
 		"population_billions": 0.04
 	},
@@ -1276,7 +1203,6 @@
 		"id": "titania_v_habitat",
 		"name": "Titania V Habitat",
 		"sector_id": "titania_v",
-		"short_desc": "High-G moon orbital industry.",
 		"type": "habitat",
 		"population_billions": 0.22
 	},
@@ -1292,7 +1218,6 @@
 		"id": "titania_ixx_habitat",
 		"name": "Titania IXX Station",
 		"sector_id": "titania_ixx",
-		"short_desc": "Frozen outer moon hub.",
 		"type": "habitat",
 		"population_billions": 0.08
 	},
@@ -1308,7 +1233,6 @@
 		"id": "tartarus_habitat",
 		"name": "Tartarus Research Station",
 		"sector_id": "tartarus",
-		"short_desc": "Outer sub-giant research station.",
 		"type": "habitat",
 		"population_billions": 0.05
 	},
@@ -1324,7 +1248,6 @@
 		"id": "janus_ii_habitat",
 		"name": "Janus II Habitat",
 		"sector_id": "janus_ii",
-		"short_desc": "Hot moon mineral hub.",
 		"type": "habitat",
 		"population_billions": 0.08
 	},
@@ -1340,7 +1263,6 @@
 		"id": "caldera_habitat",
 		"name": "Caldera Station",
 		"sector_id": "caldera",
-		"short_desc": "Geologically active world hub.",
 		"type": "habitat",
 		"population_billions": 0.29
 	},
@@ -1356,7 +1278,6 @@
 		"id": "tulima_habitat",
 		"name": "Tulima Base",
 		"sector_id": "tulima",
-		"short_desc": "Outer ice-world station.",
 		"type": "habitat",
 		"population_billions": 0.06
 	}

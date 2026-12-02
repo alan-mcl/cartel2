@@ -863,7 +863,6 @@ func salvage(definition: InteractableDef) -> bool:
 
 	player.salvaged_ids.append(definition.id)
 	var reward := definition.salvage_reward
-	player.objective = "Continue exploring %s" % world.location_name
 	player.last_log = "Salvage secured from %s. +d%d credited." % [definition.title, reward]
 	events.publish(SimEvent.salvage_taken(definition.id, reward))
 	if reward != 0:

@@ -21,7 +21,6 @@ var ocean_coverage: float = 0.0
 var climate: String = ""
 var city_malls: Array = []
 var play_bounds: float = 0
-var objective: String = ""
 var mappings: Array = []
 var neighborhood: CatalogNeighborhood = CatalogNeighborhood.new()
 
@@ -49,7 +48,6 @@ static func from_dict(data: Dictionary) -> SectorDef:
 		for item in raw_city_malls:
 			def.city_malls.append(str(item))
 	def.play_bounds = float(data.get("play_bounds", 0))
-	def.objective = str(data.get("objective", ""))
 	def.mappings = []
 	var raw_mappings: Variant = data.get("mappings", [])
 	if typeof(raw_mappings) == TYPE_ARRAY:
@@ -88,8 +86,6 @@ func to_dict() -> Dictionary:
 	if _present_keys.has("city_malls") or not city_malls.is_empty():
 		out["city_malls"] = city_malls.duplicate()
 	out["play_bounds"] = play_bounds
-	if _present_keys.has("objective") or objective != "":
-		out["objective"] = objective
 	if _present_keys.has("mappings") or not mappings.is_empty():
 		out["mappings"] = mappings.duplicate()
 	if _present_keys.has("neighborhood") or not CatalogNeighborhood.is_empty(neighborhood):
@@ -97,7 +93,7 @@ func to_dict() -> Dictionary:
 	return out
 
 static func allowed_keys() -> PackedStringArray:
-	return PackedStringArray(["id", "name", "orbit_name", "planet_name", "star", "star_system", "star_distance_au", "description", "classification", "gravity", "population_billions", "surface_population_billions", "ocean_coverage", "climate", "city_malls", "play_bounds", "objective", "mappings", "neighborhood"])
+	return PackedStringArray(["id", "name", "orbit_name", "planet_name", "star", "star_system", "star_distance_au", "description", "classification", "gravity", "population_billions", "surface_population_billions", "ocean_coverage", "climate", "city_malls", "play_bounds", "mappings", "neighborhood"])
 
 static func required_keys() -> PackedStringArray:
 	return PackedStringArray(["id", "name", "play_bounds"])

@@ -1085,7 +1085,7 @@ func _setup_portal(catalog: Catalog, _session: GameSession) -> void:
 		var interactable_id := str(_portal_config.get("interactable", "unspace_exit"))
 		var data := catalog.get_interactable(interactable_id)
 		if not data.is_empty():
-			_interactable.definition = InteractableDef.from_dict(data)
+			_interactable.definition = InteractableDef.from_dict(data, catalog)
 			_interactable.visible = true
 
 

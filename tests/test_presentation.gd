@@ -43,7 +43,38 @@ static func _test_sector_nav_adapter(runner: TestRunner, tree: SceneTree) -> voi
 		not query.is_route_arrived(Vector2(80000, 80000), Vector2(80000, 80000), "habitat", traffic_config),
 		"world nav: far from habitat is not arrived"
 	)
+	_test_sector_nav_names(runner, tree, catalog)
 	host.free()
+
+
+static func _nav_contact_name(loader: WorldLoader, catalog: Catalog, contact_id: String) -> String:
+	for entry in loader.get_nav_contacts(catalog, false):
+		if typeof(entry) == TYPE_DICTIONARY and str(entry.get("id", "")) == contact_id:
+			return str(entry.get("name", ""))
+	return ""
+
+
+static func _test_sector_nav_names(runner: TestRunner, tree: SceneTree, catalog: Catalog) -> void:
+	if tree == null or tree.root == null:
+		return
+	var cases: Array = [
+		["acb2", "habitat", "Scar Station"],
+		["centauri_a_beltworks", "habitat", "Beltworks A Habitat"],
+		["tycho", "tycho_orbital_1", "Galactic Outcomes HQ"],
+	]
+	for case in cases:
+		var sector_id: String = case[0]
+		var contact_id: String = case[1]
+		var expected: String = case[2]
+		var host := Node2D.new()
+		tree.root.add_child(host)
+		var session := GameSession.new()
+		runner.check(session.start_new_game(catalog, "NAV-2", "tester"), "world nav names: session starts")
+		var loader := WorldLoader.new()
+		loader.load_sector(host, catalog, session, sector_id)
+		var name := _nav_contact_name(loader, catalog, contact_id)
+		runner.check_eq(name, expected, "world nav name %s/%s" % [sector_id, contact_id])
+		host.free()
 
 
 static func _test_node_pool_reparents_and_clears(runner: TestRunner) -> void:

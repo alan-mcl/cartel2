@@ -1,7 +1,6 @@
 [
 	{
 		"id": "proxima_habitat",
-		"title": "Proxima Habitat",
 		"inspect_text": "Orbital city hub. Docking lanes are open; customs wave you through on transponder.",
 		"kind": "dock",
 		"dock_location_id": "proxima_habitat"
@@ -14,7 +13,6 @@
 	},
 	{
 		"id": "tycho_habitat",
-		"title": "Tycho Habitat",
 		"inspect_text": "Industrial orbital. Docking lanes are open; ore shuttles share the approaches.",
 		"kind": "dock",
 		"dock_location_id": "tycho_habitat"
@@ -27,7 +25,6 @@
 	},
 	{
 		"id": "bela_habitat",
-		"title": "La Bella Vista Habitat",
 		"inspect_text": "Resort orbital city. Docking lanes are open; the water-world gleams below.",
 		"kind": "dock",
 		"dock_location_id": "bela_orbital_habitat"
@@ -40,7 +37,6 @@
 	},
 	{
 		"id": "irasia_habitat",
-		"title": "Irasia Habitat",
 		"inspect_text": "Commercial orbital. Docking lanes are open; trade traffic fills the ring.",
 		"kind": "dock",
 		"dock_location_id": "irasia_habitat"
@@ -53,7 +49,6 @@
 	},
 	{
 		"id": "tokirev_habitat",
-		"title": "Tokirev Habitat",
 		"inspect_text": "Factory orbital. Docking lanes are open; automated yards crowd the skyline.",
 		"kind": "dock",
 		"dock_location_id": "tokirev_habitat"
@@ -66,7 +61,6 @@
 	},
 	{
 		"id": "fennet_habitat",
-		"title": "Fennet Habitat",
 		"inspect_text": "Rim orbital. Docking lanes are open; the frontier still shows through.",
 		"kind": "dock",
 		"dock_location_id": "fennet_habitat"
@@ -79,7 +73,6 @@
 	},
 	{
 		"id": "fortuna_habitat",
-		"title": "Fortuna Habitat",
 		"inspect_text": "Polished orbital. Docking lanes are open; private shuttles keep to their own lanes.",
 		"kind": "dock",
 		"dock_location_id": "fortuna_habitat"
@@ -92,7 +85,6 @@
 	},
 	{
 		"id": "new_carthage_habitat",
-		"title": "New Carthage Habitat",
 		"inspect_text": "Mercantile orbital. Docking lanes are open; shipping traffic never quite stops.",
 		"kind": "dock",
 		"dock_location_id": "new_carthage_habitat"
@@ -105,7 +97,6 @@
 	},
 	{
 		"id": "horizon_habitat",
-		"title": "Horizon Habitat",
 		"inspect_text": "Civic orbital. Docking lanes are open; suburban shuttles mix with long-haul traffic.",
 		"kind": "dock",
 		"dock_location_id": "horizon_habitat"
@@ -118,7 +109,6 @@
 	},
 	{
 		"id": "titania_habitat",
-		"title": "Titania Habitat",
 		"inspect_text": "Tourist orbital. Docking lanes are open; Titania's storms fill the view.",
 		"kind": "dock",
 		"dock_location_id": "titania_habitat"
@@ -131,7 +121,6 @@
 	},
 	{
 		"id": "concordia_habitat",
-		"title": "Pelagos Habitat",
 		"inspect_text": "Commerce orbital above Pelagos. Docking lanes are open; twin suns glare off the hulls.",
 		"kind": "dock",
 		"dock_location_id": "concordia_habitat"
@@ -144,7 +133,6 @@
 	},
 	{
 		"id": "centauri_a_beltworks_habitat",
-		"title": "Centauri A Beltworks",
 		"inspect_text": "Mining habitat in the Alpha Centauri A belt. Docking lanes are open for ore convoys and supply traffic.",
 		"kind": "dock",
 		"dock_location_id": "centauri_a_beltworks_habitat"
@@ -163,7 +151,6 @@
 	},
 	{
 		"id": "acb1_habitat",
-		"title": "ACB1 Station",
 		"inspect_text": "Docking at ACB1. Supply and ore traffic uses the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "acb1_habitat"
@@ -176,7 +163,6 @@
 	},
 	{
 		"id": "acb2_habitat",
-		"title": "Scar Station",
 		"inspect_text": "Docking at Scar. Supply and ore traffic uses the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "acb2_habitat"
@@ -189,7 +175,6 @@
 	},
 	{
 		"id": "acb3_habitat",
-		"title": "ACB3 Outpost",
 		"inspect_text": "Docking at ACB3. Supply and cargo traffic uses the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "acb3_habitat"
@@ -202,7 +187,6 @@
 	},
 	{
 		"id": "terminus_habitat",
-		"title": "Terminus Habitat",
 		"inspect_text": "Docking at Terminus. Use channel 7 for emergencies.",
 		"kind": "dock",
 		"dock_location_id": "terminus_habitat"
@@ -215,7 +199,6 @@
 	},
 	{
 		"id": "vulcan_research_habitat",
-		"title": "Vulcan Research Station",
 		"inspect_text": "Docking at Vulcan Research Station. Days without a solar flare: 0.",
 		"kind": "dock",
 		"dock_location_id": "vulcan_research_habitat"
@@ -228,7 +211,6 @@
 	},
 	{
 		"id": "regulus_belt_habitat",
-		"title": "Regulus Belt Station",
 		"inspect_text": "Docking at Regulus Belt Station. Civilian traffic to Terminal F.",
 		"kind": "dock",
 		"dock_location_id": "regulus_belt_habitat"
@@ -241,7 +223,6 @@
 	},
 	{
 		"id": "denarius_ii_habitat",
-		"title": "Denarius II Habitat",
 		"inspect_text": "Docking at Denarius II. Civilian traffic in lane 9.",
 		"kind": "dock",
 		"dock_location_id": "denarius_ii_habitat"
@@ -254,7 +235,6 @@
 	},
 	{
 		"id": "typhon_xvi_habitat",
-		"title": "Typhon XVI Habitat",
 		"inspect_text": "Docking at Typhon XVI Habitat, mind the gap.",
 		"kind": "dock",
 		"dock_location_id": "typhon_xvi_habitat"
@@ -273,98 +253,84 @@
 	},
 	{
 		"id": "sta_galactic_outcomes_tycho_dock",
-		"title": "Galactic Outcomes Headquarters",
 		"inspect_text": "Galactic Outcomes Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_galactic_outcomes_tycho"
 	},
 	{
 		"id": "sta_grc_fortuna_dock",
-		"title": "GRC Inc Headquarters",
 		"inspect_text": "GRC Inc Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_grc_fortuna"
 	},
 	{
 		"id": "sta_creus_proxima_dock",
-		"title": "Creus Corporation Headquarters",
 		"inspect_text": "Creus Corporation Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_creus_proxima"
 	},
 	{
 		"id": "sta_snedecorp_proxima_dock",
-		"title": "SnedeCorp Headquarters",
 		"inspect_text": "SnedeCorp Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_snedecorp_proxima"
 	},
 	{
 		"id": "sta_cult_of_apex_titania_dock",
-		"title": "Fellowship of Apex Headquarters",
 		"inspect_text": "Fellowship of Apex Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_cult_of_apex_titania"
 	},
 	{
 		"id": "sta_general_industrial_tycho_dock",
-		"title": "General Industrial Headquarters",
 		"inspect_text": "General Industrial Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_general_industrial_tycho"
 	},
 	{
 		"id": "sta_morrow_and_sons_proxima_dock",
-		"title": "Morrow & Sons Headquarters",
 		"inspect_text": "Morrow & Sons Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_morrow_and_sons_proxima"
 	},
 	{
 		"id": "sta_octagon_fortuna_dock",
-		"title": "The Octagon Headquarters",
 		"inspect_text": "The Octagon Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_octagon_fortuna"
 	},
 	{
 		"id": "sta_crown_and_anchor_new_carthage_dock",
-		"title": "Crown & Anchor Headquarters",
 		"inspect_text": "Crown & Anchor Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_crown_and_anchor_new_carthage"
 	},
 	{
 		"id": "sta_mercury_communications_proxima_dock",
-		"title": "Mercury Communications Headquarters",
 		"inspect_text": "Mercury Communications Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_mercury_communications_proxima"
 	},
 	{
 		"id": "sta_orion_aerospace_irasia_dock",
-		"title": "Orion Aerospace Headquarters",
 		"inspect_text": "Orion Aerospace Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_orion_aerospace_irasia"
 	},
 	{
 		"id": "sta_chimera_titania_dock",
-		"title": "Chimera Corporation Headquarters",
 		"inspect_text": "Chimera Corporation Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_chimera_titania"
 	},
 	{
 		"id": "sta_terra_nova_pelagos_dock",
-		"title": "Terra Nova Headquarters",
 		"inspect_text": "Terra Nova Headquarters. Docking lanes are open on transponder.",
 		"kind": "dock",
 		"dock_location_id": "sta_terra_nova_pelagos"
 	},
 	{
 		"id": "pelagos_belt_habitat",
-		"title": "Pelagos Belt Station",
 		"inspect_text": "Belt mining habitat. Docking lanes are open; cooperative traffic fills the approaches.",
 		"kind": "dock",
 		"dock_location_id": "pelagos_belt_habitat"
@@ -377,7 +343,6 @@
 	},
 	{
 		"id": "aurelia_habitat",
-		"title": "Aurelia Heights",
 		"inspect_text": "Docking at Aurelia. Tourist traffic to the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "aurelia_habitat"
@@ -390,7 +355,6 @@
 	},
 	{
 		"id": "boreas_habitat",
-		"title": "Boreas Habitat",
 		"inspect_text": "Docking at Boreas. Prioritisation is algorithmically determined.",
 		"kind": "dock",
 		"dock_location_id": "boreas_habitat"
@@ -403,7 +367,6 @@
 	},
 	{
 		"id": "calypso_vi_habitat",
-		"title": "Calypso VI Resort",
 		"inspect_text": "Docking at Calypso VI.  No jumping the docking queue.",
 		"kind": "dock",
 		"dock_location_id": "calypso_vi_habitat"
@@ -416,7 +379,6 @@
 	},
 	{
 		"id": "hesper_habitat",
-		"title": "Hesper Station",
 		"inspect_text": "Docking at Hesper. Station supply traffic uses the middle lane.",
 		"kind": "dock",
 		"dock_location_id": "hesper_habitat"
@@ -429,7 +391,6 @@
 	},
 	{
 		"id": "kestrel_habitat",
-		"title": "Kestrel Comet Hotel",
 		"inspect_text": "Docking at Kestrel Comet Hotel. Translation capable craft to Arrivals, local excursion craft to assigned hangar.",
 		"kind": "dock",
 		"dock_location_id": "kestrel_habitat"
@@ -442,7 +403,6 @@
 	},
 	{
 		"id": "alecto_habitat",
-		"title": "Alecto Orbital Habitat",
 		"inspect_text": "Docking at Alecto. Darkside mining convoys have priority.",
 		"kind": "dock",
 		"dock_location_id": "alecto_habitat"
@@ -455,7 +415,6 @@
 	},
 	{
 		"id": "new_ceres_habitat",
-		"title": "New Ceres Habitat",
 		"inspect_text": "Docking at New Ceres. Ag and chem traffic use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "new_ceres_habitat"
@@ -468,7 +427,6 @@
 	},
 	{
 		"id": "virginis_belt_habitat",
-		"title": "Virginis Asteroid Station",
 		"inspect_text": "Docking at Virginis Asteroid Station. Assay and ore convoys use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "virginis_belt_habitat"
@@ -481,7 +439,6 @@
 	},
 	{
 		"id": "varda_iii_habitat",
-		"title": "Varda III Habitat",
 		"inspect_text": "Docking at Varda III. Ice and subsurface-ocean extraction traffic to Terminal 2.",
 		"kind": "dock",
 		"dock_location_id": "varda_iii_habitat"
@@ -494,7 +451,6 @@
 	},
 	{
 		"id": "varda_belt_habitat",
-		"title": "Varda Asteroid Station",
 		"inspect_text": "Docking at Varda Asteroid Station. Visitors and transients to Terminal 2.",
 		"kind": "dock",
 		"dock_location_id": "varda_belt_habitat"
@@ -507,7 +463,6 @@
 	},
 	{
 		"id": "cressida_habitat",
-		"title": "Cressida Research Station",
 		"inspect_text": "Docking at Cressida. Extraction industry traffic to Bay C.",
 		"kind": "dock",
 		"dock_location_id": "cressida_habitat"
@@ -520,7 +475,6 @@
 	},
 	{
 		"id": "scoria_habitat",
-		"title": "Scoria Extraction Centre",
 		"inspect_text": "Docking at Scoria Extraction Centre.",
 		"kind": "dock",
 		"dock_location_id": "scoria_habitat"
@@ -533,7 +487,6 @@
 	},
 	{
 		"id": "ursa_belt_habitat",
-		"title": "Ursa Belt Bases / Habitat 1",
 		"inspect_text": "Docking at Ursa Belt Bases. Extraction and processing take priority.",
 		"kind": "dock",
 		"dock_location_id": "ursa_belt_habitat"
@@ -546,7 +499,6 @@
 	},
 	{
 		"id": "ursa_belt_shipyard_habitat",
-		"title": "Ursa Belt Shipyard",
 		"inspect_text": "Docking at Ursa Belt Shipyard. Civilian traffic to dedicated terminal.",
 		"kind": "dock",
 		"dock_location_id": "ursa_belt_shipyard_habitat"
@@ -559,7 +511,6 @@
 	},
 	{
 		"id": "ursa_xvi_habitat",
-		"title": "Farwatch Station",
 		"inspect_text": "Docking at Farwatch Station. We see you.",
 		"kind": "dock",
 		"dock_location_id": "ursa_xvi_habitat"
@@ -572,7 +523,6 @@
 	},
 	{
 		"id": "ursa_xxix_habitat",
-		"title": "Ursa Methane Station",
 		"inspect_text": "Docking at Ursa Methane Station. Chemical and tanker traffic use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "ursa_xxix_habitat"
@@ -585,7 +535,6 @@
 	},
 	{
 		"id": "long_drift_habitat",
-		"title": "Long Drift Observatory",
 		"inspect_text": "Docking at Long Drift Observatory. Welcome.",
 		"kind": "dock",
 		"dock_location_id": "long_drift_habitat"
@@ -598,7 +547,6 @@
 	},
 	{
 		"id": "junkers_world_habitat",
-		"title": "Junker's Hab",
 		"inspect_text": "Docking at Junker's Hab.",
 		"kind": "dock",
 		"dock_location_id": "junkers_world_habitat"
@@ -611,7 +559,6 @@
 	},
 	{
 		"id": "swan_habitat",
-		"title": "Cygnus Lab",
 		"inspect_text": "Docking at Swan. Extraction and research traffic use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "swan_habitat"
@@ -624,7 +571,6 @@
 	},
 	{
 		"id": "freediver_habitat",
-		"title": "Inter-perihelion Station",
 		"inspect_text": "Docking at Freediver. Crewed traffic to Terminal B. Days until next Freediver perihelion: 1265",
 		"kind": "dock",
 		"dock_location_id": "freediver_habitat"
@@ -637,7 +583,6 @@
 	},
 	{
 		"id": "nostromo_habitat",
-		"title": "Radcliffe Station",
 		"inspect_text": "Docking at Nostromo comet. Research and supply traffic use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "nostromo_habitat"
@@ -650,7 +595,6 @@
 	},
 	{
 		"id": "eternum_habitat",
-		"title": "Eon Station",
 		"inspect_text": "Docking at Eon Station. Charter traffic uses the inner lane.",
 		"kind": "dock",
 		"dock_location_id": "eternum_habitat"
@@ -663,7 +607,6 @@
 	},
 	{
 		"id": "cocytus_habitat",
-		"title": "Cocytus Station",
 		"inspect_text": "Docking at Cocytus. Ice and mining vessels engage docking autopilot when instructed.",
 		"kind": "dock",
 		"dock_location_id": "cocytus_habitat"
@@ -676,7 +619,6 @@
 	},
 	{
 		"id": "sapphire_xvi_habitat",
-		"title": "Sapphire XVI Habitat",
 		"inspect_text": "Docking at Sapphire XVI Habitat.",
 		"kind": "dock",
 		"dock_location_id": "sapphire_xvi_habitat"
@@ -689,7 +631,6 @@
 	},
 	{
 		"id": "vesuvius_v_habitat",
-		"title": "Vesuvius V Habitat",
 		"inspect_text": "Docking at Vesuvius V, all terminals are open.",
 		"kind": "dock",
 		"dock_location_id": "vesuvius_v_habitat"
@@ -702,7 +643,6 @@
 	},
 	{
 		"id": "tc_inner_disc_habitat",
-		"title": "TC Inner Disc Station",
 		"inspect_text": "Docking at TC Inner Disc Station, take a number and wait in line.",
 		"kind": "dock",
 		"dock_location_id": "tc_inner_disc_habitat"
@@ -715,7 +655,6 @@
 	},
 	{
 		"id": "tc_outer_disc_habitat",
-		"title": "TC Outer Disc Station",
 		"inspect_text": "Docking at TC Outer Disc Station. Extraction convoys use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "tc_outer_disc_habitat"
@@ -728,7 +667,6 @@
 	},
 	{
 		"id": "terminary_habitat",
-		"title": "Terminary Research Station",
 		"inspect_text": "Docking at Terminary. Do not preempt incoming research craft.",
 		"kind": "dock",
 		"dock_location_id": "terminary_habitat"
@@ -741,7 +679,6 @@
 	},
 	{
 		"id": "byrsa_habitat",
-		"title": "Byrsa Habitat",
 		"inspect_text": "Docking at Byrsa Habitat.",
 		"kind": "dock",
 		"dock_location_id": "byrsa_habitat"
@@ -754,7 +691,6 @@
 	},
 	{
 		"id": "depot_61c_habitat",
-		"title": "Depot 61C",
 		"inspect_text": "Docking at Depot 61C. Belt convoys to download latest docking algo.",
 		"kind": "dock",
 		"dock_location_id": "depot_61c_habitat"
@@ -767,7 +703,6 @@
 	},
 	{
 		"id": "tanit_xx_habitat",
-		"title": "Tanit XX Habitat",
 		"inspect_text": "Docking at Tanit XX, stand by for routing from control.",
 		"kind": "dock",
 		"dock_location_id": "tanit_xx_habitat"
@@ -780,7 +715,6 @@
 	},
 	{
 		"id": "nightjar_habitat",
-		"title": "Nightjar Habitat",
 		"inspect_text": "Docking at Nightjar. Surface mining convoys use the outer lanes under 61 Cygni B.",
 		"kind": "dock",
 		"dock_location_id": "nightjar_habitat"
@@ -793,7 +727,6 @@
 	},
 	{
 		"id": "alpha_disc_habitat",
-		"title": "Alpha Disc Hub",
 		"inspect_text": "Docking at Alpha Disc Hub. Extraction and processing convoys use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "alpha_disc_habitat"
@@ -806,7 +739,6 @@
 	},
 	{
 		"id": "cueball_habitat",
-		"title": "Cueball Hab",
 		"inspect_text": "Docking at The Cueball, land in the pocket. ",
 		"kind": "dock",
 		"dock_location_id": "cueball_habitat"
@@ -819,7 +751,6 @@
 	},
 	{
 		"id": "halo_station_habitat",
-		"title": "Halo Station",
 		"inspect_text": "Docking at Halo Station, hold course and await control instructions.",
 		"kind": "dock",
 		"dock_location_id": "halo_station_habitat"
@@ -832,7 +763,6 @@
 	},
 	{
 		"id": "kb_station_i_habitat",
-		"title": "KB Station I",
 		"inspect_text": "Docking at KB Station I. Belt convoys use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "kb_station_i_habitat"
@@ -845,7 +775,6 @@
 	},
 	{
 		"id": "kb_station_ii_habitat",
-		"title": "KB Station II",
 		"inspect_text": "Docking at KB Station II. Belt convoys use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "kb_station_ii_habitat"
@@ -858,7 +787,6 @@
 	},
 	{
 		"id": "kb_station_iii_habitat",
-		"title": "KB Station III",
 		"inspect_text": "Docking at KB Station III. Belt convoys use the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "kb_station_iii_habitat"
@@ -871,7 +799,6 @@
 	},
 	{
 		"id": "nocturn_habitat",
-		"title": "Nocturn Research Lab",
 		"inspect_text": "Docking at Nocturn Research Lab. Supply and survey traffic uses the outer lanes.",
 		"kind": "dock",
 		"dock_location_id": "nocturn_habitat"
@@ -884,7 +811,6 @@
 	},
 	{
 		"id": "titania_v_habitat",
-		"title": "Titania V Habitat",
 		"inspect_text": "Docking at Titania V orbital infrastructure. Surface access is restricted; industry uses the high-G lanes.",
 		"kind": "dock",
 		"dock_location_id": "titania_v_habitat"
@@ -897,7 +823,6 @@
 	},
 	{
 		"id": "titania_ixx_habitat",
-		"title": "Titania IXX Station",
 		"inspect_text": "Docking at Titania IXX. Extraction and manufacturing traffic uses the frozen moon lanes.",
 		"kind": "dock",
 		"dock_location_id": "titania_ixx_habitat"
@@ -910,7 +835,6 @@
 	},
 	{
 		"id": "tartarus_habitat",
-		"title": "Tartarus Research Station",
 		"inspect_text": "Docking at Tartarus Research Station...",
 		"kind": "dock",
 		"dock_location_id": "tartarus_habitat"
@@ -923,7 +847,6 @@
 	},
 	{
 		"id": "janus_ii_habitat",
-		"title": "Janus II Habitat",
 		"inspect_text": "Docking at Janus II. Hot moon extraction traffic uses the lower bays.",
 		"kind": "dock",
 		"dock_location_id": "janus_ii_habitat"
@@ -936,7 +859,6 @@
 	},
 	{
 		"id": "caldera_habitat",
-		"title": "Caldera Station",
 		"inspect_text": "Docking at Caldera orbital infrastructure. Extraction: Terminal 1. Other cargo Terminal 2. Civilians Terminal 3",
 		"kind": "dock",
 		"dock_location_id": "caldera_habitat"
@@ -949,7 +871,6 @@
 	},
 	{
 		"id": "tulima_habitat",
-		"title": "Tulima Base",
 		"inspect_text": "Docking at Tulima Base. Freighters on the right.",
 		"kind": "dock",
 		"dock_location_id": "tulima_habitat"

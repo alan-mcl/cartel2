@@ -147,7 +147,7 @@ static func _landmark_detail_rows(
 	if not interactable_id.is_empty():
 		var data := catalog.get_interactable(interactable_id)
 		if not data.is_empty():
-			var def := InteractableDef.from_dict(data)
+			var def := InteractableDef.from_dict(data, catalog)
 			if not def.title.is_empty():
 				rows.append(_row("Facility", def.title))
 			if not def.inspect_text.is_empty():

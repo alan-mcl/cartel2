@@ -13,19 +13,19 @@ ROOT = Path(__file__).resolve().parents[2]
 SPRITE_PREFIX = "res://assets/world/orbitals/"
 
 HQ_LABEL_ORDER = [
-    "Creus Corporation Headquarters",
-    "SnedeCorp Headquarters",
-    "Morrow & Sons Headquarters",
-    "Mercury Communications Headquarters",
-    "Galactic Outcomes Headquarters",
-    "General Industrial Headquarters",
-    "Orion Aerospace Headquarters",
-    "GRC Inc Headquarters",
-    "The Octagon Headquarters",
-    "Crown & Anchor Headquarters",
-    "Fellowship of Apex Headquarters",
-    "Chimera Corporation Headquarters",
-    "Terra Nova Headquarters",
+    "Creus Corporation HQ",
+    "SnedeCorp HQ",
+    "Morrow & Sons HQ",
+    "Mercury Communications HQ",
+    "Galactic Outcomes HQ",
+    "General Industrial HQ",
+    "Orion Aerospace HQ",
+    "GRC Inc HQ",
+    "The Octagon HQ",
+    "Crown & Anchor HQ",
+    "Fellowship of Apex HQ",
+    "Chimera Corporation HQ",
+    "Terra Nova HQ",
 ]
 
 
@@ -50,7 +50,31 @@ def headquarters_texture_pool(assets_dir: Path) -> list[str]:
     return pool[: len(HQ_LABEL_ORDER)]
 
 
-def collect_orbitals(worlds: dict) -> tuple[list[dict], list[dict]]:
+def dock_orbital_label(
+    orbital: dict,
+    interactables: dict[str, dict],
+    habitats: dict[str, dict],
+) -> str:
+    interactable_id = str(orbital.get("interactable", "")).strip()
+    if not interactable_id:
+        return ""
+    data = interactables.get(interactable_id)
+    if not data or str(data.get("kind", "")) != "dock":
+        return ""
+    habitat_id = str(data.get("dock_location_id", "")).strip()
+    if not habitat_id:
+        return ""
+    habitat = habitats.get(habitat_id)
+    if not habitat:
+        return ""
+    return str(habitat.get("name", "")).strip()
+
+
+def collect_orbitals(
+    worlds: dict,
+    interactables: dict[str, dict],
+    habitats: dict[str, dict],
+) -> tuple[list[dict], list[dict]]:
     labelled: list[dict] = []
     unlabelled: list[dict] = []
     label_index = {label: i for i, label in enumerate(HQ_LABEL_ORDER)}
@@ -60,10 +84,11 @@ def collect_orbitals(worlds: dict) -> tuple[list[dict], list[dict]]:
         for orbital in ring.get("orbitals") or []:
             if orbital.get("kind") != "orbital":
                 continue
+            label = dock_orbital_label(orbital, interactables, habitats)
             row = {
                 "sector_id": sector_id,
                 "id": orbital.get("id", ""),
-                "label": str(orbital.get("label", "")).strip(),
+                "label": label,
                 "sprite_before": orbital.get("sprite", ""),
             }
             if row["label"]:
@@ -159,8 +184,15 @@ def main() -> int:
     parser.add_argument("--json-out", type=Path)
     args = parser.parse_args()
 
-    worlds = json.loads((ROOT / "data/catalog/worlds.json").read_text(encoding="utf-8"))
-    labelled, unlabelled = collect_orbitals(worlds)
+    catalog = ROOT / "data/catalog"
+    worlds = json.loads((catalog / "worlds.json").read_text(encoding="utf-8"))
+    interactables = {
+        str(row["id"]): row for row in json.loads((catalog / "interactables.json").read_text(encoding="utf-8"))
+    }
+    habitats = {
+        str(row["id"]): row for row in json.loads((catalog / "habitats.json").read_text(encoding="utf-8"))
+    }
+    labelled, unlabelled = collect_orbitals(worlds, interactables, habitats)
     assignments, usage = assign(args.assets, labelled, unlabelled)
 
     if len(labelled) != len(HQ_LABEL_ORDER):

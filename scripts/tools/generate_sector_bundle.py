@@ -150,7 +150,6 @@ def build_bundle(spec: dict, corporations: list) -> dict:
     name = str(spec["name"])
     planet_name = str(spec.get("planet_name", name))
     orbit_name = str(spec.get("orbit_name", f"{planet_name} high orbit"))
-    objective = str(spec.get("objective", f"Explore {orbit_name}"))
 
     planet = spec.get("planet", {})
     sprite = str(planet.get("sprite", DEFAULT_PLANET_SPRITE))
@@ -254,7 +253,6 @@ def build_bundle(spec: dict, corporations: list) -> dict:
         "climate": str(spec["climate"]),
         "city_malls": list(spec.get("city_malls", [])),
         "play_bounds": int(spec.get("play_bounds", 8000)),
-        "objective": objective,
         "mappings": [],
     }
 
@@ -262,7 +260,6 @@ def build_bundle(spec: dict, corporations: list) -> dict:
         {
             "id": f"{sector_id}_habitat_obj",
             "kind": "habitat",
-            "label": habitat_name,
             "interactable": dock_interactable_id,
             "sprite": habitat_sprite,
         }
@@ -292,7 +289,6 @@ def build_bundle(spec: dict, corporations: list) -> dict:
         },
         "jump_gate": {
             "id": f"{sector_id}_jump_gate_obj",
-            "label": f"{planet_name} Jump Gate",
             "interactable": gate_interactable_id,
             "radius": 5400,
         },
@@ -353,7 +349,6 @@ def build_bundle(spec: dict, corporations: list) -> dict:
 
     dock_interactable = {
         "id": dock_interactable_id,
-        "title": habitat_name,
         "inspect_text": f"{habitat_short} Docking lanes are open.",
         "kind": "dock",
         "dock_location_id": habitat_id,

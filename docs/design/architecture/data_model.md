@@ -264,7 +264,6 @@ One entry per implemented N-space depth (`n` unique, `n >= 4`). `Catalog.get_uns
 | `orbit_name` | string | HUD location label while in transit |
 | `play_bounds` | number | Radial play disk (same role as sector `play_bounds`) |
 | `spawn` | object | `{ x, y }` entry position hint |
-| `objective` | string | Optional mission-style hint text |
 | `gst` | object | Irregular GST pulse tuning (see above) |
 | `field` | object | Procedural mesh and inhabitants (below) |
 
@@ -417,7 +416,7 @@ For every sector, `population_billions` must equal `surface_population_billions`
 
 Each sector in `sectors.json` has an empty `mappings[]` in JSON; at load time `Catalog` synthesizes bidirectional mappings from `routes.json`. Each mapping includes `target`, `solution`, `n`, `label`, `friction`, `entry_seconds`, `exit_seconds`, and `time_jitter`. GST lumps use `friction × 240` seconds.
 
-`habitats.json` entries include `sector_id` for market quote lookup and optional `population_billions` (orbital share of the parent sector census). Exchange buildings use `type: market`.
+`habitats.json` entries include `sector_id` for market quote lookup and optional `population_billions` (orbital share of the parent sector census). Exchange buildings use `type: market`. **`habitats.name`** is the canonical display name for that dock (`type: station` corporate orbitals use an `… HQ` suffix). Dock interactables (`kind: dock`) omit `title`; `InteractableDef.resolve_title` reads the linked habitat. Jump gates, translation beacons, and the unspace exit portal keep interactable `title`. `worlds.json` orbital rows, jump gates, and translation beacons do not carry a separate `label` — navigation and scan copy use interactable titles (docks derived as above).
 
 Each of the eleven E-world hubs lists exactly one `chassis_dealer` and one `ship_dealer`. Those buildings set `stock_source: "daily"` and omit `stock`. [`DealerStock`](../../../scripts/gameplay/dealer_stock.gd) samples a deterministic lot each GST day from the full chassis or ship catalog: count `round(fraction × pool size)` clamped to `[1, pool]`, where `fraction = 0.20 + 0.55 × (population_billions − 3.5) / (60 − 3.5)` using the habitat sector’s `population_billions` (Tycho → 20%, Proxima → 75%). Seeding matches charter boards (`run_seed`, day, habitat id, building id). Legacy static `stock` arrays on dealers are disallowed when `stock_source` is `daily`.
 

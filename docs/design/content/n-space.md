@@ -136,7 +136,7 @@ Synthesised GST entry/exit lumps use `duration_scale(n) = 0.1 ^ ((n - 4) / 5)` (
 
 [`data/catalog/schema/unspaces.schema.json`](../../../data/catalog/schema/unspaces.schema.json) → runtime `UnspaceDef`.
 
-Required top-level keys: `id`, `n`, `name`, `play_bounds`, `spawn`, `gst`, `field`. Optional: `orbit_name`, `objective`.
+Required top-level keys: `id`, `n`, `name`, `play_bounds`, `spawn`, `gst`, `field`. Optional: `orbit_name`.
 
 The **`field`** object is validated loosely (`additionalProperties: true` on nested objects). Expected sections used in code:
 

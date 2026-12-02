@@ -39,7 +39,6 @@
 			"Parkside Arc"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Proxima high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.0,
@@ -76,7 +75,6 @@
 			"Kandara CM"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Tycho high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.7,
@@ -118,7 +116,6 @@
 			"Nimitz Stack"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore La Bella Vista high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.8,
@@ -168,7 +165,6 @@
 			"Syracuse CM"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Irasia high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.05,
@@ -219,7 +215,6 @@
 			"Yukon CM"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Tokirev high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.15,
@@ -265,7 +260,6 @@
 			"Valhalla CM"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Fennet high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.0,
@@ -312,7 +306,6 @@
 			"Founders Arc"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Fortuna high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.0,
@@ -359,7 +352,6 @@
 			"Arc Banff"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore New Carthage high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.9,
@@ -408,7 +400,6 @@
 			"Heartland Arc"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Horizon high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.0,
@@ -446,7 +437,6 @@
 			"New Reykjavik Stack"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Titania IX high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.0,
@@ -491,7 +481,6 @@
 			"Lincoln CM"
 		],
 		"play_bounds": 8000,
-		"objective": "Explore Pelagos high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.0,
@@ -514,7 +503,6 @@
 		"gravity": 0.2,
 		"population_billions": 0.5,
 		"play_bounds": 8000,
-		"objective": "Explore Centauri A Beltworks high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.7,
@@ -538,7 +526,6 @@
 		"gravity": 0.35,
 		"population_billions": 0.15,
 		"play_bounds": 8000,
-		"objective": "Explore ACB1 high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.85,
@@ -562,7 +549,6 @@
 		"gravity": 0.28,
 		"population_billions": 0.35,
 		"play_bounds": 8000,
-		"objective": "Explore Scar high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.75,
@@ -589,7 +575,6 @@
 		"gravity": 0.22,
 		"population_billions": 0.12,
 		"play_bounds": 8000,
-		"objective": "Explore ACB3 high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.7,
@@ -612,7 +597,6 @@
 		"gravity": 0.4,
 		"population_billions": 0.08,
 		"play_bounds": 8000,
-		"objective": "Explore Terminus high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.55,
@@ -636,7 +620,6 @@
 		"gravity": 0.15,
 		"population_billions": 0.06,
 		"play_bounds": 8000,
-		"objective": "Explore Vulcan high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 2.0,
@@ -659,7 +642,6 @@
 		"gravity": 0.18,
 		"population_billions": 0.4,
 		"play_bounds": 8000,
-		"objective": "Explore Regulus Belt Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.2,
@@ -683,7 +665,6 @@
 		"gravity": 0.25,
 		"population_billions": 0.22,
 		"play_bounds": 8000,
-		"objective": "Explore Denarius II high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.5,
@@ -710,7 +691,6 @@
 		"gravity": 0.3,
 		"population_billions": 0.18,
 		"play_bounds": 8000,
-		"objective": "Explore Typhon XVI high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.45,
@@ -735,7 +715,6 @@
 		"gravity": 0.18,
 		"population_billions": 0.35,
 		"play_bounds": 8000,
-		"objective": "Explore Pelagos Belt Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.0,
@@ -758,7 +737,6 @@
 		"gravity": 0.42,
 		"population_billions": 0.25,
 		"play_bounds": 8000,
-		"objective": "Explore Aurelia high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.5,
@@ -784,7 +762,6 @@
 		"gravity": 1.8,
 		"population_billions": 0.12,
 		"play_bounds": 8000,
-		"objective": "Explore Boreas high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.1,
@@ -807,7 +784,6 @@
 		"gravity": 0.28,
 		"population_billions": 0.2,
 		"play_bounds": 8000,
-		"objective": "Explore Calypso VI high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.4,
@@ -830,7 +806,6 @@
 		"gravity": 0.2,
 		"population_billions": 0.04,
 		"play_bounds": 8000,
-		"objective": "Explore Hesper high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 4.0,
@@ -853,7 +828,6 @@
 		"gravity": 0.08,
 		"population_billions": 0.08,
 		"play_bounds": 8000,
-		"objective": "Explore Kestrel high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.1,
@@ -876,7 +850,6 @@
 		"gravity": 1.15,
 		"population_billions": 0.12,
 		"play_bounds": 8000,
-		"objective": "Explore Alecto high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.85,
@@ -899,7 +872,6 @@
 		"gravity": 2.3,
 		"population_billions": 0.45,
 		"play_bounds": 8000,
-		"objective": "Explore New Ceres high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.25,
@@ -924,7 +896,6 @@
 		"gravity": 0.18,
 		"population_billions": 0.38,
 		"play_bounds": 8000,
-		"objective": "Explore Virginis Asteroid Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.7,
@@ -947,7 +918,6 @@
 		"gravity": 0.26,
 		"population_billions": 0.2,
 		"play_bounds": 8000,
-		"objective": "Explore Varda III high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.6,
@@ -969,7 +939,6 @@
 		"gravity": 0.16,
 		"population_billions": 0.28,
 		"play_bounds": 8000,
-		"objective": "Explore Varda Asteroid Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.65,
@@ -992,7 +961,6 @@
 		"gravity": 0.32,
 		"population_billions": 0.05,
 		"play_bounds": 8000,
-		"objective": "Explore Cressida high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.55,
@@ -1015,7 +983,6 @@
 		"gravity": 0.85,
 		"population_billions": 0.22,
 		"play_bounds": 8000,
-		"objective": "Explore Scoria high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.0,
@@ -1040,7 +1007,6 @@
 		"gravity": 0.18,
 		"population_billions": 0.42,
 		"play_bounds": 8000,
-		"objective": "Explore Ursa Belt Bases high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.12,
@@ -1062,7 +1028,6 @@
 		"gravity": 0.16,
 		"population_billions": 0.35,
 		"play_bounds": 8000,
-		"objective": "Explore Ursa Belt Shipyard high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.12,
@@ -1085,7 +1050,6 @@
 		"gravity": 0.28,
 		"population_billions": 0.18,
 		"play_bounds": 8000,
-		"objective": "Explore Ursa XVI high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.18,
@@ -1111,7 +1075,6 @@
 		"gravity": 0.24,
 		"population_billions": 0.14,
 		"play_bounds": 8000,
-		"objective": "Explore Ursa XXIX high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.15,
@@ -1134,7 +1097,6 @@
 		"gravity": 0.08,
 		"population_billions": 0.04,
 		"play_bounds": 8000,
-		"objective": "Explore Long Drift Observatory high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.5,
@@ -1157,7 +1119,6 @@
 		"gravity": 0.88,
 		"population_billions": 0.28,
 		"play_bounds": 8000,
-		"objective": "Explore Junker's World high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 1.0,
@@ -1183,7 +1144,6 @@
 		"gravity": 0.06,
 		"population_billions": 0.06,
 		"play_bounds": 8000,
-		"objective": "Explore Swan high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.15,
@@ -1206,7 +1166,6 @@
 		"gravity": 0.05,
 		"population_billions": 0.08,
 		"play_bounds": 8000,
-		"objective": "Explore Freediver high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.15,
@@ -1229,7 +1188,6 @@
 		"gravity": 0.07,
 		"population_billions": 0.05,
 		"play_bounds": 8000,
-		"objective": "Explore Nostromo high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.12,
@@ -1252,7 +1210,6 @@
 		"gravity": 0.06,
 		"population_billions": 0.01,
 		"play_bounds": 8000,
-		"objective": "Explore Eternum high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.1,
@@ -1275,7 +1232,6 @@
 		"gravity": 1.18,
 		"population_billions": 0.12,
 		"play_bounds": 8000,
-		"objective": "Explore Cocytus high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.0,
@@ -1301,7 +1257,6 @@
 		"gravity": 0.11,
 		"population_billions": 0.09,
 		"play_bounds": 8000,
-		"objective": "Explore Sapphire XVI high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.15,
@@ -1324,7 +1279,6 @@
 		"gravity": 0.14,
 		"population_billions": 0.15,
 		"play_bounds": 8000,
-		"objective": "Explore Vesuvius V high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.12,
@@ -1346,7 +1300,6 @@
 		"gravity": 0.16,
 		"population_billions": 0.38,
 		"play_bounds": 8000,
-		"objective": "Explore TC Inner Disc Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.18,
@@ -1368,7 +1321,6 @@
 		"gravity": 0.14,
 		"population_billions": 0.22,
 		"play_bounds": 8000,
-		"objective": "Explore TC Outer Disc Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.15,
@@ -1390,7 +1342,6 @@
 		"gravity": 0.08,
 		"population_billions": 0.04,
 		"play_bounds": 8000,
-		"objective": "Explore Terminary Research Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.1,
@@ -1414,7 +1365,6 @@
 		"gravity": 0.42,
 		"population_billions": 0.85,
 		"play_bounds": 8000,
-		"objective": "Explore Byrsa high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.25,
@@ -1440,7 +1390,6 @@
 		"gravity": 0.16,
 		"population_billions": 0.35,
 		"play_bounds": 8000,
-		"objective": "Explore Depot 61C high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.18,
@@ -1464,7 +1413,6 @@
 		"gravity": 0.16,
 		"population_billions": 0.18,
 		"play_bounds": 8000,
-		"objective": "Explore Tanit XX high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.15,
@@ -1488,7 +1436,6 @@
 		"gravity": 0.72,
 		"population_billions": 0.14,
 		"play_bounds": 8000,
-		"objective": "Explore Nightjar high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.2,
@@ -1513,7 +1460,6 @@
 		"gravity": 0.17,
 		"population_billions": 0.41,
 		"play_bounds": 8000,
-		"objective": "Explore Alpha Disc Hub high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.18,
@@ -1536,7 +1482,6 @@
 		"gravity": 0.22,
 		"population_billions": 0.52,
 		"play_bounds": 8000,
-		"objective": "Explore The Cueball high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.12,
@@ -1558,7 +1503,6 @@
 		"gravity": 0.1,
 		"population_billions": 0.19,
 		"play_bounds": 8000,
-		"objective": "Explore Halo Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.15,
@@ -1580,7 +1524,6 @@
 		"gravity": 0.12,
 		"population_billions": 0.11,
 		"play_bounds": 8000,
-		"objective": "Explore KB Station I high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.1,
@@ -1602,7 +1545,6 @@
 		"gravity": 0.11,
 		"population_billions": 0.08,
 		"play_bounds": 8000,
-		"objective": "Explore KB Station II high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.1,
@@ -1624,7 +1566,6 @@
 		"gravity": 0.1,
 		"population_billions": 0.06,
 		"play_bounds": 8000,
-		"objective": "Explore KB Station III high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.1,
@@ -1647,7 +1588,6 @@
 		"gravity": 0.08,
 		"population_billions": 0.04,
 		"play_bounds": 8000,
-		"objective": "Explore Nocturn Research Lab high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.12,
@@ -1670,7 +1610,6 @@
 		"gravity": 1.7,
 		"population_billions": 0.22,
 		"play_bounds": 8000,
-		"objective": "Explore Titania V high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.0,
@@ -1693,7 +1632,6 @@
 		"gravity": 0.2,
 		"population_billions": 0.09,
 		"play_bounds": 8000,
-		"objective": "Explore Titania IXX high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.0,
@@ -1719,7 +1657,6 @@
 		"gravity": 0.1,
 		"population_billions": 0.05,
 		"play_bounds": 8000,
-		"objective": "Explore Tartarus Research Station high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.1,
@@ -1742,7 +1679,6 @@
 		"gravity": 0.14,
 		"population_billions": 0.08,
 		"play_bounds": 8000,
-		"objective": "Explore Janus II high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.15,
@@ -1765,7 +1701,6 @@
 		"gravity": 0.88,
 		"population_billions": 0.31,
 		"play_bounds": 8000,
-		"objective": "Explore Caldera high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.5,
@@ -1791,7 +1726,6 @@
 		"gravity": 0.25,
 		"population_billions": 0.06,
 		"play_bounds": 8000,
-		"objective": "Explore Tulima high orbit",
 		"mappings": [],
 		"neighborhood": {
 			"magnetic_surface": 0.1,

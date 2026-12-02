@@ -88,21 +88,6 @@ HQ_SPEC: dict[str, tuple] = {
     "deepspace": ("outlying", "pelagos_belt", "pelagos_belt_habitat", None),
 }
 
-ORBITAL_LABELS = {
-    ("tycho", "tycho_orbital_1"): "Galactic Outcomes Headquarters",
-    ("tycho", "tycho_orbital_2"): "General Industrial Headquarters",
-    ("proxima", "proxima_orbital_1"): "Creus Corporation Headquarters",
-    ("proxima", "proxima_orbital_2"): "SnedeCorp Headquarters",
-    ("proxima", "proxima_orbital_3"): "Morrow & Sons Headquarters",
-    ("proxima", "proxima_orbital_4"): "Mercury Communications Headquarters",
-    ("fortuna", "fortuna_orbital_1"): "GRC Inc Headquarters",
-    ("fortuna", "fortuna_orbital_2"): "The Octagon Headquarters",
-    ("titania", "titania_orbital_1"): "Fellowship of Apex Headquarters",
-    ("titania", "titania_orbital_2"): "Chimera Corporation Headquarters",
-    ("new_carthage", "new_carthage_orbital_1"): "Crown & Anchor Headquarters",
-    ("irasia", "irasia_orbital_1"): "Orion Aerospace Headquarters",
-    ("pelagos", "pelagos_orbital_1"): "Terra Nova Headquarters",
-}
 
 
 def load_json(path: Path):
@@ -192,7 +177,6 @@ def make_station_habitat(
         "id": sta_id,
         "name": station_name,
         "sector_id": sector_id,
-        "short_desc": "Corporate headquarters orbital.",
         "type": "station",
     }
 
@@ -260,8 +244,7 @@ def main() -> int:
             term_id = sta_terminal_id(sta_id)
             hq_id = sta_hq_id(sta_id)
             dock_id = sta_dock_id(sta_id)
-            label = ORBITAL_LABELS.get((sector_id, retitle_id), f"{cname} Headquarters")
-            station_name = label.replace(" Headquarters", "")
+            station_name = f"{cname} HQ"
             if term_id not in building_by_id:
                 new_buildings.append(make_terminal(term_id, station_name))
             if hq_id not in building_by_id:
@@ -272,8 +255,7 @@ def main() -> int:
                 new_interactables.append(
                     {
                         "id": dock_id,
-                        "title": label,
-                        "inspect_text": f"{label}. Docking lanes are open on transponder.",
+                        "inspect_text": f"{station_name}. Docking lanes are open on transponder.",
                         "kind": "dock",
                         "dock_location_id": sta_id,
                     }
@@ -310,7 +292,6 @@ def main() -> int:
                 "gravity": 0.18,
                 "population_billions": 0.35,
                 "play_bounds": 8000,
-                "objective": "Explore Pelagos Belt Station near orbit",
                 "mappings": [],
                 "neighborhood": {
                     "magnetic_surface": 1.0,
@@ -328,14 +309,12 @@ def main() -> int:
         worlds["pelagos_belt"] = copy.deepcopy(worlds["regulus_belt"])
         worlds["pelagos_belt"]["translation_beacon"] = {
             "id": "pelagos_belt_beacon_obj",
-            "label": "Pelagos Belt Station Translation Beacon",
             "interactable": "pelagos_belt_jump_gate",
             "destination": "pelagos",
             "radius": 5400,
         }
         ring = worlds["pelagos_belt"]["orbital_ring"]
         ring["orbitals"][0]["id"] = "pelagos_belt_habitat_obj"
-        ring["orbitals"][0]["label"] = "Pelagos Belt Station"
         ring["orbitals"][0]["interactable"] = "pelagos_belt_habitat"
         ring["orbitals"][1]["id"] = "pelagos_belt_orbital_1"
         ring["orbitals"][2]["id"] = "pelagos_belt_orbital_2"
@@ -421,7 +400,6 @@ def main() -> int:
                 "id": "pelagos_belt_habitat",
                 "name": "Pelagos Belt Station",
                 "sector_id": "pelagos_belt",
-                "short_desc": "Belt mining habitat beyond Pelagos.",
                 "type": "habitat",
             }
         )
@@ -431,7 +409,6 @@ def main() -> int:
                 [
                     {
                         "id": "pelagos_belt_habitat",
-                        "title": "Pelagos Belt Station",
                         "inspect_text": "Belt mining habitat. Docking lanes are open; cooperative traffic fills the approaches.",
                         "kind": "dock",
                         "dock_location_id": "pelagos_belt_habitat",
@@ -480,8 +457,6 @@ def main() -> int:
                 if str(orb.get("interactable", "")).strip():
                     continue
                 dock_id = sta_by_orbital[key]
-                label = ORBITAL_LABELS.get(key, "Corporate Headquarters")
-                orb["label"] = label
                 orb["interactable"] = dock_id
                 orb["kind"] = "orbital"
                 worlds_dirty = True

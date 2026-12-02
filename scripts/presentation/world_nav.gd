@@ -162,7 +162,7 @@ func _ensure_sector_nav_cache(loader: WorldLoader, catalog: Catalog) -> void:
 			var orbital_sprite := str(entry.get("sprite", ""))
 			var orbital_contact := {
 				"id": str(entry.get("id", "")),
-				"name": str(entry.get("label", "")),
+				"name": _orbital_contact_name(catalog, entry),
 				"short_label": "",
 				"contact_kind": "orbital",
 				"position": Vector2.ZERO,
@@ -547,6 +547,15 @@ func _segment_intersects_circle(loader: WorldLoader, from_pos: Vector2, to_pos: 
 	var t := clampf(ac.dot(ab) / ab_len_sq, 0.0, 1.0)
 	var closest := from_pos + ab * t
 	return closest.distance_to(center) <= radius
+
+func _orbital_contact_name(catalog: Catalog, entry: Dictionary) -> String:
+	var interactable_id := str(entry.get("interactable_id", ""))
+	if not interactable_id.is_empty():
+		var data := catalog.get_interactable(interactable_id)
+		if not data.is_empty():
+			return InteractableDef.from_dict(data, catalog).title
+	return str(entry.get("label", ""))
+
 
 func _resolve_contact_name(loader: WorldLoader, node: Node, _catalog: Catalog, fallback: String) -> String:
 	if node is WorldObject:

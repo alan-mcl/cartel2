@@ -15,7 +15,6 @@
 				{
 					"id": "proxima_habitat_obj",
 					"kind": "habitat",
-					"label": "Proxima Habitat",
 					"interactable": "proxima_habitat",
 					"sprite": "res://assets/world/habitat_proxima.png"
 				},
@@ -23,28 +22,24 @@
 					"id": "proxima_orbital_1",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_headquarters_3_l.png",
-					"label": "Creus Corporation Headquarters",
 					"interactable": "sta_creus_proxima_dock"
 				},
 				{
 					"id": "proxima_orbital_2",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_headquarters_4_l.png",
-					"label": "SnedeCorp Headquarters",
 					"interactable": "sta_snedecorp_proxima_dock"
 				},
 				{
 					"id": "proxima_orbital_3",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_headquarters_7_l.png",
-					"label": "Morrow & Sons Headquarters",
 					"interactable": "sta_morrow_and_sons_proxima_dock"
 				},
 				{
 					"id": "proxima_orbital_4",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_campus_3_l.png",
-					"label": "Mercury Communications Headquarters",
 					"interactable": "sta_mercury_communications_proxima_dock"
 				},
 				{
@@ -61,7 +56,6 @@
 		},
 		"jump_gate": {
 			"id": "proxima_jump_gate_obj",
-			"label": "Proxima Jump Gate",
 			"interactable": "proxima_jump_gate",
 			"radius": 5400
 		},
@@ -96,7 +90,6 @@
 				{
 					"id": "tycho_habitat_obj",
 					"kind": "habitat",
-					"label": "Tycho Habitat",
 					"interactable": "tycho_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_1.png"
 				},
@@ -104,21 +97,18 @@
 					"id": "tycho_orbital_1",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_campus_4_l.png",
-					"label": "Galactic Outcomes Headquarters",
 					"interactable": "sta_galactic_outcomes_tycho_dock"
 				},
 				{
 					"id": "tycho_orbital_2",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_campus_5_l.png",
-					"label": "General Industrial Headquarters",
 					"interactable": "sta_general_industrial_tycho_dock"
 				}
 			]
 		},
 		"jump_gate": {
 			"id": "tycho_jump_gate_obj",
-			"label": "Tycho Jump Gate",
 			"interactable": "tycho_jump_gate",
 			"radius": 5400
 		},
@@ -189,7 +179,6 @@
 				{
 					"id": "bela_habitat_obj",
 					"kind": "habitat",
-					"label": "La Bella Vista Habitat",
 					"interactable": "bela_habitat",
 					"sprite": "res://assets/world/habitats/cylinder_l_2.png"
 				},
@@ -212,7 +201,6 @@
 		},
 		"jump_gate": {
 			"id": "bela_jump_gate_obj",
-			"label": "La Bella Vista Jump Gate",
 			"interactable": "bela_jump_gate",
 			"radius": 5400
 		},
@@ -237,7 +225,6 @@
 				{
 					"id": "irasia_habitat_obj",
 					"kind": "habitat",
-					"label": "Irasia Habitat",
 					"interactable": "irasia_habitat",
 					"sprite": "res://assets/world/habitats/ring_xl_3.png"
 				},
@@ -245,7 +232,6 @@
 					"id": "irasia_orbital_1",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_campus_8_l.png",
-					"label": "Orion Aerospace Headquarters",
 					"interactable": "sta_orion_aerospace_irasia_dock"
 				},
 				{
@@ -272,7 +258,6 @@
 		},
 		"jump_gate": {
 			"id": "irasia_jump_gate_obj",
-			"label": "Irasia Jump Gate",
 			"interactable": "irasia_jump_gate",
 			"radius": 5400
 		},
@@ -297,7 +282,6 @@
 				{
 					"id": "tokirev_habitat_obj",
 					"kind": "habitat",
-					"label": "Tokirev Habitat",
 					"interactable": "tokirev_habitat",
 					"sprite": "res://assets/world/habitats/ring_xl_1.png"
 				},
@@ -330,7 +314,6 @@
 		},
 		"jump_gate": {
 			"id": "tokirev_jump_gate_obj",
-			"label": "Tokirev Jump Gate",
 			"interactable": "tokirev_jump_gate",
 			"radius": 5400
 		},
@@ -355,7 +338,6 @@
 				{
 					"id": "fennet_habitat_obj",
 					"kind": "habitat",
-					"label": "Fennet Habitat",
 					"interactable": "fennet_habitat",
 					"sprite": "res://assets/world/habitats/ring_xl_4.png"
 				},
@@ -378,7 +360,6 @@
 		},
 		"jump_gate": {
 			"id": "fennet_jump_gate_obj",
-			"label": "Fennet Jump Gate",
 			"interactable": "fennet_jump_gate",
 			"radius": 5400
 		},
@@ -403,7 +384,6 @@
 				{
 					"id": "fortuna_habitat_obj",
 					"kind": "habitat",
-					"label": "Fortuna Habitat",
 					"interactable": "fortuna_habitat",
 					"sprite": "res://assets/world/habitats/ring_xl_5.png"
 				},
@@ -411,14 +391,12 @@
 					"id": "fortuna_orbital_1",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_campus_9_l.png",
-					"label": "GRC Inc Headquarters",
 					"interactable": "sta_grc_fortuna_dock"
 				},
 				{
 					"id": "fortuna_orbital_2",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_headquarters_10_m.png",
-					"label": "The Octagon Headquarters",
 					"interactable": "sta_octagon_fortuna_dock"
 				},
 				{
@@ -435,7 +413,6 @@
 		},
 		"jump_gate": {
 			"id": "fortuna_jump_gate_obj",
-			"label": "Fortuna Jump Gate",
 			"interactable": "fortuna_jump_gate",
 			"radius": 5400
 		},
@@ -460,7 +437,6 @@
 				{
 					"id": "new_carthage_habitat_obj",
 					"kind": "habitat",
-					"label": "New Carthage Habitat",
 					"interactable": "new_carthage_habitat",
 					"sprite": "res://assets/world/habitats/ring_xl_6.png"
 				},
@@ -468,7 +444,6 @@
 					"id": "new_carthage_orbital_1",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_headquarters_15_m.png",
-					"label": "Crown & Anchor Headquarters",
 					"interactable": "sta_crown_and_anchor_new_carthage_dock"
 				},
 				{
@@ -490,7 +465,6 @@
 		},
 		"jump_gate": {
 			"id": "new_carthage_jump_gate_obj",
-			"label": "New Carthage Jump Gate",
 			"interactable": "new_carthage_jump_gate",
 			"radius": 5400
 		},
@@ -521,7 +495,6 @@
 				{
 					"id": "horizon_habitat_obj",
 					"kind": "habitat",
-					"label": "Horizon Habitat",
 					"interactable": "horizon_habitat",
 					"sprite": "res://assets/world/habitats/ring_xl_2.png"
 				},
@@ -554,7 +527,6 @@
 		},
 		"jump_gate": {
 			"id": "horizon_jump_gate_obj",
-			"label": "Horizon Jump Gate",
 			"interactable": "horizon_jump_gate",
 			"radius": 5400
 		},
@@ -579,7 +551,6 @@
 				{
 					"id": "titania_habitat_obj",
 					"kind": "habitat",
-					"label": "Titania Habitat",
 					"interactable": "titania_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_m_4.png"
 				},
@@ -587,14 +558,12 @@
 					"id": "titania_orbital_1",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_headquarters_16_m.png",
-					"label": "Fellowship of Apex Headquarters",
 					"interactable": "sta_cult_of_apex_titania_dock"
 				},
 				{
 					"id": "titania_orbital_2",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_headquarters_17_m.png",
-					"label": "Chimera Corporation Headquarters",
 					"interactable": "sta_chimera_titania_dock"
 				},
 				{
@@ -606,7 +575,6 @@
 		},
 		"jump_gate": {
 			"id": "titania_jump_gate_obj",
-			"label": "Titania Jump Gate",
 			"interactable": "titania_jump_gate",
 			"radius": 5400
 		},
@@ -648,7 +616,6 @@
 				{
 					"id": "concordia_habitat_obj",
 					"kind": "habitat",
-					"label": "Pelagos Habitat",
 					"interactable": "concordia_habitat",
 					"sprite": "res://assets/world/habitats/cylinder_l_1.png"
 				},
@@ -656,7 +623,6 @@
 					"id": "pelagos_orbital_1",
 					"kind": "orbital",
 					"sprite": "res://assets/world/orbitals/corporate_headquarters_2_m.png",
-					"label": "Terra Nova Headquarters",
 					"interactable": "sta_terra_nova_pelagos_dock"
 				},
 				{
@@ -673,7 +639,6 @@
 		},
 		"jump_gate": {
 			"id": "pelagos_jump_gate_obj",
-			"label": "Pelagos Jump Gate",
 			"interactable": "pelagos_jump_gate",
 			"radius": 5400
 		},
@@ -696,7 +661,6 @@
 				{
 					"id": "centauri_a_beltworks_habitat_obj",
 					"kind": "habitat",
-					"label": "Centauri A Beltworks",
 					"interactable": "centauri_a_beltworks_habitat",
 					"sprite": "res://assets/world/habitats/ring_l_1.png"
 				},
@@ -714,7 +678,6 @@
 		},
 		"translation_beacon": {
 			"id": "centauri_a_beltworks_beacon_obj",
-			"label": "Centauri A Beltworks Translation Beacon",
 			"interactable": "centauri_a_beltworks_jump_gate",
 			"destination": "proxima",
 			"radius": 5400
@@ -933,7 +896,6 @@
 				{
 					"id": "acb1_habitat_obj",
 					"kind": "habitat",
-					"label": "ACB1 Station",
 					"interactable": "acb1_habitat",
 					"sprite": "res://assets/world/habitats/ring_m_1.png"
 				},
@@ -951,7 +913,6 @@
 		},
 		"translation_beacon": {
 			"id": "acb1_beacon_obj",
-			"label": "ACB1 Translation Beacon",
 			"interactable": "acb1_jump_gate",
 			"destination": "proxima",
 			"radius": 5400
@@ -1038,7 +999,6 @@
 				{
 					"id": "acb2_habitat_obj",
 					"kind": "habitat",
-					"label": "Scar",
 					"interactable": "acb2_habitat",
 					"sprite": "res://assets/world/habitats/torus_l_2.png"
 				},
@@ -1056,7 +1016,6 @@
 		},
 		"translation_beacon": {
 			"id": "acb2_beacon_obj",
-			"label": "Scar Translation Beacon",
 			"interactable": "acb2_jump_gate",
 			"destination": "proxima",
 			"radius": 5400
@@ -1179,7 +1138,6 @@
 				{
 					"id": "acb3_habitat_obj",
 					"kind": "habitat",
-					"label": "ACB3",
 					"interactable": "acb3_habitat",
 					"sprite": "res://assets/world/habitats/ring_m_5.png"
 				},
@@ -1197,7 +1155,6 @@
 		},
 		"translation_beacon": {
 			"id": "acb3_beacon_obj",
-			"label": "ACB3 Translation Beacon",
 			"interactable": "acb3_jump_gate",
 			"destination": "proxima",
 			"radius": 5400
@@ -1284,7 +1241,6 @@
 				{
 					"id": "terminus_habitat_obj",
 					"kind": "habitat",
-					"label": "Terminus",
 					"interactable": "terminus_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_3.png"
 				},
@@ -1302,7 +1258,6 @@
 		},
 		"translation_beacon": {
 			"id": "terminus_beacon_obj",
-			"label": "Terminus Translation Beacon",
 			"interactable": "terminus_jump_gate",
 			"destination": "proxima",
 			"radius": 5400
@@ -1380,7 +1335,6 @@
 				{
 					"id": "vulcan_research_habitat_obj",
 					"kind": "habitat",
-					"label": "Vulcan Research Station",
 					"interactable": "vulcan_research_habitat",
 					"sprite": "res://assets/world/habitats/cylinder_s_1.png"
 				},
@@ -1398,7 +1352,6 @@
 		},
 		"translation_beacon": {
 			"id": "vulcan_research_beacon_obj",
-			"label": "Vulcan Research Station Translation Beacon",
 			"interactable": "vulcan_research_jump_gate",
 			"destination": "tycho",
 			"radius": 5400
@@ -1487,7 +1440,6 @@
 				{
 					"id": "regulus_belt_habitat_obj",
 					"kind": "habitat",
-					"label": "Regulus Belt Station",
 					"interactable": "regulus_belt_habitat",
 					"sprite": "res://assets/world/habitats/ring_l_6.png"
 				},
@@ -1505,7 +1457,6 @@
 		},
 		"translation_beacon": {
 			"id": "regulus_belt_beacon_obj",
-			"label": "Regulus Belt Station Translation Beacon",
 			"interactable": "regulus_belt_jump_gate",
 			"destination": "tycho",
 			"radius": 5400
@@ -1610,7 +1561,6 @@
 				{
 					"id": "denarius_ii_habitat_obj",
 					"kind": "habitat",
-					"label": "Denarius II",
 					"interactable": "denarius_ii_habitat",
 					"sprite": "res://assets/world/habitats/cylinder_m_2.png"
 				},
@@ -1628,7 +1578,6 @@
 		},
 		"translation_beacon": {
 			"id": "denarius_ii_beacon_obj",
-			"label": "Denarius II Translation Beacon",
 			"interactable": "denarius_ii_jump_gate",
 			"destination": "tycho",
 			"radius": 5400
@@ -1755,7 +1704,6 @@
 				{
 					"id": "typhon_xvi_habitat_obj",
 					"kind": "habitat",
-					"label": "Typhon XVI",
 					"interactable": "typhon_xvi_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_m_7.png"
 				},
@@ -1773,7 +1721,6 @@
 		},
 		"translation_beacon": {
 			"id": "typhon_xvi_beacon_obj",
-			"label": "Typhon XVI Translation Beacon",
 			"interactable": "typhon_xvi_jump_gate",
 			"destination": "tycho",
 			"radius": 5400
@@ -1920,7 +1867,6 @@
 				{
 					"id": "pelagos_belt_habitat_obj",
 					"kind": "habitat",
-					"label": "Pelagos Belt Station",
 					"interactable": "pelagos_belt_habitat",
 					"sprite": "res://assets/world/habitats/sphere_l_4.png"
 				},
@@ -1938,7 +1884,6 @@
 		},
 		"translation_beacon": {
 			"id": "pelagos_belt_beacon_obj",
-			"label": "Pelagos Belt Station Translation Beacon",
 			"interactable": "pelagos_belt_jump_gate",
 			"destination": "pelagos",
 			"radius": 5400
@@ -2036,7 +1981,6 @@
 				{
 					"id": "aurelia_habitat_obj",
 					"kind": "habitat",
-					"label": "Aurelia",
 					"interactable": "aurelia_habitat",
 					"sprite": "res://assets/world/habitats/wheel_l_4.png"
 				},
@@ -2054,7 +1998,6 @@
 		},
 		"translation_beacon": {
 			"id": "aurelia_beacon_obj",
-			"label": "Aurelia Translation Beacon",
 			"interactable": "aurelia_jump_gate",
 			"destination": "bela",
 			"radius": 5400
@@ -2126,7 +2069,6 @@
 				{
 					"id": "boreas_habitat_obj",
 					"kind": "habitat",
-					"label": "Boreas",
 					"interactable": "boreas_habitat",
 					"sprite": "res://assets/world/habitats/sphere_m_1.png"
 				},
@@ -2144,7 +2086,6 @@
 		},
 		"translation_beacon": {
 			"id": "boreas_beacon_obj",
-			"label": "Boreas Translation Beacon",
 			"interactable": "boreas_jump_gate",
 			"destination": "bela",
 			"radius": 5400
@@ -2216,7 +2157,6 @@
 				{
 					"id": "calypso_vi_habitat_obj",
 					"kind": "habitat",
-					"label": "Calypso VI",
 					"interactable": "calypso_vi_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_m_1.png"
 				},
@@ -2234,7 +2174,6 @@
 		},
 		"translation_beacon": {
 			"id": "calypso_vi_beacon_obj",
-			"label": "Calypso VI Translation Beacon",
 			"interactable": "calypso_vi_jump_gate",
 			"destination": "bela",
 			"radius": 5400
@@ -2323,7 +2262,6 @@
 				{
 					"id": "hesper_habitat_obj",
 					"kind": "habitat",
-					"label": "Hesper",
 					"interactable": "hesper_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_s_5.png"
 				},
@@ -2341,7 +2279,6 @@
 		},
 		"translation_beacon": {
 			"id": "hesper_beacon_obj",
-			"label": "Hesper Translation Beacon",
 			"interactable": "hesper_jump_gate",
 			"destination": "bela",
 			"radius": 5400
@@ -2426,7 +2363,6 @@
 				{
 					"id": "kestrel_habitat_obj",
 					"kind": "habitat",
-					"label": "Kestrel Resort",
 					"interactable": "kestrel_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_4.png"
 				},
@@ -2444,7 +2380,6 @@
 		},
 		"translation_beacon": {
 			"id": "kestrel_beacon_obj",
-			"label": "Kestrel Resort Translation Beacon",
 			"interactable": "kestrel_jump_gate",
 			"destination": "bela",
 			"radius": 5400
@@ -2516,7 +2451,6 @@
 				{
 					"id": "alecto_habitat_obj",
 					"kind": "habitat",
-					"label": "Alecto",
 					"interactable": "alecto_habitat",
 					"sprite": "res://assets/world/habitats/sphere_m_2.png"
 				},
@@ -2534,7 +2468,6 @@
 		},
 		"translation_beacon": {
 			"id": "alecto_beacon_obj",
-			"label": "Alecto Translation Beacon",
 			"interactable": "alecto_jump_gate",
 			"destination": "irasia",
 			"radius": 5400
@@ -2606,7 +2539,6 @@
 				{
 					"id": "new_ceres_habitat_obj",
 					"kind": "habitat",
-					"label": "New Ceres",
 					"interactable": "new_ceres_habitat",
 					"sprite": "res://assets/world/habitats/ring_l_2.png"
 				},
@@ -2624,7 +2556,6 @@
 		},
 		"translation_beacon": {
 			"id": "new_ceres_beacon_obj",
-			"label": "New Ceres Translation Beacon",
 			"interactable": "new_ceres_jump_gate",
 			"destination": "irasia",
 			"radius": 5400
@@ -2696,7 +2627,6 @@
 				{
 					"id": "virginis_belt_habitat_obj",
 					"kind": "habitat",
-					"label": "Virginis Asteroid Station",
 					"interactable": "virginis_belt_habitat",
 					"sprite": "res://assets/world/habitats/sphere_l_1.png"
 				},
@@ -2714,7 +2644,6 @@
 		},
 		"translation_beacon": {
 			"id": "virginis_belt_beacon_obj",
-			"label": "Virginis Asteroid Station Translation Beacon",
 			"interactable": "virginis_belt_jump_gate",
 			"destination": "irasia",
 			"radius": 5400
@@ -2824,7 +2753,6 @@
 				{
 					"id": "varda_iii_habitat_obj",
 					"kind": "habitat",
-					"label": "Varda III",
 					"interactable": "varda_iii_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_m_2.png"
 				},
@@ -2842,7 +2770,6 @@
 		},
 		"translation_beacon": {
 			"id": "varda_iii_beacon_obj",
-			"label": "Varda III Translation Beacon",
 			"interactable": "varda_iii_jump_gate",
 			"destination": "irasia",
 			"radius": 5400
@@ -2931,7 +2858,6 @@
 				{
 					"id": "varda_belt_habitat_obj",
 					"kind": "habitat",
-					"label": "Varda Asteroid Station",
 					"interactable": "varda_belt_habitat",
 					"sprite": "res://assets/world/habitats/wheel_l_2.png"
 				},
@@ -2949,7 +2875,6 @@
 		},
 		"translation_beacon": {
 			"id": "varda_belt_beacon_obj",
-			"label": "Varda Asteroid Station Translation Beacon",
 			"interactable": "varda_belt_jump_gate",
 			"destination": "irasia",
 			"radius": 5400
@@ -3014,7 +2939,6 @@
 				{
 					"id": "cressida_habitat_obj",
 					"kind": "habitat",
-					"label": "Cressida Research Station",
 					"interactable": "cressida_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_s_2.png"
 				},
@@ -3032,7 +2956,6 @@
 		},
 		"translation_beacon": {
 			"id": "cressida_beacon_obj",
-			"label": "Cressida Translation Beacon",
 			"interactable": "cressida_jump_gate",
 			"destination": "irasia",
 			"radius": 5400
@@ -3104,7 +3027,6 @@
 				{
 					"id": "scoria_habitat_obj",
 					"kind": "habitat",
-					"label": "Scoria",
 					"interactable": "scoria_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_m_3.png"
 				},
@@ -3127,7 +3049,6 @@
 		},
 		"translation_beacon": {
 			"id": "scoria_beacon_obj",
-			"label": "Scoria Translation Beacon",
 			"interactable": "scoria_jump_gate",
 			"destination": "tokirev",
 			"radius": 5400
@@ -3199,7 +3120,6 @@
 				{
 					"id": "ursa_belt_habitat_obj",
 					"kind": "habitat",
-					"label": "Ursa Belt Bases",
 					"interactable": "ursa_belt_habitat",
 					"sprite": "res://assets/world/habitats/ring_l_3.png"
 				},
@@ -3217,7 +3137,6 @@
 		},
 		"translation_beacon": {
 			"id": "ursa_belt_beacon_obj",
-			"label": "Ursa Belt Bases Translation Beacon",
 			"interactable": "ursa_belt_jump_gate",
 			"destination": "tokirev",
 			"radius": 5400
@@ -3327,7 +3246,6 @@
 				{
 					"id": "ursa_belt_shipyard_habitat_obj",
 					"kind": "habitat",
-					"label": "Ursa Belt Shipyard",
 					"interactable": "ursa_belt_shipyard_habitat",
 					"sprite": "res://assets/world/habitats/sphere_l_5.png"
 				},
@@ -3345,7 +3263,6 @@
 		},
 		"translation_beacon": {
 			"id": "ursa_belt_shipyard_beacon_obj",
-			"label": "Ursa Belt Shipyard Translation Beacon",
 			"interactable": "ursa_belt_shipyard_jump_gate",
 			"destination": "tokirev",
 			"radius": 5400
@@ -3410,7 +3327,6 @@
 				{
 					"id": "ursa_xvi_habitat_obj",
 					"kind": "habitat",
-					"label": "Ursa XVI",
 					"interactable": "ursa_xvi_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_m_8.png"
 				},
@@ -3428,7 +3344,6 @@
 		},
 		"translation_beacon": {
 			"id": "ursa_xvi_beacon_obj",
-			"label": "Ursa XVI Translation Beacon",
 			"interactable": "ursa_xvi_jump_gate",
 			"destination": "tokirev",
 			"radius": 5400
@@ -3515,7 +3430,6 @@
 				{
 					"id": "ursa_xxix_habitat_obj",
 					"kind": "habitat",
-					"label": "Ursa XXIX",
 					"interactable": "ursa_xxix_habitat",
 					"sprite": "res://assets/world/habitats/ring_m_3.png"
 				},
@@ -3533,7 +3447,6 @@
 		},
 		"translation_beacon": {
 			"id": "ursa_xxix_beacon_obj",
-			"label": "Ursa XXIX Translation Beacon",
 			"interactable": "ursa_xxix_jump_gate",
 			"destination": "tokirev",
 			"radius": 5400
@@ -3620,7 +3533,6 @@
 				{
 					"id": "long_drift_habitat_obj",
 					"kind": "habitat",
-					"label": "Long Drift Observatory",
 					"interactable": "long_drift_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_s_6.png"
 				},
@@ -3638,7 +3550,6 @@
 		},
 		"translation_beacon": {
 			"id": "long_drift_beacon_obj",
-			"label": "Long Drift Translation Beacon",
 			"interactable": "long_drift_jump_gate",
 			"destination": "tokirev",
 			"radius": 5400
@@ -3710,7 +3621,6 @@
 				{
 					"id": "junkers_world_habitat_obj",
 					"kind": "habitat",
-					"label": "Junker's World",
 					"interactable": "junkers_world_habitat",
 					"sprite": "res://assets/world/habitats/wheel_l_3.png"
 				},
@@ -3728,7 +3638,6 @@
 		},
 		"translation_beacon": {
 			"id": "junkers_world_beacon_obj",
-			"label": "Junker's World Translation Beacon",
 			"interactable": "junkers_world_jump_gate",
 			"destination": "fennet",
 			"radius": 5400
@@ -3800,7 +3709,6 @@
 				{
 					"id": "swan_habitat_obj",
 					"kind": "habitat",
-					"label": "Swan",
 					"interactable": "swan_habitat",
 					"sprite": "res://assets/world/habitats/cylinder_s_2.png"
 				},
@@ -3818,7 +3726,6 @@
 		},
 		"translation_beacon": {
 			"id": "swan_beacon_obj",
-			"label": "Swan Translation Beacon",
 			"interactable": "swan_jump_gate",
 			"destination": "fennet",
 			"radius": 5400
@@ -3890,7 +3797,6 @@
 				{
 					"id": "freediver_habitat_obj",
 					"kind": "habitat",
-					"label": "Freediver",
 					"interactable": "freediver_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_5.png"
 				},
@@ -3908,7 +3814,6 @@
 		},
 		"translation_beacon": {
 			"id": "freediver_beacon_obj",
-			"label": "Freediver Translation Beacon",
 			"interactable": "freediver_jump_gate",
 			"destination": "fennet",
 			"radius": 5400
@@ -3980,7 +3885,6 @@
 				{
 					"id": "nostromo_habitat_obj",
 					"kind": "habitat",
-					"label": "Nostromo",
 					"interactable": "nostromo_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_s_3.png"
 				},
@@ -3998,7 +3902,6 @@
 		},
 		"translation_beacon": {
 			"id": "nostromo_beacon_obj",
-			"label": "Nostromo Translation Beacon",
 			"interactable": "nostromo_jump_gate",
 			"destination": "fennet",
 			"radius": 5400
@@ -4070,7 +3973,6 @@
 				{
 					"id": "eternum_habitat_obj",
 					"kind": "habitat",
-					"label": "Eternum Resort",
 					"interactable": "eternum_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_9.png"
 				},
@@ -4088,7 +3990,6 @@
 		},
 		"translation_beacon": {
 			"id": "eternum_beacon_obj",
-			"label": "Eternum Translation Beacon",
 			"interactable": "eternum_jump_gate",
 			"destination": "fennet",
 			"radius": 5400
@@ -4160,7 +4061,6 @@
 				{
 					"id": "cocytus_habitat_obj",
 					"kind": "habitat",
-					"label": "Cocytus",
 					"interactable": "cocytus_habitat",
 					"sprite": "res://assets/world/habitats/sphere_m_3.png"
 				},
@@ -4178,7 +4078,6 @@
 		},
 		"translation_beacon": {
 			"id": "cocytus_beacon_obj",
-			"label": "Cocytus Translation Beacon",
 			"interactable": "cocytus_jump_gate",
 			"destination": "fortuna",
 			"radius": 5400
@@ -4223,7 +4122,6 @@
 				{
 					"id": "sapphire_xvi_habitat_obj",
 					"kind": "habitat",
-					"label": "Sapphire XVI",
 					"interactable": "sapphire_xvi_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_2.png"
 				},
@@ -4241,7 +4139,6 @@
 		},
 		"translation_beacon": {
 			"id": "sapphire_xvi_beacon_obj",
-			"label": "Sapphire XVI Translation Beacon",
 			"interactable": "sapphire_xvi_jump_gate",
 			"destination": "fortuna",
 			"radius": 5400
@@ -4292,7 +4189,6 @@
 				{
 					"id": "vesuvius_v_habitat_obj",
 					"kind": "habitat",
-					"label": "Vesuvius V",
 					"interactable": "vesuvius_v_habitat",
 					"sprite": "res://assets/world/habitats/ring_m_2.png"
 				},
@@ -4310,7 +4206,6 @@
 		},
 		"translation_beacon": {
 			"id": "vesuvius_v_beacon_obj",
-			"label": "Vesuvius V Translation Beacon",
 			"interactable": "vesuvius_v_jump_gate",
 			"destination": "fortuna",
 			"radius": 5400
@@ -4361,7 +4256,6 @@
 				{
 					"id": "tc_inner_disc_habitat_obj",
 					"kind": "habitat",
-					"label": "TC Inner Disc Station",
 					"interactable": "tc_inner_disc_habitat",
 					"sprite": "res://assets/world/habitats/sphere_l_2.png"
 				},
@@ -4379,7 +4273,6 @@
 		},
 		"translation_beacon": {
 			"id": "tc_inner_disc_beacon_obj",
-			"label": "TC Inner Disc Translation Beacon",
 			"interactable": "tc_inner_disc_jump_gate",
 			"destination": "fortuna",
 			"radius": 5400
@@ -4444,7 +4337,6 @@
 				{
 					"id": "tc_outer_disc_habitat_obj",
 					"kind": "habitat",
-					"label": "TC Outer Disc Station",
 					"interactable": "tc_outer_disc_habitat",
 					"sprite": "res://assets/world/habitats/wheel_l_5.png"
 				},
@@ -4462,7 +4354,6 @@
 		},
 		"translation_beacon": {
 			"id": "tc_outer_disc_beacon_obj",
-			"label": "TC Outer Disc Translation Beacon",
 			"interactable": "tc_outer_disc_jump_gate",
 			"destination": "fortuna",
 			"radius": 5400
@@ -4509,7 +4400,6 @@
 				{
 					"id": "terminary_habitat_obj",
 					"kind": "habitat",
-					"label": "Terminary Research Station",
 					"interactable": "terminary_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_s_7.png"
 				},
@@ -4527,7 +4417,6 @@
 		},
 		"translation_beacon": {
 			"id": "terminary_beacon_obj",
-			"label": "Terminary Translation Beacon",
 			"interactable": "terminary_jump_gate",
 			"destination": "fortuna",
 			"radius": 5400
@@ -4556,7 +4445,6 @@
 				{
 					"id": "byrsa_habitat_obj",
 					"kind": "habitat",
-					"label": "Byrsa",
 					"interactable": "byrsa_habitat",
 					"sprite": "res://assets/world/habitats/ring_xl_7.png"
 				},
@@ -4579,7 +4467,6 @@
 		},
 		"translation_beacon": {
 			"id": "byrsa_beacon_obj",
-			"label": "Byrsa Translation Beacon",
 			"interactable": "byrsa_jump_gate",
 			"destination": "new_carthage",
 			"radius": 5400
@@ -4618,7 +4505,6 @@
 				{
 					"id": "depot_61c_habitat_obj",
 					"kind": "habitat",
-					"label": "Depot 61C",
 					"interactable": "depot_61c_habitat",
 					"sprite": "res://assets/world/habitats/torus_l_1.png"
 				},
@@ -4636,7 +4522,6 @@
 		},
 		"translation_beacon": {
 			"id": "depot_61c_beacon_obj",
-			"label": "Depot 61C Translation Beacon",
 			"interactable": "depot_61c_jump_gate",
 			"destination": "new_carthage",
 			"radius": 5400
@@ -4698,7 +4583,6 @@
 				{
 					"id": "tanit_xx_habitat_obj",
 					"kind": "habitat",
-					"label": "Tanit XX",
 					"interactable": "tanit_xx_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_m_6.png"
 				},
@@ -4716,7 +4600,6 @@
 		},
 		"translation_beacon": {
 			"id": "tanit_xx_beacon_obj",
-			"label": "Tanit XX Translation Beacon",
 			"interactable": "tanit_xx_jump_gate",
 			"destination": "new_carthage",
 			"radius": 5400
@@ -4762,7 +4645,6 @@
 				{
 					"id": "nightjar_habitat_obj",
 					"kind": "habitat",
-					"label": "Nightjar",
 					"interactable": "nightjar_habitat",
 					"sprite": "res://assets/world/habitats/ring_m_4.png"
 				},
@@ -4780,7 +4662,6 @@
 		},
 		"translation_beacon": {
 			"id": "nightjar_beacon_obj",
-			"label": "Nightjar Translation Beacon",
 			"interactable": "nightjar_jump_gate",
 			"destination": "new_carthage",
 			"radius": 5400
@@ -4831,7 +4712,6 @@
 				{
 					"id": "alpha_disc_habitat_obj",
 					"kind": "habitat",
-					"label": "Alpha Disc Hub",
 					"interactable": "alpha_disc_habitat",
 					"sprite": "res://assets/world/habitats/ring_l_5.png"
 				},
@@ -4849,7 +4729,6 @@
 		},
 		"translation_beacon": {
 			"id": "alpha_disc_beacon_obj",
-			"label": "Alpha Disc Hub Translation Beacon",
 			"interactable": "alpha_disc_jump_gate",
 			"destination": "horizon",
 			"radius": 5400
@@ -4914,7 +4793,6 @@
 				{
 					"id": "cueball_habitat_obj",
 					"kind": "habitat",
-					"label": "The Cueball",
 					"interactable": "cueball_habitat",
 					"sprite": "res://assets/world/habitats/cylinder_l_3.png"
 				},
@@ -4937,7 +4815,6 @@
 		},
 		"translation_beacon": {
 			"id": "cueball_beacon_obj",
-			"label": "The Cueball Translation Beacon",
 			"interactable": "cueball_jump_gate",
 			"destination": "horizon",
 			"radius": 5400
@@ -4979,7 +4856,6 @@
 				{
 					"id": "halo_station_habitat_obj",
 					"kind": "habitat",
-					"label": "Halo Station",
 					"interactable": "halo_station_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_m_5.png"
 				},
@@ -4997,7 +4873,6 @@
 		},
 		"translation_beacon": {
 			"id": "halo_station_beacon_obj",
-			"label": "Halo Station Translation Beacon",
 			"interactable": "halo_station_jump_gate",
 			"destination": "horizon",
 			"radius": 5400
@@ -5032,7 +4907,6 @@
 				{
 					"id": "kb_station_i_habitat_obj",
 					"kind": "habitat",
-					"label": "KB Station I",
 					"interactable": "kb_station_i_habitat",
 					"sprite": "res://assets/world/habitats/sphere_m_4.png"
 				},
@@ -5050,7 +4924,6 @@
 		},
 		"translation_beacon": {
 			"id": "kb_station_i_beacon_obj",
-			"label": "KB Station I Translation Beacon",
 			"interactable": "kb_station_i_jump_gate",
 			"destination": "horizon",
 			"radius": 5400
@@ -5115,7 +4988,6 @@
 				{
 					"id": "kb_station_ii_habitat_obj",
 					"kind": "habitat",
-					"label": "KB Station II",
 					"interactable": "kb_station_ii_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_6.png"
 				},
@@ -5128,7 +5000,6 @@
 		},
 		"translation_beacon": {
 			"id": "kb_station_ii_beacon_obj",
-			"label": "KB Station II Translation Beacon",
 			"interactable": "kb_station_ii_jump_gate",
 			"destination": "horizon",
 			"radius": 5400
@@ -5175,7 +5046,6 @@
 				{
 					"id": "kb_station_iii_habitat_obj",
 					"kind": "habitat",
-					"label": "KB Station III",
 					"interactable": "kb_station_iii_habitat",
 					"sprite": "res://assets/world/habitats/cylinder_s_3.png"
 				},
@@ -5188,7 +5058,6 @@
 		},
 		"translation_beacon": {
 			"id": "kb_station_iii_beacon_obj",
-			"label": "KB Station III Translation Beacon",
 			"interactable": "kb_station_iii_jump_gate",
 			"destination": "horizon",
 			"radius": 5400
@@ -5226,7 +5095,6 @@
 				{
 					"id": "nocturn_habitat_obj",
 					"kind": "habitat",
-					"label": "Nocturn Research Lab",
 					"interactable": "nocturn_habitat",
 					"sprite": "res://assets/world/habitats/sphere_s_1.png"
 				},
@@ -5239,7 +5107,6 @@
 		},
 		"translation_beacon": {
 			"id": "nocturn_beacon_obj",
-			"label": "Nocturn Research Lab Translation Beacon",
 			"interactable": "nocturn_jump_gate",
 			"destination": "horizon",
 			"radius": 5400
@@ -5264,7 +5131,6 @@
 				{
 					"id": "titania_v_habitat_obj",
 					"kind": "habitat",
-					"label": "Titania V",
 					"interactable": "titania_v_habitat",
 					"sprite": "res://assets/world/habitats/cylinder_m_1.png"
 				},
@@ -5287,7 +5153,6 @@
 		},
 		"translation_beacon": {
 			"id": "titania_v_beacon_obj",
-			"label": "Titania V Translation Beacon",
 			"interactable": "titania_v_jump_gate",
 			"destination": "titania",
 			"radius": 5400
@@ -5329,7 +5194,6 @@
 				{
 					"id": "titania_ixx_habitat_obj",
 					"kind": "habitat",
-					"label": "Titania IXX",
 					"interactable": "titania_ixx_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_7.png"
 				},
@@ -5347,7 +5211,6 @@
 		},
 		"translation_beacon": {
 			"id": "titania_ixx_beacon_obj",
-			"label": "Titania IXX Translation Beacon",
 			"interactable": "titania_ixx_jump_gate",
 			"destination": "titania",
 			"radius": 5400
@@ -5389,7 +5252,6 @@
 				{
 					"id": "tartarus_habitat_obj",
 					"kind": "habitat",
-					"label": "Tartarus Research Station",
 					"interactable": "tartarus_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_s_4.png"
 				},
@@ -5407,7 +5269,6 @@
 		},
 		"translation_beacon": {
 			"id": "tartarus_beacon_obj",
-			"label": "Tartarus Research Station Translation Beacon",
 			"interactable": "tartarus_jump_gate",
 			"destination": "titania",
 			"radius": 5400
@@ -5440,7 +5301,6 @@
 				{
 					"id": "janus_ii_habitat_obj",
 					"kind": "habitat",
-					"label": "Janus II",
 					"interactable": "janus_ii_habitat",
 					"sprite": "res://assets/world/habitats/torus_m_8.png"
 				},
@@ -5458,7 +5318,6 @@
 		},
 		"translation_beacon": {
 			"id": "janus_ii_beacon_obj",
-			"label": "Janus II Translation Beacon",
 			"interactable": "janus_ii_jump_gate",
 			"destination": "pelagos",
 			"radius": 5400
@@ -5504,7 +5363,6 @@
 				{
 					"id": "caldera_habitat_obj",
 					"kind": "habitat",
-					"label": "Caldera",
 					"interactable": "caldera_habitat",
 					"sprite": "res://assets/world/habitats/wheel_l_1.png"
 				},
@@ -5527,7 +5385,6 @@
 		},
 		"translation_beacon": {
 			"id": "caldera_beacon_obj",
-			"label": "Caldera Translation Beacon",
 			"interactable": "caldera_jump_gate",
 			"destination": "pelagos",
 			"radius": 5400
@@ -5558,7 +5415,6 @@
 				{
 					"id": "tulima_habitat_obj",
 					"kind": "habitat",
-					"label": "Tulima",
 					"interactable": "tulima_habitat",
 					"sprite": "res://assets/world/habitats/dumbell_s_1.png"
 				},
@@ -5576,7 +5432,6 @@
 		},
 		"translation_beacon": {
 			"id": "tulima_beacon_obj",
-			"label": "Tulima Translation Beacon",
 			"interactable": "tulima_jump_gate",
 			"destination": "pelagos",
 			"radius": 5400

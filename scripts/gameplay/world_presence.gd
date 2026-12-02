@@ -101,7 +101,6 @@ func enter_sector(
 	sector_id = new_sector_id
 	_clear_unspace_fields()
 	location_name = sector.orbit_name if sector.has_source_key("orbit_name") else new_sector_id
-	player.objective = sector.objective
 	if emit_log:
 		var sector_name := sector.name if sector.has_source_key("name") else new_sector_id
 		player.last_log = "Arrived in %s." % sector_name

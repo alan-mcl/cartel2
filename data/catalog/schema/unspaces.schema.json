@@ -11,7 +11,6 @@
     "name": { "type": "string" },
     "orbit_name": { "type": "string", "default": "" },
     "play_bounds": { "type": "number" },
-    "objective": { "type": "string", "default": "" },
     "spawn": { "type": "object", "additionalProperties": true },
     "gst": { "type": "object", "additionalProperties": true },
     "field": { "type": "object", "additionalProperties": true }
