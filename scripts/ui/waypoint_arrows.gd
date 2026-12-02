@@ -1,8 +1,22 @@
+class_name WaypointArrows
 extends Control
 
 const EDGE_PADDING := 36.0
 const ARROW_SIZE := 10.0
 const LABEL_INSET := 18.0
+const NUDGE_STEP_PX := 8.0
+
+const OCCLUDER_NODE_NAMES := [
+	"StatusPanel",
+	"WeaponChitStack",
+	"FlightStrip",
+	"SignaturePanel",
+	"FieldPanel",
+	"RightChitStack",
+	"MessageBar",
+	"WireMessageBar",
+	"LocalSensorMap",
+]
 
 var _ship_pos: Vector2 = Vector2.ZERO
 var _contacts: Array = []
@@ -33,10 +47,12 @@ func _draw() -> void:
 		return
 
 	var viewport_size := get_viewport_rect().size
+	var viewport_center := viewport_size * 0.5
 	var accent := get_theme_color("accent", "Cartel")
 	var muted := get_theme_color("text_muted", "Cartel")
 	var font := ThemeDB.fallback_font
 	var font_size := ThemeDB.fallback_font_size - 1
+	var blockers := _collect_hud_occluder_rects()
 
 	for contact_variant in _contacts:
 		if typeof(contact_variant) != TYPE_DICTIONARY:
@@ -63,13 +79,28 @@ func _draw() -> void:
 				arrow_color = tint as Color
 			else:
 				arrow_color = Color(1.0, 0.88, 0.55, 1.0)
-		_draw_arrow(edge_pos, direction, arrow_color)
+
 		var name := str(contact.get("name", ""))
+		var text_pos := edge_pos
+		var text_size := Vector2.ZERO
 		if not name.is_empty():
-			var text_size := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+			text_size = font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 			var preferred := edge_pos + direction * LABEL_INSET - text_size * 0.5
 			preferred.y += text_size.y * 0.35
-			var text_pos := _fit_label_pos(preferred, text_size, viewport_size, EDGE_PADDING)
+			text_pos = _fit_label_pos(preferred, text_size, viewport_size, EDGE_PADDING)
+
+		var marker := _build_marker_rect(edge_pos, direction, name, text_pos, text_size)
+		var inward := viewport_center - edge_pos
+		var max_distance := maxf(0.0, edge_pos.distance_to(viewport_center) - EDGE_PADDING)
+		edge_pos = nudge_inward(edge_pos, marker, inward, blockers, NUDGE_STEP_PX, max_distance)
+
+		if not name.is_empty():
+			var preferred := edge_pos + direction * LABEL_INSET - text_size * 0.5
+			preferred.y += text_size.y * 0.35
+			text_pos = _fit_label_pos(preferred, text_size, viewport_size, EDGE_PADDING)
+
+		_draw_arrow(edge_pos, direction, arrow_color)
+		if not name.is_empty():
 			draw_string(font, text_pos, name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, muted)
 
 
@@ -113,6 +144,85 @@ func _fit_label_pos(
 	pos.x = clampf(pos.x, margin, viewport_size.x - margin - text_size.x)
 	pos.y = clampf(pos.y, margin, viewport_size.y - margin - text_size.y)
 	return pos
+
+
+static func nudge_inward(
+	point: Vector2,
+	marker: Rect2,
+	inward: Vector2,
+	blockers: Array,
+	step: float,
+	max_distance: float
+) -> Vector2:
+	if blockers.is_empty():
+		return point
+	if inward.length_squared() < 0.001 or max_distance <= 0.0:
+		return point
+	var norm_inward := inward.normalized()
+	var pos := point
+	var travelled := 0.0
+	while travelled <= max_distance:
+		var offset := pos - point
+		var current := Rect2(marker.position + offset, marker.size)
+		if not _marker_intersects_blockers(current, blockers):
+			return pos
+		if travelled >= max_distance:
+			break
+		pos += norm_inward * step
+		travelled += step
+	return pos
+
+
+static func _marker_intersects_blockers(marker: Rect2, blockers: Array) -> bool:
+	for blocker_variant in blockers:
+		if blocker_variant is Rect2 and marker.intersects(blocker_variant):
+			return true
+	return false
+
+
+func _build_marker_rect(
+	edge_pos: Vector2,
+	direction: Vector2,
+	label_text: String,
+	text_pos: Vector2,
+	text_size: Vector2
+) -> Rect2:
+	var forward := direction.normalized()
+	var right := Vector2(-forward.y, forward.x)
+	var tip := edge_pos + forward * ARROW_SIZE
+	var left := edge_pos - forward * ARROW_SIZE * 0.55 + right * ARROW_SIZE * 0.55
+	var right_pt := edge_pos - forward * ARROW_SIZE * 0.55 - right * ARROW_SIZE * 0.55
+	var arrow_rect := Rect2(tip, Vector2.ZERO)
+	arrow_rect = arrow_rect.expand(edge_pos)
+	arrow_rect = arrow_rect.expand(left)
+	arrow_rect = arrow_rect.expand(right_pt)
+	if label_text.is_empty():
+		return arrow_rect
+	var label_rect := Rect2(text_pos, text_size)
+	return arrow_rect.merge(label_rect)
+
+
+func _collect_hud_occluder_rects() -> Array:
+	var hud_root := get_parent()
+	if hud_root == null:
+		return []
+	var rects: Array = []
+	for node_name in OCCLUDER_NODE_NAMES:
+		var node := hud_root.get_node_or_null(node_name) as Control
+		if node == null or not node.visible:
+			continue
+		var rect := _control_rect_in_local_space(node)
+		if rect.size.x > 0.0 and rect.size.y > 0.0:
+			rects.append(rect)
+	return rects
+
+
+func _control_rect_in_local_space(control: Control) -> Rect2:
+	var global_rect := control.get_global_rect()
+	var inv := get_global_transform_with_canvas().affine_inverse()
+	var local_tl := inv * global_rect.position
+	var local_br := inv * global_rect.end
+	return Rect2(local_tl, local_br - local_tl)
 
 
 func _draw_arrow(center: Vector2, direction: Vector2, color: Color) -> void:
