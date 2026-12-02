@@ -21,7 +21,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 |B7|system|med|remove the all-system-hex boundary thingy|
 |B8|unspace|med|shards hitting the ship have no impact or no animation/sound effect|
 |B9|missions|med|scan missions should list the exact object to scan|
-|B10|systems|high|ice giant rendering should be as a gas giant, not an icy texture|
 |B11|ui|med|bar 'buy a round' buttons should disable|
 
 ## Features

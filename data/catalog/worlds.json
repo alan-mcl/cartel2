@@ -2345,10 +2345,23 @@
 			"radius": 5400
 		},
 		"planet": {
-			"sprite": "res://assets/world/planet.png",
-			"albedo": "res://assets/world/planets/hesper_albedo.png",
+			"renderer": "procedural",
 			"diameter": 2800,
-			"modulate": "#7eb6d6",
+			"type": "gas_giant",
+			"appearance": {
+				"type": "gas_giant",
+				"preset": "subtle_banded",
+				"atmosphere": {
+					"colours": [
+						"#5a90b0",
+						"#7eb6d6",
+						"#c8e4f0"
+					]
+				}
+			},
+			"rings": {
+				"type": "none"
+			},
 			"atmosphere_strength": 0
 		},
 		"entities": [

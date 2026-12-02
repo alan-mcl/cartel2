@@ -17,6 +17,7 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_sector_spawns(runner, tree)
 	_test_interchangeable_renderers(runner, tree)
 	_test_tartarus_local_planet(runner, tree)
+	_test_hesper_local_planet(runner, tree)
 	_test_atmosphere_strength(runner)
 
 
@@ -403,6 +404,48 @@ static func _test_tartarus_local_planet(runner: TestRunner, tree: SceneTree) -> 
 		runner.check(
 			(planet_node as Node2D).global_position.length_squared() < 1.0,
 			"tartarus: procedural planet at origin"
+		)
+	host.queue_free()
+
+
+static func _test_hesper_local_planet(runner: TestRunner, tree: SceneTree) -> void:
+	if tree == null:
+		tree = Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		runner.check(false, "hesper planet: SceneTree available")
+		return
+	var catalog := Catalog.load_default()
+	var hesper_world := catalog.get_world("hesper")
+	var planet_data: Dictionary = hesper_world.get("planet", {})
+	runner.check(
+		str(planet_data.get("renderer", "")) == "procedural",
+		"hesper: planet is procedural"
+	)
+	runner.check(
+		str(planet_data.get("type", "")) == "gas_giant",
+		"hesper: planet type is gas_giant"
+	)
+	runner.check(
+		not SkyParentBodyParams.resolve_from_parent(planet_data, "hesper").is_empty(),
+		"hesper: procedural appearance resolves"
+	)
+	var host := Node2D.new()
+	tree.root.add_child(host)
+	var session := GameSession.new()
+	runner.check(session.start_new_game(catalog, "HSP-1", "tester"), "hesper planet: session starts")
+	var loader := WorldLoaderScript.new()
+	loader.load_sector(host, catalog, session, "hesper")
+	var planet_node: Variant = loader.spawned_by_id.get("planet")
+	runner.check(planet_node is SkyParentBodyScript, "hesper: spawns SkyParentBody at planet")
+	if planet_node != null and planet_node.has_method("get_disc_radius"):
+		runner.check(
+			absf(float(planet_node.call("get_disc_radius")) - 1400.0) < 0.01,
+			"hesper: disc radius 1400"
+		)
+	if planet_node is Node2D:
+		runner.check(
+			(planet_node as Node2D).global_position.length_squared() < 1.0,
+			"hesper: procedural planet at origin"
 		)
 	host.queue_free()
 
