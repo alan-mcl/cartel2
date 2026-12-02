@@ -427,7 +427,13 @@ func _spawn_orbital_station_layout(
 
 func _planet_renderer(planet_data: Dictionary) -> String:
 	var renderer := str(planet_data.get("renderer", "textured")).strip_edges().to_lower()
-	return renderer if renderer == "procedural" else "textured"
+	match renderer:
+		"procedural":
+			return "procedural"
+		"irregular":
+			return "irregular"
+		_:
+			return "textured"
 
 
 func _parent_body_renderer(parent_data: Dictionary) -> String:

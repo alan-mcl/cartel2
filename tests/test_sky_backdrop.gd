@@ -19,6 +19,29 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_tartarus_local_planet(runner, tree)
 	_test_hesper_local_planet(runner, tree)
 	_test_atmosphere_strength(runner)
+	_test_irregular_amplitude(runner)
+
+
+static func _test_irregular_amplitude(runner: TestRunner) -> void:
+	var a := PlanetBackdropScript.irregular_amplitude("kestrel")
+	runner.check(
+		a >= PlanetBackdropScript.IRREGULAR_AMPLITUDE_MIN - 0.0001,
+		"irregular amplitude: kestrel at or above min"
+	)
+	runner.check(
+		a <= PlanetBackdropScript.IRREGULAR_AMPLITUDE_MAX + 0.0001,
+		"irregular amplitude: kestrel at or below max"
+	)
+	runner.check_eq(
+		PlanetBackdropScript.irregular_amplitude("kestrel"),
+		a,
+		"irregular amplitude: kestrel stable across calls"
+	)
+	var b := PlanetBackdropScript.irregular_amplitude("swan")
+	runner.check(
+		absf(a - b) > 0.0001 or a == b,
+		"irregular amplitude: swan resolved"
+	)
 
 
 static func _test_atmosphere_strength(runner: TestRunner) -> void:

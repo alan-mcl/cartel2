@@ -2385,6 +2385,7 @@
 			"radius": 5400
 		},
 		"planet": {
+			"renderer": "irregular",
 			"sprite": "res://assets/world/planet.png",
 			"albedo": "res://assets/world/planets/kestrel_albedo.png",
 			"diameter": 700,
@@ -3555,6 +3556,7 @@
 			"radius": 5400
 		},
 		"planet": {
+			"renderer": "irregular",
 			"sprite": "res://assets/world/planet.png",
 			"albedo": "res://assets/world/planets/long_drift_albedo.png",
 			"diameter": 650,
@@ -3731,6 +3733,7 @@
 			"radius": 5400
 		},
 		"planet": {
+			"renderer": "irregular",
 			"sprite": "res://assets/world/planet.png",
 			"albedo": "res://assets/world/planets/swan_albedo.png",
 			"diameter": 750,
@@ -3819,6 +3822,7 @@
 			"radius": 5400
 		},
 		"planet": {
+			"renderer": "irregular",
 			"sprite": "res://assets/world/planet.png",
 			"albedo": "res://assets/world/planets/freediver_albedo.png",
 			"diameter": 680,
@@ -3907,6 +3911,7 @@
 			"radius": 5400
 		},
 		"planet": {
+			"renderer": "irregular",
 			"sprite": "res://assets/world/planet.png",
 			"albedo": "res://assets/world/planets/nostromo_albedo.png",
 			"diameter": 720,
@@ -3995,6 +4000,7 @@
 			"radius": 5400
 		},
 		"planet": {
+			"renderer": "irregular",
 			"sprite": "res://assets/world/planet.png",
 			"albedo": "res://assets/world/planets/eternum_albedo.png",
 			"diameter": 680,
@@ -5112,6 +5118,7 @@
 			"radius": 5400
 		},
 		"planet": {
+			"renderer": "irregular",
 			"sprite": "res://assets/world/planet.png",
 			"albedo": "res://assets/world/planets/nocturn_albedo.png",
 			"diameter": 640,

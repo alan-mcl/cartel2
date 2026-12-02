@@ -10,6 +10,9 @@ const SPHERE_RINGS := 24
 const VIEWPORT_RENDER_INTERVAL_HIGH := 0.1
 const VIEWPORT_RENDER_INTERVAL_FLIGHT := 0.2
 const SPHERE_RADIUS := 1.0
+const ICOSPHERE_SUBDIVISIONS := 4
+const IRREGULAR_AMPLITUDE_MIN := 0.08
+const IRREGULAR_AMPLITUDE_MAX := 0.25
 const CAMERA_DISTANCE := 3.2
 const STAR_NEAR_RADIUS := 7000.0
 const STAR_FAR_RADIUS := 12000.0
@@ -78,14 +81,32 @@ func configure(
 	z_index = slot_z_index
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
-	_build_viewport_scene(planet_data, tint)
+	_build_viewport_scene(planet_data, tint, sector_id)
 	_apply_planet_rotation()
 	_sprite.scale = Vector2.ONE * (_diameter / float(_viewport_size))
 	_sprite.modulate = Color.WHITE
 	_request_viewport_render()
 
 
-func _build_viewport_scene(planet_data: Dictionary, tint: Color) -> void:
+static func irregular_shape_seed(sector_id: String) -> float:
+	var seed_id := sector_id if not sector_id.is_empty() else "planet"
+	return float(absi(seed_id.hash()) % 100000) / 1000.0
+
+
+static func irregular_amplitude(sector_id: String) -> float:
+	var seed_id := sector_id if not sector_id.is_empty() else "planet"
+	var mix := absi((seed_id + ":irregular_amp").hash())
+	var t := float(mix % 10000) / 10000.0
+	return lerpf(IRREGULAR_AMPLITUDE_MIN, IRREGULAR_AMPLITUDE_MAX, t)
+
+
+static func uses_irregular_renderer(planet_data: Dictionary) -> bool:
+	return (
+		str(planet_data.get("renderer", "textured")).strip_edges().to_lower() == "irregular"
+	)
+
+
+func _build_viewport_scene(planet_data: Dictionary, tint: Color, sector_id: String) -> void:
 	if _viewport != null:
 		_viewport.queue_free()
 		_viewport = null
@@ -153,15 +174,25 @@ func _build_viewport_scene(planet_data: Dictionary, tint: Color) -> void:
 	_material.set_shader_parameter("display_exposure", PlanetExposure.display_exposure(1.0))
 	_material.set_shader_parameter("sun_color", Vector3(1.0, 0.98, 0.94))
 
-	var sphere_mesh := SphereMesh.new()
-	sphere_mesh.radius = SPHERE_RADIUS
-	sphere_mesh.height = SPHERE_RADIUS * 2.0
-	sphere_mesh.radial_segments = SPHERE_RADIAL_SEGMENTS
-	sphere_mesh.rings = SPHERE_RINGS
+	var irregular := uses_irregular_renderer(planet_data)
+	_material.set_shader_parameter("use_irregular", 1.0 if irregular else 0.0)
+	_material.set_shader_parameter("irregular_amplitude", irregular_amplitude(sector_id))
+	_material.set_shader_parameter("shape_seed", irregular_shape_seed(sector_id))
+
+	var planet_mesh: Mesh
+	if irregular:
+		planet_mesh = IcosphereMesh.build(SPHERE_RADIUS, ICOSPHERE_SUBDIVISIONS)
+	else:
+		var sphere_mesh := SphereMesh.new()
+		sphere_mesh.radius = SPHERE_RADIUS
+		sphere_mesh.height = SPHERE_RADIUS * 2.0
+		sphere_mesh.radial_segments = SPHERE_RADIAL_SEGMENTS
+		sphere_mesh.rings = SPHERE_RINGS
+		planet_mesh = sphere_mesh
 
 	var sphere := MeshInstance3D.new()
 	sphere.name = "PlanetSphere"
-	sphere.mesh = sphere_mesh
+	sphere.mesh = planet_mesh
 	sphere.material_override = _material
 	_planet_root.add_child(sphere)
 

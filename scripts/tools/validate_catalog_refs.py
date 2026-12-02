@@ -416,7 +416,7 @@ def check_parent_body_rings(label: str, rings: object) -> list[str]:
     return errors
 
 
-PLANET_RENDERERS = frozenset({"textured", "procedural"})
+PLANET_RENDERERS = frozenset({"textured", "procedural", "irregular"})
 PARENT_BODY_RENDERERS = frozenset({"procedural", "textured"})
 
 
@@ -435,7 +435,7 @@ def check_world_planet_renderer(world_id: str, world_data: dict, worlds: dict) -
     label = f"world {world_id} planet"
     renderer = _world_renderer(planet.get("renderer"), "textured")
     if renderer not in PLANET_RENDERERS:
-        errors.append(f"{label}: renderer must be textured or procedural")
+        errors.append(f"{label}: renderer must be textured, procedural, or irregular")
         return errors
     if renderer == "procedural":
         appearance = planet.get("appearance")
@@ -448,6 +448,14 @@ def check_world_planet_renderer(world_id: str, world_data: dict, worlds: dict) -
             errors.append(f"{label}: procedural renderer requires rings")
         else:
             errors.extend(check_parent_body_rings(label, rings))
+    elif renderer == "irregular":
+        albedo = str(planet.get("albedo", "")).strip()
+        if not albedo:
+            errors.append(f"{label}: irregular renderer requires albedo")
+        if planet.get("appearance") is not None:
+            errors.append(f"{label}: irregular renderer must not define appearance")
+        if planet.get("rings") is not None:
+            errors.append(f"{label}: irregular renderer must not define rings")
     strength = planet.get("atmosphere_strength")
     if strength is not None and (
         not isinstance(strength, (int, float)) or float(strength) < 0 or float(strength) > 2
