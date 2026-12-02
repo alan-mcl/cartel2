@@ -13,7 +13,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |B6 | missions | med | bounty target "run away" behaviour isn't fun, should be reworked |
-|B2|systems|med|Titania needs rings per the habitat lore|
 |B1|sound|high|missing unspace3.ogg|
 |B3|missions|high|volatile translations picked up in the sector should be available at the translation beacon|
 |B4|catalog|med|Redundancy in labels/name/etc across habitats, interactables, worlds. (e.g. "label": "ACB1 Station",)|
@@ -21,7 +20,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 |B7|system|med|remove the all-system-hex boundary thingy|
 |B8|unspace|med|shards hitting the ship have no impact or no animation/sound effect|
 |B9|missions|med|scan missions should list the exact object to scan|
-|B11|ui|med|bar 'buy a round' buttons should disable|
 
 ## Features
 

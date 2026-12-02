@@ -622,7 +622,9 @@
 				"turbulence": 0
 			},
 			"rings": {
-				"type": "none"
+				"type": "broad",
+				"outer_scale": 2.2,
+				"colour": "#c7ae85"
 			}
 		},
 		"star": {
@@ -5309,7 +5311,9 @@
 				"turbulence": 0
 			},
 			"rings": {
-				"type": "none"
+				"type": "broad",
+				"outer_scale": 2.2,
+				"colour": "#c7ae85"
 			}
 		},
 		"star": {
@@ -5367,7 +5371,9 @@
 				"turbulence": 0
 			},
 			"rings": {
-				"type": "none"
+				"type": "broad",
+				"outer_scale": 2.2,
+				"colour": "#c7ae85"
 			}
 		},
 		"star": {

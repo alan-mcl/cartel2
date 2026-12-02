@@ -193,8 +193,40 @@ static func _test_parent_params(runner: TestRunner) -> void:
 		"sky backdrop: band colour from world"
 	)
 	var rings: Dictionary = resolved.get("rings", {})
+	runner.check(bool(rings.get("enabled", false)), "sky backdrop: titania parent rings enabled")
 	runner.check(
-		absf(SkyParentBodyParams.ring_outer_scale(rings) - 1.0) < 0.001,
+		absf(SkyParentBodyParams.ring_outer_scale(rings) - 2.2) < 0.01,
+		"sky backdrop: titania broad ring outer radius 2.2"
+	)
+	var titania_v_world := catalog.get_world("titania_v")
+	var titania_v_resolved := SkyParentBodyParams.resolve_from_parent(
+		titania_v_world.get("parent_body", {})
+	)
+	runner.check(
+		absf(SkyParentBodyParams.ring_outer_scale(titania_v_resolved.get("rings", {})) - 2.2) < 0.01,
+		"sky backdrop: titania_v broad ring outer radius 2.2"
+	)
+	var titania_ixx_world := catalog.get_world("titania_ixx")
+	var titania_ixx_resolved := SkyParentBodyParams.resolve_from_parent(
+		titania_ixx_world.get("parent_body", {})
+	)
+	runner.check(
+		absf(SkyParentBodyParams.ring_outer_scale(titania_ixx_resolved.get("rings", {})) - 2.2) < 0.01,
+		"sky backdrop: titania_ixx broad ring outer radius 2.2"
+	)
+	var none_parent := {
+		"name": "Test None",
+		"type": "gas_giant",
+		"appearance": {
+			"type": "banded",
+			"band_colour_1": "#111111",
+			"band_colour_2": "#222222",
+		},
+		"rings": {"type": "none"},
+	}
+	var none_rings: Dictionary = SkyParentBodyParams.resolve_from_parent(none_parent).get("rings", {})
+	runner.check(
+		absf(SkyParentBodyParams.ring_outer_scale(none_rings) - 1.0) < 0.001,
 		"sky backdrop: none ring outer_scale 1"
 	)
 	var typhon_world := catalog.get_world("typhon_xvi")
