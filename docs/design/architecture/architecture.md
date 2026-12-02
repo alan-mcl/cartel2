@@ -180,7 +180,9 @@ a **target** kind, and a **location**. Global timing and pay knobs stay at the t
 Player-facing titles use practice-specific work phrases (for example finance “asset verification”
 vs aerospace “hull condition check” for the same inspection type); descriptions come from
 peacekeeping frame lists or voice-keyed corporate/bar templates with `{client}`, `{work}`, and
-`{site}`. Volatile locations pick a row from [`volatile_sites.json`](../../../data/catalog/volatile_sites.json)
+`{site}`, then end with one sentence naming the **active-scan contact** (planet name, survey orbital,
+pinned hull, or a **specimen label** drawn from the retrieval roster for cargo, debris, derelict, and
+marker targets). Volatile locations pick a row from [`volatile_sites.json`](../../../data/catalog/volatile_sites.json)
 (label, optional star, and count ranges for debris, orbitals, derelicts, cargo, nav or survey
 markers, proximity mines, and anonymous loitering ships). Grant rolls those counts into placed
 props and `setup.ambient_ships`, then merges the mission contact. Accept grants a volatile survey site or a neighbouring planet; the pilot

@@ -1144,7 +1144,15 @@ VALID_CORPORATE_AD_VOICES = frozenset(
 
 VALID_SCAN_SOURCES = frozenset({"peacekeeping", "corporate_office", "bar"})
 VALID_SCAN_TARGETS = frozenset(
-    {"planet", "volatile_debris", "volatile_orbital", "volatile_ship"}
+    {
+        "planet",
+        "volatile_debris",
+        "volatile_orbital",
+        "volatile_ship",
+        "volatile_cargo",
+        "volatile_derelict",
+        "volatile_marker",
+    }
 )
 VALID_SCAN_OBJECTIVES = frozenset({"active_scan"})
 SCAN_CLIENT_TYPES = frozenset({"inspection", "assessment", "survey"})

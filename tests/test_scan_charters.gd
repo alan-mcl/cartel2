@@ -25,6 +25,7 @@ static func run(runner: TestRunner) -> void:
 	_test_site_description_phrase(runner, catalog)
 	_test_harness_seed_pins_site(runner, catalog)
 	_test_volatile_reward_scales_with_n(runner, catalog)
+	_test_scan_target_copy_and_grants(runner, catalog)
 
 
 static func _test_volatile_reward_scales_with_n(runner: TestRunner, catalog: Catalog) -> void:
@@ -735,3 +736,147 @@ static func _test_eligible_types_by_source(runner: TestRunner, catalog: Catalog)
 	runner.check(corp_keys.has("inspection"), "scan compose: corporate allows inspection")
 	runner.check(corp_keys.has("assessment"), "scan compose: corporate allows assessment")
 	runner.check(not corp_keys.has("reconnaissance"), "scan compose: corporate excludes reconnaissance")
+
+
+static func _test_scan_target_copy_and_grants(runner: TestRunner, catalog: Catalog) -> void:
+	var cfg := ScanCharters.config(catalog)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 901
+	var site := catalog.get_volatile_site("deep_space")
+	var site_id := VolatileSites.site_id(site)
+	var site_label := VolatileSites.site_label(site)
+
+	var orbital := ScanCharters._assemble_offer(
+		catalog,
+		cfg,
+		"proxima_habitat",
+		"proxima",
+		"proxima_peaceforce",
+		ScanCharters.BOARD_PEACEKEEPING,
+		rng,
+		77,
+		"reconnaissance",
+		"volatile_orbital",
+		"",
+		"proxima",
+		site_label,
+		site_id,
+		site,
+		8,
+		4
+	)
+	runner.check(
+		str(orbital.get("description", "")).contains("Active-scan the survey contact"),
+		"scan target copy: orbital sentence"
+	)
+
+	var cargo_rng := RandomNumberGenerator.new()
+	cargo_rng.seed = 902
+	var cargo := ScanCharters._assemble_offer(
+		catalog,
+		cfg,
+		"proxima_habitat",
+		"proxima",
+		"proxima_peaceforce",
+		ScanCharters.BOARD_PEACEKEEPING,
+		cargo_rng,
+		78,
+		"survey",
+		"volatile_cargo",
+		"",
+		"proxima",
+		site_label,
+		site_id,
+		site,
+		8,
+		4
+	)
+	var specimen := str(cargo.get("specimen_label", "")).strip_edges()
+	runner.check(not specimen.is_empty(), "scan target copy: cargo pins specimen label")
+	runner.check(
+		str(cargo.get("description", "")).contains("Active-scan the %s" % specimen),
+		"scan target copy: cargo sentence uses specimen"
+	)
+	var cargo_params := ScanCharters.build_volatile_grant_params(catalog, cargo)
+	var cargo_entities: Array = cargo_params.get("setup", {}).get("entities", [])
+	var cargo_entity: Dictionary = {}
+	for entity_variant in cargo_entities:
+		if typeof(entity_variant) != TYPE_DICTIONARY:
+			continue
+		var entity: Dictionary = entity_variant
+		if str(entity.get("id", "")).begins_with("scan_cargo_"):
+			cargo_entity = entity
+			break
+	runner.check(not cargo_entity.is_empty(), "scan target grant: cargo entity spawned")
+	runner.check_eq(str(cargo_entity.get("label", "")), specimen, "scan target grant: cargo label matches offer")
+	var cargo_sprite := str(cargo.get("specimen_sprite", ""))
+	if not cargo_sprite.is_empty():
+		runner.check_eq(str(cargo_entity.get("sprite", "")), cargo_sprite, "scan target grant: cargo sprite pinned")
+
+	var ship_rng := RandomNumberGenerator.new()
+	ship_rng.seed = 903
+	var ship := ScanCharters._assemble_offer(
+		catalog,
+		cfg,
+		"proxima_habitat",
+		"proxima",
+		ScanCharters.corporate_building_id("creus", "proxima"),
+		ScanCharters.BOARD_CORPORATE,
+		ship_rng,
+		79,
+		"inspection",
+		"volatile_ship",
+		"creus",
+		"proxima",
+		site_label,
+		site_id,
+		site,
+		8,
+		4
+	)
+	var scan_ship: Dictionary = ship.get("scan_ship", {})
+	runner.check(not scan_ship.is_empty(), "scan target copy: ship pinned at offer time")
+	var hull := str(scan_ship.get("ship_name", ""))
+	runner.check(not hull.is_empty(), "scan target copy: ship has hull name")
+	var ship_desc := str(ship.get("description", ""))
+	runner.check(ship_desc.contains("Active-scan"), "scan target copy: ship description names hull")
+	runner.check(ship_desc.contains(hull), "scan target copy: ship description includes pinned hull")
+	var ship_params := ScanCharters.build_volatile_grant_params(catalog, ship)
+	var grant_ship: Dictionary = ship_params.get("setup", {}).get("scan_contact", {})
+	runner.check_eq(
+		str(grant_ship.get("ship_name", "")),
+		hull,
+		"scan target grant: scan_contact matches pinned hull"
+	)
+	runner.check_eq(
+		str(grant_ship.get("sprite_path", "")),
+		str(scan_ship.get("sprite_path", "")),
+		"scan target grant: scan_contact sprite matches pin"
+	)
+
+	var planet_rng := RandomNumberGenerator.new()
+	planet_rng.seed = 904
+	var planet := ScanCharters._assemble_offer(
+		catalog,
+		cfg,
+		"proxima_habitat",
+		"proxima",
+		"proxima_peaceforce",
+		ScanCharters.BOARD_PEACEKEEPING,
+		planet_rng,
+		80,
+		"survey",
+		"planet",
+		"",
+		"tycho",
+		"Tycho",
+		"",
+		{},
+		12,
+		4
+	)
+	var planet_name := ScanCharters.planet_contact_name(catalog, "tycho")
+	runner.check(
+		str(planet.get("description", "")).contains("Active-scan the planet %s" % planet_name),
+		"scan target copy: planet sentence"
+	)

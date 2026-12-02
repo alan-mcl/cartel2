@@ -434,11 +434,33 @@ static func _assemble_offer(
 		rng,
 		volatile_site
 	)
+	var offer_fields: Dictionary = {
+		"target_kind": target_kind,
+		"destination_sector_id": destination_sector,
+	}
+	var retrieval_kind := _retrieval_kind_for_scan_target(target_kind)
+	if not retrieval_kind.is_empty():
+		var specimen := _pick_retrieval_specimen(catalog, retrieval_kind, rng)
+		offer_fields["specimen_label"] = str(specimen.get("specimen_label", ""))
+		offer_fields["specimen_sprite"] = str(specimen.get("sprite", ""))
+		offer_fields["retrieval_type_key"] = str(specimen.get("type_key", ""))
+	if target_kind == "volatile_ship":
+		offer_fields["scan_ship"] = _random_ship_scan_fields(
+			catalog, str(composed.get("corporation_id", "")), rng
+		)
+	var description := str(composed.get("description", ""))
+	var scan_line := _active_scan_object_line(catalog, offer_fields)
+	if not scan_line.is_empty():
+		description = description.strip_edges()
+		if description.is_empty():
+			description = scan_line
+		else:
+			description = "%s %s" % [description, scan_line]
 	var base_reward := int(composed.get("reward", 0))
 	var reward := base_reward
 	if target_kind != "planet":
 		reward = VolatileTranslation.scale_charter_reward(base_reward, volatile_n)
-	return {
+	var offer := {
 		"id": "scan_%s_%d" % [building_id, offer_index],
 		"desk": building_type,
 		"building_id": building_id,
@@ -451,7 +473,7 @@ static func _assemble_offer(
 		"volatile_site_id": volatile_site_id,
 		"site_label": site_label,
 		"destination_name": site_label,
-		"description": str(composed.get("description", "")),
+		"description": description,
 		"reward": reward,
 		"deadline_hours": deadline_hours,
 		"min_reputation": 0,
@@ -460,6 +482,13 @@ static func _assemble_offer(
 		"objective": str(composed.get("objective", "active_scan")),
 		"volatile_n": volatile_n,
 	}
+	if offer_fields.has("specimen_label"):
+		offer["specimen_label"] = offer_fields["specimen_label"]
+		offer["specimen_sprite"] = offer_fields["specimen_sprite"]
+		offer["retrieval_type_key"] = offer_fields["retrieval_type_key"]
+	if offer_fields.has("scan_ship"):
+		offer["scan_ship"] = offer_fields["scan_ship"]
+	return offer
 
 
 static func _client_corporation_id(
@@ -606,16 +635,14 @@ static func build_volatile_grant_params(
 		VolatileSites.apply_site_to_setup(setup, catalog.get_volatile_site(site_id), catalog)
 
 	match target_kind:
+		"volatile_cargo":
+			_append_scan_specimen_entity(setup, offer, id_token, "cargo", {"x": 3000.0, "y": 1100.0}, 0.15)
 		"volatile_debris":
-			VolatileSites.append_entity(
-				setup,
-				{
-					"id": "scan_debris_%s" % id_token,
-					"kind": "debris",
-					"position": {"x": 3200.0, "y": 900.0},
-					"rotation": 0.4,
-				}
-			)
+			_append_scan_specimen_entity(setup, offer, id_token, "debris", {"x": 3200.0, "y": 900.0}, 0.4)
+		"volatile_derelict":
+			_append_scan_specimen_entity(setup, offer, id_token, "derelict", {"x": 3800.0, "y": -400.0}, 0.9)
+		"volatile_marker":
+			_append_scan_specimen_entity(setup, offer, id_token, "marker", {"x": 2600.0, "y": 600.0}, 0.0)
 		"volatile_orbital":
 			VolatileSites.append_entity(
 				setup,
@@ -628,7 +655,9 @@ static func build_volatile_grant_params(
 				}
 			)
 		"volatile_ship":
-			var ship_fields := _random_ship_scan_fields(catalog, str(offer.get("corporation_id", "")))
+			var ship_fields: Dictionary = offer.get("scan_ship", {})
+			if ship_fields.is_empty():
+				ship_fields = _random_ship_scan_fields(catalog, str(offer.get("corporation_id", "")))
 			setup["scan_contact"] = {
 				"id": scan_contact_id,
 				"position": {"x": 4100.0, "y": 1200.0},
@@ -671,6 +700,12 @@ static func scan_contact_id_for_offer(offer: Dictionary, volatile_record_id: Str
 			return "planet"
 		"volatile_debris":
 			return "scan_debris_%s" % volatile_record_id
+		"volatile_cargo":
+			return "scan_cargo_%s" % volatile_record_id
+		"volatile_derelict":
+			return "scan_derelict_%s" % volatile_record_id
+		"volatile_marker":
+			return "scan_marker_%s" % volatile_record_id
 		"volatile_orbital":
 			return "scan_orbital_%s" % volatile_record_id
 		"volatile_ship":
@@ -698,13 +733,125 @@ static func scan_sector_for_contract(contract: Dictionary) -> String:
 	return VolatileTranslation.sector_id_for(record_id)
 
 
-static func _random_ship_scan_fields(catalog: Catalog, corporation_id: String) -> Dictionary:
+static func _retrieval_kind_for_scan_target(target_kind: String) -> String:
+	match target_kind:
+		"volatile_cargo":
+			return "cargo"
+		"volatile_debris":
+			return "debris"
+		"volatile_derelict":
+			return "derelict"
+		"volatile_marker":
+			return "marker"
+		_:
+			return ""
+
+
+static func _pick_retrieval_specimen(
+	catalog: Catalog,
+	retrieval_target_kind: String,
+	rng: RandomNumberGenerator
+) -> Dictionary:
+	var types: Dictionary = catalog.get_retrieval_missions_config().get("types", {})
+	var matches: Array = []
+	for type_key_variant in types.keys():
+		var type_key := str(type_key_variant)
+		var type_def: Dictionary = types[type_key]
+		if str(type_def.get("target_kind", "")) != retrieval_target_kind:
+			continue
+		matches.append(
+			{
+				"type_key": type_key,
+				"specimen_label": str(type_def.get("specimen_label", type_key)),
+				"sprite": str(type_def.get("sprite", "")),
+			}
+		)
+	if matches.is_empty():
+		return {}
+	var pick: Dictionary = matches[rng.randi_range(0, matches.size() - 1)]
+	return pick.duplicate(true)
+
+
+static func planet_contact_name(catalog: Catalog, sector_id: String) -> String:
+	var sector := catalog.get_sector_def(sector_id)
+	if sector == null:
+		return sector_id
+	if sector.has_source_key("planet_name"):
+		var planet_name := sector.planet_name.strip_edges()
+		if not planet_name.is_empty():
+			return planet_name
+	var sector_name := sector.name.strip_edges() if sector.has_source_key("name") else "Planet"
+	if sector_name.ends_with(" Sector"):
+		return sector_name.substr(0, sector_name.length() - " Sector".length())
+	return sector_name
+
+
+static func _active_scan_object_line(catalog: Catalog, offer: Dictionary) -> String:
+	var target_kind := str(offer.get("target_kind", ""))
+	match target_kind:
+		"planet":
+			var planet := planet_contact_name(catalog, str(offer.get("destination_sector_id", "")))
+			return "Active-scan the planet %s." % planet
+		"volatile_orbital":
+			return "Active-scan the survey contact."
+		"volatile_ship":
+			var ship: Dictionary = offer.get("scan_ship", {})
+			var hull_name := str(ship.get("ship_name", "Contact")).strip_edges()
+			if bool(ship.get("broadcasting", false)):
+				var callsign := str(ship.get("callsign", "")).strip_edges()
+				if not callsign.is_empty():
+					return "Active-scan %s (%s)." % [hull_name, callsign]
+			return "Active-scan %s." % hull_name
+		"volatile_cargo", "volatile_debris", "volatile_derelict", "volatile_marker":
+			var label := str(offer.get("specimen_label", "")).strip_edges()
+			if label.is_empty():
+				return ""
+			return "Active-scan the %s." % label
+		_:
+			return ""
+
+
+static func _append_scan_specimen_entity(
+	setup: Dictionary,
+	offer: Dictionary,
+	id_token: String,
+	entity_kind: String,
+	position: Dictionary,
+	rotation: float
+) -> void:
+	var entity_id := "scan_%s_%s" % [entity_kind, id_token]
+	var label := str(offer.get("specimen_label", "")).strip_edges()
+	if label.is_empty():
+		label = entity_kind.capitalize()
+	var entity := {
+		"id": entity_id,
+		"kind": entity_kind,
+		"label": label,
+		"position": position,
+		"rotation": rotation,
+	}
+	var sprite := str(offer.get("specimen_sprite", "")).strip_edges()
+	if not sprite.is_empty():
+		entity["sprite"] = sprite
+	if entity_kind == "marker":
+		entity["variant"] = "survey"
+	VolatileSites.append_entity(setup, entity)
+
+
+static func _random_ship_scan_fields(
+	catalog: Catalog,
+	corporation_id: String,
+	rng: RandomNumberGenerator = null
+) -> Dictionary:
 	var templates: Array = catalog.list_ships()
 	if templates.is_empty():
 		return _default_ship_fields()
 	var pick: Dictionary = templates[0]
 	if templates.size() > 1:
-		pick = templates[randi() % templates.size()]
+		if rng != null:
+			pick = templates[rng.randi_range(0, templates.size() - 1)]
+		else:
+			pick = templates[randi() % templates.size()]
 	var template_id := str(pick.get("id", ""))
 	var chassis_id := str(pick.get("chassis_id", ""))
 	if chassis_id.is_empty():
@@ -720,7 +867,12 @@ static func _random_ship_scan_fields(catalog: Catalog, corporation_id: String) -
 		{"id": "scan_npc_%s" % template_id, "template_id": template_id, "chassis_id": chassis_id}
 	)
 	var assembled := ShipAssembler.assemble_owned(catalog, owned)
-	var broadcasting := not corporation_id.is_empty() and randf() > 0.35
+	var broadcasting := false
+	if not corporation_id.is_empty():
+		if rng != null:
+			broadcasting = rng.randf() > 0.35
+		else:
+			broadcasting = randf() > 0.35
 	var corp := {}
 	if not corporation_id.is_empty():
 		corp = catalog.get_corporation(corporation_id)

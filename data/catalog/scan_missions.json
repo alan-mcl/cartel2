@@ -15,7 +15,10 @@
       ],
       "targets": [
         "volatile_orbital",
-        "volatile_ship"
+        "volatile_ship",
+        "volatile_cargo",
+        "volatile_derelict",
+        "volatile_marker"
       ],
       "difficulty": 1.0
     },
@@ -39,6 +42,9 @@
       ],
       "targets": [
         "volatile_debris",
+        "volatile_cargo",
+        "volatile_derelict",
+        "volatile_marker",
         "planet"
       ],
       "difficulty": 1.0
