@@ -5393,11 +5393,10 @@
 			"destination": "titania",
 			"radius": 5400
 		},
-		"parent_body": {
-			"name": "Tartarus",
+		"planet": {
+			"renderer": "procedural",
+			"diameter": 2800,
 			"type": "sub_giant",
-			"angular_diameter_deg_min": 12,
-			"angular_diameter_deg_max": 18,
 			"appearance": {
 				"type": "banded",
 				"band_colour_1": "#9aa8b8",
@@ -5406,7 +5405,8 @@
 			},
 			"rings": {
 				"type": "none"
-			}
+			},
+			"atmosphere_strength": 0
 		},
 		"star": {
 			"temperature_k": 4961,

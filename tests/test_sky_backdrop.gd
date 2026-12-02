@@ -16,6 +16,7 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_titania_angular_roll(runner, tree)
 	_test_sector_spawns(runner, tree)
 	_test_interchangeable_renderers(runner, tree)
+	_test_tartarus_local_planet(runner, tree)
 	_test_atmosphere_strength(runner)
 
 
@@ -356,6 +357,52 @@ static func _test_interchangeable_renderers(runner: TestRunner, tree: SceneTree)
 		runner.check(
 			(byrsa_parent_node.call("visible_surface_labels") as Array).is_empty(),
 			"interchangeable: distant parent has no surface labels"
+		)
+	host.queue_free()
+
+
+static func _test_tartarus_local_planet(runner: TestRunner, tree: SceneTree) -> void:
+	if tree == null:
+		tree = Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		runner.check(false, "tartarus planet: SceneTree available")
+		return
+	var catalog := Catalog.load_default()
+	var tartarus_world := catalog.get_world("tartarus")
+	var planet_data: Dictionary = tartarus_world.get("planet", {})
+	runner.check(
+		str(planet_data.get("renderer", "")) == "procedural",
+		"tartarus: planet is procedural"
+	)
+	runner.check(
+		not tartarus_world.has("parent_body"),
+		"tartarus: no parent_body in catalog"
+	)
+	runner.check(
+		not SkyParentBodyParams.resolve_from_parent(planet_data, "tartarus").is_empty(),
+		"tartarus: procedural appearance resolves"
+	)
+	var host := Node2D.new()
+	tree.root.add_child(host)
+	var session := GameSession.new()
+	runner.check(session.start_new_game(catalog, "TAR-1", "tester"), "tartarus planet: session starts")
+	var loader := WorldLoaderScript.new()
+	loader.load_sector(host, catalog, session, "tartarus")
+	var planet_node: Variant = loader.spawned_by_id.get("planet")
+	runner.check(planet_node is SkyParentBodyScript, "tartarus: spawns SkyParentBody at planet")
+	runner.check(
+		not loader.spawned_by_id.has("parent_body"),
+		"tartarus: no parent_body spawned"
+	)
+	if planet_node != null and planet_node.has_method("get_disc_radius"):
+		runner.check(
+			absf(float(planet_node.call("get_disc_radius")) - 1400.0) < 0.01,
+			"tartarus: disc radius 1400"
+		)
+	if planet_node is Node2D:
+		runner.check(
+			(planet_node as Node2D).global_position.length_squared() < 1.0,
+			"tartarus: procedural planet at origin"
 		)
 	host.queue_free()
 

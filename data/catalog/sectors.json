@@ -1713,6 +1713,7 @@
 		"id": "tartarus",
 		"name": "Tartarus Research Station",
 		"orbit_name": "Tartarus Research Station high orbit",
+		"planet_name": "Tartarus",
 		"star_system": "Epsilon Reticuli",
 		"description": "Well-known research station orbiting Tartarus, the outermost sub-giant in the Epsilon Reticuli system, where the orange primary is a small distant disc.",
 		"gravity": 0.1,
