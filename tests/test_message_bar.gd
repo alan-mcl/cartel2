@@ -2,6 +2,7 @@ class_name TestMessageBar
 extends RefCounted
 
 const MESSAGE_BAR := preload("res://scenes/ui/patterns/message_bar.tscn")
+const HUD_SCENE := preload("res://scenes/hud.tscn")
 
 
 static func run(runner: TestRunner, tree: SceneTree = null) -> void:
@@ -14,6 +15,7 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_play_line_reenters_from_right(runner, tree)
 	_test_clear_queued_lines(runner, tree)
 	_test_set_feed(runner, tree)
+	_test_hud_message_bar_slot(runner, tree)
 
 
 static func _test_play_line(runner: TestRunner, tree: SceneTree) -> void:
@@ -134,6 +136,41 @@ static func _test_set_feed(runner: TestRunner, tree: SceneTree) -> void:
 		"message bar: set_feed renders item text"
 	)
 	bar.get_parent().queue_free()
+
+
+static func _test_hud_message_bar_slot(runner: TestRunner, tree: SceneTree) -> void:
+	if tree == null or tree.root == null:
+		runner.check(false, "hud message slot: SceneTree available")
+		return
+	var hud: CanvasLayer = HUD_SCENE.instantiate()
+	tree.root.add_child(hud)
+	hud.call("_sync_wire_tape_state")
+	var wire := hud.get_node("Root/WireMessageBar") as Control
+	var log := hud.get_node("Root/MessageBar") as Control
+	if wire == null or log == null:
+		runner.check(false, "hud message slot: bars exist")
+		hud.queue_free()
+		return
+	runner.check(not wire.visible, "hud message slot: wire hidden without bind")
+	runner.check(
+		absf(log.offset_top - wire.offset_top) < 0.01,
+		"hud message slot: log top matches rim when wire hidden"
+	)
+	runner.check(
+		absf(log.offset_bottom - wire.offset_bottom) < 0.01,
+		"hud message slot: log bottom matches rim when wire hidden"
+	)
+	wire.visible = true
+	hud.call("_sync_message_bar_slot")
+	runner.check(
+		absf(log.offset_top - (-92.0)) < 0.01,
+		"hud message slot: log stacked top when wire visible"
+	)
+	runner.check(
+		absf(log.offset_bottom - (-64.0)) < 0.01,
+		"hud message slot: log stacked bottom when wire visible"
+	)
+	hud.queue_free()
 
 
 static func _spawn_bar(runner: TestRunner, tree: SceneTree) -> MessageBar:

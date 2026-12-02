@@ -5,6 +5,8 @@ signal hyperdrive_calc_cancel_requested
 
 const PLAYER_HOVER_RADIUS := 24.0
 const WIRE_TAPE_TOP_UP_MAX_TRIES := 12
+const MESSAGE_BAR_OFFSET_TOP_STACKED := -92.0
+const MESSAGE_BAR_OFFSET_BOTTOM_STACKED := -64.0
 const WEAPON_CHIT_STACK_GAP := 10.0
 const RIGHT_CHIT_STACK_GAP := 10.0
 const RIGHT_CHIT_STACK_TOP := 12.0
@@ -552,6 +554,7 @@ func _refresh_hull() -> void:
 
 
 func _refresh_capabilities() -> void:
+	_ensure_ticker_bars()
 	var has_basic := _has_capability("basic_hud")
 	var has_sensor := _has_capability("local_sensor")
 	var has_waypoints := _has_capability("local_system_waypoints")
@@ -589,6 +592,30 @@ func _refresh_capabilities() -> void:
 		_target_lock_chit.update_lock(Vector2.ZERO, {})
 	call_deferred("_sync_status_panel_layout")
 	call_deferred("_sync_right_chit_stack_layout")
+	_sync_message_bar_slot()
+
+
+func _onready_refs_ready_for_tests() -> bool:
+	return _message_bar != null and _wire_message_bar != null
+
+
+func _ensure_ticker_bars() -> void:
+	if _message_bar == null:
+		_message_bar = get_node_or_null("Root/MessageBar") as MessageBar
+	if _wire_message_bar == null:
+		_wire_message_bar = get_node_or_null("Root/WireMessageBar") as MessageBar
+
+
+func _sync_message_bar_slot() -> void:
+	_ensure_ticker_bars()
+	if _message_bar == null or _wire_message_bar == null:
+		return
+	if _wire_message_bar.visible:
+		_message_bar.offset_top = MESSAGE_BAR_OFFSET_TOP_STACKED
+		_message_bar.offset_bottom = MESSAGE_BAR_OFFSET_BOTTOM_STACKED
+	else:
+		_message_bar.offset_top = _wire_message_bar.offset_top
+		_message_bar.offset_bottom = _wire_message_bar.offset_bottom
 
 
 func _sync_status_panel_layout() -> void:
@@ -655,6 +682,7 @@ func _messages_subsystem() -> MessageSubsystem:
 
 
 func _sync_wire_tape_state() -> void:
+	_ensure_ticker_bars()
 	var enabled := visible and _has_capability("basic_hud") and _wire_headlines_enabled()
 	if _wire_message_bar != null:
 		_wire_message_bar.visible = enabled
@@ -662,6 +690,7 @@ func _sync_wire_tape_state() -> void:
 		_wire_tape_active = false
 		_wire_started = false
 		_sync_process_enabled()
+		_sync_message_bar_slot()
 		return
 	var messages := _messages_subsystem()
 	var headlines_sector_changed := false
@@ -675,6 +704,7 @@ func _sync_wire_tape_state() -> void:
 		_wire_rng.randomize()
 	_sync_process_enabled()
 	_top_up_wire_tape()
+	_sync_message_bar_slot()
 
 
 func _sync_process_enabled() -> void:
@@ -705,6 +735,7 @@ func _top_up_wire_tape() -> void:
 
 
 func _ready() -> void:
+	_ensure_ticker_bars()
 	if _session != null:
 		_bind_gst_clock()
 	_apply_hud_ticker_panels()

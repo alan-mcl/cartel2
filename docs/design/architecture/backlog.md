@@ -24,7 +24,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 |B10|systems|high|ice giant rendering should be as a gas giant, not an icy texture|
 |B11|ui|med|bar 'buy a round' buttons should disable|
 |B12|ui|med|waypoint/pointers should not render under other UI elements, move them closer if occluded|
-|B13|ui|med|in flight message ticker should move down if there is not an in system news ticker under it|
 
 ## Features
 
