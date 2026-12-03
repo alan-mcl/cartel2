@@ -32,6 +32,9 @@
   "far_count_min": 3,
   "far_count_max": 84,
   "destroyed_respawn_seconds": 8.0,
+  "hyperdrive_loiter_arrival_chance": 0.35,
+  "hyperdrive_loiter_exit_per_minute": 0.15,
+  "hyperdrive_celebrity_loiter_seconds": 60.0,
   "cycle_stagger_seconds": 0.0,
   "role_weights_default": {
     "transit": 0.28,

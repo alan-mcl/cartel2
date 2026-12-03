@@ -190,6 +190,23 @@ func _apply_hull_visual() -> void:
 		_flux_electrify.sync_hull_texture()
 
 
+func transit_visual() -> CanvasItem:
+	if _hull != null:
+		return _hull
+	if _visual_root != null:
+		return _visual_root
+	return self
+
+
+func restore_transit_visual() -> void:
+	if _hull != null:
+		var tint := _hull.modulate
+		tint.a = 1.0
+		_hull.modulate = tint
+	if _visual_root != null:
+		_visual_root.visible = true
+
+
 func freeze_motion() -> void:
 	velocity = Vector2.ZERO
 	motion.velocity = Vector2.ZERO

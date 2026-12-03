@@ -80,6 +80,8 @@ static func spawn_actors_for_plan(
 		if actor == null:
 			continue
 		actor.id = actor_id
+		if has_loadout and NpcHyperdrive.has_fitted(actor.assembled_ship):
+			NpcHyperdrive.apply_arrival_placement(actor, catalog, sector_id, anchors, rng)
 		actor.encounter_pinned = true
 		_apply_attitude(actor, entry, slot_to_actor_id, traffic_config)
 		_apply_transponder_and_callsign(actor, entry, plan)

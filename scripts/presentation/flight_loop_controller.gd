@@ -83,7 +83,7 @@ func setup_traffic(world: Node2D, simulation: Simulation = null) -> void:
 	_apply_active_encounter_ships(world, simulation)
 	if _traffic_view != null:
 		_traffic_view.setup(world)
-		_traffic_view.sync(_traffic_director.actors, _catalog)
+		_traffic_view.sync(_traffic_director.actors, _catalog, 0.0, _catalog.get_traffic_config())
 
 
 func physics_tick(delta: float, physics_frame: int) -> void:
@@ -142,7 +142,12 @@ func physics_tick(delta: float, physics_frame: int) -> void:
 				_main.session.get_current_owned_ship()
 			)
 			if _traffic_view != null:
-				_traffic_view.sync(_traffic_director.actors, _catalog, delta)
+				_traffic_view.sync(
+			_traffic_director.actors,
+			_catalog,
+			delta,
+			_catalog.get_traffic_config()
+		)
 			_process_celebrity_deaths()
 			_tick_bounty_pursuit_traffic(delta, physics_frame)
 
@@ -184,7 +189,7 @@ func install_scripted_roster(
 	if _traffic_view == null:
 		_traffic_view = TrafficViewScript.new()
 	_traffic_view.setup(world)
-	_traffic_view.sync(_traffic_director.actors, _catalog)
+	_traffic_view.sync(_traffic_director.actors, _catalog, 0.0, _catalog.get_traffic_config())
 
 
 func get_traffic_ship_node(actor_id: String) -> Node2D:
@@ -468,7 +473,7 @@ func _setup_volatile_site_traffic(world: Node2D) -> void:
 	)
 	if _traffic_view != null:
 		_traffic_view.setup(world)
-		_traffic_view.sync(_traffic_director.actors, _catalog)
+		_traffic_view.sync(_traffic_director.actors, _catalog, 0.0, _catalog.get_traffic_config())
 
 
 func _tick_volatile_site_traffic(delta: float, physics_frame: int) -> void:
@@ -496,7 +501,12 @@ func _tick_volatile_site_traffic(delta: float, physics_frame: int) -> void:
 	)
 	_process_bounty_escapes()
 	if _traffic_view != null:
-		_traffic_view.sync(_traffic_director.actors, _catalog, delta)
+		_traffic_view.sync(
+			_traffic_director.actors,
+			_catalog,
+			delta,
+			_catalog.get_traffic_config()
+		)
 
 
 func _ensure_traffic_director() -> void:
@@ -846,7 +856,7 @@ func _apply_active_encounter_ships(world: Node2D, simulation: Simulation) -> voi
 	_traffic_director.append_encounter_actors(extras)
 	if _traffic_view != null:
 		_traffic_view.setup(world)
-		_traffic_view.sync(_traffic_director.actors, _catalog)
+		_traffic_view.sync(_traffic_director.actors, _catalog, 0.0, _catalog.get_traffic_config())
 
 
 func announce_encounter(simulation: Simulation) -> void:

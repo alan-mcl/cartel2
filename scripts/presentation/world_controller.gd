@@ -19,6 +19,7 @@ var _flight: FlightLoopController
 var _tree: SceneTree
 var _on_session_changed: Callable
 var _on_interaction_target_changed: Callable
+var _jump_transit_pending: bool = false
 
 
 func bind(
@@ -262,7 +263,7 @@ func open_jump_overlay(gate_title: String) -> void:
 
 
 func on_jump_requested(target_sector_id: String, n: int, solution: int) -> void:
-	if target_sector_id.is_empty():
+	if target_sector_id.is_empty() or _jump_transit_pending:
 		return
 
 	var mapping: Dictionary = _main.session.resolve_translation_mapping(
@@ -285,8 +286,48 @@ func on_jump_requested(target_sector_id: String, n: int, solution: int) -> void:
 		combat_state
 	)
 
+	var pending := {
+		"target_sector_id": target_sector_id,
+		"n": n,
+		"solution": solution,
+		"mapping": mapping,
+	}
+
+	_jump.close()
+	if _hyperdrive != null and _hyperdrive.has_method("close"):
+		_hyperdrive.close()
+	_tree.paused = false
+
+	_jump_transit_pending = true
+	var hull := _player_transit_visual()
+	var started := HyperdriveTransitFx.play_exit(
+		_player,
+		hull,
+		func() -> void: _complete_jump_to_unspace(pending)
+	)
+	if not started:
+		_jump_transit_pending = false
+		_complete_jump_to_unspace(pending)
+
+
+func _player_transit_visual() -> CanvasItem:
+	if _player != null and _player.has_method("transit_visual"):
+		return _player.transit_visual()
+	return _player
+
+
+func _complete_jump_to_unspace(pending: Dictionary) -> void:
+	_jump_transit_pending = false
+	var target_sector_id: String = str(pending.get("target_sector_id", ""))
+	var n: int = int(pending.get("n", 0))
+	var solution: int = int(pending.get("solution", 0))
+	var mapping: Dictionary = pending.get("mapping", {})
+
 	if not _main.session.enter_unspace(_catalog, target_sector_id, n, _main.player_ship, solution):
 		_main.session.world.translation_stability = -1.0
+		if _player.has_method("restore_transit_visual"):
+			_player.restore_transit_visual()
+		_on_interaction_target_changed.call(_player.get_current_target())
 		return
 
 	var applied := _simulation.apply_mapping_lump(_main.session, mapping, "entry_seconds", _catalog)
@@ -302,10 +343,8 @@ func on_jump_requested(target_sector_id: String, n: int, solution: int) -> void:
 	_simulation.reset_unspace_pulse()
 
 	load_unspace(true)
-	_jump.close()
-	if _hyperdrive != null and _hyperdrive.has_method("close"):
-		_hyperdrive.close()
-	_tree.paused = false
+	if _player.has_method("restore_transit_visual"):
+		_player.restore_transit_visual()
 	AudioService.sync_flight_context(_main.session, _player.global_position)
 	_on_session_changed.call()
 	_on_interaction_target_changed.call(_player.get_current_target())
@@ -343,6 +382,9 @@ func arrive_from_unspace() -> void:
 	)
 
 	load_current_sector(true, "jump_gate")
+	if _player.has_method("restore_transit_visual"):
+		_player.restore_transit_visual()
+	HyperdriveTransitFx.play_entry(_player, _player_transit_visual())
 	AudioService.sync_flight_context(_main.session, _player.global_position)
 	_on_session_changed.call()
 	_on_interaction_target_changed.call(_player.get_current_target())

@@ -112,39 +112,7 @@
 			"interactable": "tycho_jump_gate",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "tycho_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2800,
-					"y": 900
-				},
-				"rotation": 0.35
-			},
-			{
-				"id": "tycho_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 3200,
-					"y": -1200
-				},
-				"rotation": -0.8
-			},
-			{
-				"id": "tycho_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 4100,
-					"y": 400
-				},
-				"rotation": 1.1,
-				"scale": {
-					"x": 1.15,
-					"y": 0.9
-				}
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"name": "The Widow",
@@ -161,6 +129,9 @@
 		"star": {
 			"temperature_k": 9500,
 			"luminosity": 1.5
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"bela": {
@@ -682,194 +653,7 @@
 			"destination": "proxima",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "centauri_a_beltworks_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2100,
-					"y": 900
-				},
-				"rotation": 0.2
-			},
-			{
-				"id": "centauri_a_beltworks_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2400,
-					"y": -1400
-				},
-				"rotation": -0.4
-			},
-			{
-				"id": "centauri_a_beltworks_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2800,
-					"y": 1700
-				},
-				"rotation": 1.1,
-				"scale": {
-					"x": 1.2,
-					"y": 0.85
-				}
-			},
-			{
-				"id": "centauri_a_beltworks_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3100,
-					"y": -400
-				},
-				"rotation": 0.6
-			},
-			{
-				"id": "centauri_a_beltworks_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3400,
-					"y": 600
-				},
-				"rotation": -1.2
-			},
-			{
-				"id": "centauri_a_beltworks_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3600,
-					"y": -1900
-				},
-				"rotation": 0.35,
-				"scale": {
-					"x": 0.8,
-					"y": 1.15
-				}
-			},
-			{
-				"id": "centauri_a_beltworks_debris_7",
-				"kind": "debris",
-				"position": {
-					"x": 3900,
-					"y": 2100
-				},
-				"rotation": -0.8
-			},
-			{
-				"id": "centauri_a_beltworks_debris_8",
-				"kind": "debris",
-				"position": {
-					"x": 4100,
-					"y": -900
-				},
-				"rotation": 1.4
-			},
-			{
-				"id": "centauri_a_beltworks_debris_9",
-				"kind": "debris",
-				"position": {
-					"x": 4400,
-					"y": 300
-				},
-				"rotation": -0.15,
-				"scale": {
-					"x": 1.35,
-					"y": 1.0
-				}
-			},
-			{
-				"id": "centauri_a_beltworks_debris_10",
-				"kind": "debris",
-				"position": {
-					"x": 4700,
-					"y": -1600
-				},
-				"rotation": 0.9
-			},
-			{
-				"id": "centauri_a_beltworks_debris_11",
-				"kind": "debris",
-				"position": {
-					"x": 4900,
-					"y": 1400
-				},
-				"rotation": -1.0
-			},
-			{
-				"id": "centauri_a_beltworks_debris_12",
-				"kind": "debris",
-				"position": {
-					"x": 5200,
-					"y": -500
-				},
-				"rotation": 0.5,
-				"scale": {
-					"x": 0.9,
-					"y": 1.25
-				}
-			},
-			{
-				"id": "centauri_a_beltworks_debris_13",
-				"kind": "debris",
-				"position": {
-					"x": 5500,
-					"y": 1900
-				},
-				"rotation": -0.55
-			},
-			{
-				"id": "centauri_a_beltworks_debris_14",
-				"kind": "debris",
-				"position": {
-					"x": 5700,
-					"y": -2100
-				},
-				"rotation": 1.6
-			},
-			{
-				"id": "centauri_a_beltworks_debris_15",
-				"kind": "debris",
-				"position": {
-					"x": 6000,
-					"y": 700
-				},
-				"rotation": -1.3,
-				"scale": {
-					"x": 1.1,
-					"y": 0.75
-				}
-			},
-			{
-				"id": "centauri_a_beltworks_debris_16",
-				"kind": "debris",
-				"position": {
-					"x": 6300,
-					"y": -1200
-				},
-				"rotation": 0.25
-			},
-			{
-				"id": "centauri_a_beltworks_debris_17",
-				"kind": "debris",
-				"position": {
-					"x": 6600,
-					"y": 1500
-				},
-				"rotation": -0.7
-			},
-			{
-				"id": "centauri_a_beltworks_debris_18",
-				"kind": "debris",
-				"position": {
-					"x": 6900,
-					"y": -300
-				},
-				"rotation": 1.05,
-				"scale": {
-					"x": 1.4,
-					"y": 1.1
-				}
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"star": "Alpha Centauri B",
@@ -883,6 +667,9 @@
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 48
 		}
 	},
 	"n4_default": {
@@ -924,62 +711,7 @@
 			"modulate": "#c85830",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "acb1_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "acb1_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "acb1_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "acb1_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "acb1_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			},
-			{
-				"id": "acb1_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3780,
-					"y": -700
-				},
-				"rotation": 0.7
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"star": "Alpha Centauri A",
@@ -989,6 +721,9 @@
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 1.15
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"acb2": {
@@ -1027,98 +762,7 @@
 			"modulate": "#8a8078",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "acb2_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "acb2_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "acb2_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "acb2_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "acb2_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			},
-			{
-				"id": "acb2_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3780,
-					"y": -700
-				},
-				"rotation": 0.7
-			},
-			{
-				"id": "acb2_debris_7",
-				"kind": "debris",
-				"position": {
-					"x": 4060,
-					"y": 0
-				},
-				"rotation": 0.9
-			},
-			{
-				"id": "acb2_debris_8",
-				"kind": "debris",
-				"position": {
-					"x": 4340,
-					"y": 700
-				},
-				"rotation": 1.1
-			},
-			{
-				"id": "acb2_debris_9",
-				"kind": "debris",
-				"position": {
-					"x": 4620,
-					"y": 1400
-				},
-				"rotation": 1.3
-			},
-			{
-				"id": "acb2_debris_10",
-				"kind": "debris",
-				"position": {
-					"x": 4900,
-					"y": -1400
-				},
-				"rotation": 1.5
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"star": "Alpha Centauri A",
@@ -1128,6 +772,9 @@
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 1.15
+		},
+		"debris_field": {
+			"count": 48
 		}
 	},
 	"acb3": {
@@ -1166,62 +813,7 @@
 			"modulate": "#a8c8e0",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "acb3_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "acb3_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "acb3_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "acb3_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "acb3_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			},
-			{
-				"id": "acb3_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3780,
-					"y": -700
-				},
-				"rotation": 0.7
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"star": "Alpha Centauri A",
@@ -1231,6 +823,9 @@
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 1.15
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"terminus": {
@@ -1269,53 +864,7 @@
 			"modulate": "#b0c0d8",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "terminus_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "terminus_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "terminus_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "terminus_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "terminus_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"star": "Alpha Centauri A",
@@ -1325,6 +874,9 @@
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 0.55
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"vulcan_research": {
@@ -1376,44 +928,7 @@
 			},
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "vulcan_research_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "vulcan_research_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "vulcan_research_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "vulcan_research_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"name": "The Widow",
@@ -1430,6 +945,9 @@
 		"star": {
 			"temperature_k": 9500,
 			"luminosity": 2.4
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"regulus_belt": {
@@ -1461,80 +979,7 @@
 			"destination": "tycho",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "regulus_belt_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "regulus_belt_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "regulus_belt_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "regulus_belt_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "regulus_belt_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			},
-			{
-				"id": "regulus_belt_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3780,
-					"y": -700
-				},
-				"rotation": 0.7
-			},
-			{
-				"id": "regulus_belt_debris_7",
-				"kind": "debris",
-				"position": {
-					"x": 4060,
-					"y": 0
-				},
-				"rotation": 0.9
-			},
-			{
-				"id": "regulus_belt_debris_8",
-				"kind": "debris",
-				"position": {
-					"x": 4340,
-					"y": 700
-				},
-				"rotation": 1.1
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"name": "The Widow",
@@ -1551,6 +996,9 @@
 		"star": {
 			"temperature_k": 8500,
 			"luminosity": 2.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"denarius_ii": {
@@ -1589,80 +1037,7 @@
 			"modulate": "#908878",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "denarius_ii_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "denarius_ii_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "denarius_ii_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "denarius_ii_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "denarius_ii_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			},
-			{
-				"id": "denarius_ii_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3780,
-					"y": -700
-				},
-				"rotation": 0.7
-			},
-			{
-				"id": "denarius_ii_debris_7",
-				"kind": "debris",
-				"position": {
-					"x": 4060,
-					"y": 0
-				},
-				"rotation": 0.9
-			},
-			{
-				"id": "denarius_ii_debris_8",
-				"kind": "debris",
-				"position": {
-					"x": 4340,
-					"y": 700
-				},
-				"rotation": 1.1
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"name": "The Widow",
@@ -1694,6 +1069,9 @@
 		"star": {
 			"temperature_k": 8500,
 			"luminosity": 2.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"typhon_xvi": {
@@ -1732,98 +1110,7 @@
 			"modulate": "#787068",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "typhon_xvi_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "typhon_xvi_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "typhon_xvi_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "typhon_xvi_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "typhon_xvi_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			},
-			{
-				"id": "typhon_xvi_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3780,
-					"y": -700
-				},
-				"rotation": 0.7
-			},
-			{
-				"id": "typhon_xvi_debris_7",
-				"kind": "debris",
-				"position": {
-					"x": 4060,
-					"y": 0
-				},
-				"rotation": 0.9
-			},
-			{
-				"id": "typhon_xvi_debris_8",
-				"kind": "debris",
-				"position": {
-					"x": 4340,
-					"y": 700
-				},
-				"rotation": 1.1
-			},
-			{
-				"id": "typhon_xvi_debris_9",
-				"kind": "debris",
-				"position": {
-					"x": 4620,
-					"y": 1400
-				},
-				"rotation": 1.3
-			},
-			{
-				"id": "typhon_xvi_debris_10",
-				"kind": "debris",
-				"position": {
-					"x": 4900,
-					"y": -1400
-				},
-				"rotation": 1.5
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"name": "The Widow",
@@ -1857,6 +1144,9 @@
 		"star": {
 			"temperature_k": 8500,
 			"luminosity": 2.0
+		},
+		"debris_field": {
+			"count": 48
 		}
 	},
 	"pelagos_belt": {
@@ -1888,80 +1178,7 @@
 			"destination": "pelagos",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "pelagos_belt_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "pelagos_belt_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "pelagos_belt_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "pelagos_belt_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "pelagos_belt_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			},
-			{
-				"id": "pelagos_belt_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3780,
-					"y": -700
-				},
-				"rotation": 0.7
-			},
-			{
-				"id": "pelagos_belt_debris_7",
-				"kind": "debris",
-				"position": {
-					"x": 4060,
-					"y": 0
-				},
-				"rotation": 0.9
-			},
-			{
-				"id": "pelagos_belt_debris_8",
-				"kind": "debris",
-				"position": {
-					"x": 4340,
-					"y": 700
-				},
-				"rotation": 1.1
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"star": "Kepler-35 B",
@@ -1971,6 +1188,9 @@
 		"star": {
 			"temperature_k": 5606,
 			"luminosity": 0.94
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"aurelia": {
@@ -2009,56 +1229,13 @@
 			"modulate": "#c4a574",
 			"atmosphere_strength": 0.16
 		},
-		"entities": [
-			{
-				"id": "aurelia_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "aurelia_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "aurelia_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "aurelia_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "aurelia_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 1.1
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"boreas": {
@@ -2097,56 +1274,13 @@
 			"modulate": "#9aafc0",
 			"atmosphere_strength": 0.16
 		},
-		"entities": [
-			{
-				"id": "boreas_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "boreas_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "boreas_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "boreas_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "boreas_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 1.1
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"calypso_vi": {
@@ -2185,53 +1319,7 @@
 			"modulate": "#8a9aaa",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "calypso_vi_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "calypso_vi_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "calypso_vi_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "calypso_vi_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "calypso_vi_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"parent_body": {
 			"name": "Calypso",
 			"type": "gas_giant",
@@ -2252,6 +1340,9 @@
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 1.1
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"hesper": {
@@ -2303,56 +1394,13 @@
 			},
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "hesper_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "hesper_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "hesper_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "hesper_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "hesper_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 1.1
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"kestrel": {
@@ -2392,56 +1440,13 @@
 			"modulate": "#d7eef8",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "kestrel_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "kestrel_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "kestrel_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "kestrel_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "kestrel_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5200,
 			"luminosity": 1.1
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"alecto": {
@@ -2480,56 +1485,13 @@
 			"modulate": "#6a3828",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "alecto_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "alecto_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "alecto_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "alecto_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "alecto_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"new_ceres": {
@@ -2568,56 +1530,13 @@
 			"modulate": "#4a6850",
 			"atmosphere_strength": 1.1
 		},
-		"entities": [
-			{
-				"id": "new_ceres_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "new_ceres_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "new_ceres_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "new_ceres_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "new_ceres_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"virginis_belt": {
@@ -2649,101 +1568,13 @@
 			"destination": "irasia",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "virginis_belt_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2100,
-					"y": 900
-				},
-				"rotation": 0.2
-			},
-			{
-				"id": "virginis_belt_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2400,
-					"y": -1400
-				},
-				"rotation": -0.4
-			},
-			{
-				"id": "virginis_belt_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2800,
-					"y": 1700
-				},
-				"rotation": 1.1
-			},
-			{
-				"id": "virginis_belt_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3100,
-					"y": -400
-				},
-				"rotation": 0.6
-			},
-			{
-				"id": "virginis_belt_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3400,
-					"y": 600
-				},
-				"rotation": -1.2
-			},
-			{
-				"id": "virginis_belt_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3600,
-					"y": -1900
-				},
-				"rotation": 0.35
-			},
-			{
-				"id": "virginis_belt_debris_7",
-				"kind": "debris",
-				"position": {
-					"x": 3900,
-					"y": 2100
-				},
-				"rotation": -0.8
-			},
-			{
-				"id": "virginis_belt_debris_8",
-				"kind": "debris",
-				"position": {
-					"x": 4100,
-					"y": -900
-				},
-				"rotation": 1.4
-			},
-			{
-				"id": "virginis_belt_debris_9",
-				"kind": "debris",
-				"position": {
-					"x": 4400,
-					"y": 300
-				},
-				"rotation": -0.15
-			},
-			{
-				"id": "virginis_belt_debris_10",
-				"kind": "debris",
-				"position": {
-					"x": 4700,
-					"y": -1600
-				},
-				"rotation": 0.9
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 48
 		}
 	},
 	"varda_iii": {
@@ -2782,53 +1613,7 @@
 			"modulate": "#9ab0c0",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "varda_iii_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "varda_iii_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "varda_iii_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "varda_iii_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "varda_iii_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"parent_body": {
 			"name": "Varda",
 			"type": "gas_giant",
@@ -2849,6 +1634,9 @@
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"varda_belt": {
@@ -2880,56 +1668,13 @@
 			"destination": "irasia",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "varda_belt_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "varda_belt_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "varda_belt_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "varda_belt_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "varda_belt_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"cressida": {
@@ -2968,56 +1713,13 @@
 			"modulate": "#606878",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "cressida_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "cressida_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "cressida_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "cressida_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "cressida_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"scoria": {
@@ -3061,56 +1763,13 @@
 			"modulate": "#3a2820",
 			"atmosphere_strength": 0.08
 		},
-		"entities": [
-			{
-				"id": "scoria_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "scoria_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "scoria_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "scoria_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "scoria_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"ursa_belt": {
@@ -3142,101 +1801,13 @@
 			"destination": "tokirev",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "ursa_belt_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2100,
-					"y": 900
-				},
-				"rotation": 0.2
-			},
-			{
-				"id": "ursa_belt_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2400,
-					"y": -1400
-				},
-				"rotation": -0.4
-			},
-			{
-				"id": "ursa_belt_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2800,
-					"y": 1700
-				},
-				"rotation": 1.1
-			},
-			{
-				"id": "ursa_belt_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3100,
-					"y": -400
-				},
-				"rotation": 0.6
-			},
-			{
-				"id": "ursa_belt_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3400,
-					"y": 600
-				},
-				"rotation": -1.2
-			},
-			{
-				"id": "ursa_belt_debris_6",
-				"kind": "debris",
-				"position": {
-					"x": 3600,
-					"y": -1900
-				},
-				"rotation": 0.35
-			},
-			{
-				"id": "ursa_belt_debris_7",
-				"kind": "debris",
-				"position": {
-					"x": 3900,
-					"y": 2100
-				},
-				"rotation": -0.8
-			},
-			{
-				"id": "ursa_belt_debris_8",
-				"kind": "debris",
-				"position": {
-					"x": 4100,
-					"y": -900
-				},
-				"rotation": 1.4
-			},
-			{
-				"id": "ursa_belt_debris_9",
-				"kind": "debris",
-				"position": {
-					"x": 4400,
-					"y": 300
-				},
-				"rotation": -0.15
-			},
-			{
-				"id": "ursa_belt_debris_10",
-				"kind": "debris",
-				"position": {
-					"x": 4700,
-					"y": -1600
-				},
-				"rotation": 0.9
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 48
 		}
 	},
 	"ursa_belt_shipyard": {
@@ -3268,56 +1839,13 @@
 			"destination": "tokirev",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "ursa_belt_shipyard_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "ursa_belt_shipyard_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "ursa_belt_shipyard_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "ursa_belt_shipyard_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "ursa_belt_shipyard_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"ursa_xvi": {
@@ -3356,53 +1884,7 @@
 			"modulate": "#707078",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "ursa_xvi_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "ursa_xvi_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "ursa_xvi_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "ursa_xvi_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "ursa_xvi_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"parent_body": {
 			"name": "Ursa",
 			"type": "gas_giant",
@@ -3421,6 +1903,9 @@
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"ursa_xxix": {
@@ -3459,53 +1944,7 @@
 			"modulate": "#506878",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "ursa_xxix_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "ursa_xxix_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "ursa_xxix_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "ursa_xxix_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "ursa_xxix_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"parent_body": {
 			"name": "Ursa",
 			"type": "gas_giant",
@@ -3524,6 +1963,9 @@
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"long_drift": {
@@ -3563,56 +2005,13 @@
 			"modulate": "#607080",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "long_drift_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "long_drift_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "long_drift_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "long_drift_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "long_drift_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"junkers_world": {
@@ -3651,56 +2050,13 @@
 			"modulate": "#505850",
 			"atmosphere_strength": 0.8
 		},
-		"entities": [
-			{
-				"id": "junkers_world_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "junkers_world_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "junkers_world_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "junkers_world_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "junkers_world_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"swan": {
@@ -3740,56 +2096,13 @@
 			"modulate": "#f0f4ff",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "swan_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "swan_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "swan_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "swan_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "swan_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"freediver": {
@@ -3829,56 +2142,13 @@
 			"modulate": "#708090",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "freediver_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "freediver_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "freediver_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "freediver_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "freediver_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"nostromo": {
@@ -3918,56 +2188,13 @@
 			"modulate": "#607080",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "nostromo_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "nostromo_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "nostromo_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "nostromo_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "nostromo_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"eternum": {
@@ -4007,56 +2234,13 @@
 			"modulate": "#d0e0f0",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "eternum_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "eternum_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			},
-			{
-				"id": "eternum_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2940,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "eternum_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3220,
-					"y": 1400
-				},
-				"rotation": 0.3
-			},
-			{
-				"id": "eternum_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": -1400
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"cocytus": {
@@ -4095,29 +2279,13 @@
 			"modulate": "#c8d8e8",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "cocytus_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2380,
-					"y": -700
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "cocytus_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2660,
-					"y": 0
-				},
-				"rotation": -0.1
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5400,
 			"luminosity": 0.85
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"sapphire_xvi": {
@@ -4156,17 +2324,7 @@
 			"modulate": "#b0d0f0",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "sapphire_xvi_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2500,
-					"y": 800
-				},
-				"rotation": 0.2
-			}
-		],
+		"entities": [],
 		"parent_body": {
 			"name": "Sapphire",
 			"type": "gas_giant",
@@ -4185,6 +2343,9 @@
 		"star": {
 			"temperature_k": 5400,
 			"luminosity": 0.85
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"vesuvius_v": {
@@ -4223,17 +2384,7 @@
 			"modulate": "#806050",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "vesuvius_v_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2600,
-					"y": -600
-				},
-				"rotation": 0.4
-			}
-		],
+		"entities": [],
 		"parent_body": {
 			"name": "Vesuvius",
 			"type": "gas_giant",
@@ -4252,6 +2403,9 @@
 		"star": {
 			"temperature_k": 5400,
 			"luminosity": 0.85
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"tc_inner_disc": {
@@ -4283,56 +2437,13 @@
 			"destination": "fortuna",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "tc_inner_disc_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2100,
-					"y": 900
-				},
-				"rotation": 0.2
-			},
-			{
-				"id": "tc_inner_disc_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2400,
-					"y": -1400
-				},
-				"rotation": -0.4
-			},
-			{
-				"id": "tc_inner_disc_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2800,
-					"y": 1700
-				},
-				"rotation": 1.1
-			},
-			{
-				"id": "tc_inner_disc_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3100,
-					"y": -400
-				},
-				"rotation": 0.6
-			},
-			{
-				"id": "tc_inner_disc_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3400,
-					"y": 1200
-				},
-				"rotation": -0.2
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5400,
 			"luminosity": 0.85
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"tc_outer_disc": {
@@ -4364,38 +2475,13 @@
 			"destination": "fortuna",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "tc_outer_disc_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2200,
-					"y": 700
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "tc_outer_disc_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2700,
-					"y": -900
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "tc_outer_disc_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 3000,
-					"y": 1100
-				},
-				"rotation": 0.5
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5400,
 			"luminosity": 0.85
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"terminary": {
@@ -4427,20 +2513,13 @@
 			"destination": "fortuna",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "terminary_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2400,
-					"y": 500
-				},
-				"rotation": 0.15
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5400,
 			"luminosity": 0.85
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"byrsa": {
@@ -4532,44 +2611,7 @@
 			"destination": "new_carthage",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "depot_61c_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2100,
-					"y": 900
-				},
-				"rotation": 0.2
-			},
-			{
-				"id": "depot_61c_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2500,
-					"y": -1100
-				},
-				"rotation": -0.35
-			},
-			{
-				"id": "depot_61c_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2900,
-					"y": 1500
-				},
-				"rotation": 0.55
-			},
-			{
-				"id": "depot_61c_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3200,
-					"y": -500
-				},
-				"rotation": 0.25
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"star": "61 Cygni B",
@@ -4579,6 +2621,9 @@
 		"star": {
 			"temperature_k": 4400,
 			"luminosity": 0.15
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"tanit_xx": {
@@ -4679,26 +2724,7 @@
 			"modulate": "#282830",
 			"atmosphere_strength": 0
 		},
-		"entities": [
-			{
-				"id": "nightjar_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2400,
-					"y": 700
-				},
-				"rotation": 0.2
-			},
-			{
-				"id": "nightjar_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2700,
-					"y": -800
-				},
-				"rotation": -0.2
-			}
-		],
+		"entities": [],
 		"companion_stars": [
 			{
 				"star": "61 Cygni A",
@@ -4708,6 +2734,9 @@
 		"star": {
 			"temperature_k": 4170,
 			"luminosity": 0.097
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"alpha_disc": {
@@ -4739,56 +2768,13 @@
 			"destination": "horizon",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "alpha_disc_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2100,
-					"y": 900
-				},
-				"rotation": 0.2
-			},
-			{
-				"id": "alpha_disc_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2400,
-					"y": -1200
-				},
-				"rotation": -0.35
-			},
-			{
-				"id": "alpha_disc_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2800,
-					"y": 1600
-				},
-				"rotation": 0.5
-			},
-			{
-				"id": "alpha_disc_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3100,
-					"y": -400
-				},
-				"rotation": 0.15
-			},
-			{
-				"id": "alpha_disc_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3400,
-					"y": 1100
-				},
-				"rotation": -0.2
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"cueball": {
@@ -4934,56 +2920,13 @@
 			"destination": "horizon",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "kb_station_i_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2200,
-					"y": 800
-				},
-				"rotation": 0.2
-			},
-			{
-				"id": "kb_station_i_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2600,
-					"y": -900
-				},
-				"rotation": -0.3
-			},
-			{
-				"id": "kb_station_i_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 2900,
-					"y": 1200
-				},
-				"rotation": 0.4
-			},
-			{
-				"id": "kb_station_i_debris_4",
-				"kind": "debris",
-				"position": {
-					"x": 3200,
-					"y": -300
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "kb_station_i_debris_5",
-				"kind": "debris",
-				"position": {
-					"x": 3500,
-					"y": 900
-				},
-				"rotation": -0.15
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"kb_station_ii": {
@@ -5010,38 +2953,13 @@
 			"destination": "horizon",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "kb_station_ii_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2300,
-					"y": 600
-				},
-				"rotation": 0.15
-			},
-			{
-				"id": "kb_station_ii_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2700,
-					"y": -700
-				},
-				"rotation": -0.25
-			},
-			{
-				"id": "kb_station_ii_debris_3",
-				"kind": "debris",
-				"position": {
-					"x": 3000,
-					"y": 1000
-				},
-				"rotation": 0.35
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"kb_station_iii": {
@@ -5068,29 +2986,13 @@
 			"destination": "horizon",
 			"radius": 5400
 		},
-		"entities": [
-			{
-				"id": "kb_station_iii_debris_1",
-				"kind": "debris",
-				"position": {
-					"x": 2400,
-					"y": 500
-				},
-				"rotation": 0.1
-			},
-			{
-				"id": "kb_station_iii_debris_2",
-				"kind": "debris",
-				"position": {
-					"x": 2800,
-					"y": -600
-				},
-				"rotation": -0.2
-			}
-		],
+		"entities": [],
 		"star": {
 			"temperature_k": 5800,
 			"luminosity": 1.0
+		},
+		"debris_field": {
+			"count": 28
 		}
 	},
 	"nocturn": {

@@ -46,6 +46,7 @@ static func create(
 	actor.sim = ShipSimCoreScript.new()
 	actor.sim.bind(catalog, actor.assembled_ship, actor.owned_ship, actor.motion, actor.operating_state, actor.weapons)
 	TrafficRouting.assign_route_endpoints(actor, sector_id)
+	actor.sector_id = sector_id
 	return actor
 
 
@@ -169,6 +170,7 @@ static func create_from_celebrity_loadout(
 		actor.weapons
 	)
 	TrafficRouting.assign_route_endpoints(actor, sector_id)
+	actor.sector_id = sector_id
 	return actor
 
 

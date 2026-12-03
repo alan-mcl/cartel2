@@ -521,6 +521,13 @@ static func bounty_flee_inputs(actor, player_pos: Vector2, _catalog: Catalog) ->
 			if actor.bounty_entry_beacon.length_squared() > 1.0:
 				return steer_toward(actor, actor.bounty_entry_beacon, true, true)
 		"hyperdrive":
+			if _catalog != null and not str(actor.sector_id).is_empty():
+				var transit := NpcHyperdrive.transit_inputs(
+					actor, _catalog, str(actor.sector_id), true
+				)
+				if not transit.is_empty():
+					return transit
+				return NpcHyperdrive.steer_outward(actor, _catalog, str(actor.sector_id))
 			var outward: Vector2 = actor.position.normalized()
 			if outward.length_squared() < 0.001:
 				outward = Vector2.RIGHT

@@ -123,6 +123,11 @@ var encounter_pinned: bool = false
 var encounter_engagement: String = ""
 var encounter_peer_slot: String = ""
 var encounter_lock_pos: Vector2 = Vector2.ZERO
+var sector_id: String = ""
+var hyperdrive_phase: String = ""
+var hyperdrive_spool_remaining: float = 0.0
+var hyperdrive_visual_hidden: bool = false
+var hyperdrive_celebrity_loiter: float = 0.0
 
 var _position: Vector2 = Vector2.ZERO
 var _route_initialized: bool = false
@@ -252,6 +257,9 @@ func begin_bounty_flee(traffic_config: Dictionary) -> void:
 	else:
 		flee_timer = 9999.0
 	flee_anchor_id = ""
+	if bounty_flee_route == "hyperdrive" and NpcHyperdrive.has_fitted(assembled_ship):
+		hyperdrive_phase = "outbound"
+		hyperdrive_spool_remaining = 0.0
 
 
 func begin_combat_pilot() -> void:
@@ -322,6 +330,9 @@ func tick(
 	pending_weapon_orders.clear()
 	cycle_pending = false
 	cycle_spawn_hint.clear()
+	var transit_sector := sector_id
+	if world != null and not str(world.sector_id).is_empty():
+		transit_sector = str(world.sector_id)
 
 	if ai_state == AiState.DESTROYED:
 		return
@@ -349,7 +360,8 @@ func tick(
 			prev_position,
 			world
 		)
-		_tick_bounty_escape(catalog, traffic_config)
+		_tick_bounty_escape(catalog, traffic_config, delta, transit_sector)
+		_tick_hyperdrive_transit(catalog, traffic_config, delta, transit_sector)
 		return
 
 	if ai_state == AiState.ENGAGE or ai_state == AiState.FLEE:
@@ -383,7 +395,36 @@ func tick(
 			prev_position,
 			world
 		)
-	_tick_bounty_escape(catalog, traffic_config)
+	_tick_bounty_escape(catalog, traffic_config, delta, transit_sector)
+	_tick_hyperdrive_transit(catalog, traffic_config, delta, transit_sector)
+
+
+func complete_hyperdrive_arrival(traffic_config: Dictionary) -> void:
+	hyperdrive_phase = ""
+	hyperdrive_visual_hidden = false
+	if not str(celebrity_pilot_id).is_empty():
+		hyperdrive_celebrity_loiter = NpcHyperdrive.celebrity_loiter_seconds(traffic_config)
+
+
+func finish_hyperdrive_exit() -> void:
+	hyperdrive_phase = ""
+	hyperdrive_visual_hidden = false
+	request_cycle({"reason": "hyperdrive_exit"})
+
+
+func _tick_hyperdrive_transit(
+	catalog: Catalog,
+	traffic_config: Dictionary,
+	delta: float,
+	sector_id_active: String
+) -> void:
+	if catalog == null or sector_id_active.is_empty():
+		return
+	NpcHyperdrive.tick_loiter_exits(self, catalog, traffic_config, delta, sector_id_active)
+	var allow_volatile := (
+		role == "bounty" and bounty_flee_route == "hyperdrive" and ai_state == AiState.FLEE
+	)
+	NpcHyperdrive.tick_transit(self, catalog, sector_id_active, delta, allow_volatile)
 
 
 func _ensure_sim(catalog: Catalog) -> void:
@@ -860,6 +901,18 @@ func _build_ai_inputs(
 				)
 			)
 		_:
+			if (
+				not hyperdrive_phase.is_empty()
+				and _bound_catalog != null
+				and not sector_id.is_empty()
+			):
+				var transit := NpcHyperdrive.transit_inputs(self, _bound_catalog, sector_id)
+				if not transit.is_empty():
+					_copy_ai_inputs_from(transit)
+					if operating_state.fuel_empty:
+						_ai_inputs["thrust"] = false
+						_ai_inputs["boost"] = false
+					return _ai_inputs
 			if role == "bounty":
 				_copy_ai_inputs_from(
 					TrafficRouting.bounty_peaceful_inputs(self, delta, traffic_config)
@@ -968,7 +1021,12 @@ func _bounty_player_noticeable(
 	)
 
 
-func _tick_bounty_escape(catalog: Catalog, traffic_config: Dictionary) -> void:
+func _tick_bounty_escape(
+	catalog: Catalog,
+	_traffic_config: Dictionary,
+	_delta: float,
+	_sector_id_active: String
+) -> void:
 	if role != "bounty" or ai_state != AiState.FLEE or not bounty_pending_escape.is_empty():
 		return
 	var route := bounty_flee_route
@@ -979,9 +1037,7 @@ func _tick_bounty_escape(catalog: Catalog, traffic_config: Dictionary) -> void:
 			if bounty_entry_beacon.length_squared() > 1.0 and position.distance_to(bounty_entry_beacon) <= 320.0:
 				bounty_pending_escape = route
 		"hyperdrive":
-			var min_dist := maxf(3200.0, bounty_play_bounds * 0.72)
-			if position.length() >= min_dist:
-				bounty_pending_escape = route
+			pass
 
 
 func _handle_combat_timeout(delta: float, player_pos: Vector2, _traffic_config: Dictionary) -> void:
@@ -993,6 +1049,7 @@ func _handle_combat_timeout(delta: float, player_pos: Vector2, _traffic_config: 
 		engage_timer -= delta
 		if engage_timer <= 0.0 or position.distance_to(player_pos) > 2200.0:
 			ai_state = AiState.TRAFFIC
+			_resume_celebrity_hyperdrive_loiter(_traffic_config)
 	elif ai_state == AiState.FLEE:
 		flee_timer -= delta
 		if role == "bounty":
@@ -1005,6 +1062,17 @@ func _handle_combat_timeout(delta: float, player_pos: Vector2, _traffic_config: 
 		if flee_timer <= 0.0 or position.distance_to(player_pos) > 2200.0:
 			ai_state = AiState.TRAFFIC
 			flee_anchor_id = ""
+			_resume_celebrity_hyperdrive_loiter(_traffic_config)
+
+
+func _resume_celebrity_hyperdrive_loiter(traffic_config: Dictionary) -> void:
+	if ai_state != AiState.TRAFFIC or celebrity_pilot_id.is_empty():
+		return
+	if hyperdrive_celebrity_loiter >= 0.0 or not hyperdrive_phase.is_empty():
+		return
+	if not NpcHyperdrive.has_fitted(assembled_ship):
+		return
+	hyperdrive_celebrity_loiter = NpcHyperdrive.celebrity_loiter_seconds(traffic_config)
 
 
 func _segment_intersects_circle(

@@ -259,7 +259,7 @@ HUD and **HabitatScreen** header show `GstClockLabel` at seconds resolution. `se
 4. Fly through transit field: irregular Delaunay topo mesh; **Fields** panel shows **Stability** for this jump. GST advances irregularly while in transit.
 5. `[E]` at **Exit Portal** → exit lump from the same stored translation → `session.arrive_from_unspace` (clears stability) → load destination sector orbit.
 
-Ships with a fitted hyperdrive module may spool a translation from deep orbit (**H** when undocked, beyond the jump-gate or translation-beacon radius): the hyperdrive overlay opens without pausing flight, **Routes** reuses the jump database, and **Compute solution** stores a private row after a GST loiter window driven by [`HyperdriveSolution.advance`](../../../scripts/gameplay/hyperdrive_solution.gd). Confirming uses the normal `enter_unspace` pipeline. NPC hyperdrive use remains outstanding ([backlog](backlog.md) F10).
+Ships with a fitted hyperdrive module may spool a translation from deep orbit (**H** when undocked, beyond the jump-gate or translation-beacon radius): the hyperdrive overlay opens without pausing flight, **Routes** reuses the jump database, and **Compute solution** stores a private row after a GST loiter window driven by [`HyperdriveSolution.advance`](../../../scripts/gameplay/hyperdrive_solution.gd). Confirming plays an exit ring in the origin sector, then uses the normal `enter_unspace` pipeline and an entry ring after sector arrival ([`HyperdriveTransitFx`](../../../scripts/presentation/hyperdrive_transit_fx.gd)). Fitted NPC loiter traffic and celebrity pilots may arrive from or depart into deep orbit via [`NpcHyperdrive`](../../../scripts/gameplay/npc_hyperdrive.gd) without opening the route overlay; bounty hyperdrive flees spool at the same distance gate before pursuit starts.
 
 ### Volatile translations (off-network sites)
 
@@ -285,7 +285,8 @@ All 26 sectors in `sectors.json` use a structured layout in `worlds.json`, the e
 - **`companion_stars`** (optional) - extra **`LocalStar`** instances on the same visit-random annulus as the primary. Catalogued entries use `star` (name in `stars.json`), `separation_deg`, and optional `distance_au`; disc size from that companion’s own radius and AU. Presentation-only entries (The Widow at Tycho) use `name`, `temperature_k`, `luminosity`, `disc_radius`, and `separation_deg`.
 - **`orbital_ring`** - evenly spaced orbitals on a rotating ring (`OrbitalRing`); each sector load rolls a new shared ring phase so the pattern starts at a random bearing, while slot angles stay `TAU * i / count`. Each habitat and orbital sprite gets a visit-random starting yaw and keeps its slow axial spin. The civic habitat orbital is the largest and dockable; ring slots with an `interactable` in catalog are dockable lite stations (`habitats.json` `type: station`); unnamed orbitals stay visual-only
 - **`jump_gate`** - static gate farther out (angle derived from sector id)
-- **`entities`** (optional) - free-floating world objects spawned after the ring and gate (e.g. shootable **debris** rocks); not used for unspace worlds
+- **`entities`** (optional) - fixed free-floating contacts (missions, landmarks) spawned after the ring and gate; not used for unspace worlds
+- **`debris_field`** (optional) - belt density: on each `load_sector`, [`DebrisField`](../../../scripts/gameplay/debris_field.gd) rolls a scattered set of shootable **debris** rocks uniformly inside a disc about the sector **`play_bounds`** (optional catalog **`radius`** override; cartesian **x/y** placement with minimum separation, not polar angle/radius sampling; per-rock drift **8–32** px/s, outer-edge bounce only). Rolled ids are not saved; re-entering the sector is a fresh field. Authored `entities` debris rows may still spawn alongside a field (volatile sites use grant `setup.entities` only).
 
 4-space layouts are defined in `unspaces.json` as a **`field`** block: a one-shot Poisson-scattered point field, Delaunay triangulation (with optional convex quad merges), independent random vertex heights, and a fixed exit portal on a chosen host face. Flat `entities` lists in `worlds.json` are not used for unspace loading.
 
@@ -298,7 +299,7 @@ Sector `entities[]` spawn and volatile-site sensor contacts for registered kinds
 | `habitat` | `scenes/world/habitat.tscn` |
 | `jump_gate` | `scenes/world/jump_gate.tscn` |
 | `orbital` | `scenes/world/orbital.tscn` (visual-only station) |
-| `debris` | `scenes/world/debris_rock.tscn` (procedural `AsteroidView` 80 px; collision; weapon damage via `DebrisHealth`) |
+| `debris` | `scenes/world/debris_rock.tscn` (`StaticBody2D`; procedural `AsteroidView` 80 px; collision; weapon damage via `DebrisHealth`; rolled field rocks drift and bounce on the field disc rim; authored rows without `velocity` stay fixed) |
 
 Habitat and jump gate have interactable areas but **no solid collision** - the player flies over them. Orbital ring phase is randomised on each `load_sector`, then persisted in `GameSession.orbital_phase_by_sector` (saved/loaded) for the rest of that visit. `Simulation.step` advances phase for the current sector when in realspace flight; `OrbitalRing` reads phase for rotation (does not write session while docked or in unspace).
 

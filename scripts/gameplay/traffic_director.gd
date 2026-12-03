@@ -318,7 +318,10 @@ func _spawn_replacement(hint: Dictionary, player_pos: Vector2, anchors: Array, w
 	)
 	_configure_actor_route(actor, role, anchors, trip)
 	if role == "loiter":
-		actor.loiter_center = spawn_pose.position
+		if NpcHyperdrive.should_loiter_arrival(actor, _traffic_config, _rng):
+			NpcHyperdrive.apply_arrival_placement(actor, _catalog, _sector_id, anchors, _rng)
+		else:
+			actor.loiter_center = spawn_pose.position
 	actors.append(actor)
 	return actor
 
@@ -408,10 +411,16 @@ func _apply_initial_arrival_placement(
 			actor.motion.velocity = Vector2.from_angle(actor.motion.facing) * TrafficActorScript.LAUNCH_SPEED
 		return
 
-	if role in ["loiter", "runabout"]:
+	if role == "loiter":
+		if NpcHyperdrive.should_loiter_arrival(actor, _traffic_config, _rng):
+			NpcHyperdrive.apply_arrival_placement(actor, _catalog, _sector_id, anchors, _rng)
+		else:
+			var anchor_id := TrafficActorScript.pick_weighted_gate_orbital(anchors, _traffic_config)
+			actor.place_local_scatter(anchors, _traffic_config, anchor_id, "jump_gate")
+		return
+	if role == "runabout":
 		var anchor_id := TrafficActorScript.pick_weighted_gate_orbital(anchors, _traffic_config)
-		var face_toward := "jump_gate" if role == "loiter" else "habitat"
-		actor.place_local_scatter(anchors, _traffic_config, anchor_id, face_toward)
+		actor.place_local_scatter(anchors, _traffic_config, anchor_id, "habitat")
 		return
 
 	actor.sync_position(fallback_pose.get("position", Vector2.ZERO))

@@ -22,6 +22,7 @@ var _far_thrust_by_id: Dictionary = {}
 var _far_exhaust_by_id: Dictionary = {}
 var _near_lod_by_id: Dictionary = {}
 var _destroy_fx_started: Dictionary = {}
+var _hyperdrive_transit_started: Dictionary = {}
 var _opacity_by_id: Dictionary = {}
 var _drone_visual_by_id: Dictionary = {}
 
@@ -62,6 +63,7 @@ func clear() -> void:
 	_far_exhaust_by_id.clear()
 	_near_lod_by_id.clear()
 	_destroy_fx_started.clear()
+	_hyperdrive_transit_started.clear()
 	_opacity_by_id.clear()
 	for drone_variant in _drone_visual_by_id.values():
 		if typeof(drone_variant) == TYPE_OBJECT and is_instance_valid(drone_variant):
@@ -87,7 +89,12 @@ func remove_actor(actor_id: String) -> void:
 	_release_actor_visual(actor_id)
 
 
-func sync(actors: Array, catalog: Catalog, delta: float = 0.0) -> void:
+func sync(
+	actors: Array,
+	catalog: Catalog,
+	delta: float = 0.0,
+	traffic_config: Dictionary = {}
+) -> void:
 	if _traffic_root == null or not is_instance_valid(_traffic_root):
 		return
 
@@ -126,6 +133,7 @@ func sync(actors: Array, catalog: Catalog, delta: float = 0.0) -> void:
 			continue
 
 		_apply_detection_visibility(actor, node, delta)
+		_sync_hyperdrive_transit(actor, node, traffic_config)
 
 		if is_near:
 			if node.has_method("sync_from_actor"):
@@ -223,8 +231,52 @@ func _release_actor_visual(actor_id: String) -> void:
 	_far_exhaust_by_id.erase(actor_id)
 	_near_lod_by_id.erase(actor_id)
 	_destroy_fx_started.erase(actor_id)
+	_hyperdrive_transit_started.erase(actor_id)
 	_opacity_by_id.erase(actor_id)
 	_hide_actor_drone_visual(actor_id)
+
+
+func _sync_hyperdrive_transit(actor, node: Node2D, traffic_config: Dictionary) -> void:
+	if actor == null or node == null or not is_instance_valid(node):
+		return
+	var hull := _hyperdrive_hull_for_node(node)
+	var phase := str(actor.hyperdrive_phase)
+	if actor.hyperdrive_visual_hidden and phase != "exit":
+		if hull != null:
+			var tint := hull.modulate
+			tint.a = 0.0
+			hull.modulate = tint
+		node.visible = false
+		return
+	var started := str(_hyperdrive_transit_started.get(actor.id, ""))
+	if phase == "arrival" and started != "arrival":
+		_hyperdrive_transit_started[actor.id] = "arrival"
+		node.visible = true
+		var cfg := traffic_config
+		HyperdriveTransitFx.play_entry(
+			node,
+			hull if hull != null else node,
+			func() -> void: actor.complete_hyperdrive_arrival(cfg)
+		)
+	elif phase == "exit" and started != "exit":
+		_hyperdrive_transit_started[actor.id] = "exit"
+		node.visible = true
+		HyperdriveTransitFx.play_exit(
+			node,
+			hull if hull != null else node,
+			func() -> void: actor.finish_hyperdrive_exit()
+		)
+	elif phase.is_empty() and not actor.hyperdrive_visual_hidden:
+		_hyperdrive_transit_started.erase(actor.id)
+
+
+func _hyperdrive_hull_for_node(node: Node2D) -> CanvasItem:
+	var hull := node.get_node_or_null("Hull") as CanvasItem
+	if hull != null:
+		return hull
+	if node is CanvasItem:
+		return node
+	return null
 
 
 static func advance_detection_opacity(

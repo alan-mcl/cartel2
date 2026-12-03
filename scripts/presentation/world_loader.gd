@@ -45,6 +45,7 @@ var _volatile_star_setup: Dictionary = {}
 var _sky_companion_nav: Array = []
 var _sky_parent_nav: Dictionary = {}
 var _planet_high_quality_render: bool = false
+var _play_bounds: float = DebrisField.DEFAULT_FIELD_RADIUS
 
 
 func clear_world(world_root: Node2D) -> void:
@@ -62,6 +63,7 @@ func clear_world(world_root: Node2D) -> void:
 	_gate_radius = 0.0
 	_gate_angle = 0.0
 	_sector_id = ""
+	_play_bounds = DebrisField.DEFAULT_FIELD_RADIUS
 	_nav.reset()
 	_nspace_field = null
 	_uses_translation_beacon = false
@@ -98,6 +100,7 @@ func load_sector(
 	var play_bounds := 3500.0
 	if sector != null:
 		play_bounds = sector.play_bounds
+	_play_bounds = play_bounds
 	var world_data := catalog.get_world(sector_id)
 
 	if world_data.has("planet"):
@@ -379,15 +382,7 @@ func _spawn_world_entities(
 	session: GameSession,
 	fallback_bounds: float
 ) -> float:
-	var entities: Variant = world_data.get("entities", [])
-	if typeof(entities) != TYPE_ARRAY:
-		return fallback_bounds
-
-	for entity_variant in entities:
-		if typeof(entity_variant) != TYPE_DICTIONARY:
-			continue
-		_spawn_entity(world_root, entity_variant, catalog, session)
-
+	_spawn_catalog_entities(world_root, world_data, catalog, session)
 	return fallback_bounds
 
 
@@ -428,11 +423,31 @@ func _spawn_orbital_station_layout(
 		primary_irradiance = float(primary_star.call("get_irradiance"))
 	_spawn_sky_backdrop(world_root, world_data, catalog, sector_id, star_pos, primary_irradiance)
 
+	_spawn_catalog_entities(world_root, world_data, catalog, session)
+
+
+func _spawn_catalog_entities(
+	world_root: Node2D,
+	world_data: Dictionary,
+	catalog: Catalog,
+	session: GameSession
+) -> void:
 	var entities: Variant = world_data.get("entities", [])
 	if typeof(entities) == TYPE_ARRAY:
 		for entity_variant in entities:
 			if typeof(entity_variant) == TYPE_DICTIONARY:
 				_spawn_entity(world_root, entity_variant, catalog, session)
+
+	var field_raw: Variant = world_data.get("debris_field", {})
+	if typeof(field_raw) != TYPE_DICTIONARY or field_raw.is_empty():
+		return
+
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var rolled: Array = DebrisField.roll_entities(_sector_id, field_raw, _play_bounds, rng)
+	for entity_variant in rolled:
+		if typeof(entity_variant) == TYPE_DICTIONARY:
+			_spawn_entity(world_root, entity_variant, catalog, session)
 
 
 func _planet_renderer(planet_data: Dictionary) -> String:

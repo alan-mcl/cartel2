@@ -80,15 +80,11 @@ static func run(runner: TestRunner) -> void:
 	runner.check(exit_def.kind == InteractableDef.Kind.ARRIVE, "unspace_exit parses as ARRIVE")
 
 	var tycho_world := catalog.get_world("tycho")
-	var debris_count := 0
-	var entities: Variant = tycho_world.get("entities", [])
-	if typeof(entities) == TYPE_ARRAY:
-		for entity_variant in entities:
-			if typeof(entity_variant) != TYPE_DICTIONARY:
-				continue
-			if str(entity_variant.get("kind", "")) == "debris":
-				debris_count += 1
-	runner.check(debris_count >= 1, "catalog has at least one debris world entity (tycho)")
+	var field: Variant = tycho_world.get("debris_field", {})
+	runner.check(
+		typeof(field) == TYPE_DICTIONARY and int(field.get("count", 0)) >= 1,
+		"catalog tycho defines debris_field count"
+	)
 
 	var mapping := catalog.get_mapping("proxima", "bela", 4)
 	runner.check(not mapping.is_empty(), "proxima→bela n=4 mapping exists")
