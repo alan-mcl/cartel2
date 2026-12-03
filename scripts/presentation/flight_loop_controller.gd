@@ -658,6 +658,40 @@ func _apply_ascidian_scan_reaction(locked_contact: Dictionary) -> void:
 	)
 
 
+func _deliver_shard_hit(hit: Dictionary) -> void:
+	var kick: Vector2 = hit.get("kick", Vector2.ZERO)
+	if kick.length_squared() > 1.0 and _player != null:
+		_player.apply_weapon_impulse(kick)
+	var stress := float(hit.get("hull_stress", 0.0))
+	var destroyed := false
+	if stress > 0.0:
+		var assembled: AssembledShip = _player.assembled_ship if _player != null else null
+		destroyed = _main.session.apply_unspace_hazard_hull_stress(stress, 0.5, assembled)
+		if destroyed and _player != null and _player.has_method("refresh_hull_destroyed_presentation"):
+			_player.refresh_hull_destroyed_presentation()
+	if _player != null and _player.has_method("pulse_unspace_shard_hull"):
+		_player.pulse_unspace_shard_hull()
+	var impact := Vector2.ZERO
+	var impact_raw: Variant = hit.get("impact_pos", Vector2.ZERO)
+	if impact_raw is Vector2:
+		impact = impact_raw
+	var approach := Vector2.ZERO
+	var approach_raw: Variant = hit.get("approach_vel", Vector2.ZERO)
+	if approach_raw is Vector2:
+		approach = approach_raw
+	if impact.length_squared() > 0.01:
+		AudioService.play_sfx_at("ship.collision", impact)
+	_world_loader.play_unspace_shard_impact(
+		int(hit.get("shard_id", -1)),
+		impact,
+		approach,
+		bool(hit.get("shattered", true))
+	)
+	if not destroyed and stress > 0.0:
+		_main.session.player.last_log = "N-space shard impact."
+		_main.session.changed.emit()
+
+
 func _deliver_ascidian_sting(reaction: Dictionary, field: NspaceField) -> void:
 	var kick: Vector2 = reaction.get("kick", Vector2.ZERO)
 	if kick.length_squared() > 1.0:
@@ -701,19 +735,7 @@ func _tick_unspace_shards(delta: float) -> void:
 	for hit_variant in shard_result.get("hits", []):
 		if typeof(hit_variant) != TYPE_DICTIONARY:
 			continue
-		var hit: Dictionary = hit_variant
-		var kick: Vector2 = hit.get("kick", Vector2.ZERO)
-		if kick.length_squared() > 1.0:
-			_player.apply_weapon_impulse(kick)
-		var stress := float(hit.get("hull_stress", 0.0))
-		if stress > 0.0:
-			var assembled: AssembledShip = _player.assembled_ship if _player != null else null
-			var destroyed: bool = _main.session.apply_unspace_hazard_hull_stress(stress, 0.5, assembled)
-			if destroyed and _player.has_method("refresh_hull_destroyed_presentation"):
-				_player.refresh_hull_destroyed_presentation()
-			elif not destroyed:
-				_main.session.player.last_log = "N-space shard impact."
-				_main.session.changed.emit()
+		_deliver_shard_hit(hit_variant as Dictionary)
 	_world_loader.sync_unspace_shards(_main.session, delta)
 
 

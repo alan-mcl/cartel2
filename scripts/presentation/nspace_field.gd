@@ -5,6 +5,7 @@ const InteractableScene := preload("res://scenes/world/interactable_marker.tscn"
 const Ascidian := preload("res://scripts/presentation/ascidian.gd")
 const NspaceBackdrop3D := preload("res://scripts/presentation/nspace_backdrop_3d.gd")
 const UnspaceShardVisual := preload("res://scripts/presentation/unspace_shard_visual.gd")
+const UnspaceShardImpactFx := preload("res://scripts/presentation/unspace_shard_impact_fx.gd")
 
 var _play_bounds: float = 8000.0
 var _rng := RandomNumberGenerator.new()
@@ -1186,6 +1187,15 @@ func _clear_ascidians() -> void:
 		if ascidian_variant is Node:
 			(ascidian_variant as Node).queue_free()
 	_ascidians.clear()
+
+
+func play_shard_impact(shard_id: int, impact_pos: Vector2, approach_vel: Vector2, shattered: bool) -> void:
+	if shard_id >= 0:
+		var visual: Variant = _shard_visuals.get(shard_id, null)
+		if visual is Node and is_instance_valid(visual):
+			(visual as Node).queue_free()
+		_shard_visuals.erase(shard_id)
+	UnspaceShardImpactFx.spawn(self, impact_pos, approach_vel, shattered)
 
 
 func sync_shard_visuals(session: GameSession, delta: float) -> void:

@@ -192,20 +192,30 @@ static func _try_hit_player(
 	var kick := away * kick_speed
 	var stress := lerpf(STRESS_HIT_MIN, STRESS_HIT_MAX, instability)
 
+	var shard_id := int(entry.get("id", -1))
+	var impact := player_pos.lerp(pos, 0.35)
 	if randf() < GLANCE_CHANCE:
 		var reflected := vel.reflect(away)
 		return {
+			"shard_id": shard_id,
+			"impact_pos": impact,
+			"approach_vel": vel,
 			"kick": kick * 0.45,
 			"hull_stress": stress * 0.55,
 			"remove_shard": false,
+			"shattered": false,
 			"vel_x": reflected.x,
 			"vel_y": reflected.y,
 		}
 
 	return {
+		"shard_id": shard_id,
+		"impact_pos": impact,
+		"approach_vel": vel,
 		"kick": kick,
 		"hull_stress": stress,
 		"remove_shard": true,
+		"shattered": true,
 	}
 
 

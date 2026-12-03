@@ -271,6 +271,16 @@ func is_unspace_fold_animating() -> bool:
 	return _nspace_field.is_fold_animating()
 
 
+func play_unspace_shard_impact(
+	shard_id: int,
+	impact_pos: Vector2,
+	approach_vel: Vector2,
+	shattered: bool
+) -> void:
+	if _nspace_field != null:
+		_nspace_field.play_shard_impact(shard_id, impact_pos, approach_vel, shattered)
+
+
 func sync_unspace_shards(session: GameSession, delta: float) -> void:
 	if _nspace_field != null and is_instance_valid(_nspace_field):
 		_nspace_field.sync_shard_visuals(session, delta)
