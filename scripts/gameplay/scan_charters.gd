@@ -160,16 +160,15 @@ static func scan_building_ids(catalog: Catalog, habitat_id: String) -> Array:
 		if catalog.get_building_type(catalog.get_building(bar_id)) != "bar":
 			continue
 		out.append(bar_id)
+	## Listed liaison desks and HQs (minor habitats have offices without peacekeeping).
 	for building_id_variant in location.get("buildings", []):
-		var hq_building_id := str(building_id_variant)
-		if hq_building_id in out:
+		var office_building_id := str(building_id_variant)
+		if office_building_id.is_empty() or office_building_id in out:
 			continue
-		var hq_building := catalog.get_building(hq_building_id)
-		if catalog.get_building_type(hq_building) != BOARD_CORPORATE:
+		var office_building := catalog.get_building(office_building_id)
+		if catalog.get_building_type(office_building) != BOARD_CORPORATE:
 			continue
-		if not hq_building.get("headquarters", false):
-			continue
-		out.append(hq_building_id)
+		out.append(office_building_id)
 	return out
 
 

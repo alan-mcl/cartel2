@@ -4,6 +4,7 @@ extends RefCounted
 
 static func run(runner: TestRunner) -> void:
 	var catalog := Catalog.load_default()
+	_test_minor_habitat_lists_liaison_offices(runner, catalog)
 	_test_peaceforce_board_generates(runner, catalog)
 	_test_bar_can_generate_empty(runner, catalog)
 	_test_second_bar_configures_its_own_desk(runner, catalog)
@@ -196,6 +197,27 @@ static func _debris_offer(catalog: Catalog, origin_habitat_id: String, offer_id:
 		"corporation_id": "",
 		"volatile_n": 4,
 	}
+
+
+static func _test_minor_habitat_lists_liaison_offices(runner: TestRunner, catalog: Catalog) -> void:
+	var habitat_id := "centauri_a_beltworks_habitat"
+	var boards := ScanCharters.scan_building_ids(catalog, habitat_id)
+	var office_count := 0
+	for building_id_variant in boards:
+		var building_id := str(building_id_variant)
+		var building := catalog.get_building(building_id)
+		if catalog.get_building_type(building) != ScanCharters.BOARD_CORPORATE:
+			continue
+		office_count += 1
+		runner.check(
+			not building.get("headquarters", false),
+			"scan: minor habitat office %s is a liaison desk" % building_id
+		)
+	runner.check(office_count >= 1, "scan: minor habitat lists liaison offices")
+	runner.check(
+		not boards.has(ScanCharters.peacekeeping_building_id("centauri_a_beltworks")),
+		"scan: minor habitat has no peaceforce desk"
+	)
 
 
 static func _test_peaceforce_board_generates(runner: TestRunner, catalog: Catalog) -> void:

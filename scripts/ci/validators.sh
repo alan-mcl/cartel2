@@ -20,5 +20,8 @@ python3 scripts/tools/validate_catalog_refs.py
 echo "== Sector bundle tests =="
 python3 scripts/tools/test_sector_bundle.py
 
+echo "== Minor habitat office placement tests =="
+python3 scripts/tools/test_place_minor_habitat_offices.py
+
 echo "== Catalog sheet tests =="
 python3 scripts/tools/test_catalog_sheet.py

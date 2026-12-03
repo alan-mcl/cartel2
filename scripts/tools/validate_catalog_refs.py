@@ -1595,6 +1595,7 @@ def check_chassis_ui_headers(chassis: dict[str, dict]) -> list[str]:
 
 
 BAR_SHARED_PLACEHOLDER_ART = "res://assets/ui/locations/bar_placeholder.png"
+OFFICE_SHARED_PLACEHOLDER_ART = "res://assets/ui/locations/office_placeholder.png"
 
 
 def check_habitat_building_uniqueness(
@@ -1651,13 +1652,17 @@ def check_habitat_building_uniqueness(
                 continue
             building_type = str(building.get("type", ""))
             building_art = str(building.get("art", ""))
-            shared_bar_placeholder = (
-                building_type == "bar" and building_art == BAR_SHARED_PLACEHOLDER_ART
+            shared_placeholder = (
+                (building_type == "bar" and building_art == BAR_SHARED_PLACEHOLDER_ART)
+                or (
+                    building_type == "corporate_office"
+                    and building_art == OFFICE_SHARED_PLACEHOLDER_ART
+                )
             )
             register_art(
                 building_art,
                 f"building {building_id}",
-                allow_duplicate=shared_bar_placeholder,
+                allow_duplicate=shared_placeholder,
             )
             if building_type == "shipyard":
                 shipyard_count += 1

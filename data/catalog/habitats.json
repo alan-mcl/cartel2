@@ -277,7 +277,11 @@
 		"buildings": [
 			"centauri_a_beltworks_terminal",
 			"centauri_a_beltworks_exchange",
-			"centauri_a_beltworks_bar"
+			"centauri_a_beltworks_bar",
+			"corp_terra_nova_centauri_a_beltworks_office",
+			"corp_deepspace_centauri_a_beltworks_office",
+			"corp_atlas_concern_centauri_a_beltworks_office",
+			"corp_tukey_centauri_a_beltworks_office"
 		],
 		"default_building": "centauri_a_beltworks_terminal",
 		"description": "This large habitat serves the extensive asteroid belt orbiting Alpha Centauri A. Its extensive industrial facilities and busy commercial districts make it one of the system's principal industrial hubs.",
@@ -292,7 +296,10 @@
 		"buildings": [
 			"acb1_terminal",
 			"acb1_exchange",
-			"acb1_bar"
+			"acb1_bar",
+			"corp_oklahoma_combine_acb1_office",
+			"corp_deepspace_acb1_office",
+			"corp_atlas_concern_acb1_office"
 		],
 		"default_building": "acb1_terminal",
 		"description": "This is a substantial industrial settlement orbiting the volcanic inner planet of Alpha Centauri B. Functional and rather run down, the station is still an important centre of mineral extraction and processing in the Alpha Centauri system.",
@@ -307,7 +314,10 @@
 		"buildings": [
 			"acb2_terminal",
 			"acb2_exchange",
-			"acb2_bar"
+			"acb2_bar",
+			"corp_general_industrial_acb2_office",
+			"corp_atlas_concern_acb2_office",
+			"corp_hanseatic_guild_acb2_office"
 		],
 		"default_building": "acb2_terminal",
 		"description": "Scar Station orbits the barren ACB2, also known as Scar, serving as the principal hub for the planet's extensive mineral extraction operations. Its population of miners, engineers and industrial workers and their families are busy often transient.",
@@ -322,7 +332,10 @@
 		"buildings": [
 			"acb3_terminal",
 			"acb3_exchange",
-			"acb3_bar"
+			"acb3_bar",
+			"corp_general_industrial_acb3_office",
+			"corp_microdonald_acb3_office",
+			"corp_deepspace_acb3_office"
 		],
 		"default_building": "acb3_terminal",
 		"description": "This is a small orbital settlement serving the remote ice-covered planet near the outer reaches of the Alpha Centauri B system. Its economy centres on the extraction of ice and mineral resources, supported by a modest industrial and scientific presence.",
@@ -337,7 +350,9 @@
 		"buildings": [
 			"terminus_terminal",
 			"terminus_exchange",
-			"terminus_bar"
+			"terminus_bar",
+			"corp_tukey_terminus_office",
+			"corp_snedecorp_terminus_office"
 		],
 		"default_building": "terminus_terminal",
 		"description": "Terminus is a remote frozen world on a distant circumbinary orbit around Alpha Centauri A and B. Its small orbital settlement supports scientific research, prospecting and occasional commercial traffic.",
@@ -352,7 +367,9 @@
 		"buildings": [
 			"vulcan_research_terminal",
 			"vulcan_research_exchange",
-			"vulcan_bar"
+			"vulcan_bar",
+			"corp_continuity_foundation_vulcan_research_office",
+			"corp_biogenesis_vulcan_research_office"
 		],
 		"default_building": "vulcan_research_terminal",
 		"description": "This heavily shielded scientific habitat occupies a high orbit above the gas giant Vulcan. Significant research installations are dedicated to study of both the turbulent Vulcan, and the volatile nearby star Regulus A.",
@@ -383,7 +400,10 @@
 		"buildings": [
 			"denarius_ii_terminal",
 			"denarius_ii_exchange",
-			"denarius_ii_bar"
+			"denarius_ii_bar",
+			"corp_general_industrial_denarius_ii_office",
+			"corp_atlas_concern_denarius_ii_office",
+			"corp_oklahoma_combine_denarius_ii_office"
 		],
 		"default_building": "denarius_ii_terminal",
 		"description": "The principal settlement of the rocky moon of Denarius II, this habitat supports extensive surface and orbital mining operations. It's a busy centre for resource processing and cargo transport.",
@@ -398,7 +418,10 @@
 		"buildings": [
 			"typhon_xvi_terminal",
 			"typhon_xvi_exchange",
-			"typhon_xvi_bar"
+			"typhon_xvi_bar",
+			"corp_atlas_concern_typhon_xvi_office",
+			"corp_general_industrial_typhon_xvi_office",
+			"corp_deepspace_typhon_xvi_office"
 		],
 		"default_building": "typhon_xvi_terminal",
 		"description": "The main orbital settlement serving the geologically unstable sixteenth moon of Typhon XVI. The spectacular rings of the giant Typhon dominate the viewports, while the constant rumble of mining traffic and roar of departing freighters fills the air.",
@@ -611,7 +634,10 @@
 		"buildings": [
 			"aurelia_terminal",
 			"aurelia_exchange",
-			"aurelia_bar"
+			"aurelia_bar",
+			"corp_praetorium_aurelia_office",
+			"corp_karaquazen_aurelia_office",
+			"corp_liveworlds_aurelia_office"
 		],
 		"default_building": "aurelia_terminal",
 		"description": "This habitat supports the mining and scientific operations on Aurelia as well as a growing tourism industry. Adventurous visitors pass through on the way to climbing, mountaineering and base-jumping destinations. Its concourses have a cosmopolitan feel, with expedition outfitters and adventure-tour operators alongside the usual industrial services.",
@@ -626,7 +652,10 @@
 		"buildings": [
 			"boreas_terminal",
 			"boreas_exchange",
-			"boreas_bar"
+			"boreas_bar",
+			"corp_atlas_concern_boreas_office",
+			"corp_general_industrial_boreas_office",
+			"corp_oklahoma_combine_boreas_office"
 		],
 		"default_building": "boreas_terminal",
 		"description": "Boreas is a mineral-rich icy super-E, but its high gravity and marginal atmosphere make surface operations difficult and tourism unattractive. Activity is centred on the orbital habitat, a modest settlement supporting mining operations, mineral processing and the transport trade.",
@@ -641,7 +670,10 @@
 		"buildings": [
 			"calypso_vi_terminal",
 			"calypso_vi_exchange",
-			"calypso_vi_bar"
+			"calypso_vi_bar",
+			"corp_universal_house_calypso_vi_office",
+			"corp_praetorium_calypso_vi_office",
+			"corp_karaquazen_calypso_vi_office"
 		],
 		"default_building": "calypso_vi_terminal",
 		"description": "This orbital resort caters to wealthy tourists, honeymooners and curious visitors drawn by the spectacular views of the gas giant's vast ring system. Numerous restaurants and promenades are scattered between panoramic observation decks, luxury hotels and a lively if small commercial district.",
@@ -656,7 +688,9 @@
 		"buildings": [
 			"hesper_terminal",
 			"hesper_exchange",
-			"hesper_bar"
+			"hesper_bar",
+			"corp_sakuraya_shinise_hesper_office",
+			"corp_mercury_communications_hesper_office"
 		],
 		"default_building": "hesper_terminal",
 		"description": "Hesper Station serves as the centre of economic activity around this remote ice giant - atmospheric harvesting, gas processing, specialist chemical production and research. The station also supports scientific expeditions and long-haul shipping, with automated sensor platforms and industrial installations scattered throughout the surrounding space.",
@@ -671,7 +705,9 @@
 		"buildings": [
 			"kestrel_terminal",
 			"kestrel_exchange",
-			"kestrel_bar"
+			"kestrel_bar",
+			"corp_universal_house_kestrel_office",
+			"corp_liveworlds_kestrel_office"
 		],
 		"default_building": "kestrel_terminal",
 		"description": "A unique location built around the experience of visiting a long-period comet. Its 80 million residents include hospitality staff, researchers, excursion operators and seasonal workers. Tourist activity revolves around Kestrel's changing activity as it approaches Delta Pavonis. Once just a single hotel, the settlement has grown to a fully fledged habitat.",
@@ -686,7 +722,10 @@
 		"buildings": [
 			"alecto_terminal",
 			"alecto_exchange",
-			"alecto_bar"
+			"alecto_bar",
+			"corp_oklahoma_combine_alecto_office",
+			"corp_general_industrial_alecto_office",
+			"corp_deepspace_alecto_office"
 		],
 		"default_building": "alecto_terminal",
 		"description": "Alecto is a scorched, airless world locked in close orbit around 61 Virginis. Its permanently dark hemisphere hosts extensive automated mining operations. The orbital population supports mining logistics, mineral processing and the transport trade. The habitat has an industrial character, serving as a staging point for cargo and staff managing the extraction operations below.",
@@ -701,7 +740,10 @@
 		"buildings": [
 			"new_ceres_terminal",
 			"new_ceres_exchange",
-			"new_ceres_bar"
+			"new_ceres_bar",
+			"corp_greenfields_new_ceres_office",
+			"corp_evergreen_new_ceres_office",
+			"corp_biogenesis_new_ceres_office"
 		],
 		"default_building": "new_ceres_terminal",
 		"description": "New Ceres supports extensive agricultural operations in it's dense atmosphere of greenhouse gasses. This major orbital centre serves as the administrative, commercial and logistical hub for the sector industry.",
@@ -716,7 +758,10 @@
 		"buildings": [
 			"virginis_belt_terminal",
 			"virginis_belt_exchange",
-			"virginis_belt_bar"
+			"virginis_belt_bar",
+			"corp_deepspace_virginis_belt_office",
+			"corp_house_of_roth_virginis_belt_office",
+			"corp_atlas_concern_virginis_belt_office"
 		],
 		"default_building": "virginis_belt_terminal",
 		"description": "The largest industrial settlement in 61 Virginis' asteroid belt is Virginis Asteroid Station. The belt is rich in exotic minerals, rare crystals and valuable chemical compounds. The station serves as a commercial and logistical hub.",
@@ -731,7 +776,10 @@
 		"buildings": [
 			"varda_iii_terminal",
 			"varda_iii_exchange",
-			"varda_iii_bar"
+			"varda_iii_bar",
+			"corp_biogenesis_varda_iii_office",
+			"corp_tukey_varda_iii_office",
+			"corp_atlas_concern_varda_iii_office"
 		],
 		"default_building": "varda_iii_terminal",
 		"description": "Varda III is an icy moon with a substantial subsurface ocean beneath its frozen crust. Extensive resource extraction operations tap into this ocean, harvesting water, dissolved minerals and other valuable compounds. The silvery atmosphere and delicate rings of the parent gas giant Varda provide a scenic backdrop to this lunar orbital habitat.",
@@ -746,7 +794,10 @@
 		"buildings": [
 			"varda_belt_terminal",
 			"varda_belt_exchange",
-			"varda_belt_bar"
+			"varda_belt_bar",
+			"corp_atlas_concern_varda_belt_office",
+			"corp_general_industrial_varda_belt_office",
+			"corp_seven_bells_varda_belt_office"
 		],
 		"default_building": "varda_belt_terminal",
 		"description": "This remote mining settlement serves the sparse asteroid belt beyond Varda, where scattered mineral deposits support a sizeable extraction industry. The station has a close-knit but insular community.",
@@ -761,7 +812,9 @@
 		"buildings": [
 			"cressida_terminal",
 			"cressida_exchange",
-			"cressida_bar"
+			"cressida_bar",
+			"corp_continuity_foundation_cressida_office",
+			"corp_biogenesis_cressida_office"
 		],
 		"default_building": "cressida_terminal",
 		"description": "Despite its frigid surface, Cressida's active cryovolcanism betrays a dynamic interior. The orbital research station is largely devoted to studying the resulting plumes escaping through fractures in the crust, although there is also a nascent extraction industry presence.",
@@ -776,7 +829,10 @@
 		"buildings": [
 			"scoria_terminal",
 			"scoria_exchange",
-			"scoria_bar"
+			"scoria_bar",
+			"corp_general_industrial_scoria_office",
+			"corp_seven_bells_scoria_office",
+			"corp_deepspace_scoria_office"
 		],
 		"default_building": "scoria_terminal",
 		"description": "Extensive surface mining operations on the scorched planet Scoria are supported by a network of orbital facilities. This main settlement serves as the principal hub. Mining contractors, engineers, freight operators and their families form most of the population.",
@@ -791,7 +847,10 @@
 		"buildings": [
 			"ursa_belt_terminal",
 			"ursa_belt_exchange",
-			"ursa_belt_bar"
+			"ursa_belt_bar",
+			"corp_deepspace_ursa_belt_office",
+			"corp_chettiar_ursa_belt_office",
+			"corp_general_industrial_ursa_belt_office"
 		],
 		"default_building": "ursa_belt_terminal",
 		"description": "A substantial industrial settlement serves the dense asteroid belt between Scoria and Ursa. Extensive resource extraction, mineral processing and specialist manufacturing support a large population. Habitat 1 is a busy centre of industrial activity, with a constant flow of ore carriers and freight vessels coming and going.",
@@ -807,7 +866,10 @@
 			"ursa_belt_shipyard_terminal",
 			"ursa_belt_shipyard_exchange",
 			"ursa_belt_shipyard_yard",
-			"ursa_belt_shipyard_bar"
+			"ursa_belt_shipyard_bar",
+			"corp_orion_aerospace_ursa_belt_shipyard_office",
+			"corp_snedecorp_ursa_belt_shipyard_office",
+			"corp_general_industrial_ursa_belt_shipyard_office"
 		],
 		"default_building": "ursa_belt_shipyard_terminal",
 		"description": "This major shipbuilding complex is located within the dense asteroid belt between Scoria and Ursa. Large construction docks and fabrication facilities dominate the complex, supported by a substantial workforce of engineers, technicians, contractors and shipyard personnel.",
@@ -822,7 +884,10 @@
 		"buildings": [
 			"ursa_xvi_terminal",
 			"ursa_xvi_exchange",
-			"ursa_xvi_bar"
+			"ursa_xvi_bar",
+			"corp_atlas_concern_ursa_xvi_office",
+			"corp_pacific_triad_ursa_xvi_office",
+			"corp_galactic_outcomes_ursa_xvi_office"
 		],
 		"default_building": "ursa_xvi_terminal",
 		"description": "Ursa XVI Habitat, better known as Farwatch, is the principal orbital settlement supporting resource extraction on the rocky moon below. The station serves as a busy logistics and processing hub for the moon's surface operations.",
@@ -837,7 +902,10 @@
 		"buildings": [
 			"ursa_xxix_terminal",
 			"ursa_xxix_exchange",
-			"ursa_xxix_bar"
+			"ursa_xxix_bar",
+			"corp_biogenesis_ursa_xxix_office",
+			"corp_four_rivers_zaibatsu_ursa_xxix_office",
+			"corp_general_industrial_ursa_xxix_office"
 		],
 		"default_building": "ursa_xxix_terminal",
 		"description": "The habitat at Ursa XXIX serves as a hub for hydrocarbon processing, chemical production and bulk transportation of extracted resources. Workmen, engineers, chemical specialists and shipping crews hurry about the narrow concourses.",
@@ -852,7 +920,9 @@
 		"buildings": [
 			"long_drift_terminal",
 			"long_drift_exchange",
-			"long_drift_bar"
+			"long_drift_bar",
+			"corp_biogenesis_long_drift_office",
+			"corp_continuity_foundation_long_drift_office"
 		],
 		"default_building": "long_drift_terminal",
 		"description": "A remote scientific settlement orbits an icy Kuiper Belt object here. Its population of researchers and technical staff maintains a number of specialised laboratories and observation facilities, with occasional visits from scientific expeditions and long-haul supply vessels. The settlement is quiet and self-contained, with a distinctly intellectual atmosphere.",
@@ -867,7 +937,10 @@
 		"buildings": [
 			"junkers_world_terminal",
 			"junkers_world_exchange",
-			"junkers_world_bar"
+			"junkers_world_bar",
+			"corp_atlas_concern_junkers_world_office",
+			"corp_pararamcovidia_junkers_world_office",
+			"corp_oklahoma_combine_junkers_world_office"
 		],
 		"default_building": "junkers_world_terminal",
 		"description": "Junker's World has extensive mineral extraction operations, which are supported by this orbital. Much processing and trading of mineral resources is centered here, particularly of the renowned Junkers emeralds which are sought after throughout human space.",
@@ -882,7 +955,9 @@
 		"buildings": [
 			"swan_terminal",
 			"swan_exchange",
-			"swan_bar"
+			"swan_bar",
+			"corp_mercury_communications_swan_office",
+			"corp_continuity_foundation_swan_office"
 		],
 		"default_building": "swan_terminal",
 		"description": "Cygnus Lab is a small orbital habitat supporting scientific research and rare mineral extraction from the short-period comet Swan. The station is a quiet, composed settlement, with little of the commercial bustle found at larger mining hubs.",
@@ -897,7 +972,9 @@
 		"buildings": [
 			"freediver_terminal",
 			"freediver_exchange",
-			"freediver_bar"
+			"freediver_bar",
+			"corp_four_rivers_zaibatsu_freediver_office",
+			"corp_general_industrial_freediver_office"
 		],
 		"default_building": "freediver_terminal",
 		"description": "This modest industrial outpost supports automated chemical and energy extraction from the comet's core. Most extraction work is automated, and the station's operations are periodically suspended as the comet approaches perihelion and heavy shielding infrastructure is deployed. It's a famously dour place to get stuck at if you time your visit badly.",
@@ -912,7 +989,9 @@
 		"buildings": [
 			"nostromo_terminal",
 			"nostromo_exchange",
-			"nostromo_bar"
+			"nostromo_bar",
+			"corp_biogenesis_nostromo_office",
+			"corp_continuity_foundation_nostromo_office"
 		],
 		"default_building": "nostromo_terminal",
 		"description": "Radcliffe Station grew from a research facility supporting the study of Nostromo's unusual radioactive core. The station maintains a cautious, controlled environment, with strict radiation safety protocols governing all operations near the comet.",
@@ -927,7 +1006,8 @@
 		"buildings": [
 			"eternum_terminal",
 			"eternum_exchange",
-			"eternum_bar"
+			"eternum_bar",
+			"corp_liveworlds_eternum_office"
 		],
 		"default_building": "eternum_terminal",
 		"description": "This small resort habitat orbits the icy nucleus of the very long period comet Eternum. In addition to deep space science and research, it's visited by a steady trickle of dedicated adventure tourists who want to tick this one off their bucket lists. The comet is next expected to be visible from Fennet in 38046 years GST.",
@@ -942,7 +1022,10 @@
 		"buildings": [
 			"cocytus_terminal",
 			"cocytus_exchange",
-			"cocytus_bar"
+			"cocytus_bar",
+			"corp_deepspace_cocytus_office",
+			"corp_oklahoma_combine_cocytus_office",
+			"corp_atlas_concern_cocytus_office"
 		],
 		"default_building": "cocytus_terminal",
 		"description": "High gravity, thick ice sheets and the absence of a magnetic field make surface operations difficult and expensive, keeping much of Cocytus' potential untapped. This station serves as a logistics and processing hub, with a handful of isolated surface habitations supporting the work below.",
@@ -957,7 +1040,9 @@
 		"buildings": [
 			"sapphire_xvi_terminal",
 			"sapphire_xvi_exchange",
-			"sapphire_xvi_bar"
+			"sapphire_xvi_bar",
+			"corp_four_rivers_zaibatsu_sapphire_xvi_office",
+			"corp_holt_winters_sapphire_xvi_office"
 		],
 		"default_building": "sapphire_xvi_terminal",
 		"description": "Sapphire XVI Habitat is a busy orbital settlement supporting the extraction of frozen methane and other chemical resources from the moon below. As the local industrial and logistics hub, most handling, processing and transport of extracted materials to markets elsewhere in the system is coordinated here.",
@@ -972,7 +1057,10 @@
 		"buildings": [
 			"vesuvius_v_terminal",
 			"vesuvius_v_exchange",
-			"vesuvius_v_bar"
+			"vesuvius_v_bar",
+			"corp_oklahoma_combine_vesuvius_v_office",
+			"corp_atlas_concern_vesuvius_v_office",
+			"corp_general_industrial_vesuvius_v_office"
 		],
 		"default_building": "vesuvius_v_terminal",
 		"description": "Vesuvius V Habitat is a busy industrial settlement supporting extensive mineral extraction from the rich deposits of the moon below. The spectacular, ever-changing colours of the turbulent gas giant Vesuvius dominate the view from the station's observation decks, providing a dramatic backdrop to the otherwise hard-working atmosphere.",
@@ -987,7 +1075,10 @@
 		"buildings": [
 			"tc_inner_disc_terminal",
 			"tc_inner_disc_exchange",
-			"tc_inner_disc_bar"
+			"tc_inner_disc_bar",
+			"corp_atlas_concern_tc_inner_disc_office",
+			"corp_morrow_and_sons_tc_inner_disc_office",
+			"corp_oklahoma_combine_tc_inner_disc_office"
 		],
 		"default_building": "tc_inner_disc_terminal",
 		"description": "TC Inner Disc Station is a major industrial and commercial hub supporting extensive resource extraction across Tau Ceti's dense inner debris disc. Its population serves the numerous mining and processing operations throughout the very dense 11-19 AU region. The station is one of the system's principal centres of industrial activity.",
@@ -1002,7 +1093,10 @@
 		"buildings": [
 			"tc_outer_disc_terminal",
 			"tc_outer_disc_exchange",
-			"tc_outer_disc_bar"
+			"tc_outer_disc_bar",
+			"corp_deepspace_tc_outer_disc_office",
+			"corp_andean_consolidated_tc_outer_disc_office",
+			"corp_crown_and_anchor_tc_outer_disc_office"
 		],
 		"default_building": "tc_outer_disc_terminal",
 		"description": "The station acts as a hub for processing, storage and distribution of extracted materials from the sparse outer debris disc. Lower density extraction still feeds Fortuna's markets with important resources.",
@@ -1017,7 +1111,9 @@
 		"buildings": [
 			"terminary_terminal",
 			"terminary_exchange",
-			"terminary_bar"
+			"terminary_bar",
+			"corp_biogenesis_terminary_office",
+			"corp_continuity_foundation_terminary_office"
 		],
 		"default_building": "terminary_terminal",
 		"description": "This isolated scientific outpost orbits Tau Ceti beyond the main debris disc. The station's remote location offers a good platform for deep space observations, making it a valuable place for research that would be difficult closer to the system's industrial centres.",
@@ -1032,7 +1128,11 @@
 		"buildings": [
 			"byrsa_terminal",
 			"byrsa_exchange",
-			"byrsa_bar"
+			"byrsa_bar",
+			"corp_four_rivers_zaibatsu_byrsa_office",
+			"corp_general_industrial_byrsa_office",
+			"corp_greenfields_byrsa_office",
+			"corp_house_of_roth_byrsa_office"
 		],
 		"default_building": "byrsa_terminal",
 		"description": "This large habitat is an important hub for trade and logistics in the 61 Cygni system, with a constant flow of freight and passenger traffic. Its position also affords impressive views of New Carthage and the orange companion star 61 Cygni B.",
@@ -1047,7 +1147,10 @@
 		"buildings": [
 			"depot_61c_terminal",
 			"depot_61c_exchange",
-			"depot_61c_bar"
+			"depot_61c_bar",
+			"corp_oklahoma_combine_depot_61c_office",
+			"corp_himalaya_triad_depot_61c_office",
+			"corp_deepspace_depot_61c_office"
 		],
 		"default_building": "depot_61c_terminal",
 		"description": "This asteroid belt station is an important regional logistics centre, connecting numerous smaller mining installations with the wider system. Its busy commercial concourses reflect a settlement built around industry, trade and the constant movement of people and materials.",
@@ -1062,7 +1165,10 @@
 		"buildings": [
 			"tanit_xx_terminal",
 			"tanit_xx_exchange",
-			"tanit_xx_bar"
+			"tanit_xx_bar",
+			"corp_general_industrial_tanit_xx_office",
+			"corp_four_rivers_zaibatsu_tanit_xx_office",
+			"corp_greenfields_tanit_xx_office"
 		],
 		"default_building": "tanit_xx_terminal",
 		"description": "This substantial orbital settlement supports mining and energy generation operations on the moon below. Facilities dedicated to processing and transporting the moon's valuable resources stud the visible surface of the ring.",
@@ -1077,7 +1183,10 @@
 		"buildings": [
 			"nightjar_terminal",
 			"nightjar_exchange",
-			"nightjar_bar"
+			"nightjar_bar",
+			"corp_oklahoma_combine_nightjar_office",
+			"corp_deepspace_nightjar_office",
+			"corp_atlas_concern_nightjar_office"
 		],
 		"default_building": "nightjar_terminal",
 		"description": "The principal orbital settlement around a relatively remote planet of 61 Cygni B, Nightjar Habitat is a substantial mining settlement supporting the extensive resource extraction on the dark, rocky world below. The nearby orange companion star gives the habitat a distinctive backdrop.",
@@ -1091,7 +1200,10 @@
 		"art": "res://assets/ui/locations/alpha_disc_habitat.png",
 		"buildings": [
 			"alpha_disc_terminal",
-			"alpha_disc_exchange"
+			"alpha_disc_exchange",
+			"corp_atlas_concern_alpha_disc_office",
+			"corp_oklahoma_combine_alpha_disc_office",
+			"corp_galactic_outcomes_alpha_disc_office"
 		],
 		"default_building": "alpha_disc_terminal",
 		"description": "Hub for the warm rare-element debris disc. Processing traffic never quite clears the approach lanes.",
@@ -1106,7 +1218,11 @@
 		"buildings": [
 			"cueball_terminal",
 			"cueball_exchange",
-			"cueball_bar"
+			"cueball_bar",
+			"corp_four_rivers_zaibatsu_cueball_office",
+			"corp_liveworlds_cueball_office",
+			"corp_karaquazen_cueball_office",
+			"corp_general_industrial_cueball_office"
 		],
 		"default_building": "cueball_terminal",
 		"description": "'The Hab', as locals call it, is a large orbital settlement supporting extensive resource extraction, industrial processing and manufacturing on the smooth ice-covered moon below. The moon's striking surface also makes it a popular destination for visitors.",
@@ -1121,7 +1237,10 @@
 		"buildings": [
 			"halo_station_terminal",
 			"halo_station_exchange",
-			"halo_station_bar"
+			"halo_station_bar",
+			"corp_karaquazen_halo_station_office",
+			"corp_liveworlds_halo_station_office",
+			"corp_mercury_communications_halo_station_office"
 		],
 		"default_building": "halo_station_terminal",
 		"description": "This orbital settlement occupies a relatively clear gap in the extensive dusty rings of gas giant B. Its facilities support ongoing scientific research into the planet's ring system, alongside a modest but well-established tourism industry. Observation facilities and visitor amenities sit alongside the laboratories and operational infrastructure.",
@@ -1136,7 +1255,10 @@
 		"buildings": [
 			"kb_station_i_terminal",
 			"kb_station_i_exchange",
-			"kb_station_i_bar"
+			"kb_station_i_bar",
+			"corp_andean_consolidated_kb_station_i_office",
+			"corp_deepspace_kb_station_i_office",
+			"corp_atlas_concern_kb_station_i_office"
 		],
 		"default_building": "kb_station_i_terminal",
 		"description": "This is most established of the three Kuiper Belt stations in the Epsilon Eridani system. Its facilities handle the consolidation and onward shipment of materials, alongside the administration and technical support. The population includes a substantial civilian workforce, commercial operators and long-term residents. Industrial activity remains very much at its heart.",
@@ -1151,7 +1273,9 @@
 		"buildings": [
 			"kb_station_ii_terminal",
 			"kb_station_ii_exchange",
-			"kb_station_ii_bar"
+			"kb_station_ii_bar",
+			"corp_deepspace_kb_station_ii_office",
+			"corp_oklahoma_combine_kb_station_ii_office"
 		],
 		"default_building": "kb_station_ii_terminal",
 		"description": "KB Station II is a working industrial hub focused on extraction, processing and freight operations across the EE Kuiper Belt. The facilities are practical and purpose-built, with extensive processing infrastructure and cargo handling systems. There's little in the way of luxury, but the station has a reputation for getting the job done.",
@@ -1166,7 +1290,9 @@
 		"buildings": [
 			"kb_station_iii_terminal",
 			"kb_station_iii_exchange",
-			"kb_station_iii_bar"
+			"kb_station_iii_bar",
+			"corp_seven_bells_kb_station_iii_office",
+			"corp_dar_al_nour_kb_station_iii_office"
 		],
 		"default_building": "kb_station_iii_terminal",
 		"description": "The most remote of the three Kuiper Belt stations, KB Station III supports extraction operations in the outer reaches of the belt. Supply shipments are less frequent, and visiting vessels are always a welcome change to the routine. The station has a distinctly frontier character, where people tend to know one another and make the most of what they have.",
@@ -1181,7 +1307,9 @@
 		"buildings": [
 			"nocturn_terminal",
 			"nocturn_exchange",
-			"nocturn_bar"
+			"nocturn_bar",
+			"corp_continuity_foundation_nocturn_office",
+			"corp_mercury_communications_nocturn_office"
 		],
 		"default_building": "nocturn_terminal",
 		"description": "Nocturn Research Lab was originally a research facility orbiting one of the larger planetesimals in Epsilon Eridani's distant Kuiper Belt. Far from the bustle of Horizon, Nocturn offers a quiet and rather isolated environment, with the occasional visiting pilot providing a welcome change of company.",
@@ -1196,7 +1324,10 @@
 		"buildings": [
 			"titania_v_terminal",
 			"titania_v_exchange",
-			"titania_v_bar"
+			"titania_v_bar",
+			"corp_general_industrial_titania_v_office",
+			"corp_cult_of_apex_titania_v_office",
+			"corp_guangzhou_mercantile_titania_v_office"
 		],
 		"default_building": "titania_v_terminal",
 		"description": "Titania V Habitat supports the industrial and commercial activity around the large, rocky moon below. The habitat accommodates mining companies, industrial operators, engineers and shipping interests, with facilities for manufacturing, logistics and the transfer of materials between nearby moons.",
@@ -1211,7 +1342,9 @@
 		"buildings": [
 			"titania_ixx_terminal",
 			"titania_ixx_exchange",
-			"titania_ixx_bar"
+			"titania_ixx_bar",
+			"corp_general_industrial_titania_ixx_office",
+			"corp_sakuraya_shinise_titania_ixx_office"
 		],
 		"default_building": "titania_ixx_terminal",
 		"description": "Titania IXX is a small orbital settlement supporting surface resource extraction and industrial manufacturing on the frozen moon below. It's a quieter place than most resource hubs, though much of the settlement's activity is still centred on the production and maintenance of equipment for the local operations.",
@@ -1226,7 +1359,9 @@
 		"buildings": [
 			"tartarus_terminal",
 			"tartarus_exchange",
-			"tartarus_bar"
+			"tartarus_bar",
+			"corp_continuity_foundation_tartarus_office",
+			"corp_mercury_communications_tartarus_office"
 		],
 		"default_building": "tartarus_terminal",
 		"description": "Originally founded to study Tartarus's dense, semi-frozen atmosphere and unusual planetary structure, the habitat here maintains a small but established population, with most activity centred on scientific work and the support infrastructure needed to sustain it so far from the inner system. The distant orange sun and the planet's imposing presence make for a rather austere working environment.",
@@ -1241,7 +1376,9 @@
 		"buildings": [
 			"janus_ii_terminal",
 			"janus_ii_exchange",
-			"janus_ii_bar"
+			"janus_ii_bar",
+			"corp_atlas_concern_janus_ii_office",
+			"corp_chimera_janus_ii_office"
 		],
 		"default_building": "janus_ii_terminal",
 		"description": "This is a compact but energetic settlement orbiting the scorched, volcanic second moon. Ancient eruptions have left rich mineral deposits, drawing many to this inhospitable corner of the system. The habitat is a jumble of refineries, workshops, cargo terminals and residential blocks. Janus hangs overhead, its cloud bands a dramatic backdrop to the industrial activity below.",
@@ -1256,7 +1393,10 @@
 		"buildings": [
 			"caldera_terminal",
 			"caldera_exchange",
-			"caldera_bar"
+			"caldera_bar",
+			"corp_oklahoma_combine_caldera_office",
+			"corp_atlas_concern_caldera_office",
+			"corp_general_industrial_caldera_office"
 		],
 		"default_building": "caldera_terminal",
 		"description": "Caldera Station is a large orbital settlement supporting extensive mining and manufacturing operations on the dusty planet below. Refineries, fabrication plants and cargo terminals fill the industrial districts, while a lively commercial centre serves to the permanent population. The atmosphere is energetic and enterprising with plenty of opportunity for those willing to do business.",
@@ -1271,7 +1411,9 @@
 		"buildings": [
 			"tulima_terminal",
 			"tulima_exchange",
-			"tulima_bar"
+			"tulima_bar",
+			"corp_hanseatic_guild_tulima_office",
+			"corp_continuity_foundation_tulima_office"
 		],
 		"default_building": "tulima_terminal",
 		"description": "Tulima Base is a remote settlement supporting resource extraction and scientific research. The frozen world below is a constant presence: vast white plains and dark ridges catching the light of the distant star. There is a strong sense of community among the residents, who make the most of a remote posting with lively social spaces and a fiercely independent streak.",

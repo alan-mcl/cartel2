@@ -12,7 +12,7 @@ Content feature F3 stays in the feature table; entity spawn registration, scatte
 
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
-|B5|tools|med|bgremove tool: use APIs which work better, also include an XCF layer with the original size image|
+|B5|tools|low|bgremove tool: use APIs which work better, also include an XCF layer with the original size image|
 
 ## Features
 
@@ -22,7 +22,6 @@ Content feature F3 stays in the feature table; entity spawn registration, scatte
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F7|systems|med|procedural starfield background|
 |F11|ui|low|tutorial mode|
-|F13|systems|med|corporate offices around the minor habitats|
 |F14|gameplay|low|financial engineering options at some corporate offices - micro loans|
 
 ## Addenda

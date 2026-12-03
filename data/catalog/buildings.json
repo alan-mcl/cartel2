@@ -679,7 +679,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/bar_placeholder.png",
-		"description": "Once a fashionable haunt for pilots and travellers, this café and dance club has acquired a faded, slightly shabby atmosphere. Its reputation and central location keep people coming despite the worn furnishings, cheap drinks and décor that hasn't been updated in decades.",
+		"description": "Once a fashionable haunt for pilots and travellers, this caf\u00e9 and dance club has acquired a faded, slightly shabby atmosphere. Its reputation and central location keep people coming despite the worn furnishings, cheap drinks and d\u00e9cor that hasn't been updated in decades.",
 		"id": "centauri_a_beltworks_bar",
 		"kind": "landmark",
 		"name": "Zero-G",
@@ -790,7 +790,7 @@
 		"description": "Bland signage and a drab exterior hide a surprisingly vibrant establishment. Soft lighting, comfortable seating and live jazz recordings from Old Earth draw a diverse crowd, while the well-stocked kitchen and bar keep the regulars happy.",
 		"id": "terminus_bar",
 		"kind": "landmark",
-		"name": "Jazz Café",
+		"name": "Jazz Caf\u00e9",
 		"short_desc": "Jazz bar at Terminus Habitat.",
 		"type": "bar"
 	},
@@ -898,7 +898,7 @@
 		"description": "This rowdy bar is about the best you can do around here. The regulars joke about the shabby interior and broken glass under the stools, but the beer is cold and steak-egg-and-chips is on special for pilots. Just try to stay out of a fight.",
 		"id": "typhon_xvi_bar",
 		"kind": "landmark",
-		"name": "3.6 Röntgen",
+		"name": "3.6 R\u00f6ntgen",
 		"short_desc": "Rowdy pilots' bar at Typhon XVI.",
 		"type": "bar"
 	},
@@ -3012,7 +3012,7 @@
 	},
 	{
 		"art": "res://assets/ui/locations/bar_placeholder.png",
-		"description": "The Hot Spot is a large bar popular with mining crews, engineers and visiting pilots. Dark stone finishes, glowing red lighting and volcanic-themed décor give the interior a distinctive atmosphere. The bar serves flaming cocktails and curry loaves, and the place gets particularly busy after dark.",
+		"description": "The Hot Spot is a large bar popular with mining crews, engineers and visiting pilots. Dark stone finishes, glowing red lighting and volcanic-themed d\u00e9cor give the interior a distinctive atmosphere. The bar serves flaming cocktails and curry loaves, and the place gets particularly busy after dark.",
 		"id": "janus_ii_bar",
 		"kind": "landmark",
 		"name": "The Hot Spot",
@@ -3171,5 +3171,1425 @@
 		"name": "Pelagos Bureau",
 		"short_desc": "Commercial reference under Kepler-35's binary sky.",
 		"type": "library"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_acb1_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_acb2_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_acb3_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_alecto_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_alpha_disc_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "praetorium",
+		"description": "Corporate liaison desk for The Praetorium. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_praetorium_aurelia_office",
+		"kind": "office",
+		"name": "The Praetorium Office",
+		"short_desc": "The Praetorium charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_boreas_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "four_rivers_zaibatsu",
+		"description": "Corporate liaison desk for Four Rivers Zaibatsu. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_four_rivers_zaibatsu_byrsa_office",
+		"kind": "office",
+		"name": "Four Rivers Zaibatsu Office",
+		"short_desc": "Four Rivers Zaibatsu charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_caldera_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "universal_house",
+		"description": "Corporate liaison desk for Universal House. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_universal_house_calypso_vi_office",
+		"kind": "office",
+		"name": "Universal House Office",
+		"short_desc": "Universal House charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "terra_nova",
+		"description": "Corporate liaison desk for Terra Nova. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_terra_nova_centauri_a_beltworks_office",
+		"kind": "office",
+		"name": "Terra Nova Office",
+		"short_desc": "Terra Nova charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_cocytus_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_cressida_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "four_rivers_zaibatsu",
+		"description": "Corporate liaison desk for Four Rivers Zaibatsu. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_four_rivers_zaibatsu_cueball_office",
+		"kind": "office",
+		"name": "Four Rivers Zaibatsu Office",
+		"short_desc": "Four Rivers Zaibatsu charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_denarius_ii_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_depot_61c_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "liveworlds",
+		"description": "Corporate liaison desk for LiveWorlds. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_liveworlds_eternum_office",
+		"kind": "office",
+		"name": "LiveWorlds Office",
+		"short_desc": "LiveWorlds charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "four_rivers_zaibatsu",
+		"description": "Corporate liaison desk for Four Rivers Zaibatsu. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_four_rivers_zaibatsu_freediver_office",
+		"kind": "office",
+		"name": "Four Rivers Zaibatsu Office",
+		"short_desc": "Four Rivers Zaibatsu charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "karaquazen",
+		"description": "Corporate liaison desk for Karaquazen Inc. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_karaquazen_halo_station_office",
+		"kind": "office",
+		"name": "Karaquazen Inc Office",
+		"short_desc": "Karaquazen Inc charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "sakuraya_shinise",
+		"description": "Corporate liaison desk for Sakuraya Shinise. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_sakuraya_shinise_hesper_office",
+		"kind": "office",
+		"name": "Sakuraya Shinise Office",
+		"short_desc": "Sakuraya Shinise charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_janus_ii_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_junkers_world_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "andean_consolidated",
+		"description": "Corporate liaison desk for Andean Consolidated. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_andean_consolidated_kb_station_i_office",
+		"kind": "office",
+		"name": "Andean Consolidated Office",
+		"short_desc": "Andean Consolidated charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_kb_station_ii_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "seven_bells",
+		"description": "Corporate liaison desk for Seven Bells Inc. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_seven_bells_kb_station_iii_office",
+		"kind": "office",
+		"name": "Seven Bells Inc Office",
+		"short_desc": "Seven Bells Inc charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "universal_house",
+		"description": "Corporate liaison desk for Universal House. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_universal_house_kestrel_office",
+		"kind": "office",
+		"name": "Universal House Office",
+		"short_desc": "Universal House charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "biogenesis",
+		"description": "Corporate liaison desk for BioGenesis Life Sciences. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_biogenesis_long_drift_office",
+		"kind": "office",
+		"name": "BioGenesis Life Sciences Office",
+		"short_desc": "BioGenesis Life Sciences charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "greenfields",
+		"description": "Corporate liaison desk for Greenfields Corporation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_greenfields_new_ceres_office",
+		"kind": "office",
+		"name": "Greenfields Corporation Office",
+		"short_desc": "Greenfields Corporation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_nightjar_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_nocturn_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "biogenesis",
+		"description": "Corporate liaison desk for BioGenesis Life Sciences. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_biogenesis_nostromo_office",
+		"kind": "office",
+		"name": "BioGenesis Life Sciences Office",
+		"short_desc": "BioGenesis Life Sciences charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "four_rivers_zaibatsu",
+		"description": "Corporate liaison desk for Four Rivers Zaibatsu. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_four_rivers_zaibatsu_sapphire_xvi_office",
+		"kind": "office",
+		"name": "Four Rivers Zaibatsu Office",
+		"short_desc": "Four Rivers Zaibatsu charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_scoria_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "mercury_communications",
+		"description": "Corporate liaison desk for Mercury Communications. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_mercury_communications_swan_office",
+		"kind": "office",
+		"name": "Mercury Communications Office",
+		"short_desc": "Mercury Communications charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_tanit_xx_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_tartarus_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_tc_inner_disc_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_tc_outer_disc_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "biogenesis",
+		"description": "Corporate liaison desk for BioGenesis Life Sciences. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_biogenesis_terminary_office",
+		"kind": "office",
+		"name": "BioGenesis Life Sciences Office",
+		"short_desc": "BioGenesis Life Sciences charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "tukey",
+		"description": "Corporate liaison desk for Tukey Enterprises. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_tukey_terminus_office",
+		"kind": "office",
+		"name": "Tukey Enterprises Office",
+		"short_desc": "Tukey Enterprises charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_titania_ixx_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_titania_v_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "hanseatic_guild",
+		"description": "Corporate liaison desk for Hanseatic Ltd. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_hanseatic_guild_tulima_office",
+		"kind": "office",
+		"name": "Hanseatic Ltd Office",
+		"short_desc": "Hanseatic Ltd charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_typhon_xvi_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_ursa_belt_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "orion_aerospace",
+		"description": "Corporate liaison desk for Orion Aerospace. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_orion_aerospace_ursa_belt_shipyard_office",
+		"kind": "office",
+		"name": "Orion Aerospace Office",
+		"short_desc": "Orion Aerospace charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_ursa_xvi_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "biogenesis",
+		"description": "Corporate liaison desk for BioGenesis Life Sciences. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_biogenesis_ursa_xxix_office",
+		"kind": "office",
+		"name": "BioGenesis Life Sciences Office",
+		"short_desc": "BioGenesis Life Sciences charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_varda_belt_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "biogenesis",
+		"description": "Corporate liaison desk for BioGenesis Life Sciences. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_biogenesis_varda_iii_office",
+		"kind": "office",
+		"name": "BioGenesis Life Sciences Office",
+		"short_desc": "BioGenesis Life Sciences charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_vesuvius_v_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_virginis_belt_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_vulcan_research_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_acb1_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_acb2_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "microdonald",
+		"description": "Corporate liaison desk for MicroDonald Franchise. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_microdonald_acb3_office",
+		"kind": "office",
+		"name": "MicroDonald Franchise Office",
+		"short_desc": "MicroDonald Franchise charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_alecto_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_alpha_disc_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "karaquazen",
+		"description": "Corporate liaison desk for Karaquazen Inc. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_karaquazen_aurelia_office",
+		"kind": "office",
+		"name": "Karaquazen Inc Office",
+		"short_desc": "Karaquazen Inc charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_boreas_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_byrsa_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_caldera_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "praetorium",
+		"description": "Corporate liaison desk for The Praetorium. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_praetorium_calypso_vi_office",
+		"kind": "office",
+		"name": "The Praetorium Office",
+		"short_desc": "The Praetorium charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_centauri_a_beltworks_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_cocytus_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "biogenesis",
+		"description": "Corporate liaison desk for BioGenesis Life Sciences. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_biogenesis_cressida_office",
+		"kind": "office",
+		"name": "BioGenesis Life Sciences Office",
+		"short_desc": "BioGenesis Life Sciences charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "liveworlds",
+		"description": "Corporate liaison desk for LiveWorlds. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_liveworlds_cueball_office",
+		"kind": "office",
+		"name": "LiveWorlds Office",
+		"short_desc": "LiveWorlds charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_denarius_ii_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "himalaya_triad",
+		"description": "Corporate liaison desk for Himalaya Triad. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_himalaya_triad_depot_61c_office",
+		"kind": "office",
+		"name": "Himalaya Triad Office",
+		"short_desc": "Himalaya Triad charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_freediver_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "liveworlds",
+		"description": "Corporate liaison desk for LiveWorlds. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_liveworlds_halo_station_office",
+		"kind": "office",
+		"name": "LiveWorlds Office",
+		"short_desc": "LiveWorlds charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "mercury_communications",
+		"description": "Corporate liaison desk for Mercury Communications. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_mercury_communications_hesper_office",
+		"kind": "office",
+		"name": "Mercury Communications Office",
+		"short_desc": "Mercury Communications charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "chimera",
+		"description": "Corporate liaison desk for Chimera Corporation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_chimera_janus_ii_office",
+		"kind": "office",
+		"name": "Chimera Corporation Office",
+		"short_desc": "Chimera Corporation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "pararamcovidia",
+		"description": "Corporate liaison desk for ParaRamcoVidia. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_pararamcovidia_junkers_world_office",
+		"kind": "office",
+		"name": "ParaRamcoVidia Office",
+		"short_desc": "ParaRamcoVidia charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_kb_station_i_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_kb_station_ii_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "dar_al_nour",
+		"description": "Corporate liaison desk for Dar al-Nour Trust. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_dar_al_nour_kb_station_iii_office",
+		"kind": "office",
+		"name": "Dar al-Nour Trust Office",
+		"short_desc": "Dar al-Nour Trust charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "liveworlds",
+		"description": "Corporate liaison desk for LiveWorlds. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_liveworlds_kestrel_office",
+		"kind": "office",
+		"name": "LiveWorlds Office",
+		"short_desc": "LiveWorlds charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_long_drift_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "evergreen",
+		"description": "Corporate liaison desk for Evergreen Group. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_evergreen_new_ceres_office",
+		"kind": "office",
+		"name": "Evergreen Group Office",
+		"short_desc": "Evergreen Group charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_nightjar_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "mercury_communications",
+		"description": "Corporate liaison desk for Mercury Communications. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_mercury_communications_nocturn_office",
+		"kind": "office",
+		"name": "Mercury Communications Office",
+		"short_desc": "Mercury Communications charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_nostromo_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "holt_winters",
+		"description": "Corporate liaison desk for Holt-Winters Corp. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_holt_winters_sapphire_xvi_office",
+		"kind": "office",
+		"name": "Holt-Winters Corp Office",
+		"short_desc": "Holt-Winters Corp charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "seven_bells",
+		"description": "Corporate liaison desk for Seven Bells Inc. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_seven_bells_scoria_office",
+		"kind": "office",
+		"name": "Seven Bells Inc Office",
+		"short_desc": "Seven Bells Inc charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_swan_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "four_rivers_zaibatsu",
+		"description": "Corporate liaison desk for Four Rivers Zaibatsu. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_four_rivers_zaibatsu_tanit_xx_office",
+		"kind": "office",
+		"name": "Four Rivers Zaibatsu Office",
+		"short_desc": "Four Rivers Zaibatsu charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "mercury_communications",
+		"description": "Corporate liaison desk for Mercury Communications. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_mercury_communications_tartarus_office",
+		"kind": "office",
+		"name": "Mercury Communications Office",
+		"short_desc": "Mercury Communications charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "morrow_and_sons",
+		"description": "Corporate liaison desk for Morrow & Sons. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_morrow_and_sons_tc_inner_disc_office",
+		"kind": "office",
+		"name": "Morrow & Sons Office",
+		"short_desc": "Morrow & Sons charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "andean_consolidated",
+		"description": "Corporate liaison desk for Andean Consolidated. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_andean_consolidated_tc_outer_disc_office",
+		"kind": "office",
+		"name": "Andean Consolidated Office",
+		"short_desc": "Andean Consolidated charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_terminary_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "snedecorp",
+		"description": "Corporate liaison desk for SnedeCorp. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_snedecorp_terminus_office",
+		"kind": "office",
+		"name": "SnedeCorp Office",
+		"short_desc": "SnedeCorp charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "sakuraya_shinise",
+		"description": "Corporate liaison desk for Sakuraya Shinise. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_sakuraya_shinise_titania_ixx_office",
+		"kind": "office",
+		"name": "Sakuraya Shinise Office",
+		"short_desc": "Sakuraya Shinise charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "cult_of_apex",
+		"description": "Corporate liaison desk for Fellowship of Apex. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_cult_of_apex_titania_v_office",
+		"kind": "office",
+		"name": "Fellowship of Apex Office",
+		"short_desc": "Fellowship of Apex charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "continuity_foundation",
+		"description": "Corporate liaison desk for Continuity Foundation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_continuity_foundation_tulima_office",
+		"kind": "office",
+		"name": "Continuity Foundation Office",
+		"short_desc": "Continuity Foundation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_typhon_xvi_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "chettiar",
+		"description": "Corporate liaison desk for Chettiar Holdings. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_chettiar_ursa_belt_office",
+		"kind": "office",
+		"name": "Chettiar Holdings Office",
+		"short_desc": "Chettiar Holdings charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "snedecorp",
+		"description": "Corporate liaison desk for SnedeCorp. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_snedecorp_ursa_belt_shipyard_office",
+		"kind": "office",
+		"name": "SnedeCorp Office",
+		"short_desc": "SnedeCorp charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "pacific_triad",
+		"description": "Corporate liaison desk for Pacific Triad. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_pacific_triad_ursa_xvi_office",
+		"kind": "office",
+		"name": "Pacific Triad Office",
+		"short_desc": "Pacific Triad charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "four_rivers_zaibatsu",
+		"description": "Corporate liaison desk for Four Rivers Zaibatsu. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_four_rivers_zaibatsu_ursa_xxix_office",
+		"kind": "office",
+		"name": "Four Rivers Zaibatsu Office",
+		"short_desc": "Four Rivers Zaibatsu charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_varda_belt_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "tukey",
+		"description": "Corporate liaison desk for Tukey Enterprises. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_tukey_varda_iii_office",
+		"kind": "office",
+		"name": "Tukey Enterprises Office",
+		"short_desc": "Tukey Enterprises charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_vesuvius_v_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "house_of_roth",
+		"description": "Corporate liaison desk for House of Roth. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_house_of_roth_virginis_belt_office",
+		"kind": "office",
+		"name": "House of Roth Office",
+		"short_desc": "House of Roth charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "biogenesis",
+		"description": "Corporate liaison desk for BioGenesis Life Sciences. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_biogenesis_vulcan_research_office",
+		"kind": "office",
+		"name": "BioGenesis Life Sciences Office",
+		"short_desc": "BioGenesis Life Sciences charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_acb1_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "hanseatic_guild",
+		"description": "Corporate liaison desk for Hanseatic Ltd. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_hanseatic_guild_acb2_office",
+		"kind": "office",
+		"name": "Hanseatic Ltd Office",
+		"short_desc": "Hanseatic Ltd charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_acb3_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_alecto_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "galactic_outcomes",
+		"description": "Corporate liaison desk for Galactic Outcomes. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_galactic_outcomes_alpha_disc_office",
+		"kind": "office",
+		"name": "Galactic Outcomes Office",
+		"short_desc": "Galactic Outcomes charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "liveworlds",
+		"description": "Corporate liaison desk for LiveWorlds. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_liveworlds_aurelia_office",
+		"kind": "office",
+		"name": "LiveWorlds Office",
+		"short_desc": "LiveWorlds charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_boreas_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "greenfields",
+		"description": "Corporate liaison desk for Greenfields Corporation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_greenfields_byrsa_office",
+		"kind": "office",
+		"name": "Greenfields Corporation Office",
+		"short_desc": "Greenfields Corporation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_caldera_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "karaquazen",
+		"description": "Corporate liaison desk for Karaquazen Inc. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_karaquazen_calypso_vi_office",
+		"kind": "office",
+		"name": "Karaquazen Inc Office",
+		"short_desc": "Karaquazen Inc charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_centauri_a_beltworks_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_cocytus_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "karaquazen",
+		"description": "Corporate liaison desk for Karaquazen Inc. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_karaquazen_cueball_office",
+		"kind": "office",
+		"name": "Karaquazen Inc Office",
+		"short_desc": "Karaquazen Inc charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_denarius_ii_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_depot_61c_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "mercury_communications",
+		"description": "Corporate liaison desk for Mercury Communications. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_mercury_communications_halo_station_office",
+		"kind": "office",
+		"name": "Mercury Communications Office",
+		"short_desc": "Mercury Communications charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_junkers_world_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_kb_station_i_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "biogenesis",
+		"description": "Corporate liaison desk for BioGenesis Life Sciences. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_biogenesis_new_ceres_office",
+		"kind": "office",
+		"name": "BioGenesis Life Sciences Office",
+		"short_desc": "BioGenesis Life Sciences charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_nightjar_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_scoria_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "greenfields",
+		"description": "Corporate liaison desk for Greenfields Corporation. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_greenfields_tanit_xx_office",
+		"kind": "office",
+		"name": "Greenfields Corporation Office",
+		"short_desc": "Greenfields Corporation charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "oklahoma_combine",
+		"description": "Corporate liaison desk for Oklahoma Combine. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_oklahoma_combine_tc_inner_disc_office",
+		"kind": "office",
+		"name": "Oklahoma Combine Office",
+		"short_desc": "Oklahoma Combine charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "crown_and_anchor",
+		"description": "Corporate liaison desk for Crown & Anchor. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_crown_and_anchor_tc_outer_disc_office",
+		"kind": "office",
+		"name": "Crown & Anchor Office",
+		"short_desc": "Crown & Anchor charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "guangzhou_mercantile",
+		"description": "Corporate liaison desk for Guangzhou Mercantile. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_guangzhou_mercantile_titania_v_office",
+		"kind": "office",
+		"name": "Guangzhou Mercantile Office",
+		"short_desc": "Guangzhou Mercantile charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "deepspace",
+		"description": "Corporate liaison desk for DeepSpace Cooperative. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_deepspace_typhon_xvi_office",
+		"kind": "office",
+		"name": "DeepSpace Cooperative Office",
+		"short_desc": "DeepSpace Cooperative charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_ursa_belt_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_ursa_belt_shipyard_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "galactic_outcomes",
+		"description": "Corporate liaison desk for Galactic Outcomes. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_galactic_outcomes_ursa_xvi_office",
+		"kind": "office",
+		"name": "Galactic Outcomes Office",
+		"short_desc": "Galactic Outcomes charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_ursa_xxix_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "seven_bells",
+		"description": "Corporate liaison desk for Seven Bells Inc. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_seven_bells_varda_belt_office",
+		"kind": "office",
+		"name": "Seven Bells Inc Office",
+		"short_desc": "Seven Bells Inc charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_varda_iii_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_vesuvius_v_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "atlas_concern",
+		"description": "Corporate liaison desk for Atlas Concern. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_atlas_concern_virginis_belt_office",
+		"kind": "office",
+		"name": "Atlas Concern Office",
+		"short_desc": "Atlas Concern charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "house_of_roth",
+		"description": "Corporate liaison desk for House of Roth. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_house_of_roth_byrsa_office",
+		"kind": "office",
+		"name": "House of Roth Office",
+		"short_desc": "House of Roth charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "tukey",
+		"description": "Corporate liaison desk for Tukey Enterprises. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_tukey_centauri_a_beltworks_office",
+		"kind": "office",
+		"name": "Tukey Enterprises Office",
+		"short_desc": "Tukey Enterprises charter desk.",
+		"type": "corporate_office"
+	},
+	{
+		"art": "res://assets/ui/locations/office_placeholder.png",
+		"corporation_id": "general_industrial",
+		"description": "Corporate liaison desk for General Industrial. Posts inspection and assessment scan work for hulls operating in-system.",
+		"id": "corp_general_industrial_cueball_office",
+		"kind": "office",
+		"name": "General Industrial Office",
+		"short_desc": "General Industrial charter desk.",
+		"type": "corporate_office"
 	}
 ]

@@ -4,6 +4,7 @@ extends RefCounted
 
 const MODULE_RULES_PATH := "res://data/validation/module_rules.json"
 const BAR_SHARED_PLACEHOLDER_ART := "res://assets/ui/locations/bar_placeholder.png"
+const OFFICE_SHARED_PLACEHOLDER_ART := "res://assets/ui/locations/office_placeholder.png"
 
 
 static func _rule_ids(group: String, key: String) -> Array:
@@ -171,11 +172,17 @@ static func _validate_habitat_buildings(runner: TestRunner, catalog: Catalog) ->
 			var building := catalog.get_building(building_id)
 			runner.check(not building.is_empty(), "habitat building %s exists" % building_id)
 			var building_art := catalog.get_building_art(building)
-			var shared_bar_placeholder := (
-				catalog.get_building_type(building) == "bar"
-				and building_art == BAR_SHARED_PLACEHOLDER_ART
+			var shared_placeholder := (
+				(
+					catalog.get_building_type(building) == "bar"
+					and building_art == BAR_SHARED_PLACEHOLDER_ART
+				)
+				or (
+					catalog.get_building_type(building) == "corporate_office"
+					and building_art == OFFICE_SHARED_PLACEHOLDER_ART
+				)
 			)
-			if shared_bar_placeholder:
+			if shared_placeholder:
 				pass
 			else:
 				runner.check(

@@ -436,6 +436,8 @@ Daily commodity quotes are computed at runtime by `CommodityEconomy` from `econo
 
 Corporate headquarters are not part of the bundle. `scripts/tools/sync_corporate_hqs.py` inserts missing HQ buildings, stations, and interactables from its spec; it does not retitle or relabel records that already exist. `scripts/tools/sync_scan_buildings.gd` only adds missing peacekeeping and liaison building records (and habitat building lists) where a peaceforce is already listed; it saves only when something was added.
 
+Habitats of type `habitat` that list no `corporate_office` receive population-scaled liaison desks from `scripts/tools/place_minor_habitat_offices.py` (about one office at 0.01 bn population, four near 1 bn), picking corporations by local presence share while balancing galaxy-wide desk counts; shared art is `office_placeholder.png`.
+
 Other sector/world/interactable/habitat schemas unchanged - see setting docs.
 
 ## How to extend
