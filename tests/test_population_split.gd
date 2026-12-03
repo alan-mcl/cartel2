@@ -59,9 +59,10 @@ static func run(runner: TestRunner) -> void:
 				)
 			if ALLOWED_OUTLYING_SURFACE.has(sector_id):
 				var malls: Variant = sector.get("city_malls", [])
+				var mall_count := (malls as Array).size() if typeof(malls) == TYPE_ARRAY else 0
 				runner.check(
-					typeof(malls) == TYPE_ARRAY and (malls as Array).size() == 1,
-					"%s single surface camp marker" % sector_id
+					typeof(malls) == TYPE_ARRAY and mall_count >= 1 and mall_count <= 6,
+					"%s surface camp count 1–6" % sector_id
 				)
 
 	runner.check(catalog_total >= 352.0, "catalog population total floor")

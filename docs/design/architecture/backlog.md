@@ -25,7 +25,6 @@ Content features F3, F10, and F2 stay in the feature table; entity spawn registr
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F7|systems|med|procedural starfield background|
 |F11|ui|low|tutorial mode|
-|F12|systems|med|more than just 1 surface hab in bigger locations like New Ceres|
 |F13|systems|med|corporate offices around the minor habitats|
 |F14|gameplay|low|financial engineering options at some corporate offices - micro loans|
 

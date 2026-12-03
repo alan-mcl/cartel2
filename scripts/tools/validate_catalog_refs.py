@@ -1759,10 +1759,10 @@ def check_sector_population_split(
                 )
             if sector_id in ALLOWED_OUTLYING_SURFACE_SECTOR_IDS:
                 malls = sector.get("city_malls", [])
-                if not isinstance(malls, list) or len(malls) != 1:
+                if not isinstance(malls, list) or len(malls) < 1 or len(malls) > 6:
                     errors.append(
-                        f"sector {sector_id}: outlying surface camp requires exactly one "
-                        f"city_malls entry"
+                        f"sector {sector_id}: outlying surface camps need 1–6 "
+                        f"city_malls entries"
                     )
         if total > 0.0 and orbital <= 0.0 and (total - surface) > POPULATION_SPLIT_TOLERANCE_BN:
             errors.append(

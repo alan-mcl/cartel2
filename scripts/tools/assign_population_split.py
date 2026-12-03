@@ -30,18 +30,18 @@ SURFACE_FIXED: dict[str, float] = {
 
 SURFACE_CAMP: dict[str, str] = {
     "new_ceres": "Ceres Aerie",
-    "junkers_world": "Emerald Camp",
+    "junkers_world": "Emerald Ridge",
     "byrsa": "Byrsa Stack",
-    "acb2": "Scar Pit",
-    "aurelia": "Aurelia Camp",
-    "scoria": "Scoria Camp",
+    "acb2": "Scar Pit Station",
+    "aurelia": "Aurelia Base Station",
+    "scoria": "Red Flats Base",
     "caldera": "Caldera Camp",
-    "denarius_ii": "Denarius Camp",
+    "denarius_ii": "Denarius II Ground Station",
     "typhon_xvi": "Typhon Camp",
-    "ursa_xvi": "Ursa Camp",
+    "ursa_xvi": "Sixteen Kilo Camp",
     "titania_ixx": "Titania Camp",
     "nightjar": "Nightjar Camp",
-    "cocytus": "Cocytus Camp",
+    "cocytus": "Iceridge",
 }
 
 
@@ -135,6 +135,9 @@ def main() -> None:
 
         classification = str(sector.get("classification", "")).strip()
         if not classification and surface_milli > 0:
+            existing = sector.get("city_malls")
+            if isinstance(existing, list) and existing:
+                continue
             camp = SURFACE_CAMP.get(sid)
             if not camp:
                 raise SystemExit(f"{sid}: surface population but no camp name")

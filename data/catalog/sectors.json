@@ -561,7 +561,10 @@
 		"star_distance_au": 0.4,
 		"surface_population_billions": 0.02,
 		"city_malls": [
-			"Scar Pit Station"
+			"Scar Pit Station",
+			"Ridge Cut",
+			"Tailings Row",
+			"High Scar Camp"
 		]
 	},
 	{
@@ -677,7 +680,8 @@
 		"star_distance_au": 4.5,
 		"surface_population_billions": 0.01,
 		"city_malls": [
-			"Denarius II Ground Station"
+			"Denarius II Ground Station",
+			"Paymaster Camp"
 		]
 	},
 	{
@@ -703,7 +707,8 @@
 		"star_distance_au": 32.0,
 		"surface_population_billions": 0.01,
 		"city_malls": [
-			"Typhon Camp"
+			"Typhon Camp",
+			"Storm Ledge"
 		]
 	},
 	{
@@ -749,7 +754,9 @@
 		"star_distance_au": 0.55,
 		"surface_population_billions": 0.02,
 		"city_malls": [
-			"Aurelia Base Station"
+			"Aurelia Base Station",
+			"Dust Meridian",
+			"Suitport"
 		]
 	},
 	{
@@ -884,7 +891,11 @@
 		"star_distance_au": 1.5,
 		"surface_population_billions": 0.02,
 		"city_malls": [
-			"Ceres Aerie"
+			"Ceres Aerie",
+			"Glasshouse",
+			"Dome South",
+			"Virginis Fold",
+			"Lower Terraces"
 		]
 	},
 	{
@@ -995,7 +1006,9 @@
 		"star_distance_au": 2.2,
 		"surface_population_billions": 0.02,
 		"city_malls": [
-			"Red Flats Base"
+			"Red Flats Base",
+			"Cinderspan",
+			"Vent Row"
 		]
 	},
 	{
@@ -1062,7 +1075,8 @@
 		"star_distance_au": 4.5,
 		"surface_population_billions": 0.01,
 		"city_malls": [
-			"Sixteen Kilo Camp"
+			"Sixteen Kilo Camp",
+			"Sling Ridge"
 		]
 	},
 	{
@@ -1131,7 +1145,9 @@
 		"star_distance_au": 2.1,
 		"surface_population_billions": 0.02,
 		"city_malls": [
-			"Emerald Ridge"
+			"Emerald Ridge",
+			"Junkers Pit",
+			"Ridge Nine"
 		]
 	},
 	{
@@ -1244,7 +1260,8 @@
 		"star_distance_au": 1.5,
 		"surface_population_billions": 0.01,
 		"city_malls": [
-			"Iceridge"
+			"Iceridge",
+			"Blackflow Camp"
 		]
 	},
 	{
@@ -1377,7 +1394,12 @@
 		"star_distance_au": 0.4,
 		"surface_population_billions": 0.05,
 		"city_malls": [
-			"Byrsa Stack"
+			"Byrsa Stack",
+			"Tophet Rim",
+			"Phoenician Steps",
+			"Mare Edge Camp",
+			"Twin Tides Quarter",
+			"Stack South Camp"
 		]
 	},
 	{
@@ -1448,7 +1470,8 @@
 		"star_distance_au": 3.5,
 		"surface_population_billions": 0.01,
 		"city_malls": [
-			"Nightjar Camp"
+			"Nightjar Camp",
+			"Umbra Pit"
 		]
 	},
 	{
@@ -1644,7 +1667,8 @@
 		"star_distance_au": 3.2,
 		"surface_population_billions": 0.01,
 		"city_malls": [
-			"Titania Camp"
+			"Titania Camp",
+			"Frostwire Station"
 		]
 	},
 	{
@@ -1713,7 +1737,9 @@
 		"star_distance_au": 2.2,
 		"surface_population_billions": 0.02,
 		"city_malls": [
-			"Caldera Camp"
+			"Caldera Camp",
+			"Ash Stack",
+			"Rim Foundry"
 		]
 	},
 	{

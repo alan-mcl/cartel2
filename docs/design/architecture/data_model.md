@@ -402,7 +402,7 @@ Terminal and bar freight boards (`freight_offers_by_habitat` maps habitat → de
 | `population_billions` | number | Sector census total; drives traffic density, charter boards, and dealer lot sizing (log-scaled) |
 | `surface_population_billions` | number | Share of the sector total living on the world (`city_malls`, surface camps). Orbital share is on habitats and stations |
 
-For every sector, `population_billions` must equal `surface_population_billions` plus the sum of `population_billions` on `habitats.json` rows with that `sector_id` (±0.001 bn). `validate_catalog_refs.py` enforces the rule. Classified E-worlds keep ~96% on the surface and ~4% orbital (75% of orbital on the principal `habitat`, remainder split across `type: station` rows). Most outlying worlds set surface to 0; named settlement and extraction camps use a single `city_malls` entry when surface population is non-zero.
+For every sector, `population_billions` must equal `surface_population_billions` plus the sum of `population_billions` on `habitats.json` rows with that `sector_id` (±0.001 bn). `validate_catalog_refs.py` enforces the rule. Classified E-worlds keep ~96% on the surface and ~4% orbital (75% of orbital on the principal `habitat`, remainder split across `type: station` rows). Most outlying worlds set surface to 0. Named settlement and extraction camps list **1–6** `city_malls` entries when surface population is non-zero, scaled to significance (major grounds such as **New Ceres** and **Byrsa** carry the longest lists). The eleven classified E-worlds are unchanged.
 
 ## Sectors, worlds, interactables, habitats
 
