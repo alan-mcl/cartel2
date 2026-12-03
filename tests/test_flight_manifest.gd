@@ -12,6 +12,14 @@ static func run(runner: TestRunner) -> void:
 	_test_empty_sections(runner, catalog)
 	_test_scans_separate_from_freight(runner, catalog)
 	_test_charter_row_tooltip_and_deadline_seconds(runner, catalog)
+	_test_missions_combined_and_stats(runner, catalog)
+	_test_unpowered_engine_and_guards(runner, catalog)
+	_test_unpowered_sensor_envelope(runner, catalog)
+	_test_unpowered_drops_capabilities(runner, catalog)
+	_test_starved_computer_drops_basic_hud(runner, catalog)
+	_test_zero_generation_marks_engine_not_live(runner, catalog)
+	_test_manage_powered_flag_follows_live(runner, catalog)
+	_test_unpowered_computer_drops_compute_budget(runner, catalog)
 
 
 static func _simulation() -> Simulation:
@@ -50,6 +58,8 @@ static func _test_modules_for_current_ship(runner: TestRunner, catalog: Catalog)
 		runner.check(not str(row.get("slot", "")).is_empty(), "flight manifest: module slot set")
 		runner.check(not str(row.get("module_id", "")).is_empty(), "flight manifest: module id set")
 		runner.check(not str(row.get("name", "")).is_empty(), "flight manifest: module name set")
+		runner.check(row.has("powered"), "flight manifest: module powered flag")
+		runner.check(row.has("can_toggle_power"), "flight manifest: module can_toggle_power flag")
 
 
 static func _test_trade_cargo_listed(runner: TestRunner, catalog: Catalog) -> void:
@@ -140,6 +150,15 @@ static func _test_freight_filtered_by_ship(runner: TestRunner, catalog: Catalog)
 		return
 	var row: Dictionary = freight[0]
 	runner.check(str(row.get("meta", "")).contains("3.5 t"), "flight manifest: freight tonnes in meta")
+	var lots: Array = snap.get("freight_lots", [])
+	runner.check_eq(lots.size(), 1, "flight manifest: freight lot for cargo tab")
+	if not lots.is_empty():
+		var lot: Dictionary = lots[0]
+		runner.check_eq(str(lot.get("name", "")), "Test lot", "flight manifest: freight lot name")
+		runner.check(
+			is_equal_approx(float(lot.get("tonnes", 0.0)), 3.5),
+			"flight manifest: freight lot exposes tonnes"
+		)
 
 
 static func _test_hold_totals_include_freight_reserves(runner: TestRunner, catalog: Catalog) -> void:
@@ -230,3 +249,378 @@ static func _test_charter_row_tooltip_and_deadline_seconds(runner: TestRunner, c
 	var tooltip := str(row.get("tooltip", "")).strip_edges()
 	runner.check(not tooltip.is_empty(), "flight manifest: charter tooltip present")
 	runner.check(tooltip.contains("Timed lot"), "flight manifest: tooltip includes cargo title")
+
+
+static func _test_missions_combined_and_stats(runner: TestRunner, catalog: Catalog) -> void:
+	var simulation := _simulation()
+	var missions := _missions(simulation)
+	var session := _session(runner, catalog, "MNF-ALL")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		return
+	missions.freight.accepted.append({
+		"charter_id": "frt_all",
+		"ship_id": ship.id,
+		"cargo_title": "Combined lot",
+		"origin_habitat_id": "proxima_habitat",
+		"destination_habitat_id": "irasia_habitat",
+		"destination_name": "Irasia",
+		"tonnes": 1.0,
+		"reward": 40,
+		"deadline_hours": 8,
+	})
+	var snap := _snapshot(session, catalog, missions)
+	var combined: Array = snap.get("missions", [])
+	runner.check(combined.size() >= 1, "flight manifest: combined missions list")
+	var stats: Dictionary = snap.get("stats", {})
+	runner.check(float(stats.get("power_generation", 0.0)) > 0.0, "flight manifest: stats power")
+	runner.check(float(stats.get("hull_max", 0.0)) > 0.0, "flight manifest: stats hull")
+	var signature: Dictionary = snap.get("signature", {})
+	runner.check(signature.has("thermal"), "flight manifest: signature thermal")
+	runner.check(signature.has("gravitational"), "flight manifest: signature gravitational")
+	runner.check(signature.has("electromagnetic"), "flight manifest: signature electromagnetic")
+	runner.check(signature.has("computational"), "flight manifest: signature computational")
+
+
+static func _test_unpowered_engine_and_guards(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "MNF-PWR")
+	var ship := session.get_current_owned_ship()
+	runner.check(ship != null, "flight manifest: ship for power-off")
+	if ship == null:
+		return
+	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var engine_slot := ""
+	var life_slot := ""
+	var plant_slot := ""
+	for entry_variant in assembled.installed_modules:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var module_def: ModuleDef = entry.get("data", null)
+		if module_def == null:
+			continue
+		match module_def.category:
+			"propulsion":
+				if engine_slot.is_empty():
+					engine_slot = str(entry.get("slot", ""))
+			"life_support":
+				if life_slot.is_empty():
+					life_slot = str(entry.get("slot", ""))
+			"power":
+				if plant_slot.is_empty():
+					plant_slot = str(entry.get("slot", ""))
+	runner.check(not engine_slot.is_empty(), "flight manifest: finds propulsion slot")
+	if engine_slot.is_empty():
+		return
+
+	runner.check(
+		not ship.set_slot_powered(life_slot, false, "life_support"),
+		"flight manifest: life support cannot power off"
+	)
+	runner.check(
+		not ship.set_slot_powered(plant_slot, false, "power"),
+		"flight manifest: power plant cannot power off"
+	)
+	runner.check(ship.set_slot_powered(engine_slot, false, "propulsion"), "flight manifest: engine powers off")
+	runner.check(not ship.is_slot_powered(engine_slot), "flight manifest: engine unpowered")
+
+	var state := ShipOperations.tick(
+		catalog,
+		assembled,
+		ship,
+		0.0,
+		{"thrust": true, "boost": false, "in_flight": true, "fire": false},
+		1
+	)
+	runner.check(
+		float(state.power_requested_by_category.get("propulsion", 0.0)) <= 0.001,
+		"flight manifest: unpowered engine draws no propulsion power"
+	)
+	runner.check(state.thrust_factor <= 0.001, "flight manifest: unpowered engine gives no thrust")
+
+	var saved := ship.to_dict()
+	var reloaded := OwnedShip.from_dict(saved)
+	runner.check(not reloaded.is_slot_powered(engine_slot), "flight manifest: unpowered slots persist")
+
+
+static func _test_unpowered_sensor_envelope(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "MNF-SEN")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		return
+	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var sensor_slots: Array[String] = []
+	for entry_variant in assembled.modules_in_category("sensor"):
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		sensor_slots.append(str((entry_variant as Dictionary).get("slot", "")))
+	runner.check(sensor_slots.size() >= 1, "flight manifest: fitted sensor present")
+	if sensor_slots.is_empty():
+		return
+	for slot in sensor_slots:
+		ship.set_slot_powered(slot, false, "sensor")
+	var state := ShipOperations.tick(
+		catalog,
+		assembled,
+		ship,
+		0.0,
+		{"thrust": false, "boost": false, "in_flight": true, "fire": false},
+		1
+	)
+	runner.check(not bool(state.active_systems.get("sensors", true)), "flight manifest: sensors off when all unpowered")
+	var profile := SensorSystem.sensor_profile(assembled, state, true)
+	runner.check(
+		float(profile.get("range", 1.0)) <= 0.001,
+		"flight manifest: unpowered sensors drop from envelope"
+	)
+
+
+static func _test_unpowered_drops_capabilities(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "MNF-CAP")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		return
+	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var computer_slot := ""
+	for entry_variant in assembled.installed_modules:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var module_def: ModuleDef = entry.get("data", null)
+		if module_def == null or module_def.category != "computer":
+			continue
+		var caps: Array = module_def.capabilities
+		if caps.has("basic_hud"):
+			computer_slot = str(entry.get("slot", ""))
+			break
+	runner.check(not computer_slot.is_empty(), "flight manifest: finds computer with basic_hud")
+	if computer_slot.is_empty():
+		return
+	runner.check(
+		assembled.has_capability("basic_hud"),
+		"flight manifest: fitted computer grants basic_hud"
+	)
+	ship.set_slot_powered(computer_slot, false, "computer")
+	runner.check(
+		not assembled.has_capability("basic_hud", ship.unpowered_slots),
+		"flight manifest: unpowered computer drops basic_hud"
+	)
+	ship.set_slot_powered(computer_slot, true, "computer")
+	runner.check(
+		assembled.has_capability("basic_hud", ship.unpowered_slots),
+		"flight manifest: repowered computer restores basic_hud"
+	)
+
+
+static func _test_starved_computer_drops_basic_hud(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "MNF-LIVE")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		return
+	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var computer_slot := ""
+	for entry_variant in assembled.installed_modules:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var module_def: ModuleDef = entry.get("data", null)
+		if module_def == null or module_def.category != "computer":
+			continue
+		if module_def.capabilities.has("basic_hud"):
+			computer_slot = str(entry.get("slot", ""))
+			break
+	runner.check(not computer_slot.is_empty(), "flight manifest live: finds computer with basic_hud")
+	if computer_slot.is_empty():
+		return
+
+	var combat := ShipCombatState.from_assembled(assembled)
+	var base_power := float(assembled.capacities.get("power_generation", 0.0))
+	combat.power_integrity_lost = base_power
+	var starved := ShipOperations.tick(
+		catalog,
+		assembled,
+		ship,
+		0.0,
+		{"thrust": false, "boost": false, "in_flight": true, "fire": false},
+		1,
+		combat
+	)
+	runner.check(ship.unpowered_slots.is_empty(), "flight manifest live: starve does not write unpowered_slots")
+	runner.check(
+		not starved.is_slot_live(computer_slot),
+		"flight manifest live: starved computer not live"
+	)
+	runner.check(
+		not assembled.has_capability("basic_hud", starved.live_slots, true),
+		"flight manifest live: starved computer drops basic_hud"
+	)
+
+	combat.power_integrity_lost = 0.0
+	var restored := ShipOperations.tick(
+		catalog,
+		assembled,
+		ship,
+		0.0,
+		{"thrust": false, "boost": false, "in_flight": true, "fire": false},
+		1,
+		combat
+	)
+	runner.check(
+		restored.is_slot_live(computer_slot),
+		"flight manifest live: restored generation brings computer live"
+	)
+	runner.check(
+		assembled.has_capability("basic_hud", restored.live_slots, true),
+		"flight manifest live: restored generation returns basic_hud"
+	)
+
+
+static func _test_zero_generation_marks_engine_not_live(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "MNF-ENG0")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		return
+	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var engine_slot := ""
+	for entry_variant in assembled.modules_in_category("propulsion"):
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		engine_slot = str((entry_variant as Dictionary).get("slot", ""))
+		if not engine_slot.is_empty():
+			break
+	runner.check(not engine_slot.is_empty(), "flight manifest live: finds propulsion slot")
+	if engine_slot.is_empty():
+		return
+
+	var combat := ShipCombatState.from_assembled(assembled)
+	combat.power_integrity_lost = float(assembled.capacities.get("power_generation", 0.0))
+	var state := ShipOperations.tick(
+		catalog,
+		assembled,
+		ship,
+		0.0,
+		{"thrust": true, "boost": false, "in_flight": true, "fire": false},
+		1,
+		combat
+	)
+	runner.check(not state.is_slot_live(engine_slot), "flight manifest live: zero generation marks engine not live")
+
+
+static func _test_manage_powered_flag_follows_live(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "MNF-MNG")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		return
+	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var computer_slot := ""
+	for entry_variant in assembled.installed_modules:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var module_def: ModuleDef = entry.get("data", null)
+		if module_def == null or module_def.category != "computer":
+			continue
+		if module_def.capabilities.has("basic_hud"):
+			computer_slot = str(entry.get("slot", ""))
+			break
+	if computer_slot.is_empty():
+		return
+
+	session.world.docked = false
+	var combat := session.build_combat_state(assembled)
+	combat.power_integrity_lost = float(assembled.capacities.get("power_generation", 0.0))
+	session.apply_combat_state(combat)
+
+	var missions := _missions(_simulation())
+	var snap := _snapshot(session, catalog, missions)
+	var found := false
+	for row_variant in snap.get("modules", []):
+		if typeof(row_variant) != TYPE_DICTIONARY:
+			continue
+		var row: Dictionary = row_variant
+		if str(row.get("slot", "")) != computer_slot:
+			continue
+		found = true
+		runner.check(not bool(row.get("powered", true)), "flight manifest manage: starved computer shows off")
+		break
+	runner.check(found, "flight manifest manage: computer row present")
+	runner.check(ship.is_slot_powered(computer_slot), "flight manifest manage: manual request still on")
+
+
+static func _test_unpowered_computer_drops_compute_budget(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "MNF-CU")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		return
+	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var computer_slot := ""
+	var computer_cu := 0.0
+	var sensor_slot := ""
+	for entry_variant in assembled.installed_modules:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var module_def: ModuleDef = entry.get("data", null)
+		if module_def == null:
+			continue
+		var slot := str(entry.get("slot", ""))
+		if module_def.category == "computer" and computer_slot.is_empty():
+			if module_def.capabilities.has("basic_hud"):
+				computer_slot = slot
+				computer_cu = module_def.compute_capacity
+		elif module_def.category == "sensor" and sensor_slot.is_empty():
+			if module_def.compute_demand > 0.0:
+				sensor_slot = slot
+	runner.check(not computer_slot.is_empty(), "flight manifest cu: finds computer")
+	runner.check(computer_cu > 0.0, "flight manifest cu: computer supplies CU")
+	runner.check(not sensor_slot.is_empty(), "flight manifest cu: finds sensor with compute demand")
+	if computer_slot.is_empty() or sensor_slot.is_empty():
+		return
+
+	var powered := ShipOperations.tick(
+		catalog,
+		assembled,
+		ship,
+		0.0,
+		{"thrust": false, "boost": false, "in_flight": true, "fire": false},
+		1
+	)
+	runner.check(
+		powered.compute_capacity >= computer_cu - 0.001,
+		"flight manifest cu: live budget includes core when powered"
+	)
+	runner.check(powered.is_slot_live(sensor_slot), "flight manifest cu: sensor live with core on")
+
+	ship.set_slot_powered(computer_slot, false, "computer")
+	runner.check_eq(
+		ship.unpowered_slots.size(),
+		1,
+		"flight manifest cu: only computer marked unpowered"
+	)
+	runner.check(ship.unpowered_slots.has(computer_slot), "flight manifest cu: computer in unpowered_slots")
+
+	var offline := ShipOperations.tick(
+		catalog,
+		assembled,
+		ship,
+		0.0,
+		{"thrust": false, "boost": false, "in_flight": true, "fire": false},
+		1
+	)
+	runner.check(
+		offline.compute_capacity <= powered.compute_capacity - computer_cu + 0.001,
+		"flight manifest cu: offline core drops operating CU budget"
+	)
+	runner.check(
+		offline.compute_capacity < offline.compute_demand
+		or offline.compute_capacity <= 0.001,
+		"flight manifest cu: demand exceeds or empties reduced budget"
+	)
+	runner.check(
+		not offline.is_slot_live(sensor_slot),
+		"flight manifest cu: sensor sheds when core CU is gone"
+	)
+	runner.check(
+		not assembled.has_capability("local_sensor", offline.live_slots, true),
+		"flight manifest cu: local_sensor drops with shed sensor"
+	)

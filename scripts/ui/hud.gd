@@ -342,8 +342,13 @@ func set_motion(speed: float, heading_deg: float, _boosting: bool) -> void:
 
 func set_operating_state(state: ShipOperatingState) -> void:
 	_operating_state = state
+	_refresh_capabilities()
+	_refresh_weapon_chits(false)
+	_sync_process_enabled()
 	_sync_log()
-	if not _has_capability("basic_hud") or state == null:
+	if state == null:
+		return
+	if not _has_capability("basic_hud"):
 		return
 	if not state.fuel_gauge_text.is_empty():
 		_fuel.text = state.fuel_gauge_text
@@ -656,7 +661,20 @@ func _sync_right_chit_stack_layout() -> void:
 
 
 func _has_capability(id: String) -> bool:
-	return _assembled_ship != null and _assembled_ship.has_capability(id)
+	if _assembled_ship == null:
+		return false
+	if _operating_state != null and _operating_state.live_slots_resolved:
+		return _assembled_ship.has_capability(id, _operating_state.live_slots, true)
+	return _assembled_ship.has_capability(id, _unpowered_slots())
+
+
+func _unpowered_slots() -> Dictionary:
+	if _player_ship == null:
+		return {}
+	var owned_variant: Variant = _player_ship.get("owned_ship")
+	if owned_variant is OwnedShip:
+		return (owned_variant as OwnedShip).unpowered_slots
+	return {}
 
 
 func _sync_log() -> void:
@@ -709,7 +727,8 @@ func _sync_wire_tape_state() -> void:
 
 func _sync_process_enabled() -> void:
 	var want_wire := _wire_tape_active and visible
-	var want_weapon_chits := visible and _has_capability("basic_hud") and _weapon_chit_stack != null
+	## Keep process on in flight so weapon chits return when basic_hud comes back.
+	var want_weapon_chits := visible and _weapon_chit_stack != null
 	set_process(want_wire or want_weapon_chits)
 
 

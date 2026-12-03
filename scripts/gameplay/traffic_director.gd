@@ -134,14 +134,26 @@ func tick(
 	var player_active_sensors := true
 	if player_operating != null:
 		player_active_sensors = bool(player_operating.active_systems.get("active_sensors", true))
-	var player_profile := SensorSystem.tick_observer_profile(
+	var player_profile := SensorSystem.sensor_profile(
 		player_assembled,
-		player_effectiveness,
+		player_operating,
 		player_active_sensors
 	)
 	var player_signature := SensorSystem.live_signature(player_assembled, player_operating)
-	var player_reads_beacons := (
-		player_assembled != null and player_assembled.has_capability("sensor_read_beacons")
+	var player_reads_beacons := false
+	if player_assembled != null:
+		if player_operating != null and player_operating.live_slots_resolved:
+			player_reads_beacons = player_assembled.has_capability(
+				"sensor_read_beacons", player_operating.live_slots, true
+			)
+		else:
+			player_reads_beacons = player_assembled.has_capability(
+				"sensor_read_beacons",
+				player_owned.unpowered_slots if player_owned != null else {}
+			)
+	var sensor_envelope_dead := (
+		not bool(player_profile.get("has_local_sensor", false))
+		or float(player_profile.get("range", 0.0)) <= 0.0
 	)
 	var drone_observer := DroneRuntime.player_sensor_drone_observer(
 		_catalog,
@@ -178,6 +190,14 @@ func tick(
 				drone_contacts,
 				drone_observer
 			)
+		elif sensor_envelope_dead and actor.player_detected:
+			## Drop non-visual contacts the same frame the observer envelope collapses;
+			## do not wait for the detection stagger.
+			if actor.position.distance_squared_to(player_pos) > visual_radius * visual_radius:
+				actor.player_detected = false
+				actor._cached_player_contact.clear()
+			else:
+				_touch_stale_detection(actor)
 		else:
 			_touch_stale_detection(actor)
 

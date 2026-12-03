@@ -50,6 +50,19 @@ func refresh_session_refs() -> void:
 	pass
 
 
+func _player_has_capability(id: String) -> bool:
+	if _player == null or _player.assembled_ship == null:
+		return false
+	if _player.operating_state != null and _player.operating_state.live_slots_resolved:
+		return _player.assembled_ship.has_capability(
+			id, _player.operating_state.live_slots, true
+		)
+	var unpowered: Dictionary = {}
+	if _player.owned_ship != null:
+		unpowered = _player.owned_ship.unpowered_slots
+	return _player.assembled_ship.has_capability(id, unpowered)
+
+
 func _overlay_blocks_flight() -> bool:
 	if _jump != null and _jump.visible:
 		return true
@@ -268,6 +281,10 @@ func can_toggle_active_sensors() -> bool:
 		return false
 	if _player.assembled_ship == null:
 		return false
+	if _player.operating_state != null and _player.operating_state.live_slots_resolved:
+		return _player.assembled_ship.has_active_sensor_package(
+			_player.operating_state.live_slots, true
+		)
 	return _player.assembled_ship.has_active_sensor_package()
 
 
@@ -286,7 +303,9 @@ func can_use_target_lock() -> bool:
 		return false
 	if _player.assembled_ship == null:
 		return false
-	return TargetLock.has_capability(_player.assembled_ship)
+	return TargetLock.has_capability(
+		_player.assembled_ship, _player.owned_ship, _player.operating_state
+	)
 
 
 func toggle_target_lock() -> void:
@@ -358,7 +377,9 @@ func can_use_autopilot_hotkey(index: int) -> bool:
 		return false
 	if index == 1:
 		return true
-	return Autopilot.has_capability(_player.assembled_ship)
+	return Autopilot.has_capability(
+		_player.assembled_ship, _player.owned_ship, _player.operating_state
+	)
 
 
 func request_autopilot_hotkey(index: int) -> void:
@@ -376,7 +397,7 @@ func _collect_nav_contacts() -> Array:
 		for shard_variant in UnspaceShards.get_contacts(_main.session):
 			if typeof(shard_variant) == TYPE_DICTIONARY:
 				contacts.append(shard_variant)
-	if _main.session.world.in_unspace and not _main.player_ship.has_capability("4_space_topology"):
+	if _main.session.world.in_unspace and not _player_has_capability("4_space_topology"):
 		contacts = _filter_topology_contacts(contacts)
 	if not _main.session.world.in_unspace:
 		_ensure_traffic_director()

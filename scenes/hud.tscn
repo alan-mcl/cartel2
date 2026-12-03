@@ -408,7 +408,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="Root/FlightManifestOverlay/Center"]
-custom_minimum_size = Vector2(760, 440)
+custom_minimum_size = Vector2(1080, 680)
 layout_mode = 2
 theme_type_variation = &"HudTicker"
 
@@ -428,92 +428,133 @@ theme_type_variation = &"Muted"
 text = "I or click the status strip"
 horizontal_alignment = 1
 
-[node name="Columns" type="HBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox"]
+[node name="Tabs" type="TabContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="Ship" type="HBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs"]
+layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="LeftColumn" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns"]
+[node name="ModulesColumn" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
 theme_override_constants/separation = 8
 
-[node name="ModulesHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/LeftColumn"]
+[node name="ModulesHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship/ModulesColumn"]
 layout_mode = 2
 theme_type_variation = &"Title"
 text = "MODULES"
 
-[node name="ModulesScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/LeftColumn"]
-custom_minimum_size = Vector2(0, 140)
+[node name="ModulesScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship/ModulesColumn"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ModulesList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/LeftColumn/ModulesScroll"]
+[node name="ModulesList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship/ModulesColumn/ModulesScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="CargoHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/LeftColumn"]
-layout_mode = 2
-theme_type_variation = &"Title"
-text = "CARGO"
-
-[node name="CargoScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/LeftColumn"]
-custom_minimum_size = Vector2(0, 120)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="CargoList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/LeftColumn/CargoScroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 4
-
-[node name="RightColumn" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns"]
+[node name="RightColumn" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="PassengersHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn"]
+[node name="StatsHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship/RightColumn"]
 layout_mode = 2
 theme_type_variation = &"Title"
-text = "PASSENGERS"
+text = "STATS"
 
-[node name="PassengersScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn"]
-custom_minimum_size = Vector2(0, 140)
+[node name="StatsList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship/RightColumn"]
 layout_mode = 2
-size_flags_vertical = 3
+theme_override_constants/separation = 4
 
-[node name="PassengersList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn/PassengersScroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="FreightHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn"]
+[node name="SignatureHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship/RightColumn"]
 layout_mode = 2
 theme_type_variation = &"Title"
-text = "FREIGHT"
+text = "SIGNATURE"
 
-[node name="FreightScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn"]
+[node name="SignatureList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Ship/RightColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CargoPassengers" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CargoHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "CARGO"
+
+[node name="CargoScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers"]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="FreightList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn/FreightScroll"]
+[node name="CargoList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers/CargoScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
-[node name="OtherMissionsHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn"]
+[node name="FreightHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers"]
 layout_mode = 2
 theme_type_variation = &"Title"
-text = "OTHER MISSIONS"
+text = "FREIGHT"
 
-[node name="OtherMissionsScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn"]
+[node name="FreightScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="OtherMissionsList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Columns/RightColumn/OtherMissionsScroll"]
+[node name="FreightList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers/FreightScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="PassengersHeading" type="Label" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "PASSENGERS"
+
+[node name="PassengersScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PassengersList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/CargoPassengers/PassengersScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Missions" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MissionsScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Missions"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MissionsGrid" type="GridContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Missions/MissionsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Manage" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ManageScroll" type="ScrollContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Manage"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ManageList" type="VBoxContainer" parent="Root/FlightManifestOverlay/Center/Panel/VBox/Tabs/Manage/ManageScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6

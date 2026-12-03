@@ -203,6 +203,9 @@ func take_combat_hit(
 		combat_state = ShipCombatState.from_assembled(assembled_ship)
 
 	var hull_pos := position
+	var live = null
+	if operating_state != null and operating_state.live_slots_resolved:
+		live = operating_state.live_slots
 	var result := ShipCombat.resolve_hit(
 		assembled_ship,
 		combat_state,
@@ -210,8 +213,9 @@ func take_combat_hit(
 		packets,
 		impact_pos,
 		hull_pos,
+		owned_ship,
 		null,
-		null
+		live
 	)
 	if bool(result.get("intercepted", false)):
 		return result
@@ -482,8 +486,8 @@ func _tick_full_sim(
 
 	inputs["active_weapon_slot"] = weapons.selected_slot if fire_requested else ""
 
-	sim.tick_shields(combat_state, delta)
 	sim.step_operating(delta, inputs, 1, combat_state)
+	sim.tick_shields(combat_state, delta)
 	if role == "bounty":
 		if operating_state.active_systems.is_empty():
 			operating_state.active_systems = {}

@@ -283,7 +283,7 @@ func _physics_process(delta: float) -> void:
 	}
 	var physics_inputs := stick.duplicate()
 	var precision_clamp := false
-	if Autopilot.has_capability(assembled_ship):
+	if Autopilot.has_capability(assembled_ship, owned_ship, operating_state):
 		var ap_result := _autopilot.tick(
 			global_position,
 			motion.facing,
@@ -297,17 +297,13 @@ func _physics_process(delta: float) -> void:
 		var snap_facing: Variant = ap_result.get("snap_facing", null)
 		if snap_facing != null:
 			motion.facing = float(snap_facing)
-		if bool(ap_result.get("mode_changed", false)):
+	elif _autopilot.mode != Autopilot.Mode.MANUAL:
+		if _autopilot.request_mode(Autopilot.Mode.MANUAL, false, motion.velocity, true):
 			autopilot_mode_changed.emit(_autopilot.mode)
 
 	if session != null and catalog != null and owned_ship != null and assembled_ship != null:
 		# Display-rate cadence: HUD ops telemetry and signature readout need every-frame updates.
 		var combat_state := session.build_combat_state(assembled_ship)
-		_sim.tick_shields(combat_state, delta)
-		session.apply_combat_state(combat_state)
-		if _defence_visual != null and assembled_ship != null:
-			_defence_visual.bind_ship(assembled_ship, combat_state)
-
 		var inputs := {
 			"thrust": bool(physics_inputs.get("thrust", false)),
 			"boost": bool(physics_inputs.get("boost", false)),
@@ -316,7 +312,12 @@ func _physics_process(delta: float) -> void:
 			"active_weapon_slot": weapons.selected_slot if firing else "",
 			"hyperdrive_spool": false,
 		}
+		## Allocate live_slots before shield regen and weapon fire so grants apply this frame.
 		_sim.step_operating(delta, inputs, 1, combat_state)
+		_sim.tick_shields(combat_state, delta)
+		session.apply_combat_state(combat_state)
+		if _defence_visual != null and assembled_ship != null:
+			_defence_visual.bind_ship(assembled_ship, combat_state)
 		_sim.refresh_signature(delta)
 		_sim.refresh_stats(ShipSimCore.StatsCadence.EVERY_FRAME)
 		_apply_hull_damage_visual(session.combat.hull / maxf(session.combat.max_hull, 1.0))
@@ -379,12 +380,12 @@ func _lock_observers() -> Array:
 func toggle_target_lock(contacts: Array) -> void:
 	var observers := _lock_observers()
 	locked_target_id = TargetLock.toggle(
-		locked_target_id, assembled_ship, contacts, global_position, observers
+		locked_target_id, assembled_ship, contacts, global_position, observers, owned_ship
 	)
 
 
 func apply_target_lock_on_contact(contact_id: String, contacts: Array) -> void:
-	if not TargetLock.has_capability(assembled_ship):
+	if not TargetLock.has_capability(assembled_ship, owned_ship, operating_state):
 		return
 	if contact_id.is_empty():
 		return
@@ -402,18 +403,18 @@ func cycle_target_lock(contacts: Array, reverse: bool = false) -> void:
 	var observers := _lock_observers()
 	if reverse:
 		locked_target_id = TargetLock.cycle_previous(
-			locked_target_id, assembled_ship, contacts, global_position, observers
+			locked_target_id, assembled_ship, contacts, global_position, observers, owned_ship
 		)
 	else:
 		locked_target_id = TargetLock.cycle_next(
-			locked_target_id, assembled_ship, contacts, global_position, observers
+			locked_target_id, assembled_ship, contacts, global_position, observers, owned_ship
 		)
 
 
 func retain_target_lock(contacts: Array) -> void:
 	var observers := _lock_observers()
 	locked_target_id = TargetLock.retain(
-		locked_target_id, assembled_ship, contacts, global_position, observers
+		locked_target_id, assembled_ship, contacts, global_position, observers, owned_ship
 	)
 
 
@@ -522,7 +523,7 @@ func request_autopilot_hotkey(index: int) -> void:
 		if _autopilot.request_mode(Autopilot.Mode.MANUAL, false, motion.velocity, true):
 			autopilot_mode_changed.emit(_autopilot.mode)
 		return
-	if not Autopilot.has_capability(assembled_ship):
+	if not Autopilot.has_capability(assembled_ship, owned_ship, operating_state):
 		return
 	var has_target := Autopilot.has_target(_autopilot_target)
 	if _autopilot.request_mode(requested, has_target, motion.velocity, true):
@@ -581,8 +582,11 @@ func take_combat_hit(
 	if session == null or catalog == null or assembled_ship == null:
 		return {}
 	var hull_pos := global_position
+	var live = null
+	if operating_state != null and operating_state.live_slots_resolved:
+		live = operating_state.live_slots
 	var result := session.apply_combat_hit(
-		catalog, assembled_ship, delivery_type, packets, impact_pos, hull_pos
+		catalog, assembled_ship, delivery_type, packets, impact_pos, hull_pos, live
 	)
 	refresh_hull_destroyed_presentation()
 	if _defence_visual != null:

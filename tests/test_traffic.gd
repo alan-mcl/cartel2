@@ -15,6 +15,7 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_slotted_engage_weapon_orders(runner, catalog)
 	_test_detection_stagger(runner, catalog)
 	_test_detection_stagger_phase(runner)
+	_test_sensor_power_off_clears_stale_contact(runner, catalog)
 	_test_clear_drops_fleet(runner, catalog)
 	_test_ambient_ship_spawn_anonymous(runner, catalog)
 	_test_scripted_roster_stays_lone(runner, catalog)
@@ -268,6 +269,92 @@ static func _refresh_count(actor, observer: Vector2, radius: float, window: int)
 		if TrafficDetection.should_refresh_detection(actor, frame, observer, radius):
 			hits += 1
 	return hits
+
+
+static func _test_sensor_power_off_clears_stale_contact(runner: TestRunner, catalog: Catalog) -> void:
+	var director := TrafficDirectorScript.new()
+	var query := _minimal_query(catalog)
+	director.setup(catalog, "proxima", query.envelope_radius, Vector2.ZERO, query)
+	runner.check(director.actors.size() > 0, "sensor off clear: director has actors")
+	if director.actors.is_empty():
+		return
+
+	var visual_radius := float(catalog.get_traffic_config().get("visual_contact_radius", 250.0))
+	var far_actor = null
+	for actor_variant in director.actors:
+		if typeof(actor_variant) != TYPE_OBJECT:
+			continue
+		var actor = actor_variant
+		if actor.position.length() > visual_radius * 4.0:
+			far_actor = actor
+			break
+	if far_actor == null:
+		far_actor = director.actors[0]
+		far_actor.position = Vector2(visual_radius * 8.0, 0.0)
+	far_actor.has_sim_slot = false
+	far_actor.ai_state = TrafficActorScript.AiState.TRAFFIC
+	far_actor.player_detected = true
+	far_actor._cached_player_contact = {"id": far_actor.id, "position": far_actor.position}
+
+	var player_owned := OwnedShip.from_template(
+		catalog,
+		{
+			"id": "player_sensor_off",
+			"template_id": "pegasus_p101",
+			"chassis_id": "pegasus_chassis",
+		}
+	)
+	var player_assembled := ShipAssembler.assemble_owned(catalog, player_owned)
+	for entry_variant in player_assembled.modules_in_category("sensor"):
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var slot := str((entry_variant as Dictionary).get("slot", ""))
+		player_owned.set_slot_powered(slot, false, "sensor")
+	var player_operating := ShipOperations.tick(
+		catalog,
+		player_assembled,
+		player_owned,
+		0.0,
+		{"thrust": false, "boost": false, "in_flight": true, "fire": false},
+		1
+	)
+	runner.check(
+		not bool(player_operating.active_systems.get("sensors", true)),
+		"sensor off clear: player sensors not live"
+	)
+
+	## Pick a physics frame that would skip this far actor under stagger.
+	var skip_frame := -1
+	for frame in range(TrafficDetection.DETECTION_STAGGER_FRAMES):
+		if not far_actor.should_refresh_detection(frame, Vector2.ZERO, visual_radius):
+			skip_frame = frame
+			break
+	runner.check(skip_frame >= 0, "sensor off clear: finds a stagger-skipped frame")
+	if skip_frame < 0:
+		return
+
+	director.tick(
+		0.0,
+		Vector2.ZERO,
+		query,
+		skip_frame,
+		Vector2.ZERO,
+		0.0,
+		false,
+		player_assembled,
+		player_operating,
+		false,
+		null,
+		player_owned
+	)
+	runner.check(
+		not far_actor.player_detected,
+		"sensor off clear: drops contact outside visual without waiting for stagger"
+	)
+	runner.check(
+		far_actor._cached_player_contact.is_empty(),
+		"sensor off clear: clears cached contact"
+	)
 
 
 static func _test_clear_drops_fleet(runner: TestRunner, catalog: Catalog) -> void:

@@ -15,7 +15,15 @@ static func build_snapshot(
 ) -> Dictionary:
 	var visual_range := _visual_contact_radius(catalog)
 	var effectiveness := SensorSystem.sensor_effectiveness(assembled, operating_state)
-	var module_entries: Array = _sensor_module_entries(assembled, effectiveness)
+	var slot_mask: Dictionary = {}
+	var use_live := false
+	if operating_state != null:
+		if operating_state.live_slots_resolved:
+			slot_mask = operating_state.live_slots
+			use_live = true
+		else:
+			slot_mask = operating_state.unpowered_slots
+	var module_entries: Array = _sensor_module_entries(assembled, effectiveness, slot_mask, use_live)
 	var sensor_clusters := _cluster_by_range(module_entries)
 	var max_range := visual_range
 	for cluster in sensor_clusters:
@@ -49,14 +57,25 @@ static func _visual_contact_radius(catalog: Catalog) -> float:
 	return float(catalog.get_traffic_config().get("visual_contact_radius", 250.0))
 
 
-static func _sensor_module_entries(assembled: AssembledShip, effectiveness: float) -> Array:
+static func _sensor_module_entries(
+	assembled: AssembledShip,
+	effectiveness: float,
+	slot_mask: Dictionary = {},
+	mask_is_live: bool = false
+) -> Array:
 	var entries: Array = []
-	if assembled == null or not assembled.has_capability("local_sensor"):
+	if assembled == null or not assembled.has_capability("local_sensor", slot_mask, mask_is_live):
 		return entries
 	for entry_variant in assembled.modules_in_category("sensor"):
 		if typeof(entry_variant) != TYPE_DICTIONARY:
 			continue
 		var entry: Dictionary = entry_variant
+		var slot := str(entry.get("slot", ""))
+		if mask_is_live:
+			if not slot_mask.has(slot):
+				continue
+		elif slot_mask.has(slot):
+			continue
 		var module_data: Variant = entry.get("data", null)
 		if module_data == null or not module_data is ModuleDef:
 			continue

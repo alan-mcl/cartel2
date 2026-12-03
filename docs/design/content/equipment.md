@@ -185,7 +185,7 @@ Shipboard compute cores mount on the chassis `system` hardpoint. One core is typ
 
 Manufacturer tiers for compute cores are defined in [manufacturers.txt](manufacturers.txt). The habitat workshop sells the full catalogue; no per-world stock filter yet.
 
-**Role:** cores **only supply compute (CU)** in the prototype. Targeting, fire-control, extra HUD features, and similar functions will be **separate system modules** that consume CU and grant capabilities. Every core still carries `basic_hud` so undocked ships show flight instruments - a temporary gate, not a product role.
+**Role:** cores **only supply compute (CU)** in the prototype. A core that is powered off or denied power this tick is absent from the operating CU budget, so other modules can lose their compute grants and go offline. Targeting, fire-control, extra HUD features, and similar functions will be **separate system modules** that consume CU and grant capabilities. Every core still carries `basic_hud` so undocked ships show flight instruments - a temporary gate, not a product role.
 
 #### Core types
 
@@ -229,7 +229,7 @@ A fitted ship's **fitted potential** is the **sum** of installed module contribu
 
 In flight, the **live signature** applies each module only while that system is in use (with a ~1.5 s afterglow for propulsion and weapons). Power-plant emissions scale with load (minimum idle waste heat). The computational channel scales with compute demand vs capacity. Gravitational hull mass and passive modules (armour, life support) stay on.
 
-The flight HUD (`basic_hud`) shows **live** totals. Shipyard and terminal engineering panels show **fitted potential**. Hover any discrete module name (terminal and shipyard **MODULES** lists, in-flight manifest module rows, weapon HUD chits, refit slots, and yard stock) for full specs via `ModuleSpecText.format_tooltip()`.
+The flight HUD (`basic_hud`) shows **live** totals. Shipyard and terminal engineering panels show **fitted potential**. Hover any discrete module name (terminal and shipyard **MODULES** lists, in-flight ship dialog module rows, weapon HUD chits, refit slots, and yard stock) for full specs via `ModuleSpecText.format_tooltip()`. The dialog **Manage** tab switch shows **live** state: off when the pilot has powered the mount down (`OwnedShip.unpowered_slots`) or when this tick’s power/compute allocator did not fully grant the module. Life support and the power plant stay non-toggleable. Turning a running system off frees power for something the allocator shed; clearing a manual off does not write the shed set, so restored generation brings the module back without a second click. Modules that are not live draw no power or compute, do not fire or absorb as shields/point defence, drop out of the live signature and sensor envelope, and stop granting module **capabilities** (for example a starved or powered-off computer removes `basic_hud` until it is live again).
 
 ### Sensor (`category: sensor`, mount: `system`)
 

@@ -108,20 +108,73 @@ func chassis_mounts() -> Dictionary:
 	return chassis_def.mounts
 
 
-func has_capability(id: String) -> bool:
-	return capabilities.get(id, false)
+## `slot_mask` is a blacklist of manual offs unless `mask_is_live` is true, in which case
+## only slots present in the mask (this tick's live grants) may contribute.
+func has_capability(id: String, slot_mask: Dictionary = {}, mask_is_live: bool = false) -> bool:
+	var key := id.strip_edges()
+	if key.is_empty():
+		return false
+	if not mask_is_live and slot_mask.is_empty():
+		return bool(capabilities.get(key, false))
+	for entry_variant in installed_modules:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var slot := str(entry.get("slot", ""))
+		if mask_is_live:
+			if not slot_mask.has(slot):
+				continue
+		elif slot_mask.has(slot):
+			continue
+		var module_data: Variant = entry.get("data", null)
+		if module_data == null or not module_data is ModuleDef:
+			continue
+		for cap in (module_data as ModuleDef).capabilities:
+			if str(cap) == key:
+				return true
+	return false
 
 
-func has_transponder() -> bool:
+func has_transponder(slot_mask: Dictionary = {}, mask_is_live: bool = false) -> bool:
 	if not _module_caches_ready:
 		_rebuild_module_caches()
-	return has_transponder_installed
+	if not mask_is_live and slot_mask.is_empty():
+		return has_transponder_installed
+	for entry_variant in modules_in_category("transponder"):
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var slot := str((entry_variant as Dictionary).get("slot", ""))
+		if mask_is_live:
+			if slot_mask.has(slot):
+				return true
+		elif not slot_mask.has(slot):
+			return true
+	return false
 
 
-func has_active_sensor_package() -> bool:
+func has_active_sensor_package(slot_mask: Dictionary = {}, mask_is_live: bool = false) -> bool:
 	if not _module_caches_ready:
 		_rebuild_module_caches()
-	return has_active_sensor_package_installed
+	if not mask_is_live and slot_mask.is_empty():
+		return has_active_sensor_package_installed
+	for entry_variant in modules_in_category("sensor"):
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var slot := str(entry.get("slot", ""))
+		if mask_is_live:
+			if not slot_mask.has(slot):
+				continue
+		elif slot_mask.has(slot):
+			continue
+		var module_data: Variant = entry.get("data", null)
+		if module_data is ModuleDef and (module_data as ModuleDef).has_active:
+			return true
+	return false
+
+
+func has_active_sensor_package_live(live_slots: Dictionary) -> bool:
+	return has_active_sensor_package(live_slots, true)
 
 
 func get_summary() -> String:

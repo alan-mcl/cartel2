@@ -15,6 +15,8 @@ var fuels: Dictionary = {}
 var ammunition: Dictionary = {}
 var transponder_enabled: bool = true
 var active_sensors_enabled: bool = true
+## Slot ids the player has powered down (Manage tab). Missing on load means all powered.
+var unpowered_slots: Dictionary = {}
 var pending_legacy_fuel: float = -1.0
 ## Current hull when damaged; -1 means full on load.
 var combat_hull: float = -1.0
@@ -37,6 +39,7 @@ static func from_dict(data: Dictionary) -> OwnedShip:
 		ship.pending_legacy_fuel = float(data.get("fuel_current", 0.0))
 	ship.transponder_enabled = bool(data.get("transponder_enabled", true))
 	ship.active_sensors_enabled = bool(data.get("active_sensors_enabled", true))
+	ship.unpowered_slots = _unpowered_slots_from_variant(data.get("unpowered_slots", []))
 
 	var modules_data: Variant = data.get("modules", [])
 	if typeof(modules_data) == TYPE_ARRAY and not modules_data.is_empty():
@@ -126,6 +129,8 @@ func to_dict() -> Dictionary:
 		"transponder_enabled": transponder_enabled,
 		"active_sensors_enabled": active_sensors_enabled,
 	}
+	if not unpowered_slots.is_empty():
+		out["unpowered_slots"] = unpowered_slots.keys()
 	if combat_hull >= 0.0 or combat_power_lost > 0.001 or combat_compute_lost > 0.001:
 		out["combat_hull"] = combat_hull
 		out["combat_power_lost"] = combat_power_lost
@@ -206,6 +211,31 @@ func apply_partial_repair_from_assembled(assembled: AssembledShip, fill_ratio: f
 		combat_power_lost = maxf(0.0, state.power_integrity_lost * (1.0 - ratio))
 	if state.compute_integrity_lost > 0.001:
 		combat_compute_lost = maxf(0.0, state.compute_integrity_lost * (1.0 - ratio))
+
+
+static func can_toggle_module_power(category: String) -> bool:
+	var cat := category.strip_edges()
+	return cat != "life_support" and cat != "power"
+
+
+func is_slot_powered(slot: String) -> bool:
+	var key := slot.strip_edges()
+	if key.is_empty():
+		return true
+	return not unpowered_slots.has(key)
+
+
+func set_slot_powered(slot: String, powered: bool, category: String = "") -> bool:
+	var key := slot.strip_edges()
+	if key.is_empty():
+		return false
+	if not powered and not category.is_empty() and not can_toggle_module_power(category):
+		return false
+	if powered:
+		unpowered_slots.erase(key)
+	else:
+		unpowered_slots[key] = true
+	return true
 
 
 func get_module_id(slot: String) -> String:
@@ -330,6 +360,21 @@ static func _migrate_slot_names(modules: Array) -> Array:
 			max_system += 1
 			slot = "system_%d" % max_system
 		result.append({"slot": slot, "module_id": module_id})
+	return result
+
+
+static func _unpowered_slots_from_variant(value: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if typeof(value) == TYPE_ARRAY:
+		for slot_variant in value:
+			var slot := str(slot_variant).strip_edges()
+			if not slot.is_empty():
+				result[slot] = true
+	elif typeof(value) == TYPE_DICTIONARY:
+		for key in value.keys():
+			var slot := str(key).strip_edges()
+			if not slot.is_empty() and bool(value[key]):
+				result[slot] = true
 	return result
 
 

@@ -171,7 +171,8 @@ func tick(
 	delta: float,
 	firing: bool,
 	weapons_allowed: bool,
-	guidance_context: Dictionary = {}
+	guidance_context: Dictionary = {},
+	live_slots = null
 ) -> Dictionary:
 	var orders: Array = []
 	var out_of_ammo := false
@@ -200,6 +201,12 @@ func tick(
 
 	var module_def: ModuleDef = entry.get("data", null)
 	if module_def == null or module_def.rate_of_fire <= 0.0:
+		return {"orders": orders, "out_of_ammo": out_of_ammo, "ammo_changed": ammo_changed}
+
+	if live_slots != null and typeof(live_slots) == TYPE_DICTIONARY:
+		if not (live_slots as Dictionary).has(slot):
+			return {"orders": orders, "out_of_ammo": out_of_ammo, "ammo_changed": ammo_changed}
+	elif not owned.is_slot_powered(slot):
 		return {"orders": orders, "out_of_ammo": out_of_ammo, "ammo_changed": ammo_changed}
 
 	## Drone bays only allocate the bay’s airframe round; they do not draw weapon-bus power like fixed guns.

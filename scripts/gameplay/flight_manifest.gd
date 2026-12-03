@@ -1,7 +1,7 @@
 class_name FlightManifest
 extends RefCounted
 
-## Read-only snapshot of the current ship's fit, hold, and accepted charters for in-flight UI.
+## Snapshot of the current ship's fit, hold, and accepted charters for in-flight UI.
 
 
 static func build(
@@ -16,22 +16,53 @@ static func build(
 		missions = MissionSubsystem.new()
 
 	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var combat_state := session.build_combat_state(assembled) if session != null else null
+	var in_flight := session != null and not session.world.docked
+	var operating := ShipOperations.tick(
+		catalog,
+		assembled,
+		ship,
+		0.0,
+		{
+			"thrust": false,
+			"boost": false,
+			"in_flight": in_flight,
+			"fire": false,
+		},
+		1,
+		combat_state
+	)
 	var hold_used := session.get_ship_cargo_mass(catalog, ship)
 	var hold_capacity := session.get_ship_cargo_capacity(catalog, ship)
 	var freight_reserves := missions.committed_freight_reserves_for_ship(ship.id)
 	var hold_used_total := hold_used + float(freight_reserves.get("tonnes", 0.0))
+	var modules := _build_modules(assembled, ship, operating)
+	var passengers := _build_passengers(session, catalog, missions, ship.id)
+	var freight := _build_freight(session, catalog, missions, ship.id)
+	var freight_lots := _build_freight_lots(catalog, missions, ship.id)
+	var scans := _build_other_missions(session, catalog, missions, ship.id)
+	var retrievals := _build_retrievals(session, catalog, missions, ship.id)
+	var missions_rows: Array = []
+	missions_rows.append_array(passengers)
+	missions_rows.append_array(freight)
+	missions_rows.append_array(scans)
+	missions_rows.append_array(retrievals)
 
 	return {
 		"ship_name": ship.name,
 		"ship_id": ship.id,
-		"modules": _build_modules(assembled),
+		"modules": modules,
 		"cargo": _build_cargo(catalog, ship),
 		"hold_used_t": hold_used_total,
 		"hold_capacity_t": hold_capacity,
 		"trade_cargo_mass_t": hold_used,
-		"passengers": _build_passengers(session, catalog, missions, ship.id),
-		"freight": _build_freight(session, catalog, missions, ship.id),
-		"scans": _build_other_missions(session, catalog, missions, ship.id),
+		"stats": _build_stats(assembled, ship, hold_used_total, hold_capacity),
+		"signature": SensorSystem.live_signature(assembled, operating),
+		"passengers": passengers,
+		"freight": freight,
+		"freight_lots": freight_lots,
+		"scans": scans,
+		"missions": missions_rows,
 	}
 
 
@@ -44,13 +75,43 @@ static func _empty_snapshot(ship_name: String) -> Dictionary:
 		"hold_used_t": 0.0,
 		"hold_capacity_t": 0.0,
 		"trade_cargo_mass_t": 0.0,
+		"stats": {},
+		"signature": {},
 		"passengers": [],
 		"freight": [],
+		"freight_lots": [],
 		"scans": [],
+		"missions": [],
 	}
 
 
-static func _build_modules(assembled: AssembledShip) -> Array:
+static func _build_stats(
+	assembled: AssembledShip,
+	ship: OwnedShip,
+	hold_used_t: float,
+	hold_capacity_t: float
+) -> Dictionary:
+	var hull_max := float(assembled.chassis_hits())
+	var hull_current := hull_max
+	if ship.combat_hull >= 0.0:
+		hull_current = ship.combat_hull
+	return {
+		"hold_used_t": hold_used_t,
+		"hold_capacity_t": hold_capacity_t,
+		"power_generation": float(assembled.capacities.get("power_generation", 0.0)),
+		"compute_capacity": float(assembled.capacities.get("compute_capacity", 0.0)),
+		"life_support_capacity": float(assembled.capacities.get("life_support_capacity", 0.0)),
+		"fuel_capacity": float(assembled.capacities.get("fuel_capacity", 0.0)),
+		"hull_current": hull_current,
+		"hull_max": hull_max,
+	}
+
+
+static func _build_modules(
+	assembled: AssembledShip,
+	ship: OwnedShip,
+	operating: ShipOperatingState = null
+) -> Array:
 	var rows: Array = []
 	for entry_variant in assembled.installed_modules:
 		if typeof(entry_variant) != TYPE_DICTIONARY:
@@ -59,11 +120,17 @@ static func _build_modules(assembled: AssembledShip) -> Array:
 		var module_data: ModuleDef = entry.get("data", null)
 		var module_name := module_data.name if module_data != null else str(entry.get("module_id", ""))
 		var category := module_data.category if module_data != null else ""
+		var slot := str(entry.get("slot", ""))
+		var live := ship.is_slot_powered(slot)
+		if operating != null:
+			live = operating.is_slot_live(slot)
 		rows.append({
-			"slot": str(entry.get("slot", "")),
+			"slot": slot,
 			"module_id": str(entry.get("module_id", "")),
 			"name": module_name,
 			"category": category,
+			"powered": live,
+			"can_toggle_power": OwnedShip.can_toggle_module_power(category),
 		})
 	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return str(a.get("slot", "")) < str(b.get("slot", ""))
@@ -137,6 +204,10 @@ static func _mission_tooltip(
 			return CharterTooltipText.format_scan(entry, "", origin, ship_name, reference_gst, catalog)
 		"bounty":
 			return CharterTooltipText.format_bounty(entry, "", origin, ship_name, reference_gst, catalog)
+		"retrieval":
+			return CharterTooltipText.format_retrieval(
+				entry, "", origin, ship_name, reference_gst, catalog
+			)
 		_:
 			return ""
 
@@ -165,6 +236,23 @@ static func _build_other_missions(
 	return rows
 
 
+static func _build_retrievals(
+	session: GameSession,
+	catalog: Catalog,
+	missions: MissionSubsystem,
+	ship_id: String
+) -> Array:
+	var rows: Array = []
+	for entry_variant in missions.list_retrieval_accepted():
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		if str(entry.get("ship_id", "")) != ship_id:
+			continue
+		rows.append(_retrieval_row(session, catalog, entry))
+	return rows
+
+
 static func _build_freight(
 	session: GameSession,
 	catalog: Catalog,
@@ -182,13 +270,49 @@ static func _build_freight(
 	return rows
 
 
+static func _build_freight_lots(
+	catalog: Catalog,
+	missions: MissionSubsystem,
+	ship_id: String
+) -> Array:
+	var rows: Array = []
+	for entry_variant in missions.list_freight_accepted():
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		if str(entry.get("ship_id", "")) != ship_id:
+			continue
+		var name := _freight_lot_name(catalog, entry)
+		rows.append({
+			"name": name,
+			"tonnes": float(entry.get("tonnes", 0.0)),
+			"commodity_id": str(entry.get("commodity_id", "")),
+		})
+	return rows
+
+
+static func _freight_lot_name(catalog: Catalog, entry: Dictionary) -> String:
+	var commodity_id := str(entry.get("commodity_id", "")).strip_edges()
+	if not commodity_id.is_empty() and catalog != null:
+		var commodity := catalog.get_commodity_def(commodity_id)
+		if commodity != null and commodity.has_source_key("name"):
+			return commodity.name
+		return commodity_id
+	var title := str(entry.get("cargo_title", "")).strip_edges()
+	if not title.is_empty():
+		return title
+	return _freight_title(entry)
+
+
 static func _passenger_row(session: GameSession, catalog: Catalog, entry: Dictionary) -> Dictionary:
 	var origin := _habitat_name(catalog, str(entry.get("origin_habitat_id", "")))
 	var destination := _destination_label(entry)
+	var quantity := int(entry.get("quantity", 0))
 	return {
 		"title": str(entry.get("role_title", "Charter")),
 		"route": "%s → %s" % [origin, destination],
-		"meta": "%d pax · d%d" % [int(entry.get("quantity", 0)), int(entry.get("reward", 0))],
+		"meta": "%d pax · d%d" % [quantity, int(entry.get("reward", 0))],
+		"quantity": quantity,
 		"deadline": deadline_text(session, entry),
 		"tooltip": _mission_tooltip(session, catalog, entry, "passenger"),
 	}
@@ -215,6 +339,18 @@ static func _bounty_row(session: GameSession, catalog: Catalog, entry: Dictionar
 		"meta": VolatileTranslation.charter_manifest_meta(entry, false),
 		"deadline": deadline_text(session, entry),
 		"tooltip": _mission_tooltip(session, catalog, entry, "bounty"),
+	}
+
+
+static func _retrieval_row(session: GameSession, catalog: Catalog, entry: Dictionary) -> Dictionary:
+	var origin := _habitat_name(catalog, str(entry.get("origin_habitat_id", "")))
+	var site := str(entry.get("site_label", ""))
+	return {
+		"title": str(entry.get("specimen_label", entry.get("designation", "Retrieval"))),
+		"route": "%s → %s → %s" % [origin, site, origin],
+		"meta": "d%d" % int(entry.get("reward", 0)),
+		"deadline": deadline_text(session, entry),
+		"tooltip": _mission_tooltip(session, catalog, entry, "retrieval"),
 	}
 
 

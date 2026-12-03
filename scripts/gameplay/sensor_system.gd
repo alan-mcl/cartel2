@@ -152,6 +152,10 @@ static func live_signature(
 	if operating_state == null:
 		return ship_signature(assembled, loaded_mass)
 
+	if operating_state.live_slots_resolved and not _all_installed_slots_live(assembled, operating_state):
+		return _live_signature_from_modules(assembled, operating_state, loaded_mass)
+	if not operating_state.live_slots_resolved and not operating_state.unpowered_slots.is_empty():
+		return _live_signature_from_modules(assembled, operating_state, loaded_mass)
 	assembled.ensure_signature_basis()
 	if assembled.signature_basis.is_empty():
 		return _live_signature_from_modules(assembled, operating_state, loaded_mass)
@@ -266,6 +270,12 @@ static func _live_signature_from_modules(
 	for entry in assembled.installed_modules:
 		if typeof(entry) != TYPE_DICTIONARY:
 			continue
+		var slot := str(entry.get("slot", ""))
+		if operating_state.live_slots_resolved:
+			if not operating_state.live_slots.has(slot):
+				continue
+		elif operating_state.unpowered_slots.has(slot):
+			continue
 		var module_data: Variant = entry.get("data", null)
 		if module_data == null or not module_data is ModuleDef:
 			continue
@@ -351,7 +361,25 @@ static func _module_sensitivity_for_toggle(
 	return result
 
 
-static func compute_static_sensor_profile(assembled: AssembledShip) -> Dictionary:
+static func _all_installed_slots_live(assembled: AssembledShip, operating_state: ShipOperatingState) -> bool:
+	if assembled == null or operating_state == null:
+		return true
+	for entry in assembled.installed_modules:
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		var slot := str(entry.get("slot", ""))
+		if slot.is_empty():
+			continue
+		if not operating_state.is_slot_live(slot):
+			return false
+	return true
+
+
+static func compute_static_sensor_profile(
+	assembled: AssembledShip,
+	slot_mask: Dictionary = {},
+	mask_is_live: bool = false
+) -> Dictionary:
 	var profile := {
 		"has_local_sensor": false,
 		"range": 0.0,
@@ -364,7 +392,7 @@ static func compute_static_sensor_profile(assembled: AssembledShip) -> Dictionar
 	if assembled == null:
 		return profile
 
-	profile["has_local_sensor"] = assembled.has_capability("local_sensor")
+	profile["has_local_sensor"] = assembled.has_capability("local_sensor", slot_mask, mask_is_live)
 	if not profile["has_local_sensor"]:
 		return profile
 
@@ -375,6 +403,12 @@ static func compute_static_sensor_profile(assembled: AssembledShip) -> Dictionar
 	for entry in assembled.modules_in_category("sensor"):
 		var module_data: Variant = entry.get("data", null)
 		if module_data == null or not module_data is ModuleDef:
+			continue
+		var slot := str(entry.get("slot", ""))
+		if mask_is_live:
+			if not slot_mask.has(slot):
+				continue
+		elif slot_mask.has(slot):
 			continue
 		var module_def: ModuleDef = module_data
 
@@ -413,19 +447,15 @@ static func sensor_effectiveness(
 static func tick_observer_profile(
 	assembled: AssembledShip,
 	effectiveness: float = 1.0,
-	active_sensors_enabled: bool = true
+	active_sensors_enabled: bool = true,
+	slot_mask: Dictionary = {},
+	mask_is_live: bool = false
 ) -> Dictionary:
-	if assembled == null or assembled.sensor_profile.is_empty():
-		var fallback := compute_static_sensor_profile(assembled)
-		fallback["effectiveness"] = effectiveness
-		fallback["sensitivity"] = (
-			fallback.get("sensitivity_active", empty_signature())
-			if active_sensors_enabled
-			else fallback.get("sensitivity_passive", empty_signature())
-		)
-		return fallback
-
-	var static_profile: Dictionary = assembled.sensor_profile
+	var static_profile: Dictionary
+	if mask_is_live or not slot_mask.is_empty() or assembled == null or assembled.sensor_profile.is_empty():
+		static_profile = compute_static_sensor_profile(assembled, slot_mask, mask_is_live)
+	else:
+		static_profile = assembled.sensor_profile
 	var sensitivity: Dictionary = (
 		static_profile.get("sensitivity_active", static_profile.get("sensitivity", empty_signature()))
 		if active_sensors_enabled
@@ -448,6 +478,29 @@ static func sensor_profile(
 	var effectiveness := _sensor_effectiveness(assembled, operating_state)
 	if operating_state != null:
 		active_sensors_enabled = bool(operating_state.active_systems.get("active_sensors", active_sensors_enabled))
+		if not bool(operating_state.active_systems.get("sensors", true)):
+			return {
+				"has_local_sensor": false,
+				"range": 0.0,
+				"max_detect_range": 0.0,
+				"sensitivity": empty_signature(),
+				"effectiveness": effectiveness,
+			}
+		if operating_state.live_slots_resolved:
+			return tick_observer_profile(
+				assembled,
+				effectiveness,
+				active_sensors_enabled,
+				operating_state.live_slots,
+				true
+			)
+		return tick_observer_profile(
+			assembled,
+			effectiveness,
+			active_sensors_enabled,
+			operating_state.unpowered_slots,
+			false
+		)
 	return tick_observer_profile(assembled, effectiveness, active_sensors_enabled)
 
 

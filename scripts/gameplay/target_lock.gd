@@ -13,8 +13,17 @@ const NPC_DRONE_TIER_PLAYER_OR_ATTACK := 0
 const NPC_DRONE_TIER_DEFENCE := 1
 
 
-static func has_capability(assembled: AssembledShip) -> bool:
-	return assembled != null and assembled.has_capability(CAPABILITY_ID)
+static func has_capability(
+	assembled: AssembledShip,
+	owned: OwnedShip = null,
+	operating: ShipOperatingState = null
+) -> bool:
+	if assembled == null:
+		return false
+	if operating != null and operating.live_slots_resolved:
+		return assembled.has_capability(CAPABILITY_ID, operating.live_slots, true)
+	var unpowered: Dictionary = owned.unpowered_slots if owned != null else {}
+	return assembled.has_capability(CAPABILITY_ID, unpowered)
 
 
 static func build_player_observers(
@@ -129,9 +138,10 @@ static func acquire_nearest(
 	assembled: AssembledShip,
 	contacts: Array,
 	observer_pos: Vector2,
-	observers: Array = []
+	observers: Array = [],
+	owned: OwnedShip = null
 ) -> String:
-	if not has_capability(assembled):
+	if not has_capability(assembled, owned):
 		return ""
 	var ids := candidate_ids(contacts, observer_pos, observers)
 	if ids.is_empty():
@@ -148,9 +158,10 @@ static func cycle_next(
 	assembled: AssembledShip,
 	contacts: Array,
 	observer_pos: Vector2,
-	observers: Array = []
+	observers: Array = [],
+	owned: OwnedShip = null
 ) -> String:
-	if current_id.is_empty() or not has_capability(assembled):
+	if current_id.is_empty() or not has_capability(assembled, owned):
 		return current_id
 	var ids := candidate_ids(contacts, observer_pos, observers)
 	if ids.is_empty():
@@ -168,9 +179,10 @@ static func cycle_previous(
 	assembled: AssembledShip,
 	contacts: Array,
 	observer_pos: Vector2,
-	observers: Array = []
+	observers: Array = [],
+	owned: OwnedShip = null
 ) -> String:
-	if current_id.is_empty() or not has_capability(assembled):
+	if current_id.is_empty() or not has_capability(assembled, owned):
 		return current_id
 	var ids := candidate_ids(contacts, observer_pos, observers)
 	if ids.is_empty():
@@ -188,11 +200,12 @@ static func retain(
 	assembled: AssembledShip,
 	contacts: Array,
 	observer_pos: Vector2,
-	observers: Array = []
+	observers: Array = [],
+	owned: OwnedShip = null
 ) -> String:
 	if current_id.is_empty():
 		return ""
-	if not has_capability(assembled):
+	if not has_capability(assembled, owned):
 		return ""
 	var ids := candidate_ids(contacts, observer_pos, observers)
 	if ids.is_empty() or not ids.has(current_id):
@@ -205,13 +218,14 @@ static func toggle(
 	assembled: AssembledShip,
 	contacts: Array,
 	observer_pos: Vector2,
-	observers: Array = []
+	observers: Array = [],
+	owned: OwnedShip = null
 ) -> String:
-	if not has_capability(assembled):
+	if not has_capability(assembled, owned):
 		return ""
 	if not current_id.is_empty():
 		return clear()
-	return acquire_nearest(assembled, contacts, observer_pos, observers)
+	return acquire_nearest(assembled, contacts, observer_pos, observers, owned)
 
 
 static func hull_radius_world(assembled: AssembledShip, far_lod: bool) -> float:

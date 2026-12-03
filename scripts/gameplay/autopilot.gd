@@ -28,8 +28,17 @@ var _latched_align_facing: float = 0.0
 var _has_latched_align_facing: bool = false
 
 
-static func has_capability(assembled: AssembledShip) -> bool:
-	return assembled != null and assembled.has_capability(CAPABILITY_ID)
+static func has_capability(
+	assembled: AssembledShip,
+	owned: OwnedShip = null,
+	operating: ShipOperatingState = null
+) -> bool:
+	if assembled == null:
+		return false
+	if operating != null and operating.live_slots_resolved:
+		return assembled.has_capability(CAPABILITY_ID, operating.live_slots, true)
+	var unpowered: Dictionary = owned.unpowered_slots if owned != null else {}
+	return assembled.has_capability(CAPABILITY_ID, unpowered)
 
 
 static func mode_from_hotkey(index: int) -> Mode:

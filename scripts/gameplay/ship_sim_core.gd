@@ -40,7 +40,10 @@ func mark_stats_dirty() -> void:
 func tick_shields(combat_state: ShipCombatState, delta: float) -> void:
 	if _assembled == null or combat_state == null:
 		return
-	ShipCombat.tick_shields(combat_state, _assembled, delta)
+	var live = null
+	if _operating_state != null and _operating_state.live_slots_resolved:
+		live = _operating_state.live_slots
+	ShipCombat.tick_shields(combat_state, _assembled, delta, _owned, live)
 
 
 func step_operating(
@@ -97,7 +100,10 @@ func step_weapons(delta: float, firing: bool, guidance_context: Dictionary = {})
 		delta,
 		firing,
 		_operating_state.weapons_allowed,
-		guidance_context
+		guidance_context,
+		_operating_state.live_slots if (
+			_operating_state != null and _operating_state.live_slots_resolved
+		) else null
 	)
 
 

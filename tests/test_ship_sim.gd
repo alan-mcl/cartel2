@@ -28,6 +28,14 @@ static func _test_zero_fuel_integrated_sail(runner: TestRunner, catalog: Catalog
 	)
 	owned.set_module("main_engine_1", "tmc_rhumb_drift")
 	owned.fuels.clear()
+	## Keep plant fuel so generation still covers the sail; only the propellant tank is empty.
+	var plant_fuel := ShipFuel.plant_fuel_id(catalog, owned)
+	if not plant_fuel.is_empty():
+		ShipFuel.set_amount(
+			owned,
+			plant_fuel,
+			ShipFuel.capacity_for_fuel(catalog, owned, plant_fuel)
+		)
 	var assembled := ShipAssembler.assemble_owned(catalog, owned)
 	var inputs := {"thrust": true, "boost": false, "in_flight": true, "fire": false}
 	var sail_state := ShipOperations.tick(catalog, assembled, owned, 1.0, inputs, 1)

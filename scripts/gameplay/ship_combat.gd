@@ -44,10 +44,16 @@ static func hull_stress_to_hull_damage(
 	return float((remaining as Dictionary).get("energy", stress))
 
 
-static func tick_shields(state: ShipCombatState, assembled: AssembledShip, delta: float) -> void:
+static func tick_shields(
+	state: ShipCombatState,
+	assembled: AssembledShip,
+	delta: float,
+	owned_ship: OwnedShip = null,
+	live_slots = null
+) -> void:
 	if state == null or assembled == null or delta <= 0.0:
 		return
-	for entry in _shield_entries(assembled):
+	for entry in _shield_entries(assembled, owned_ship, live_slots):
 		var slot := str(entry.get("slot", ""))
 		var module_def: ModuleDef = entry.get("data", null)
 		if slot.is_empty() or module_def == null:
@@ -67,7 +73,8 @@ static func resolve_hit(
 	impact_pos: Vector2 = Vector2(NAN, NAN),
 	owner_hull_pos: Vector2 = Vector2(NAN, NAN),
 	owned_ship: OwnedShip = null,
-	catalog: Catalog = null
+	catalog: Catalog = null,
+	live_slots = null
 ) -> Dictionary:
 	var result := {
 		"intercepted": false,
@@ -99,13 +106,13 @@ static func resolve_hit(
 		)
 		if drone_pd != null:
 			pd_extras.append(drone_pd.intercept_chance)
-	if delivery_type in PD_DELIVERIES and _roll_point_defence_intercept(assembled, pd_extras):
+	if delivery_type in PD_DELIVERIES and _roll_point_defence_intercept(assembled, pd_extras, owned_ship, live_slots):
 		result["intercepted"] = true
 		result["remaining_packets"] = {}
 		result["defence_layers"]["point_defence_intercepted"] = true
 		return result
 
-	var shield_out := _apply_shields(assembled, state, working)
+	var shield_out := _apply_shields(assembled, state, working, owned_ship, live_slots)
 	working = shield_out.get("remaining", {})
 	result["defence_layers"]["shield_hits"] = shield_out.get("shield_hits", [])
 
@@ -203,8 +210,29 @@ static func divide_packets(packets: Dictionary, divisor: int) -> Dictionary:
 	return _normalize_packets(scaled)
 
 
-static func _shield_entries(assembled: AssembledShip) -> Array:
-	return assembled.modules_in_category("shield")
+static func _slot_online(slot: String, owned_ship: OwnedShip = null, live_slots = null) -> bool:
+	if live_slots != null and typeof(live_slots) == TYPE_DICTIONARY:
+		return (live_slots as Dictionary).has(slot)
+	if owned_ship != null:
+		return owned_ship.is_slot_powered(slot)
+	return true
+
+
+static func _shield_entries(
+	assembled: AssembledShip,
+	owned_ship: OwnedShip = null,
+	live_slots = null
+) -> Array:
+	var entries: Array = []
+	for entry_variant in assembled.modules_in_category("shield"):
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var slot := str(entry.get("slot", ""))
+		if not _slot_online(slot, owned_ship, live_slots):
+			continue
+		entries.append(entry)
+	return entries
 
 
 static func _normalize_packets(packets: Variant) -> Dictionary:
@@ -225,11 +253,19 @@ static func _packets_total(packets: Dictionary) -> float:
 	return total
 
 
-static func _roll_point_defence_intercept(assembled: AssembledShip, extra_chances: Array = []) -> bool:
+static func _roll_point_defence_intercept(
+	assembled: AssembledShip,
+	extra_chances: Array = [],
+	owned_ship: OwnedShip = null,
+	live_slots = null
+) -> bool:
 	var miss_chance := 1.0
 	for entry in assembled.modules_in_category("point_defence"):
 		var module_def: ModuleDef = entry.get("data", null)
 		if module_def == null:
+			continue
+		var slot := str(entry.get("slot", ""))
+		if not _slot_online(slot, owned_ship, live_slots):
 			continue
 		var chance := clampf(module_def.intercept_chance, 0.0, 1.0)
 		miss_chance *= 1.0 - chance
@@ -250,11 +286,13 @@ static func _empty_defence_layers() -> Dictionary:
 static func _apply_shields(
 	assembled: AssembledShip,
 	state: ShipCombatState,
-	packets: Dictionary
+	packets: Dictionary,
+	owned_ship: OwnedShip = null,
+	live_slots = null
 ) -> Dictionary:
 	var remaining := packets.duplicate(true)
 	var shield_hits: Array = []
-	for entry in _shield_entries(assembled):
+	for entry in _shield_entries(assembled, owned_ship, live_slots):
 		if remaining.is_empty():
 			break
 		var slot := str(entry.get("slot", ""))
