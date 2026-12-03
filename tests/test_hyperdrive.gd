@@ -8,6 +8,7 @@ static func run(runner: TestRunner) -> void:
 	_test_no_module(runner, catalog)
 	_test_unspace_and_volatile_blocked(runner, catalog)
 	_test_proxima_distance(runner, catalog)
+	_test_dragon_post_nav_overlay(runner, catalog)
 	_test_dragon_post_thrust_budget(runner, catalog)
 	_test_dragon_gold_thrust_budget(runner, catalog)
 	_test_solution_calculation(runner, catalog)
@@ -113,6 +114,23 @@ static func _test_proxima_distance(runner: TestRunner, catalog: Catalog) -> void
 		_spool_ok(catalog, session, assembled, owned, Vector2(gate + 200.0, 0.0), false),
 		"hyperdrive: Dragon Post coasts outside gate"
 	)
+
+
+static func _test_dragon_post_nav_overlay(runner: TestRunner, catalog: Catalog) -> void:
+	var assembled := ShipAssembler.assemble(catalog, "dragon_post")
+	runner.check(Hyperdrive.fitted_module(assembled) != null, "dragon post: hyperdrive fitted")
+	runner.check(Autopilot.has_capability(assembled), "dragon post: autopilot from almanac")
+	var nav := TranslationNav.nav_stats_from_ship(assembled, catalog)
+	runner.check(float(nav.get("nav_rating", 0.0)) > 0.0, "dragon post: nav rating for routes")
+	runner.check(
+		int(nav.get("translation_capacity", 0)) > 0,
+		"dragon post: translation capacity for routes"
+	)
+	var session := _session_in_sector("proxima")
+	var offers := TranslationNav.list_offered_translations(
+		catalog, "proxima", assembled, [], session
+	)
+	runner.check(not offers.is_empty(), "dragon post: proxima route offers non-empty")
 
 
 static func _test_dragon_post_thrust_budget(runner: TestRunner, catalog: Catalog) -> void:
