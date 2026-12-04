@@ -22,7 +22,6 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F11|ui|low|tutorial mode|
 |F14|gameplay|low|financial engineering options at some corporate offices - micro loans|
-|F1|ui|med|background timeline|
 
 ## Addenda
 

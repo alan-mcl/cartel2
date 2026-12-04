@@ -1,0 +1,109 @@
+{
+  "note": "Proposed main-menu historical timeline for Cartel. Dates and events not already established in setting canon remain subject to revision.",
+  "span": {
+    "from": 2046,
+    "to": 2646
+  },
+  "entries": [
+    {
+      "year": 2046,
+      "text": "Old Earth nation-states cooperate to launch the first sleeper ships towards Alpha Centauri A. Their crews, including machinist and amateur mathematician Geoffrey Tensing, enter cryogenic suspension for the decades-long sublight voyage."
+    },
+    {
+      "year": 2061,
+      "text": "Climate disruption, resource shortages and political instability define life on Old Earth. Sleeper ship launches cease, never to resume."
+    },
+    {
+      "year": 2085,
+      "text": "Breakdown of contact between Old Earth and the permanent settlements on Mars and the Moon."
+    },
+    {
+      "year": 2099,
+      "text": "Geopolitical conflicts and economic crises continue on Old Earth. Numerous individuals and organisations begin launching time capsules on solar escape trajectories."
+    },
+    {
+      "year": 2110,
+      "text": "Widespread nuclear exchanges devastate global population centres and orbital habitats. The ensuing climate catastrophe makes Old Earth's surface uninhabitable. Remaining population declines to zero within a few years."
+    },
+    {
+      "year": 2119,
+      "text": "The first sleepers awaken in orbit around the planet Proxima. Settlement begins."
+    },
+    {
+      "year": 2128,
+      "text": "Tensing publishes a solution to the KPF N-space matrix problem, claiming to have dreamed the proof in letters of fire. Practical N-space translation becomes possible."
+    },
+    {
+      "year": 2139,
+      "text": "The first successful manned N-space translations are completed. Interstellar travel (albeit limited to small vessels) transforms the prospects of human civilisation."
+    },
+    {
+      "year": 2145,
+      "text": "Privately funded labs begin computing translation solutions to other stars. Inhabitable planets are found orbiting Delta Pavonis, 61 Virginis and Tau Ceti. The first wave of interstellar expansion begins."
+    },
+    {
+      "year": 2195,
+      "text": "Irasia and Fortuna are settled. Further inhabitable planets are periodically discovered."
+    },
+    {
+      "year": 2209,
+      "text": "Concord is founded on Proxima. The first city mall is planned to house a population of 0.4B."
+    },
+    {
+      "year": 2225,
+      "text": "La Bella Vista and Tokirev are settled."
+    },
+    {
+      "year": 2231,
+      "text": "A series of mergers and acquisitions creates the first present-day interstellar mega-corporation, Creus Corp."
+    },
+    {
+      "year": 2240,
+      "text": "New Carthage is settled."
+    },
+    {
+      "year": 2242,
+      "text": "The Concord Commercial Charter is drafted at Concord, Proxima. It serves to resolve growing tensions between planetary administrations, private enterprise and the increasingly numerous space-native population."
+    },
+    {
+      "year": 2255,
+      "text": "Horizon and Pelagos are settled."
+    },
+    {
+      "year": 2293,
+      "text": "The first Old Earth time capsule is recovered. Its discovery sparks widespread interest in humanity's lost heritage."
+    },
+    {
+      "year": 2320,
+      "text": "DeepSpace Cooperative is founded in the Pelagos Belt. This is the first of the present-day mega-corps that does not trace its corporate ancestry to Old Earth."
+    },
+    {
+      "year": 2332,
+      "text": "The total population of orbital habitats and space-born communities passes 1B."
+    },
+    {
+      "year": 2340,
+      "text": "SolCoin emerges as the common settlement currency across human space."
+    },
+    {
+      "year": 2354,
+      "text": "Jump-gate infrastructure becomes ubiquitous throughout populated space. Private N-space travel is by now commonplace."
+    },
+    {
+      "year": 2410,
+      "text": "A difficult translation solution back to Old Earth is discovered. A corporate expedition finds the planet uninhabitable, its former landmasses largely drowned and its atmosphere choked with radioactive clouds."
+    },
+    {
+      "year": 2510,
+      "text": "Titania IX is settled."
+    },
+    {
+      "year": 2531,
+      "text": "Fennet and Tycho are settled."
+    },
+    {
+      "year": 2646,
+      "text": "The present day. Mega-corporations operate across eleven major inhabited systems under the Concord Commercial Charter. Independent pilots buy ships, carry cargo and passengers, take contracts and pursue their fortunes across human space."
+    }
+  ]
+}
