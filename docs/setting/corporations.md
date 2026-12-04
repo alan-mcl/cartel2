@@ -254,7 +254,7 @@ HQ: Pelagos, habitat
 
 ## DeepSpace Cooperative (DSC)
 
-DeepSpace Cooperative traces its origins to the first generation of humans born away from Earth. The early off-world communities pooled their resources to survive in isolated settlements, gradually developing a cooperative commercial structure that grew alongside the frontier. Today DSC is a vast diversified corporation owned collectively by its members, with interests spanning mining, shipping, aerospace, manufacturing, finance and planetary development.
+DeepSpace Cooperative traces its origins to the first generation of humans born after interstellar travel became possible. The early off-world communities pooled their resources to survive in isolated settlements, gradually developing a cooperative commercial structure that grew alongside the frontier. Today DSC is a vast diversified corporation owned collectively by its members, with interests spanning mining, shipping, aerospace, manufacturing, finance and planetary development.
 
 HQ: Pelagos, outlying
 
