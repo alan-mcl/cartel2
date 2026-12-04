@@ -90,14 +90,35 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	if typeof(data) != TYPE_DICTIONARY:
 		return false
+	## With a yard validator, accept any recognisable module drag so the handler can
+	## run install/relocate and log refusal reasons (mass, incompatible slot, …).
+	if drop_validator.is_valid():
+		return _is_module_drag(data)
 	return _accepts_drop(data)
 
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	if typeof(data) != TYPE_DICTIONARY:
 		return
+	if drop_validator.is_valid():
+		if _is_module_drag(data):
+			module_dropped.emit(slot_id, data)
+		return
 	if _accepts_drop(data):
 		module_dropped.emit(slot_id, data)
+
+
+func _is_module_drag(data: Dictionary) -> bool:
+	var drag_type := str(data.get("type", ""))
+	if drag_type == "stock":
+		return not str(data.get("module_id", "")).is_empty()
+	if drag_type == "slot":
+		var from_slot := str(data.get("slot", ""))
+		var from_ship := str(data.get("ship_id", ""))
+		if from_slot.is_empty() or from_slot == slot_id:
+			return false
+		return from_ship == ship_id or ship_id.is_empty()
+	return false
 
 
 func _accepts_drop(data: Dictionary) -> bool:

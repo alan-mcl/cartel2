@@ -5,7 +5,6 @@ const STAT_ROWS: Array[Dictionary] = [
 	{"key": "cost", "label": "Cost", "suffix": " d"},
 	{"key": "mass", "label": "Mass", "suffix": " t", "float": true},
 	{"key": "volume", "label": "Volume", "suffix": " m³", "float": true},
-	{"key": "mount", "label": "Mount"},
 	{"key": "power_generation", "label": "Output", "suffix": " MW", "float": true},
 	{"key": "plant_type", "label": "Plant type"},
 	{"key": "core_type", "label": "Core type"},
@@ -67,6 +66,34 @@ static func capability_label(cap_id: String) -> String:
 	if CAPABILITY_LABELS.has(id):
 		return str(CAPABILITY_LABELS[id])
 	return id.replace("_", " ").capitalize()
+
+
+static func mount_label(mount_tag: String) -> String:
+	return str(mount_tag).strip_edges().replace("_", " ").capitalize()
+
+
+## Same resolution as ShipAssembler.module_mounts: mounts else mount else other.
+static func resolved_mounts(module_def: Dictionary) -> Array:
+	var mounts: Variant = module_def.get("mounts", [])
+	if typeof(mounts) == TYPE_ARRAY and not mounts.is_empty():
+		var out: Array = []
+		for entry in mounts:
+			var tag := str(entry).strip_edges()
+			if not tag.is_empty():
+				out.append(tag)
+		if not out.is_empty():
+			return out
+	var single := str(module_def.get("mount", "")).strip_edges()
+	if not single.is_empty():
+		return [single]
+	return ["other"]
+
+
+static func compatible_slot_labels(module_def: Dictionary) -> PackedStringArray:
+	var parts: PackedStringArray = PackedStringArray()
+	for mount_tag in resolved_mounts(module_def):
+		parts.append(mount_label(str(mount_tag)))
+	return parts
 
 const SKIP_EXTRA_KEYS := {
 	"id": true,
@@ -175,14 +202,11 @@ static func format_tooltip(module_def: Dictionary) -> String:
 			cap_parts.append(capability_label(str(entry)))
 		lines.append("Capabilities: %s" % ", ".join(cap_parts))
 
-	var mounts: Variant = module_def.get("mounts", [])
-	if typeof(mounts) == TYPE_ARRAY and not mounts.is_empty():
+	var slot_parts := compatible_slot_labels(module_def)
+	if not slot_parts.is_empty():
 		if not lines.is_empty():
 			lines.append("")
-		var mount_parts: PackedStringArray = PackedStringArray()
-		for entry in mounts:
-			mount_parts.append(str(entry))
-		lines.append("Compatible mounts: %s" % ", ".join(mount_parts))
+		lines.append("Compatible slots: %s" % ", ".join(slot_parts))
 
 	var ammo_capacity: Variant = module_def.get("ammunition_capacity", {})
 	if typeof(ammo_capacity) == TYPE_DICTIONARY and not ammo_capacity.is_empty():

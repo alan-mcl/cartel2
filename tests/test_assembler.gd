@@ -15,6 +15,8 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_chassis_def_keeps_dictionary(runner, catalog)
 	_test_stock_list_meta(runner, catalog)
 	_test_module_status_row_tooltip(runner, catalog, tree)
+	_test_compatible_slots_tooltip(runner, catalog)
+	_test_pharmaseal_on_pegasus(runner, catalog)
 	_test_full_load_limits_fitting_and_launch(runner, catalog)
 	_test_templates_fit_a_full_load(runner, catalog)
 	_test_seed_skips_unfired_rounds(runner, catalog)
@@ -205,6 +207,80 @@ static func _test_module_status_row_tooltip(
 	host.add_child(row)
 	runner.check_eq(row.tooltip_text, tooltip, "module status row: tooltip on row")
 	host.queue_free()
+
+
+static func _test_compatible_slots_tooltip(runner: TestRunner, catalog: Catalog) -> void:
+	var pharma := catalog.get_module_def("hanseatic_pharma_4")
+	runner.check(pharma != null, "compatible slots: PharmaSeal module exists")
+	if pharma != null:
+		var pharma_tip := ModuleSpecText.format_tooltip(pharma.to_dict())
+		runner.check(
+			pharma_tip.contains("Compatible slots: Other"),
+			"compatible slots: PharmaSeal lists Other"
+		)
+		runner.check(
+			not pharma_tip.contains("Compatible mounts:"),
+			"compatible slots: PharmaSeal omits raw Compatible mounts"
+		)
+		runner.check(
+			not pharma_tip.contains("Mount:"),
+			"compatible slots: PharmaSeal omits SPECS Mount line"
+		)
+	var ammo := catalog.get_module_def("oc_river_md_magazine_200")
+	runner.check(ammo != null, "compatible slots: River magazine exists")
+	if ammo != null:
+		var ammo_tip := ModuleSpecText.format_tooltip(ammo.to_dict())
+		runner.check(
+			ammo_tip.contains("Compatible slots:"),
+			"compatible slots: magazine has Compatible slots line"
+		)
+		runner.check(
+			ammo_tip.contains("Light Weapon"),
+			"compatible slots: magazine humanises light_weapon"
+		)
+		runner.check(
+			not ammo_tip.contains("Compatible mounts:"),
+			"compatible slots: magazine omits raw Compatible mounts"
+		)
+
+
+static func _test_pharmaseal_on_pegasus(runner: TestRunner, catalog: Catalog) -> void:
+	var owned := OwnedShip.from_template(
+		catalog,
+		{
+			"id": "pharma_pegasus",
+			"template_id": "pegasus_p101",
+			"chassis_id": "pegasus_chassis",
+		}
+	)
+	var free_other := ""
+	for slot_variant in ShipAssembler.list_visible_slots(catalog, owned):
+		var candidate := str(slot_variant)
+		if candidate.begins_with("other_") and owned.get_module_id(candidate).is_empty():
+			free_other = candidate
+			break
+	runner.check(not free_other.is_empty(), "pharmaseal: Pegasus has a free Other slot")
+	var refused := ShipAssembler.validate_install(
+		catalog, owned, free_other, "hanseatic_pharma_4"
+	)
+	runner.check(not bool(refused.get("ok", false)), "pharmaseal: extra bay refused on stock P101")
+	runner.check(
+		str(refused.get("reason", "")).contains("fully loaded"),
+		"pharmaseal: refusal names full-load mass"
+	)
+
+	var cargo_slot := ""
+	for entry in owned.modules:
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		if str(entry.get("module_id", "")) == "cargo_bay_10":
+			cargo_slot = str(entry.get("slot", ""))
+			break
+	runner.check(not cargo_slot.is_empty(), "pharmaseal: stock cargo bay slot found")
+	var replaced := ShipAssembler.validate_install(
+		catalog, owned, cargo_slot, "hanseatic_pharma_4"
+	)
+	runner.check(bool(replaced.get("ok", false)), "pharmaseal: replacing cargo bay is allowed")
 
 
 static func _test_full_load_limits_fitting_and_launch(runner: TestRunner, catalog: Catalog) -> void:

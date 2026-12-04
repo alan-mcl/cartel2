@@ -6,13 +6,13 @@ What the code does today: [architecture.md](architecture.md). What is explicitly
 
 Implemented N-space transit, hazards, and per-N backdrops are documented in [n-space.md](../content/n-space.md) (flux, folds, shards, ascidian scan/sting/shed/fold/terrain flow). Do not edit frozen setting files for backlog items unless the request explicitly asks for setting-doc changes.
 
-Content feature F3 stays in the feature table; entity spawn registration, scattered debris fields, the ship info dialog, and the traffic query split are landed (F3 desk is landed). November 2026 refactoring items R2–R15 are closed.
-
 ## Bugs
 
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |B5|tools|low|bgremove tool: use APIs which work better, also include an XCF layer with the original size image|
+|B1|missions|high|secure/bonded and reputation requirements are not preventing mission acceptance|
+|B2|ui|high|refit ui: jumpy around installing things, sometimes the stats vanish, need filters for 'owned' and 'installable now'|
 
 ## Features
 
@@ -22,6 +22,7 @@ Content feature F3 stays in the feature table; entity spawn registration, scatte
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F11|ui|low|tutorial mode|
 |F14|gameplay|low|financial engineering options at some corporate offices - micro loans|
+|F1|ui|med|background timeline|
 
 ## Addenda
 

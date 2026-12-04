@@ -304,11 +304,10 @@ func _on_slot_clicked(slot_id: String) -> void:
 	if not _selected_part_id.is_empty():
 		var ship := _context.session.get_owned_ship(_ship_id)
 		if ship != null:
-			var spare := -1 if _sandbox else _context.session.get_spare_part_count(_selected_part_id)
 			var data := {"type": "stock", "module_id": _selected_part_id}
-			if ShipAssembly.can_drop_on_slot(_context.catalog, ship, slot_id, data, spare):
-				_on_module_dropped_on_slot(slot_id, data)
-				return
+			## Always attempt install so validate_install reasons reach last_log.
+			_on_module_dropped_on_slot(slot_id, data)
+			return
 
 	_selected_slot = slot_id
 	_update_actions()
@@ -337,6 +336,7 @@ func _on_module_dropped_on_slot(slot_id: String, data: Dictionary) -> void:
 			slot_id
 		)
 
+	_sync_log()
 	if changed:
 		if _context.on_ship_changed.is_valid():
 			_context.on_ship_changed.call(_ship_id)
