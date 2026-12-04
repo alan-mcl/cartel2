@@ -150,6 +150,16 @@ static func _category_power_satisfied(state: ShipOperatingState, category: Strin
 	return allocated >= requested
 
 
+static func _freight_hold_block(
+	session: GameSession,
+	catalog: Catalog,
+	trial: OwnedShip
+) -> String:
+	if session == null or session.bound_missions == null or trial == null:
+		return ""
+	return session.bound_missions.freight_hold_violation_reason(catalog, trial)
+
+
 static func chassis_price(catalog: Catalog, chassis_id: String) -> int:
 	var chassis := catalog.get_chassis_def(chassis_id)
 	if chassis == null:
@@ -252,6 +262,11 @@ static func install_module(
 		session.player.last_log = cargo_block
 		session.changed.emit()
 		return false
+	var freight_block := _freight_hold_block(session, catalog, trial)
+	if not freight_block.is_empty():
+		session.player.last_log = freight_block
+		session.changed.emit()
+		return false
 
 	var previous := ship.remove_module(slot)
 	if not session.player.sandbox and not previous.is_empty():
@@ -320,6 +335,11 @@ static func relocate_module(
 		session.player.last_log = cargo_block
 		session.changed.emit()
 		return false
+	var freight_block := _freight_hold_block(session, catalog, trial)
+	if not freight_block.is_empty():
+		session.player.last_log = freight_block
+		session.changed.emit()
+		return false
 
 	ship.remove_module(from_slot)
 	if not target.is_empty():
@@ -364,6 +384,11 @@ static func remove_module(session: GameSession, catalog: Catalog, ship_id: Strin
 	var cargo_block := CargoRequirements.cargo_aboard_violation_reason(catalog, trial)
 	if not cargo_block.is_empty():
 		session.player.last_log = cargo_block
+		session.changed.emit()
+		return false
+	var freight_block := _freight_hold_block(session, catalog, trial)
+	if not freight_block.is_empty():
+		session.player.last_log = freight_block
 		session.changed.emit()
 		return false
 

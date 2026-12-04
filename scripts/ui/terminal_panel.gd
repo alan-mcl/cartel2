@@ -446,6 +446,7 @@ func _rebuild_terminal_launch_status(launch_host: VBoxContainer) -> void:
 	var freight_power := 0.0
 	var freight_compute := 0.0
 	var freight_tonnes := 0.0
+	var freight_hold_reason := ""
 	if _context.simulation != null:
 		var missions := _context.simulation.get_subsystem("missions") as MissionSubsystem
 		if missions != null:
@@ -454,6 +455,7 @@ func _rebuild_terminal_launch_status(launch_host: VBoxContainer) -> void:
 			freight_power = float(reserves.get("power", 0.0))
 			freight_compute = float(reserves.get("compute", 0.0))
 			freight_tonnes = float(reserves.get("tonnes", 0.0))
+			freight_hold_reason = missions.freight_hold_violation_reason(_context.catalog, ship)
 	var sanction_total := Sanctions.total_fine(_context.session.player.sanctions)
 	if sanction_total > 0:
 		for entry_variant in _context.session.player.sanctions:
@@ -477,6 +479,12 @@ func _rebuild_terminal_launch_status(launch_host: VBoxContainer) -> void:
 			freight_compute,
 			freight_tonnes
 		)
+		if not freight_hold_reason.is_empty():
+			var hold_blockers: PackedStringArray = PackedStringArray()
+			hold_blockers.append(freight_hold_reason)
+			for blocker in blockers:
+				hold_blockers.append(blocker)
+			blockers = hold_blockers
 		if blockers.is_empty():
 			var cleared := Label.new()
 			cleared.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

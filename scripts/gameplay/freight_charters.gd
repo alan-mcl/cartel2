@@ -285,14 +285,9 @@ static func evaluate_offer_for_ship(
 	var quantity := int(offer.get("quantity", 0))
 	var tonnes := float(offer.get("tonnes", 0.0))
 	var caps: Array = offer.get("requires_capabilities", [])
-
-	for cap_id in caps:
-		if not assembled.has_capability(str(cap_id)):
-			return {
-				"ok": false,
-				"reason": "Need a %s hold."
-				% CargoRequirements.requirement_label(str(cap_id)),
-			}
+	var hold_reason := CargoRequirements.missing_hold_capability_reason(assembled, caps)
+	if not hold_reason.is_empty():
+		return {"ok": false, "reason": hold_reason}
 
 	var cargo_capacity := float(assembled.capacities.get("cargo_capacity", 0.0))
 	var mass_aboard := ShipOperations.get_cargo_mass(catalog, ship)

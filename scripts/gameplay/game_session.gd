@@ -984,6 +984,9 @@ func undock(catalog: Catalog, ship_id: String, missions: MissionSubsystem = null
 		freight_power = float(reserves.get("power", 0.0))
 		freight_compute = float(reserves.get("compute", 0.0))
 		freight_tonnes = float(reserves.get("tonnes", 0.0))
+		var hold_reason := mission_book.freight_hold_violation_reason(catalog, ship)
+		if not hold_reason.is_empty():
+			return fail_action(hold_reason)
 
 	var blockers := ShipAssembly.undock_blockers(
 		catalog,

@@ -11,7 +11,6 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |B5|tools|low|bgremove tool: use APIs which work better, also include an XCF layer with the original size image|
-|B1|missions|high|secure/bonded and reputation requirements are not preventing mission acceptance|
 |B2|ui|high|refit ui: jumpy around installing things, sometimes the stats vanish, need filters for 'owned' and 'installable now'|
 
 ## Features

@@ -39,6 +39,19 @@ static func requirement_label(cap_id: String) -> String:
 	return str(CAPABILITY_LABELS.get(cap_id, cap_id))
 
 
+## First missing hold flag on the assembled hull, or "" if all are present.
+static func missing_hold_capability_reason(assembled: AssembledShip, caps: Array) -> String:
+	if assembled == null:
+		return ""
+	for cap_variant in caps:
+		var cap := str(cap_variant).strip_edges()
+		if cap.is_empty():
+			continue
+		if not assembled.has_capability(cap):
+			return "Need a %s hold." % requirement_label(cap)
+	return ""
+
+
 static func commodity_requirement_phrase(commodity: Dictionary) -> String:
 	var caps := required_capabilities(commodity)
 	if caps.is_empty():

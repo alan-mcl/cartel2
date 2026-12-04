@@ -16,6 +16,8 @@ static func run(runner: TestRunner) -> void:
 	_test_cancel_at_origin(runner, catalog)
 	_test_dock_pays_and_clears(runner, catalog)
 	_test_reputation_gate(runner, catalog)
+	_test_accept_blocks_secure_and_reputation(runner, catalog)
+	_test_accepted_secure_freight_blocks_refit_and_undock(runner, catalog)
 	_test_exchange_buy_respects_freight_reserve(runner, catalog)
 	_test_bound_missions_blocks_full_hold(runner, catalog)
 	_test_exchange_targets_charter_ship(runner, catalog)
@@ -604,3 +606,138 @@ static func _test_reputation_gate(runner: TestRunner, catalog: Catalog) -> void:
 	session.player.reputation = MIN_REP
 	check = FreightCharters.evaluate_offer_for_ship(session, catalog, offer, ship.id, {})
 	runner.check(bool(check.get("ok", false)), "freight: reputation gate passes at minimum")
+
+
+static func _secure_offer(
+	catalog: Catalog,
+	origin_habitat_id: String,
+	destination_habitat_id: String,
+	offer_id: String,
+	min_reputation: int = 0
+) -> Dictionary:
+	var dest := catalog.get_habitat(destination_habitat_id)
+	var friction := PassengerCharters.friction_between(
+		catalog,
+		str(catalog.get_habitat(origin_habitat_id).get("sector_id", "")),
+		str(dest.get("sector_id", ""))
+	)
+	var cfg := FreightCharters.config(catalog)
+	var quantity := 1
+	var mass := 1.0
+	var reward := FreightCharters.compute_reward(cfg, quantity, mass, 1.0, friction)
+	return {
+		"id": offer_id,
+		"origin_habitat_id": origin_habitat_id,
+		"destination_habitat_id": destination_habitat_id,
+		"destination_name": str(dest.get("name", destination_habitat_id)),
+		"destination_sector_id": str(dest.get("sector_id", "")),
+		"friction": friction,
+		"cargo_id": "freight_luxury",
+		"commodity_id": "",
+		"quantity": quantity,
+		"mass_per_unit": mass,
+		"tonnes": float(quantity) * mass,
+		"requires_capabilities": ["secure_cargo"],
+		"life_support_seats": 0,
+		"compute_demand": 0.0,
+		"power_demand": 0.0,
+		"min_reputation": min_reputation,
+		"description": "Bonded luxury lot for %s." % dest.get("name", ""),
+		"hold_label": "secure / bonded",
+		"reward": reward,
+	}
+
+
+static func _test_accept_blocks_secure_and_reputation(runner: TestRunner, catalog: Catalog) -> void:
+	var simulation := _simulation()
+	var missions := _missions(simulation)
+	var session := _session(runner, catalog, "FRT-ACCEPT-GATE")
+	var ship := session.get_cargo_ship()
+	if ship == null:
+		runner.check(false, "freight: accept gate needs cargo ship")
+		return
+
+	var secure := _secure_offer(catalog, "proxima_habitat", "irasia_habitat", "freight_secure_block")
+	_inject_freight_offer(missions, session, catalog, secure)
+	runner.check(
+		not missions.accept_freight_offer(session, catalog, secure.id, ship.id),
+		"freight: accept blocks plain hold for secure cargo"
+	)
+	runner.check(missions.list_freight_accepted().is_empty(), "freight: secure reject leaves board empty")
+	runner.check(
+		session.player.last_log.contains("secure / bonded"),
+		"freight: secure reject names bonded hold"
+	)
+
+	const MIN_REP := 50
+	var prestige := _secure_offer(
+		catalog, "proxima_habitat", "irasia_habitat", "freight_rep_block", MIN_REP
+	)
+	prestige["requires_capabilities"] = []
+	prestige["tonnes"] = 0.0
+	prestige["quantity"] = 0
+	_inject_freight_offer(missions, session, catalog, prestige)
+	runner.check(
+		not missions.accept_freight_offer(session, catalog, prestige.id, ship.id),
+		"freight: accept blocks low reputation"
+	)
+	runner.check(
+		session.player.last_log.contains("reputation"),
+		"freight: reputation reject names standing"
+	)
+
+	session.player.reputation = MIN_REP
+	ship.set_module(_cargo_slot(ship), "caa_bonded_10")
+	var ok_secure := _secure_offer(catalog, "proxima_habitat", "irasia_habitat", "freight_secure_ok")
+	_inject_freight_offer(missions, session, catalog, ok_secure)
+	runner.check(
+		missions.accept_freight_offer(session, catalog, ok_secure.id, ship.id),
+		"freight: accept allows bonded hold with reputation"
+	)
+	runner.check_eq(missions.list_freight_accepted().size(), 1, "freight: secure accept keeps charter")
+
+
+static func _test_accepted_secure_freight_blocks_refit_and_undock(
+	runner: TestRunner,
+	catalog: Catalog
+) -> void:
+	var simulation := _simulation()
+	var missions := _missions(simulation)
+	var session := _session(runner, catalog, "FRT-HOLD-KEEP")
+	_attach_simulation(session, catalog, simulation)
+	var ship := session.get_cargo_ship()
+	if ship == null:
+		runner.check(false, "freight: post-accept hold test needs cargo ship")
+		return
+	session.player.reputation = 50
+	var cargo_slot := _cargo_slot(ship)
+	ship.set_module(cargo_slot, "caa_bonded_10")
+	var offer := _secure_offer(catalog, "proxima_habitat", "irasia_habitat", "freight_keep_hold")
+	_inject_freight_offer(missions, session, catalog, offer)
+	runner.check(
+		missions.accept_freight_offer(session, catalog, offer.id, ship.id),
+		"freight: accept bonded lot for hold-keep test"
+	)
+	runner.check(
+		not ShipAssembly.remove_module(session, catalog, ship.id, cargo_slot),
+		"freight: refit cannot strip bonded bay under accepted lot"
+	)
+	runner.check(
+		session.player.last_log.contains("secure / bonded"),
+		"freight: refit block names bonded hold"
+	)
+	runner.check_eq(
+		ship.get_module_id(cargo_slot),
+		"caa_bonded_10",
+		"freight: bonded bay still fitted after refused remove"
+	)
+	## Simulate a stripped hold while the charter remains accepted.
+	ship.set_module(cargo_slot, "cargo_bay_10")
+	runner.check(
+		not session.undock(catalog, ship.id, missions),
+		"freight: undock blocked without bonded hold for accepted lot"
+	)
+	runner.check(
+		session.player.last_log.contains("secure / bonded"),
+		"freight: undock block names bonded hold"
+	)

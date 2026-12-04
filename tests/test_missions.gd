@@ -14,6 +14,7 @@ static func run(runner: TestRunner) -> void:
 	_test_reward_scales_with_friction(runner, catalog)
 	_test_affiliation_gate_blocks(runner, catalog)
 	_test_reputation_gate(runner, catalog)
+	_test_accept_blocks_reputation(runner, catalog)
 	_test_cancel_before_departure(runner, catalog)
 	_test_cancel_after_undock_fails(runner, catalog)
 	_test_dock_completion_pays(runner, catalog)
@@ -269,6 +270,44 @@ static func _test_reputation_gate(runner: TestRunner, catalog: Catalog) -> void:
 	session.player.reputation = MIN_REP
 	check = PassengerCharters.evaluate_offer_for_ship(session, catalog, offer, ship.id, 0)
 	runner.check(bool(check.get("ok", false)), "missions: reputation gate passes at minimum")
+
+
+static func _test_accept_blocks_reputation(runner: TestRunner, catalog: Catalog) -> void:
+	var simulation := _simulation()
+	var missions := _missions(simulation)
+	var session := _session(runner, catalog, "MIS-ACCEPT-REP")
+	var ship := _best_docked_ship(session, catalog, "proxima_habitat")
+	if ship == null:
+		runner.check(false, "missions: accept reputation needs docked ship")
+		return
+	const MIN_REP := 75
+	var offer := _inject_test_offer(
+		missions,
+		session,
+		catalog,
+		"proxima_habitat",
+		"irasia_habitat",
+		"test_rep_accept"
+	)
+	offer["min_reputation"] = MIN_REP
+	missions.passengers.offers["proxima_habitat"] = {
+		PassengerCharters.BOARD_TERMINAL: [offer],
+	}
+	runner.check(
+		not missions.accept_offer(session, catalog, str(offer.get("id", "")), ship.id),
+		"missions: accept blocks low reputation"
+	)
+	runner.check(missions.list_accepted().is_empty(), "missions: reputation reject leaves accepted empty")
+	runner.check(
+		session.player.last_log.contains("reputation"),
+		"missions: reputation reject names standing"
+	)
+	session.player.reputation = MIN_REP
+	runner.check(
+		missions.accept_offer(session, catalog, str(offer.get("id", "")), ship.id),
+		"missions: accept allows reputation at minimum"
+	)
+	runner.check_eq(missions.list_accepted().size(), 1, "missions: reputation accept keeps charter")
 
 
 static func _test_affiliation_gate_blocks(runner: TestRunner, catalog: Catalog) -> void:

@@ -372,6 +372,24 @@ func committed_freight_reserves_for_ship(ship_id: String) -> Dictionary:
 	}
 
 
+## Hold flags still required by accepted freight on this hull (uses ship fit as given).
+func freight_hold_violation_reason(catalog: Catalog, ship: OwnedShip) -> String:
+	if ship == null or catalog == null:
+		return ""
+	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	for entry_variant in freight.accepted:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		if str(entry.get("ship_id", "")) != ship.id:
+			continue
+		var caps: Array = entry.get("requires_capabilities", [])
+		var reason := CargoRequirements.missing_hold_capability_reason(assembled, caps)
+		if not reason.is_empty():
+			return reason
+	return ""
+
+
 func launch_occupant_count(ship_id: String) -> int:
 	return (
 		PassengerCharters.PILOT_LIFE_SUPPORT_SEATS
