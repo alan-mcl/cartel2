@@ -6,7 +6,7 @@ const NPC_SHIP_SCENE := preload("res://scenes/npc_ship.tscn")
 const DEFAULT_PLAYER_TEMPLATE := "flare_on_ss"
 const DEFAULT_OPPONENT_TEMPLATE := "pegasus_p103a"
 
-@onready var _starfield: Node2D = $Starfield
+@onready var _starfield: Node = $Starfield
 @onready var _world: Node2D = $World
 @onready var _weapon_fx: Node2D = $WeaponFx
 @onready var _player: CharacterBody2D = $PlayerShip

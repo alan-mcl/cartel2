@@ -118,7 +118,7 @@ func _suite_entries(runner: TestRunner) -> Array:
 		{"name": "TestShipSim", "run": func() -> void: TestShipSim.run(runner)},
 		{"name": "TestShipVisual", "run": func() -> void: TestShipVisual.run(runner)},
 		{"name": "TestPresentation", "run": func() -> void: TestPresentation.run(runner, self)},
-		{"name": "TestStarfieldTiling", "run": func() -> void: TestStarfieldTiling.run(runner)},
+		{"name": "TestStarfield", "run": func() -> void: TestStarfield.run(runner)},
 		{"name": "TestStarAppearance", "run": func() -> void: TestStarAppearance.run(runner)},
 		{"name": "TestPlanetSurfaceLabels", "run": func() -> void: TestPlanetSurfaceLabels.run(runner)},
 		{"name": "TestSkyBackdrop", "run": func() -> void: TestSkyBackdrop.run(runner, self)},

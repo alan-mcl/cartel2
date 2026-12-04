@@ -9,7 +9,7 @@ const FLIGHT_ZOOM := 0.72
 const GALLERY_SEED_SPAN := 6
 const INSPECTION_SIZE := 280.0
 
-@onready var _starfield: Node2D = $Starfield
+@onready var _starfield: Node = $Starfield
 @onready var _world: Node2D = $World
 @onready var _camera: Camera2D = $Camera2D
 @onready var _overlay_layer: CanvasLayer = $Overlay

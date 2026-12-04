@@ -8,7 +8,7 @@ Cartel flight is **2D top-down** with a layered backdrop. Stars appear in three 
 
 | Role | Purpose | Tied to catalog? |
 |------|---------|------------------|
-| **Starfield** | Infinite parallax wallpaper behind the play space | No — same tile art in every 3-space sector |
+| **Starfield** | Infinite procedural parallax wallpaper behind the play space | Per **star system** seed (not per sector; not from `stars.json`) |
 | **Local star** | The sector’s sun: bright disc, corona, and driver for planet day/night | Yes — `sectors.json`, `stars.json`, `worlds.json` |
 | **Companion stars** | Extra suns on the same sky ring (binaries, bright neighbours, story objects) | Partly — catalog stars or presentation-only overrides |
 | **Parent body** | Distant gas giant or similar for moon sectors | Yes — `worlds.json` `parent_body`; not a star shader |
@@ -21,14 +21,16 @@ Positions for the local star (and backdrop layout that depends on it) are **visi
 
 ## Background starfield
 
-The main scene mounts a **Starfield** node (`starfield.gd`, `starfield_tiling.gd`):
+The main scene mounts a **Starfield** `CanvasLayer` (`starfield.gd`, shader `shaders/starfield.gdshader`) behind the world canvas:
 
-- Two layers — **far** and **near** — each built from a seamless **512×512** PNG (`assets/space/stars_far.png`, `assets/space/stars_near.png`).
-- **Parallax**: far layer offset `0.08 ×` camera anchor; near layer `0.22 ×`. The near layer is drawn at **1.15×** texture scale (scale is applied at runtime, not baked into the PNG).
-- Each frame, tiles are placed on a lattice around the camera so the player never sees an edge.
-- In **3-space**, the field uses a neutral white modulate. In **Unspace**, both layers switch to a low-opacity blue-violet wash (`WorldController` / `set_unspace_mode`).
+- One full-screen procedural pass: haze / faint / mid / bright / highlight star populations, a Milky Way-style band with dust lanes and faint nebulae, occasional clusters, and distant galaxy smudges.
+- **Scroll** is the fraction of world motion a layer moves on screen (`0` = screen-locked, `1` = world-locked). Starting Rich values: haze `0.0075`, faint `0.025`, mid `0.05`, bright `0.10`, highlight `0.20`. Stars are hashed in layer space so a region reproduces when the camera returns.
+- Stars are sized in **screen pixels** (Gaussian core ≈ 0.5–0.7 px) and calibrated at flight zoom `0.72`. Brightness uses a power-law magnitude curve; colour uses a cool-biased black-body tint.
+- **Presets** live in [`data/starfield/presets.json`](../../../data/starfield/presets.json) (`clean`, **`rich`** flight default, `expansive`). Schema, ranges, and occupancy / footprint rules are in `starfield_params.gd`. Projection maths and FNV system seeds are in `starfield_projection.gd`.
+- **Per system:** `WorldController` sets the sky key from the sector’s `star_system` (volatile sites use their source system, else `deep_space`). The seed is derived, not saved.
+- **Unspace:** `set_unspace_mode` dims the field, shifts hue toward blue-violet, and suppresses the band / nebulae so the topo backdrop owns the view.
 
-The starfield does **not** list named stars from `stars.json` and does not change per `star_system`. It stands in for the general galactic background.
+The starfield does **not** list named stars from `stars.json`. PNG tiles under `assets/space/` remain only as a harness A/B reference (`legacy_tiled_starfield.gd`).
 
 ## Physical size and brightness
 
@@ -123,18 +125,22 @@ Grant-time star setup may enforce a minimum **`disc_radius`** for visibility; ot
 
 ## Draw order (back → front)
 
-1. Starfield far (`-200`) → near (`-100`) → parent body (`-60`) → planet (`-50`) → local star and companions (`-40`) → gameplay entities.
+1. Starfield `CanvasLayer` (layer `-100`) → parent body (`-60`) → planet (`-50`) → local star and companions (`-40`) → gameplay entities.
 
 ## Out of scope (today)
 
-- Per-system **starfield** tiles or constellations.
+- Named constellations or catalog stars drawn into the wallpaper.
 - **Multi-star** planet illumination (interface prepared via **`get_illumination()`**).
 - Ephemeris or time-varying binary separation.
+- Motion streaks, twinkling, or per-world JSON sky overrides.
 
 ## Inspection and tuning
 
+- **Starfield harness** — `./scripts/dev/starfield_harness.sh` (presets, live sliders, virtual flight/cruise, **B** blink to legacy tiles, layer solo; **F6** on `starfield_harness.tscn`)
+- **Capture / parallax probe** — `./scripts/dev/starfield_capture.sh` (writes PNGs under `user://starfield_captures/`; not part of CI)
+- **System sandbox** — **F9** opens the same tuning panel over a live sector
 - **Star rendering harness** — `./scripts/dev/star_rendering_harness.sh` (pick any catalog star, AU distance, companions; **F6** on `star_rendering_harness.tscn`)
 - **System render tester** — `./scripts/dev/system_render_tester.sh`
 - **Parent body harness** — `./scripts/dev/parent_body_harness.sh`
 
-Implementation: `star_appearance.gd`, `planet_exposure.gd`, `local_star.gd`, `world_loader.gd`, `planet_backdrop.gd`, `sky_parent_body.gd`, `tests/test_star_appearance.gd`, `tests/test_sky_backdrop.gd`.
+Implementation: `starfield.gd`, `starfield_params.gd`, `starfield_projection.gd`, `shaders/starfield.gdshader`, `star_appearance.gd`, `planet_exposure.gd`, `local_star.gd`, `world_loader.gd`, `planet_backdrop.gd`, `sky_parent_body.gd`, `tests/test_starfield.gd`, `tests/test_star_appearance.gd`, `tests/test_sky_backdrop.gd`.

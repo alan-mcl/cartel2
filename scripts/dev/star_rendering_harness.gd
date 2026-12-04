@@ -9,7 +9,7 @@ const ZOOM_WHEEL_FACTOR := 1.12
 const SKY_RADIUS := 8000.0
 const DEFAULT_STAR := "Alpha Centauri A"
 
-@onready var _starfield: Node2D = $Starfield
+@onready var _starfield: Node = $Starfield
 @onready var _world: Node2D = $World
 @onready var _camera: Camera2D = $Camera2D
 @onready var _overlay_layer: CanvasLayer = $Overlay

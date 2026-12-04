@@ -19,6 +19,7 @@ Shared runner:
 | [`scripts/dev/parent_body_harness.sh`](../../../scripts/dev/parent_body_harness.sh) | `parent_body_harness.tscn` | Procedural parent gas giant: atmosphere, orientation, legacy or multi-band rings (gaps, shadow, plane tilt); copy JSON for `worlds.json` |
 | [`scripts/dev/asteroid_harness.sh`](../../../scripts/dev/asteroid_harness.sh) | `asteroid_harness.tscn` | Procedural asteroid/debris renderer: seed, composition, lighting, 20/72/256 px presets; honest pixel previews; see [asteroid_renderer.md](asteroid_renderer.md) |
 | [`scripts/dev/star_rendering_harness.sh`](../../../scripts/dev/star_rendering_harness.sh) | `star_rendering_harness.tscn` | Any `stars.json` entry at configurable AU with companions (world layout or same-system); primary centred on load; pan, zoom, **F** frame |
+| [`scripts/dev/starfield_harness.sh`](../../../scripts/dev/starfield_harness.sh) | `starfield_harness.tscn` | Procedural sky presets and live sliders; WASD/cruise flight; **B** blink to legacy tiles; layer solo; seed / system picker. Capture helper: `./scripts/dev/starfield_capture.sh`. In `system_sandbox`, **F9** opens the same panel over a live sector |
 | [`scripts/dev/theme_showcase.sh`](../../../scripts/dev/theme_showcase.sh) | `theme_showcase.tscn` | UI theme tokens and control variations |
 | [`scripts/dev/audio_sandbox.sh`](../../../scripts/dev/audio_sandbox.sh) | `audio_sandbox.tscn` | Music, ambience, SFX, thrust, bus volumes, and positional collision |
 

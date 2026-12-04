@@ -20,7 +20,7 @@
 [node name="Main" type="Node2D" unique_id=1964327977]
 script = ExtResource("1")
 
-[node name="Starfield" type="Node2D" parent="." unique_id=1716172890]
+[node name="Starfield" type="CanvasLayer" parent="." unique_id=1716172890]
 script = ExtResource("2")
 
 [node name="World" type="Node2D" parent="." unique_id=1582972519]

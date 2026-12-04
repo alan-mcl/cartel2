@@ -20,7 +20,6 @@ Content feature F3 stays in the feature table; entity spawn registration, scatte
 |----|------|-----|------|
 |F3|gameplay|low|Plotlines: authored arc content in `plotlines.json` now that desk wiring is landed|
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
-|F7|systems|med|procedural starfield background|
 |F11|ui|low|tutorial mode|
 |F14|gameplay|low|financial engineering options at some corporate offices - micro loans|
 

@@ -1,6 +1,7 @@
 extends Node
 
 const MAIN_SCENE := preload("res://scenes/main.tscn")
+const TuningPanelScript := preload("res://scripts/dev/starfield_tuning_panel.gd")
 const HARNESS_CALLSIGN := "SYS"
 const SKIP_BACKGROUND_IDS := ["tester"]
 
@@ -20,6 +21,8 @@ var _ship_entries: Array[Dictionary] = []
 var _begin_button: Button
 var _status_label: Label
 var _run_active: bool = false
+var _starfield_panel # StarfieldTuningPanel
+var _starfield_panel_layer: CanvasLayer
 
 
 func _ready() -> void:
@@ -467,6 +470,59 @@ func _reload_harness() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
-		_reload_harness()
-		get_viewport().set_input_as_handled()
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F8:
+			_reload_harness()
+			get_viewport().set_input_as_handled()
+		elif event.keycode == KEY_F9 and _run_active:
+			_toggle_starfield_panel()
+			get_viewport().set_input_as_handled()
+
+
+func _toggle_starfield_panel() -> void:
+	if _starfield_panel_layer == null:
+		_ensure_starfield_panel()
+	if _starfield_panel_layer == null:
+		return
+	_starfield_panel_layer.visible = not _starfield_panel_layer.visible
+	if _starfield_panel_layer.visible:
+		_sync_starfield_panel_from_scene()
+
+
+func _ensure_starfield_panel() -> void:
+	var starfield := _main.get_node_or_null("Starfield")
+	if starfield == null:
+		return
+	_starfield_panel_layer = CanvasLayer.new()
+	_starfield_panel_layer.name = "StarfieldTuningLayer"
+	_starfield_panel_layer.layer = 40
+	_starfield_panel_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_starfield_panel_layer.visible = false
+	add_child(_starfield_panel_layer)
+	_starfield_panel = TuningPanelScript.new()
+	_starfield_panel.name = "StarfieldTuning"
+	_starfield_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_starfield_panel.offset_left = 8.0
+	_starfield_panel.offset_top = 8.0
+	_starfield_panel.offset_right = 380.0
+	_starfield_panel.offset_bottom = 720.0
+	_starfield_panel_layer.add_child(_starfield_panel)
+	_starfield_panel.params_changed.connect(
+		func(params: Dictionary) -> void:
+			if starfield.has_method("set_params"):
+				starfield.set_params(params)
+	)
+	_starfield_panel.preset_selected.connect(
+		func(preset_id: StringName) -> void:
+			if starfield.has_method("apply_preset"):
+				starfield.apply_preset(preset_id)
+			_sync_starfield_panel_from_scene()
+	)
+
+
+func _sync_starfield_panel_from_scene() -> void:
+	var starfield := _main.get_node_or_null("Starfield")
+	if starfield == null or _starfield_panel == null:
+		return
+	if starfield.has_method("get_params"):
+		_starfield_panel.bind_params(starfield.get_params())

@@ -36,7 +36,7 @@ After replacing art: `godot --path . --headless --import --quit`.
 | Corporation logos | 43 PNG | **43** brand marks |
 | Pilot portraits | 38 PNG | **38** (or expand set if roster grows) |
 | World landmark SVG | 9 paths used in worlds | **Upscale / refresh** per sprite_sizes table |
-| Starfield tiles | 2 PNG | **2** optional quality pass (512×512) |
+| Starfield (procedural) | shader + presets | **done** — optional further art direction via harness |
 | Ship FX SVG | 2 | **Thrust** production; mass driver likely keep |
 | Music + ambience OGG | 21 files | **20** silent stubs → real loops; **menu_01** may already be authored |
 | SFX / UI OGG | 10 files | **10** dry-tone stubs → real one-shots / loops |
@@ -92,8 +92,8 @@ Supplying full maps for a minor sector means adding `albedo` and `night_lights` 
 
 | Asset | Path | Status |
 |-------|------|--------|
-| Starfield far | `assets/space/stars_far.png` | 512×512 tile — on disk; optional **production** star field (seamless) |
-| Starfield near | `assets/space/stars_near.png` | Same |
+| Starfield far (legacy) | `assets/space/stars_far.png` | Reference only for harness blink |
+| Starfield near (legacy) | `assets/space/stars_near.png` | Same |
 
 N-space transit backdrops are **shader-driven** ([n-space.md](../content/n-space.md)); no separate backdrop texture backlog unless design adds art-led variants later.
 

@@ -28,7 +28,7 @@ var _exit_shutdown_done: bool = false
 @onready var _time_limit: CanvasLayer = $TimeLimitOverlay
 @onready var _leaderboard: CanvasLayer = $LeaderboardOverlay
 @onready var _audio_settings: CanvasLayer = $AudioSettingsOverlay
-@onready var _starfield: Node2D = $Starfield
+@onready var _starfield: Node = $Starfield
 @onready var _camera: Camera2D = $PlayerShip/FollowCamera
 
 

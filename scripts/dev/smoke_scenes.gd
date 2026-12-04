@@ -20,6 +20,7 @@ func _run() -> void:
 	await _smoke_parent_body_harness()
 	await _smoke_asteroid_harness()
 	await _smoke_star_rendering_harness()
+	await _smoke_starfield_harness()
 	await _smoke_mission_harness()
 	await _smoke_system_sandbox()
 	await _smoke_audio_sandbox()
@@ -269,6 +270,23 @@ func _smoke_star_rendering_harness() -> void:
 	await process_frame
 	var primary: Node = harness.get_node("World/LocalStar")
 	_check(primary != null, "star rendering harness spawns primary LocalStar")
+	await _free_and_drain(harness)
+
+
+func _smoke_starfield_harness() -> void:
+	var harness := preload("res://scenes/dev/starfield_harness.tscn").instantiate()
+	root.add_child(harness)
+	await process_frame
+	await process_frame
+	var ok := true
+	if harness.has_method("smoke_ready"):
+		ok = harness.smoke_ready()
+	_check(ok, "starfield harness accepts Rich preset")
+	var starfield: Node = harness.get_node_or_null("Starfield")
+	_check(starfield != null, "starfield harness has Starfield")
+	if starfield != null and starfield.has_method("get_params"):
+		var params: Dictionary = starfield.get_params()
+		_check(params.has("haze_per_screen"), "starfield harness params populated")
 	await _free_and_drain(harness)
 
 

@@ -15,7 +15,7 @@ const RING_MODE_LEGACY_SMALL := 1
 const RING_MODE_LEGACY_BROAD := 2
 const RING_MODE_ADVANCED := 3
 
-@onready var _starfield: Node2D = $Starfield
+@onready var _starfield: Node = $Starfield
 @onready var _world: Node2D = $World
 @onready var _camera: Camera2D = $Camera2D
 @onready var _overlay_layer: CanvasLayer = $Overlay

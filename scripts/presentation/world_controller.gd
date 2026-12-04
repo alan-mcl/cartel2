@@ -2,10 +2,11 @@ class_name WorldController
 extends RefCounted
 
 const UNSPACE_TINT := Color(0.1, 0.08, 0.14, 1.0)
+const StarfieldProjectionScript := preload("res://scripts/presentation/starfield_projection.gd")
 
 var _world_loader := WorldLoader.new()
 var _world: Node2D
-var _starfield: Node2D
+var _starfield: Node
 var _player: CharacterBody2D
 var _pause: CanvasLayer
 var _jump: CanvasLayer
@@ -25,7 +26,7 @@ var _jump_transit_pending: bool = false
 func bind(
 	main: Node2D,
 	world: Node2D,
-	starfield: Node2D,
+	starfield: Node,
 	player: CharacterBody2D,
 	pause: CanvasLayer,
 	jump: CanvasLayer,
@@ -77,6 +78,7 @@ func load_current_sector(place_player: bool = true, spawn_near: String = "") -> 
 	_set_play_bounds(
 		_world_loader.load_sector(_world, _catalog, _main.session, _main.session.world.sector_id)
 	)
+	_apply_starfield_sky_key(_main.session.world.sector_id)
 	if _starfield.has_method("set_unspace_mode"):
 		_starfield.set_unspace_mode(false)
 	else:
@@ -89,11 +91,26 @@ func load_unspace(place_player: bool = true) -> void:
 	_set_play_bounds(
 		_world_loader.load_unspace(_world, _catalog, _main.session, _main.session.world.unspace_world_id)
 	)
+	if _starfield.has_method("set_sky_key"):
+		_starfield.set_sky_key(str(_main.session.world.unspace_world_id))
 	if _starfield.has_method("set_unspace_mode"):
 		_starfield.set_unspace_mode(true)
 	elif _starfield.has_method("set_tint"):
 		_starfield.set_tint(UNSPACE_TINT)
 	_finalize_world_load(place_player)
+
+
+func _apply_starfield_sky_key(sector_id: String) -> void:
+	if _starfield == null or not _starfield.has_method("set_sky_key"):
+		return
+	var sky_key := StarfieldProjectionScript.DEFAULT_SKY_KEY
+	if VolatileTranslation.is_volatile_sector_id(sector_id):
+		var record := VolatileTranslation.find_by_sector_id(_main.session, sector_id)
+		var source := str(record.get("source_sector_id", "")).strip_edges()
+		sky_key = StarfieldProjectionScript.sky_key_for_volatile(_catalog, source)
+	else:
+		sky_key = StarfieldProjectionScript.sky_key_for_sector(_catalog, sector_id)
+	_starfield.set_sky_key(sky_key)
 
 
 func apply_salvage_visuals() -> void:
