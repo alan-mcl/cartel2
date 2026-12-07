@@ -65,10 +65,10 @@ custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 text = "Backstory"
 
-[node name="AudioButton" type="Button" parent="Center/Panel/VBox" unique_id=538957028]
+[node name="SettingsButton" type="Button" parent="Center/Panel/VBox" unique_id=538957028]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
-text = "Audio"
+text = "Settings"
 
 [node name="ExitButton" type="Button" parent="Center/Panel/VBox" unique_id=1231376204]
 custom_minimum_size = Vector2(280, 0)

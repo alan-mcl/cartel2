@@ -1,0 +1,130 @@
+[
+  {
+    "id": "welcome",
+    "triggers": ["career.started"],
+    "title": "Welcome pilot",
+    "text": "Tips appear the first time you meet each feature/function. Turn them off under Esc or the menu button, then Settings."
+  },
+  {
+    "id": "habitat_buildings",
+    "triggers": ["screen.habitat"],
+    "anchor": "habitat.building_list",
+    "title": "Habitat buildings",
+    "text": "Each habitat contains buildings to visit. Select one to open its content."
+  },
+  {
+    "id": "game_menu",
+    "triggers": ["screen.habitat"],
+    "anchor": "habitat.pilot_menu",
+    "title": "Game menu",
+    "text": "The menu button (or Esc) opens the game menu."
+  },
+  {
+    "id": "timed_career",
+    "triggers": ["career.timed"],
+    "anchor": "habitat.gst_clock",
+    "title": "Timed career",
+    "text": "This run has a GST deadline. The clock tracks remaining time."
+  },
+  {
+    "id": "terminal",
+    "triggers": ["building.terminal"],
+    "anchor": "habitat.content",
+    "title": "Docking bay",
+    "text": "Every habitat has a Terminal; your ship is docked here. Launch when you are ready to fly."
+  },
+  {
+    "id": "market",
+    "triggers": ["building.market"],
+    "anchor": "habitat.content",
+    "title": "Commodity market",
+    "text": "Buy and sell cargo against the local board. Prices shift with GST day, pressure, and supply. Watch your mass limit and the hold capabilities required by some commodity types."
+  },
+  {
+    "id": "bar",
+    "triggers": ["building.bar"],
+    "anchor": "habitat.content",
+    "title": "Bar",
+    "text": "Bars mix gossip with charter chits. Buying a round can refresh the board."
+  },
+  {
+    "id": "shipyard",
+    "triggers": ["building.shipyard"],
+    "anchor": "habitat.content",
+    "title": "Shipyard",
+    "text": "Inspect and repair your owned ships. Open 'Refit' to buy and sell modules to customise your ship."
+  },
+  {
+    "id": "dealers",
+    "triggers": ["building.ship_dealer", "building.chassis_dealer"],
+    "anchor": "habitat.content",
+    "title": "Dealers",
+    "text": "Ship and chassis dealers sell ready ships or bare frames."
+  },
+  {
+    "id": "charter_desks",
+    "triggers": ["building.corporate_office", "building.peacekeeping"],
+    "anchor": "habitat.content",
+    "title": "Charter desks",
+    "text": "Corporate offices and peacekeeping desks post contracts and specialised work. Read the terms before you accept."
+  },
+  {
+    "id": "flight_controls",
+    "triggers": ["event.undocked"],
+    "anchor": "hud.flight_strip",
+    "title": "Flight controls",
+    "text": "{key:thrust} thrusts, {key:rotate_left} and {key:rotate_right} turn, {key:boost} boosts. Press {key:interact} near a habitat to dock."
+  },
+  {
+    "id": "sensors",
+    "triggers": ["event.undocked"],
+    "anchor": "hud.local_sensor_map",
+    "title": "Local sensors",
+    "text": "The local map shows nearby contacts depending on your sensor suite and contact signature. {key:area_map} opens the area map; {key:toggle_active_sensors} toggles active sensors."
+  },
+  {
+    "id": "dock_prompt",
+    "triggers": ["prompt.dock"],
+    "title": "Docking",
+    "text": "When a habitat is in range, press {key:interact} to dock."
+  },
+  {
+    "id": "jump_gate",
+    "triggers": ["overlay.jump"],
+    "title": "Jump gate",
+    "text": "Pick an unspace translation from the gate database. Confirm to enter Unspace toward the destination sector."
+  },
+  {
+    "id": "unspace",
+    "triggers": ["event.unspace_entered"],
+    "anchor": "hud.field_panel",
+    "title": "Unspace",
+    "text": "Transit fields are irregular. Watch Stability on the Fields panel, then use {key:interact} at the exit portal to return to regular 3-space."
+  },
+  {
+    "id": "hyperdrive",
+    "triggers": ["overlay.hyperdrive"],
+    "title": "Hyperdrive",
+    "text": "A fitted hyperdrive can spool a private translation from deep orbit. Compute a solution then jump."
+  },
+  {
+    "id": "target_lock",
+    "triggers": ["action.target_lock"],
+    "anchor": "hud.right_chits",
+    "title": "Target lock",
+    "text": "A locked contact is shown here. Cycle with {key:cycle_target_lock}, active-scan with {key:scan_target} for contact details."
+  },
+  {
+    "id": "under_fire",
+    "triggers": ["combat.player_hit"],
+    "anchor": "hud.status_panel",
+    "title": "Under fire",
+    "text": "Hull and systems are on the status panel. A destroyed ship ends your career."
+  },
+  {
+    "id": "charter_accepted",
+    "triggers": ["event.charter_accepted"],
+    "title": "Charter accepted",
+    "text": "Accepted work sits on your flight manifest ({key:manifest}) until completed, timed out or rejected."
+  }
+]

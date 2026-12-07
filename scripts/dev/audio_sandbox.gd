@@ -72,6 +72,7 @@ func _ready() -> void:
 	body.add_child(_action_button("Play collision at marker", _play_marker_collision))
 
 	var settings := AudioSettingsPanel.new()
+	settings.configure_standalone(true)
 	body.add_child(settings)
 
 	_marker = Marker2D.new()

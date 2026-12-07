@@ -12,6 +12,9 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 |----|------|-----|------|
 |B5|tools|low|bgremove tool: use APIs which work better, also include an XCF layer with the original size image|
 |B2|ui|high|refit ui: jumpy around installing things, sometimes the stats vanish, need filters for 'owned' and 'installable now'|
+|B1|combat|med|are PDCs even working?|
+|B3|art|med|orbital remove background. move to mostly the habitat styles|
+|B4|ui|high|in flight pause menu -> leaderboard: unpauses the game|
 
 ## Features
 
@@ -19,7 +22,6 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 |----|------|-----|------|
 |F3|gameplay|low|Plotlines: authored arc content in `plotlines.json` now that desk wiring is landed|
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
-|F11|ui|low|tutorial mode|
 |F14|gameplay|low|financial engineering options at some corporate offices - micro loans|
 
 ## Addenda

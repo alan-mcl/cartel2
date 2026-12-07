@@ -4,6 +4,7 @@
 
 [node name="PauseOverlay" type="CanvasLayer"]
 visible = false
+layer = 5
 process_mode = 3
 script = ExtResource("1")
 
@@ -61,10 +62,10 @@ custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 text = "Load"
 
-[node name="AudioButton" type="Button" parent="Center/Panel/VBox"]
+[node name="SettingsButton" type="Button" parent="Center/Panel/VBox"]
 custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
-text = "Audio"
+text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Center/Panel/VBox"]
 custom_minimum_size = Vector2(240, 0)
@@ -77,3 +78,8 @@ theme_type_variation = &"Meta"
 horizontal_alignment = 1
 text = "W/↑ Thrust    S/↓ Reverse    A/D Rotate
 Shift Boost    E Interact    Esc Resume"
+
+[node name="ConfirmQuitDialog" type="ConfirmationDialog" parent="."]
+title = "Quit to main menu?"
+ok_button_text = "Quit"
+dialog_text = "Quit to the main menu? Unsaved progress will be lost."

@@ -294,6 +294,8 @@ func toggle_active_sensors() -> void:
 		return
 	owned.active_sensors_enabled = not owned.active_sensors_enabled
 	_main.session.changed.emit()
+	if owned.active_sensors_enabled:
+		TutorialService.notify(TutorialTriggers.ACTION_ACTIVE_SENSORS)
 
 
 func can_use_target_lock() -> bool:
@@ -312,8 +314,12 @@ func toggle_target_lock() -> void:
 	if not can_use_target_lock():
 		return
 	var contacts := _collect_nav_contacts()
+	var had_lock := not str(_player.get("locked_target_id")).is_empty()
 	if _player.has_method("toggle_target_lock"):
 		_player.toggle_target_lock(contacts)
+	var has_lock := not str(_player.get("locked_target_id")).is_empty()
+	if has_lock and not had_lock:
+		TutorialService.notify(TutorialTriggers.ACTION_TARGET_LOCK)
 
 
 func cycle_target_lock(reverse: bool = false) -> void:

@@ -1851,7 +1851,18 @@ SIM_EVENT_TYPES = {
     "credits_changed",
     "ship_destroyed",
     "salvage_taken",
+    "unspace_entered",
+    "encounter_started",
+    "charter_accepted",
+    "charter_completed",
 }
+
+TUTORIAL_TIP_ALLOWED_KEYS = {"id", "triggers", "title", "text", "anchor"}
+TUTORIAL_TITLE_MAX = 48
+TUTORIAL_TEXT_MAX = 320
+TUTORIAL_ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+TUTORIAL_REF_RE = re.compile(r"^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$")
+TUTORIAL_KEY_TOKEN_RE = re.compile(r"^key:([a-z][a-z0-9_]*)$")
 
 MESSAGE_PLACEHOLDERS = {
     "habitat",
@@ -1953,6 +1964,89 @@ def check_fuels(fuels: list, modules: list) -> list[str]:
             continue
         if fuel_type not in seen:
             errors.append(f"modules {module_id}: unknown fuel_type '{fuel_type}'")
+    return errors
+
+
+def load_project_input_actions() -> set[str]:
+    """Parse action names from the [input] section of project.godot."""
+    path = ROOT / "project.godot"
+    if not path.is_file():
+        return set()
+    actions: set[str] = set()
+    in_input = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            in_input = stripped == "[input]"
+            continue
+        if not in_input or not stripped or stripped.startswith(";"):
+            continue
+        if "=" not in stripped:
+            continue
+        name = stripped.split("=", 1)[0].strip()
+        if name:
+            actions.add(name)
+    return actions
+
+
+def check_tutorial_tips(tips: list, input_actions: set[str] | None = None) -> list[str]:
+    errors: list[str] = []
+    seen: set[str] = set()
+    actions = input_actions if input_actions is not None else load_project_input_actions()
+    for index, tip in enumerate(tips):
+        label = f"tutorial_tips.json[{index}]"
+        if not isinstance(tip, dict):
+            errors.append(f"{label}: entry must be an object")
+            continue
+        unknown = set(tip.keys()) - TUTORIAL_TIP_ALLOWED_KEYS
+        if unknown:
+            errors.append(f"{label}: unknown keys {sorted(unknown)}")
+        tip_id = str(tip.get("id", "")).strip()
+        if not tip_id:
+            errors.append(f"{label}: missing id")
+            continue
+        label = f"tutorial_tips.json {tip_id}"
+        if not TUTORIAL_ID_RE.match(tip_id):
+            errors.append(f"{label}: id must be lowercase snake_case")
+        if tip_id in seen:
+            errors.append(f"{label}: duplicate id")
+        seen.add(tip_id)
+
+        triggers = tip.get("triggers")
+        if not isinstance(triggers, list) or not triggers:
+            errors.append(f"{label}: triggers must be a non-empty array")
+        else:
+            for trigger_index, trigger in enumerate(triggers):
+                if not isinstance(trigger, str) or not TUTORIAL_REF_RE.match(trigger):
+                    errors.append(
+                        f"{label} triggers[{trigger_index}]: must look like 'namespace.name'"
+                    )
+
+        title = tip.get("title")
+        if not isinstance(title, str) or not title.strip():
+            errors.append(f"{label}: title must be a non-empty string")
+        elif len(title) > TUTORIAL_TITLE_MAX:
+            errors.append(f"{label}: title longer than {TUTORIAL_TITLE_MAX} characters")
+
+        text = tip.get("text")
+        if not isinstance(text, str) or not text.strip():
+            errors.append(f"{label}: text must be a non-empty string")
+            text = ""
+        elif len(text) > TUTORIAL_TEXT_MAX:
+            errors.append(f"{label}: text longer than {TUTORIAL_TEXT_MAX} characters")
+        for token in PLACEHOLDER_RE.findall(text):
+            key_match = TUTORIAL_KEY_TOKEN_RE.match(token)
+            if key_match is None:
+                errors.append(f"{label}: unknown placeholder '{{{token}}}'")
+                continue
+            action = key_match.group(1)
+            if action not in actions:
+                errors.append(f"{label}: unknown input action '{action}' in key token")
+
+        if "anchor" in tip:
+            anchor = tip.get("anchor")
+            if not isinstance(anchor, str) or not TUTORIAL_REF_RE.match(anchor):
+                errors.append(f"{label}: anchor must look like 'namespace.name'")
     return errors
 
 
@@ -2433,6 +2527,7 @@ def main() -> int:
     errors.extend(check_commodities(commodities))
     errors.extend(check_fuels(load_array(CATALOG / "fuels.json"), load_modules()))
     errors.extend(check_message_emitters(load_array(CATALOG / "message_emitters.json")))
+    errors.extend(check_tutorial_tips(load_array(CATALOG / "tutorial_tips.json")))
     errors.extend(check_plotlines(load_array(CATALOG / "plotlines.json")))
     errors.extend(check_encounters(load_object(CATALOG / "encounters.json"), ships))
     modules_by_id = index_by_id(load_modules())

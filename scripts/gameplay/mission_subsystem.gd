@@ -563,6 +563,9 @@ func _accept_kind(
 			session.changed.emit()
 		return false
 	_commit_accepted(session, book, charter, kind.accept_log(offer))
+	session.events.publish(
+		SimEvent.charter_accepted(kind.slice_key, str(charter.get("charter_id", "")))
+	)
 	return true
 
 

@@ -21,6 +21,7 @@ Shared runner:
 | [`scripts/dev/star_rendering_harness.sh`](../../../scripts/dev/star_rendering_harness.sh) | `star_rendering_harness.tscn` | Any `stars.json` entry at configurable AU with companions (world layout or same-system); primary centred on load; pan, zoom, **F** frame |
 | [`scripts/dev/starfield_harness.sh`](../../../scripts/dev/starfield_harness.sh) | `starfield_harness.tscn` | Procedural sky presets and live sliders; WASD/cruise flight; **B** blink to legacy tiles; layer solo; seed / system picker. Capture helper: `./scripts/dev/starfield_capture.sh`. In `system_sandbox`, **F9** opens the same panel over a live sector |
 | [`scripts/dev/theme_showcase.sh`](../../../scripts/dev/theme_showcase.sh) | `theme_showcase.tscn` | UI theme tokens and control variations |
+| [`scripts/dev/tutorial_preview.sh`](../../../scripts/dev/tutorial_preview.sh) | `tutorial_preview.tscn` | Page through `tutorial_tips.json` cards for copy proofreading (F5 reload) |
 | [`scripts/dev/audio_sandbox.sh`](../../../scripts/dev/audio_sandbox.sh) | `audio_sandbox.tscn` | Music, ambience, SFX, thrust, bus volumes, and positional collision |
 
 Behaviour and architecture notes for each sandbox (except theme showcase) live in [architecture.md](architecture.md) under **Dev sandboxes** / **Mission harness** / **System render tester**. Theme tokens: [ui_theme.md](ui_theme.md).

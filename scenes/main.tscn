@@ -15,7 +15,8 @@
 [ext_resource type="PackedScene" path="res://scenes/career_end_overlay.tscn" id="15"]
 [ext_resource type="PackedScene" path="res://scenes/time_limit_overlay.tscn" id="17"]
 [ext_resource type="PackedScene" path="res://scenes/leaderboard_overlay.tscn" id="13"]
-[ext_resource type="PackedScene" path="res://scenes/ui/audio_settings_overlay.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_overlay.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_overlay.tscn" id="18"]
 
 [node name="Main" type="Node2D" unique_id=1964327977]
 script = ExtResource("1")
@@ -55,4 +56,6 @@ z_index = 5
 
 [node name="LeaderboardOverlay" parent="." instance=ExtResource("13")]
 
-[node name="AudioSettingsOverlay" parent="." instance=ExtResource("14")]
+[node name="SettingsOverlay" parent="." instance=ExtResource("14")]
+
+[node name="TutorialOverlay" parent="." instance=ExtResource("18")]

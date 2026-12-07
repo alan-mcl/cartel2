@@ -24,6 +24,8 @@ func _run() -> void:
 	await _smoke_mission_harness()
 	await _smoke_system_sandbox()
 	await _smoke_audio_sandbox()
+	await _smoke_tutorial_preview()
+	await _smoke_settings_overlay()
 	await _finish()
 
 
@@ -204,6 +206,31 @@ func _smoke_audio_sandbox() -> void:
 	root.add_child(sandbox)
 	await process_frame
 	await _free_and_drain(sandbox)
+
+
+func _smoke_tutorial_preview() -> void:
+	var preview := preload("res://scenes/dev/tutorial_preview.tscn").instantiate()
+	root.add_child(preview)
+	await process_frame
+	await process_frame
+	var ok := true
+	if preview.has_method("smoke_ready"):
+		ok = preview.smoke_ready()
+	_check(ok, "tutorial preview shows a tip card")
+	await _free_and_drain(preview)
+
+
+func _smoke_settings_overlay() -> void:
+	var overlay := preload("res://scenes/ui/settings_overlay.tscn").instantiate()
+	root.add_child(overlay)
+	await process_frame
+	if overlay.has_method("open"):
+		overlay.open()
+	await process_frame
+	var general := overlay.find_child("General", true, false)
+	var audio := overlay.find_child("Audio", true, false)
+	_check(general != null and audio != null, "settings overlay has General and Audio tabs")
+	await _free_and_drain(overlay)
 
 
 func _smoke_system_render_tester() -> void:

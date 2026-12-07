@@ -27,9 +27,12 @@ var _exit_shutdown_done: bool = false
 @onready var _career_end: CanvasLayer = $CareerEndOverlay
 @onready var _time_limit: CanvasLayer = $TimeLimitOverlay
 @onready var _leaderboard: CanvasLayer = $LeaderboardOverlay
-@onready var _audio_settings: CanvasLayer = $AudioSettingsOverlay
+@onready var _settings: CanvasLayer = $SettingsOverlay
+@onready var _tutorial_overlay: CanvasLayer = $TutorialOverlay
 @onready var _starfield: Node = $Starfield
 @onready var _camera: Camera2D = $PlayerShip/FollowCamera
+
+var _tutorial := TutorialController.new()
 
 
 func _ready() -> void:
@@ -53,6 +56,7 @@ func _ready() -> void:
 	if not _hud.target_scan_requested.is_connected(_on_target_scan_requested):
 		_hud.target_scan_requested.connect(_on_target_scan_requested)
 	_bind_controllers()
+	_tutorial.bind(catalog, _tutorial_overlay, _menu, get_tree())
 	_bind_session_events(session)
 
 	_jump.jump_requested.connect(_world.on_jump_requested)
@@ -74,8 +78,8 @@ func _ready() -> void:
 	_main_menu.load_requested.connect(_menu.on_main_menu_load)
 	_main_menu.leaderboard_requested.connect(_menu.on_main_menu_leaderboard_requested)
 	_main_menu.exit_requested.connect(_menu.on_main_menu_exit)
-	_main_menu.audio_settings_requested.connect(_on_audio_settings_requested)
-	_pause.audio_settings_requested.connect(_on_audio_settings_requested)
+	_main_menu.settings_requested.connect(_on_settings_requested)
+	_pause.settings_requested.connect(_on_settings_requested)
 
 	_career.closed.connect(_menu.on_career_overlay_closed)
 	_career.leaderboard_requested.connect(_menu.on_career_leaderboard_requested)
@@ -169,11 +173,10 @@ func _bind_controllers() -> void:
 		{
 			"ship_changed": _world.on_ui_ship_changed,
 			"undock_requested": _world.on_ui_undock_requested,
-			"save_requested": _menu.on_ui_save_requested,
-			"career_requested": _menu.on_ui_career_requested,
-			"leaderboard_requested": _menu.on_ui_leaderboard_requested,
-			"quit_to_menu": _menu.on_quit_to_menu_requested,
-		}
+			"game_menu_requested": _menu.on_game_menu_requested,
+		},
+		_tutorial,
+		_settings
 	)
 	_ui_root.configure(
 		catalog,
@@ -181,10 +184,7 @@ func _bind_controllers() -> void:
 		_simulation,
 		_world.on_ui_ship_changed,
 		_world.on_ui_undock_requested,
-		_menu.on_ui_save_requested,
-		_menu.on_ui_career_requested,
-		_menu.on_ui_leaderboard_requested,
-		_menu.on_quit_to_menu_requested
+		_menu.on_game_menu_requested
 	)
 	_jump.bind(catalog, session, _player.assembled_ship)
 	if _hyperdrive.has_method("bind"):
@@ -196,6 +196,7 @@ func _process(delta: float) -> void:
 	if _simulation == null:
 		return
 	_simulation.step(session, catalog, delta, _menu.is_gst_frozen())
+	_tutorial.pump()
 
 
 func _physics_process(delta: float) -> void:
@@ -283,6 +284,7 @@ func get_simulation() -> Simulation:
 
 ## Dev-only hooks for mission_harness.tscn.
 func dev_start_game_from_session() -> void:
+	_tutorial.set_suppress(true)
 	_menu.start_game_from_session()
 
 
@@ -291,7 +293,6 @@ func dev_set_quit_to_menu(handler: Callable) -> void:
 		_pause.quit_to_menu_requested.disconnect(_menu.on_quit_to_menu_requested)
 	if handler.is_valid() and not _pause.quit_to_menu_requested.is_connected(handler):
 		_pause.quit_to_menu_requested.connect(handler)
-	_ui_root.on_quit_to_menu_requested = handler
 
 
 ## Headless smoke teardown: drop an active run without opening the main menu.
@@ -336,6 +337,7 @@ func shutdown_for_exit() -> void:
 
 func _bind_session_events(game_session: GameSession) -> void:
 	_menu.bind_session_events(game_session)
+	_tutorial.attach_session(game_session)
 
 
 func _on_session_changed() -> void:
@@ -346,6 +348,26 @@ func _on_session_changed() -> void:
 
 func _on_interaction_target_changed(target: Interactable) -> void:
 	_hud.set_interaction_target(target)
+	if target != null and target.definition != null:
+		var kind := _interactable_kind_name(target.definition.kind)
+		if not kind.is_empty():
+			TutorialService.notify(TutorialTriggers.prompt(kind))
+
+
+func _interactable_kind_name(kind: int) -> String:
+	match kind:
+		InteractableDef.Kind.DOCK:
+			return "dock"
+		InteractableDef.Kind.TRANSLATE:
+			return "translate"
+		InteractableDef.Kind.ARRIVE:
+			return "arrive"
+		InteractableDef.Kind.SALVAGE:
+			return "salvage"
+		InteractableDef.Kind.INSPECT:
+			return "inspect"
+		_:
+			return ""
 
 
 func _on_motion_changed(speed: float, heading_deg: float, boosting: bool) -> void:
@@ -356,6 +378,6 @@ func _on_operating_state_changed(state: ShipOperatingState) -> void:
 	_flight.on_operating_state_changed(state)
 
 
-func _on_audio_settings_requested() -> void:
-	if _audio_settings.has_method("open"):
-		_audio_settings.open()
+func _on_settings_requested() -> void:
+	if _settings.has_method("open"):
+		_settings.open()

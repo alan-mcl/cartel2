@@ -19,6 +19,8 @@ func is_save_mode() -> bool:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	## Above UiRoot / game menu so save-load is reachable while docked.
+	layer = 6
 	visible = false
 	$Background/Center/Panel/VBox/BackButton.pressed.connect(_on_back_pressed)
 

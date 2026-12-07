@@ -14,6 +14,7 @@ const SHIP_DESTROYED := "ship_destroyed"
 const SALVAGE_TAKEN := "salvage_taken"
 const UNSPACE_ENTERED := "unspace_entered"
 const ENCOUNTER_STARTED := "encounter_started"
+const CHARTER_ACCEPTED := "charter_accepted"
 const CHARTER_COMPLETED := "charter_completed"
 
 
@@ -104,6 +105,13 @@ static func encounter_started(
 		"location_class": location_class,
 		"sector_id": sector_id,
 		"n": unspace_n,
+	})
+
+
+static func charter_accepted(charter_kind: String, charter_id: String) -> Dictionary:
+	return make(CHARTER_ACCEPTED, {
+		"charter_kind": charter_kind,
+		"charter_id": charter_id,
 	})
 
 

@@ -225,7 +225,10 @@ func toggle_flight_manifest() -> void:
 		return
 	close_target_scan()
 	close_area_sensor_map()
+	var was_open := is_flight_manifest_open()
 	_flight_manifest.toggle()
+	if not was_open and is_flight_manifest_open():
+		TutorialService.notify(TutorialTriggers.HUD_FLIGHT_MANIFEST)
 
 
 func toggle_area_sensor_map() -> void:
@@ -242,6 +245,7 @@ func toggle_area_sensor_map() -> void:
 		if _area_sensor_map.has_method("open"):
 			_area_sensor_map.open()
 			_sync_minimap_for_area_map(true)
+			TutorialService.notify(TutorialTriggers.HUD_AREA_MAP)
 
 
 func close_area_sensor_map() -> bool:
@@ -280,6 +284,7 @@ func open_target_scan(
 	close_flight_manifest()
 	close_area_sensor_map()
 	_target_scan.open(locked_contact, observer_pos, beacon_destination)
+	TutorialService.notify(TutorialTriggers.HUD_TARGET_SCAN)
 
 
 func close_target_scan() -> bool:
@@ -775,6 +780,18 @@ func _ready() -> void:
 		_target_lock_chit.scan_requested.connect(_on_target_lock_scan_requested)
 	if not visibility_changed.is_connected(_on_hud_visibility_changed):
 		visibility_changed.connect(_on_hud_visibility_changed)
+	_register_tutorial_anchors()
+
+
+func _register_tutorial_anchors() -> void:
+	TutorialAnchors.register("hud.status_panel", _status_panel)
+	TutorialAnchors.register("hud.flight_strip", _flight_strip)
+	TutorialAnchors.register("hud.signature_panel", _signature_panel)
+	TutorialAnchors.register("hud.field_panel", _field_panel)
+	TutorialAnchors.register("hud.local_sensor_map", _local_sensor_map)
+	TutorialAnchors.register("hud.weapon_chits", _weapon_chit_stack)
+	TutorialAnchors.register("hud.right_chits", _right_chit_stack)
+	TutorialAnchors.register("hud.wire_bar", _wire_message_bar)
 
 
 func _on_hud_visibility_changed() -> void:

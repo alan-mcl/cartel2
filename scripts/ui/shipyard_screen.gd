@@ -400,6 +400,7 @@ func _on_refit_pressed() -> void:
 	refit.set_ship_id(_selected_ship_id)
 	refit.bind(_context)
 	_context.stack.push_screen(refit)
+	TutorialService.notify(TutorialTriggers.SCREEN_REFIT)
 
 
 func _on_refuel_pressed() -> void:

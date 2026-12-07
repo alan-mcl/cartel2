@@ -233,6 +233,7 @@ func open_hyperdrive_overlay(module_title: String) -> void:
 		_hyperdrive.bind(_catalog, _main.session, _main.player_ship, module_def)
 	_hyperdrive.open(module_title)
 	_on_interaction_target_changed.call(_player.get_current_target())
+	TutorialService.notify(TutorialTriggers.OVERLAY_HYPERDRIVE)
 
 
 func on_hyperdrive_calculation_requested(target_sector_id: String, n: int) -> void:
@@ -277,6 +278,7 @@ func open_jump_overlay(gate_title: String) -> void:
 		_jump.set_assembled_ship(_main.player_ship)
 	_jump.open(gate_title)
 	_on_interaction_target_changed.call(_player.get_current_target())
+	TutorialService.notify(TutorialTriggers.OVERLAY_JUMP)
 
 
 func on_jump_requested(target_sector_id: String, n: int, solution: int) -> void:

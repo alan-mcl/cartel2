@@ -87,13 +87,6 @@ texture_normal = ExtResource("5")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="PilotMenu" type="PopupMenu" parent="."]
-
-[node name="ConfirmQuitDialog" type="ConfirmationDialog" parent="."]
-title = "Quit to main menu?"
-ok_button_text = "Quit"
-dialog_text = "Quit to the main menu? Unsaved progress will be lost."
-
 [node name="HeaderRight" type="HBoxContainer" parent="Layout/Header/HeaderSplit"]
 layout_mode = 2
 size_flags_horizontal = 3

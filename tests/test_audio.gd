@@ -38,9 +38,9 @@ static func _writable_settings_path() -> String:
 
 
 static func _test_settings(runner: TestRunner) -> void:
-	var prior := AudioSettings.settings_path
+	var prior := SettingsStore.settings_path
 	var temp := _writable_settings_path()
-	AudioSettings.settings_path = temp
+	SettingsStore.settings_path = temp
 
 	var defaults := AudioSettings.default_volumes()
 	runner.check(defaults.has("master"), "audio: default volumes include master")
@@ -56,7 +56,7 @@ static func _test_settings(runner: TestRunner) -> void:
 
 	if FileAccess.file_exists(temp):
 		DirAccess.remove_absolute(temp)
-	AudioSettings.settings_path = prior
+	SettingsStore.settings_path = prior
 
 
 static func _test_volume_curve(runner: TestRunner) -> void:

@@ -592,6 +592,12 @@ func take_combat_hit(
 	if _defence_visual != null:
 		var layers: Dictionary = result.get("defence_layers", {})
 		_defence_visual.play_hit_layers(layers)
+	if (
+		float(result.get("hull_damage", 0.0)) > 0.0
+		or float(result.get("total_damage", 0.0)) > 0.0
+		or not Dictionary(result.get("defence_layers", {})).is_empty()
+	):
+		TutorialService.notify(TutorialTriggers.COMBAT_PLAYER_HIT)
 	return result
 
 

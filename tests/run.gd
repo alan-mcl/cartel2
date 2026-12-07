@@ -65,6 +65,8 @@ func _suite_entries(runner: TestRunner) -> Array:
 		{"name": "TestCatalog", "run": func() -> void: TestCatalog.run(runner)},
 		{"name": "TestPopulationSplit", "run": func() -> void: TestPopulationSplit.run(runner)},
 		{"name": "TestAudio", "run": func() -> void: TestAudio.run(runner)},
+		{"name": "TestSettingsStore", "run": func() -> void: TestSettingsStore.run(runner)},
+		{"name": "TestTutorial", "run": func() -> void: TestTutorial.run(runner)},
 		{"name": "TestUiRegistry", "run": func() -> void: TestUiRegistry.run(runner)},
 		{"name": "TestLibrary", "run": func() -> void: TestLibrary.run(runner)},
 		{"name": "TestGameScreen", "run": func() -> void: TestGameScreen.run(runner, self)},

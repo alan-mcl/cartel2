@@ -12,29 +12,32 @@ const BUS_LABELS := {
 }
 
 var _sliders: Dictionary = {}
+var _standalone: bool = false
 
 
 func _ready() -> void:
-	theme_type_variation = &"Surface"
+	if _standalone:
+		theme_type_variation = &"Surface"
 	custom_minimum_size = Vector2(420, 0)
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 10)
 	add_child(root)
 
-	var title := Label.new()
-	title.text = "Audio"
-	title.theme_type_variation = &"Title"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(title)
-
 	for key in ["master", "music", "sfx", "ambience", "ui"]:
 		root.add_child(_make_row(key))
 
-	var close_btn := Button.new()
-	close_btn.text = "Close"
-	close_btn.pressed.connect(_on_close_pressed)
-	root.add_child(close_btn)
+	if _standalone:
+		var close_btn := Button.new()
+		close_btn.text = "Close"
+		close_btn.pressed.connect(_on_close_pressed)
+		root.add_child(close_btn)
 	_refresh_from_manager()
+
+
+## When true, show Surface chrome and a Close button (audio sandbox embed).
+## Settings overlay embeds without it.
+func configure_standalone(standalone: bool) -> void:
+	_standalone = standalone
 
 
 func open() -> void:

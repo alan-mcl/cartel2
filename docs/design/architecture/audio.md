@@ -32,9 +32,9 @@ Resolution and variant selection live in [`scripts/presentation/audio/audio_libr
 
 ## Settings persistence
 
-[`scripts/presentation/audio/audio_settings.gd`](../../../scripts/presentation/audio/audio_settings.gd) stores linear 0.0–1.0 levels in `user://settings/settings.json` (`version` + `audio` object). A legacy `user://settings.json` file is still read once if present. Tests override `AudioSettings.settings_path`. This file is independent of `user://saves/`.
+[`scripts/presentation/settings_store.gd`](../../../scripts/presentation/settings_store.gd) owns `user://settings/settings.json` (`version` plus named sections). [`scripts/presentation/audio/audio_settings.gd`](../../../scripts/presentation/audio/audio_settings.gd) stores linear 0.0–1.0 levels in the `audio` section via section merge-write so other sections (e.g. `tutorial`) are preserved. A legacy `user://settings.json` file is still read once if present when using the default path. Tests override `SettingsStore.settings_path`. This file is independent of `user://saves/`.
 
-The **Audio** entry on the main menu and pause overlay opens [`scripts/ui/audio_settings_panel.gd`](../../../scripts/ui/audio_settings_panel.gd) (five sliders: master, music, SFX, ambience, UI).
+The **Settings** entry on the main menu and game menu opens [`scripts/ui/settings_overlay.gd`](../../../scripts/ui/settings_overlay.gd) with a **General** tab (tutorial tips) and an **Audio** tab hosting [`scripts/ui/audio_settings_panel.gd`](../../../scripts/ui/audio_settings_panel.gd) (five sliders: master, music, SFX, ambience, UI).
 
 ## Scene integration
 

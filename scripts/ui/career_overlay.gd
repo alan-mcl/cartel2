@@ -13,6 +13,8 @@ var _catalog: Catalog = null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	## Above the game menu (layer 5) when opened from it.
+	layer = 6
 	visible = false
 	$Center/Panel/VBox/CloseButton.pressed.connect(_on_close_pressed)
 	$Center/Panel/VBox/LeaderboardButton.pressed.connect(_on_leaderboard_pressed)

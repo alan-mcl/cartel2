@@ -4,7 +4,7 @@ signal new_game_requested
 signal load_requested
 signal leaderboard_requested
 signal exit_requested
-signal audio_settings_requested
+signal settings_requested
 
 const TOP_UP_MAX_TRIES := MenuHeadlineTape.TOP_UP_MAX_TRIES
 
@@ -41,7 +41,7 @@ func _ready() -> void:
 	_load_button.pressed.connect(_on_load_pressed)
 	$Center/Panel/VBox/LeaderboardButton.pressed.connect(_on_leaderboard_pressed)
 	$Center/Panel/VBox/TimelineButton.pressed.connect(_on_timeline_pressed)
-	$Center/Panel/VBox/AudioButton.pressed.connect(_on_audio_pressed)
+	$Center/Panel/VBox/SettingsButton.pressed.connect(_on_settings_pressed)
 	$Center/Panel/VBox/ExitButton.pressed.connect(_on_exit_pressed)
 	if _timeline_view != null and _timeline_view.has_signal("finished"):
 		_timeline_view.finished.connect(_on_timeline_finished)
@@ -157,9 +157,9 @@ func _on_timeline_pressed() -> void:
 	_begin_timeline_mode()
 
 
-func _on_audio_pressed() -> void:
+func _on_settings_pressed() -> void:
 	_ui_click()
-	audio_settings_requested.emit()
+	settings_requested.emit()
 
 
 func _on_exit_pressed() -> void:

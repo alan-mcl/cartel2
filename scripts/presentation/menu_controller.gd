@@ -28,6 +28,8 @@ var _save_overlay_source: String = ""
 var _on_session_changed: Callable
 var _ui_callbacks: Dictionary = {}
 var _career_end_epitaph_gen: int = 0
+var _tutorial: TutorialController
+var _settings: CanvasLayer
 
 
 func bind(
@@ -51,7 +53,9 @@ func bind(
 	world: WorldController,
 	tree: SceneTree,
 	on_session_changed: Callable,
-	ui_callbacks: Dictionary
+	ui_callbacks: Dictionary,
+	tutorial: TutorialController = null,
+	settings: CanvasLayer = null
 ) -> void:
 	_main = main
 	_main_menu = main_menu
@@ -74,6 +78,8 @@ func bind(
 	_tree = tree
 	_on_session_changed = on_session_changed
 	_ui_callbacks = ui_callbacks
+	_tutorial = tutorial
+	_settings = settings
 
 
 func is_gst_frozen() -> bool:
@@ -91,13 +97,43 @@ func is_gst_frozen() -> bool:
 		return true
 	if _time_limit != null and _time_limit.visible:
 		return true
+	if _settings != null and _settings.visible:
+		return true
+	if _tutorial != null and _tutorial.is_showing():
+		return true
 	if _pause.visible and _tree.paused:
 		return true
 	return false
 
 
+func can_present_tutorial() -> bool:
+	if not _main.game_active:
+		return false
+	if _main.session != null and _main.session.career.ended:
+		return false
+	if _main_menu.visible or _new_game.visible or _save_overlay.visible:
+		return false
+	if _pause.visible:
+		return false
+	if _settings != null and _settings.visible:
+		return false
+	if _career != null and _career.visible:
+		return false
+	if _leaderboard != null and _leaderboard.visible:
+		return false
+	if _career_end != null and _career_end.visible:
+		return false
+	if _time_limit != null and _time_limit.visible:
+		return false
+	return true
+
+
 func can_toggle_pause() -> bool:
 	if not _main.game_active:
+		return false
+	if _tutorial != null and _tutorial.is_showing():
+		return false
+	if _settings != null and _settings.visible:
 		return false
 	if _career_end != null and _career_end.visible:
 		return false
@@ -107,27 +143,70 @@ func can_toggle_pause() -> bool:
 		return false
 	if _main_menu.visible or _new_game.visible or _save_overlay.visible:
 		return false
-	if (
-		_main.session.world.docked
-		or _jump.visible
-		or (_hyperdrive != null and _hyperdrive.visible)
-		or _ui_root.visible
-	):
+	if _jump.visible or (_hyperdrive != null and _hyperdrive.visible):
+		return false
+	if _pause.visible:
+		return true
+	## Docked: only when habitat is at its top screen (not refit stack).
+	if _main.session.world.docked:
+		if not _ui_root.visible:
+			return false
+		if _ui_root.has_method("is_at_top_screen") and not _ui_root.is_at_top_screen():
+			return false
+		return true
+	if _ui_root.visible:
 		return false
 	return true
 
 
 func toggle_pause() -> void:
-	if _tree.paused:
-		_tree.paused = false
-		_pause.close()
+	if _pause.visible:
+		_close_game_menu()
 	else:
-		if _hud.has_method("close_flight_manifest"):
-			_hud.close_flight_manifest()
-		if _hud.has_method("close_target_scan"):
-			_hud.close_target_scan()
-		_tree.paused = true
-		_pause.open()
+		_open_game_menu()
+
+
+func _open_game_menu() -> void:
+	if _hud.has_method("close_flight_manifest"):
+		_hud.close_flight_manifest()
+	if _hud.has_method("close_target_scan"):
+		_hud.close_target_scan()
+	_tree.paused = true
+	_pause.open()
+
+
+func _close_game_menu() -> void:
+	_pause.close()
+	_tree.paused = _main.game_active and _main.session != null and _main.session.world.docked
+
+
+func on_game_menu_requested() -> void:
+	## Hamburger always opens the game menu when docked at the habitat top screen.
+	## Do not require can_toggle_pause() — that also gates flight hotkeys and blocks
+	## while a tutorial card is up (the tip overlay already eats the click anyway).
+	if not _main.game_active:
+		return
+	if _main.session != null and _main.session.career.ended:
+		return
+	if _pause.visible:
+		return
+	if _tutorial != null and _tutorial.is_showing():
+		return
+	if _settings != null and _settings.visible:
+		return
+	if _save_overlay.visible:
+		return
+	if _career_end != null and _career_end.visible:
+		return
+	if _time_limit != null and _time_limit.visible:
+		return
+	if not _main.session.world.docked:
+		return
+	if not _ui_root.visible:
+		return
+	if _ui_root.has_method("is_at_top_screen") and not _ui_root.is_at_top_screen():
+		return
+	_open_game_menu()
 
 
 func show_main_menu() -> void:
@@ -135,6 +214,9 @@ func show_main_menu() -> void:
 	_main.game_active = false
 	_current_slot = -1
 	_tree.paused = false
+	if _tutorial != null:
+		_tutorial.set_suppress(false)
+		_tutorial.clear_pending()
 	_pause.close()
 	_ui_root.close_ui()
 	_jump.close()
@@ -163,17 +245,7 @@ func show_main_menu() -> void:
 	_main.session = GameSession.new()
 	_main.session.changed.connect(_on_session_changed)
 	bind_session_events(_main.session)
-	_ui_root.configure(
-		_catalog,
-		_main.session,
-		_simulation,
-		_ui_callbacks.get("ship_changed"),
-		_ui_callbacks.get("undock_requested"),
-		_ui_callbacks.get("save_requested"),
-		_ui_callbacks.get("career_requested"),
-		_ui_callbacks.get("leaderboard_requested"),
-		_ui_callbacks.get("quit_to_menu")
-	)
+	_configure_ui_root()
 	_jump.bind(_catalog, _main.session)
 	_hud.bind(_main.session, _player, AssembledShip.new(), _simulation, _catalog)
 	_refresh_session_bindings()
@@ -246,20 +318,14 @@ func begin_new_game(
 	_current_slot = -1
 	_main_menu.close()
 	_new_game.close()
-	_ui_root.configure(
-		_catalog,
-		_main.session,
-		_simulation,
-		_ui_callbacks.get("ship_changed"),
-		_ui_callbacks.get("undock_requested"),
-		_ui_callbacks.get("save_requested"),
-		_ui_callbacks.get("career_requested"),
-		_ui_callbacks.get("leaderboard_requested"),
-		_ui_callbacks.get("quit_to_menu")
-	)
+	_configure_ui_root()
 	_jump.bind(_catalog, _main.session)
 	_hud.bind(_main.session, _player, AssembledShip.new(), _simulation, _catalog)
 	_refresh_session_bindings()
+	TutorialService.notify(TutorialTriggers.CAREER_STARTED)
+	var normalised_time := CareerTimeMode.normalise(time_mode)
+	if normalised_time == CareerTimeMode.MONTH or normalised_time == CareerTimeMode.YEAR:
+		TutorialService.notify(TutorialTriggers.CAREER_TIMED)
 	start_game_from_session()
 
 
@@ -294,17 +360,7 @@ func load_slot(slot_index: int) -> void:
 	_main.session = new_session
 	_main.session.changed.connect(_on_session_changed)
 	bind_session_events(_main.session)
-	_ui_root.configure(
-		_catalog,
-		_main.session,
-		_simulation,
-		_ui_callbacks.get("ship_changed"),
-		_ui_callbacks.get("undock_requested"),
-		_ui_callbacks.get("save_requested"),
-		_ui_callbacks.get("career_requested"),
-		_ui_callbacks.get("leaderboard_requested"),
-		_ui_callbacks.get("quit_to_menu")
-	)
+	_configure_ui_root()
 	_jump.bind(_catalog, _main.session)
 	_hud.bind(_main.session, _player, AssembledShip.new(), _simulation, _catalog)
 	_refresh_session_bindings()
@@ -346,8 +402,7 @@ func save_to_slot(slot_index: int) -> bool:
 
 
 func on_pause_resume_requested() -> void:
-	_tree.paused = false
-	_pause.close()
+	_close_game_menu()
 
 
 func on_pause_save_requested() -> void:
@@ -407,8 +462,9 @@ func on_save_slot_chosen(slot_index: int) -> void:
 
 func on_save_overlay_cancelled() -> void:
 	_save_overlay.close()
-	if _save_overlay_source == "pause" and _main.game_active and not _main.session.world.docked:
+	if _save_overlay_source == "pause" and _main.game_active:
 		_pause.open()
+		_tree.paused = true
 	elif _save_overlay_source == "menu" and not _main.game_active:
 		_main_menu.open()
 
@@ -418,22 +474,19 @@ func on_quit_to_menu_requested() -> void:
 	show_main_menu()
 
 
-func on_ui_save_requested() -> void:
-	_save_overlay_source = "habitat"
-	_tree.paused = true
-	_save_overlay.open(_save_overlay.Mode.SAVE)
-
-
-func on_ui_career_requested() -> void:
-	open_career_overlay()
-
-
-func on_ui_leaderboard_requested() -> void:
-	open_leaderboard_overlay()
-
-
 func on_main_menu_leaderboard_requested() -> void:
 	open_leaderboard_overlay()
+
+
+func _configure_ui_root() -> void:
+	_ui_root.configure(
+		_catalog,
+		_main.session,
+		_simulation,
+		_ui_callbacks.get("ship_changed"),
+		_ui_callbacks.get("undock_requested"),
+		_ui_callbacks.get("game_menu_requested", Callable(self, "on_game_menu_requested"))
+	)
 
 
 func on_pause_career_requested() -> void:
@@ -448,7 +501,7 @@ func open_career_overlay() -> void:
 	if not _main.game_active or _career == null:
 		return
 	_career.open(_main.session, _catalog)
-	if not _main.session.world.docked and not _pause.visible:
+	if not _pause.visible:
 		_tree.paused = true
 
 
@@ -485,8 +538,9 @@ func _restore_pause_after_overlay() -> void:
 		return
 	if _pause.visible:
 		return
-	if _main.game_active and not _main.session.world.docked:
-		_tree.paused = false
+	if not _main.game_active:
+		return
+	_tree.paused = _main.session.world.docked
 
 
 func _refresh_session_bindings() -> void:
@@ -502,6 +556,8 @@ func bind_session_events(game_session: GameSession) -> void:
 		game_session.career_ended.connect(_on_career_ended)
 	if not game_session.time_limit_reached.is_connected(_on_time_limit_reached):
 		game_session.time_limit_reached.connect(_on_time_limit_reached)
+	if _tutorial != null:
+		_tutorial.attach_session(game_session)
 
 
 func unbind_session_events(game_session: GameSession) -> void:
@@ -512,6 +568,8 @@ func unbind_session_events(game_session: GameSession) -> void:
 		game_session.career_ended.disconnect(_on_career_ended)
 	if game_session != null and game_session.time_limit_reached.is_connected(_on_time_limit_reached):
 		game_session.time_limit_reached.disconnect(_on_time_limit_reached)
+	if _tutorial != null:
+		_tutorial.detach_session()
 
 
 func _on_career_ended() -> void:

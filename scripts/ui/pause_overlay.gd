@@ -6,21 +6,25 @@ signal leaderboard_requested
 signal save_requested
 signal load_requested
 signal quit_to_menu_requested
-signal audio_settings_requested
+signal settings_requested
 
 @onready var _resume_button: Button = $Center/Panel/VBox/ResumeButton
+@onready var _confirm_quit: ConfirmationDialog = $ConfirmQuitDialog
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	## Above UiRoot (habitat) so the shared game menu is visible while docked.
+	layer = 5
 	visible = false
 	_resume_button.pressed.connect(_on_resume_pressed)
 	$Center/Panel/VBox/CareerButton.pressed.connect(_on_career_pressed)
 	$Center/Panel/VBox/LeaderboardButton.pressed.connect(_on_leaderboard_pressed)
 	$Center/Panel/VBox/SaveButton.pressed.connect(_on_save_pressed)
 	$Center/Panel/VBox/LoadButton.pressed.connect(_on_load_pressed)
-	$Center/Panel/VBox/AudioButton.pressed.connect(_on_audio_pressed)
+	$Center/Panel/VBox/SettingsButton.pressed.connect(_on_settings_pressed)
 	$Center/Panel/VBox/QuitButton.pressed.connect(_on_quit_pressed)
+	_confirm_quit.confirmed.connect(_on_quit_confirmed)
 
 
 func open() -> void:
@@ -29,6 +33,8 @@ func open() -> void:
 
 func close() -> void:
 	visible = false
+	if _confirm_quit != null and _confirm_quit.visible:
+		_confirm_quit.hide()
 
 
 func _on_resume_pressed() -> void:
@@ -56,13 +62,17 @@ func _on_load_pressed() -> void:
 	load_requested.emit()
 
 
-func _on_audio_pressed() -> void:
+func _on_settings_pressed() -> void:
 	_ui_click()
-	audio_settings_requested.emit()
+	settings_requested.emit()
 
 
 func _on_quit_pressed() -> void:
 	_ui_click()
+	_confirm_quit.popup_centered()
+
+
+func _on_quit_confirmed() -> void:
 	quit_to_menu_requested.emit()
 
 

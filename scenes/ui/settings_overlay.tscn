@@ -1,9 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://cartel_audio_settings"]
+[gd_scene load_steps=2 format=3 uid="uid://cartel_settings"]
 
-[ext_resource type="Script" path="res://scripts/ui/audio_settings_overlay.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/settings_overlay.gd" id="1"]
 
-[node name="AudioSettingsOverlay" type="CanvasLayer"]
+[node name="SettingsOverlay" type="CanvasLayer"]
 visible = false
+layer = 7
 process_mode = 3
 script = ExtResource("1")
 

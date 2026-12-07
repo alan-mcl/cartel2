@@ -34,6 +34,7 @@ const ENCOUNTERS_PATH := "res://data/catalog/encounters.json"
 const CELEBRITY_PILOTS_PATH := "res://data/catalog/celebrity_pilots.json"
 const CORPORATE_OFFICE_TICKER_PATH := "res://data/catalog/corporate_office_ticker.json"
 const STARS_PATH := "res://data/catalog/stars.json"
+const TUTORIAL_TIPS_PATH := "res://data/catalog/tutorial_tips.json"
 const CORP_LOGO_DIR := "res://assets/ui/corps/logos"
 
 const ROUTE_SECONDS_PER_FRICTION := 240.0
@@ -73,6 +74,9 @@ var encounters_config: Dictionary = {}
 var celebrity_pilots_by_id: Dictionary = {}
 var corporate_office_ticker_config: Dictionary = {}
 var stars_by_name: Dictionary = {}
+var tutorial_tips_by_id: Dictionary = {}
+## File order preserved for tip presentation when several are pending.
+var tutorial_tip_ids: PackedStringArray = PackedStringArray()
 ## Directed translation records keyed by "source_sector:solution".
 var translations_by_key: Dictionary = {}
 ## All directed translations from a sector (unsorted).
@@ -120,6 +124,7 @@ func load_all() -> void:
 	celebrity_pilots_by_id = _load_indexed_array(CELEBRITY_PILOTS_PATH)
 	corporate_office_ticker_config = _load_json_object(CORPORATE_OFFICE_TICKER_PATH)
 	stars_by_name = _load_json_object(STARS_PATH)
+	_load_tutorial_tips()
 
 
 func get_chassis(id: String) -> Dictionary:
@@ -408,6 +413,18 @@ func get_message_emitter(id: String) -> Dictionary:
 
 func list_message_emitters() -> Array:
 	return message_emitters_by_id.values()
+
+
+func get_tutorial_tip(id: String) -> Dictionary:
+	return _require(tutorial_tips_by_id, id, "tutorial_tip")
+
+
+func list_tutorial_tips() -> Array:
+	var tips: Array = []
+	for tip_id in tutorial_tip_ids:
+		if tutorial_tips_by_id.has(tip_id):
+			tips.append(tutorial_tips_by_id[tip_id])
+	return tips
 
 
 func get_plotline(id: String) -> Dictionary:
@@ -965,6 +982,25 @@ func _load_indexed_array(path: String) -> Dictionary:
 		indexed[entry_id] = entry_dict
 
 	return indexed
+
+
+func _load_tutorial_tips() -> void:
+	tutorial_tips_by_id.clear()
+	tutorial_tip_ids = PackedStringArray()
+	var entries: Array = _load_json_array(TUTORIAL_TIPS_PATH)
+	for entry in entries:
+		if typeof(entry) != TYPE_DICTIONARY:
+			push_error("Catalog entry in %s must be an object." % TUTORIAL_TIPS_PATH)
+			continue
+		var entry_dict: Dictionary = entry
+		var entry_id: String = str(entry_dict.get("id", ""))
+		if entry_id.is_empty():
+			push_error("Catalog entry in %s is missing id." % TUTORIAL_TIPS_PATH)
+			continue
+		if tutorial_tips_by_id.has(entry_id):
+			push_error("Duplicate catalog id '%s' in %s." % [entry_id, TUTORIAL_TIPS_PATH])
+		tutorial_tips_by_id[entry_id] = entry_dict
+		tutorial_tip_ids.append(entry_id)
 
 
 func _load_backgrounds() -> void:
