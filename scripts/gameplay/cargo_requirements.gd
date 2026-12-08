@@ -89,7 +89,14 @@ static func cannot_carry_reason(
 static func cargo_aboard_violation_reason(catalog: Catalog, ship: OwnedShip) -> String:
 	if ship == null:
 		return ""
-	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var has_cargo := false
+	for commodity_id_variant in ship.cargo.keys():
+		if ship.get_cargo_count(str(commodity_id_variant)) > 0:
+			has_cargo = true
+			break
+	if not has_cargo:
+		return ""
+	var assembled := ShipAssembler.assemble_owned_fit(catalog, ship)
 	for commodity_id_variant in ship.cargo.keys():
 		var commodity_id := str(commodity_id_variant)
 		if ship.get_cargo_count(commodity_id) <= 0:

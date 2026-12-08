@@ -23,6 +23,10 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_rearm_charges_the_repair_index(runner, catalog)
 	_test_partial_rearm_at_fill_ratio(runner, catalog)
 	_test_partial_refuel_when_broke(runner, catalog)
+	_test_install_refusal_matches_install(runner, catalog)
+	_test_fit_index_matches_brute_force(runner, catalog)
+	_test_assemble_owned_fit_matches_full(runner, catalog)
+	_test_can_obtain_part(runner, catalog)
 
 
 static func _test_cargo_capabilities(runner: TestRunner, catalog: Catalog) -> void:
@@ -519,4 +523,117 @@ static func _test_partial_refuel_when_broke(runner: TestRunner, catalog: Catalog
 	runner.check(
 		abs(ShipFuel.get_amount(ship, fuel_id) - expected) < 0.05,
 		"assembler: partial refuel reaches the half-tank target"
+	)
+
+
+static func _test_install_refusal_matches_install(runner: TestRunner, catalog: Catalog) -> void:
+	var session := GameSession.new()
+	runner.check(session.start_new_game(catalog, "REFUSE-1", "trader"), "assembler: install_refusal session starts")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		runner.check(false, "assembler: install_refusal has a ship")
+		return
+	var slot := "other_1"
+	var part_id := "cargo_bay_10"
+	session.add_spare_part(part_id, 1)
+	var refusal := ShipAssembly.install_refusal(session, catalog, ship, slot, part_id)
+	runner.check(refusal.is_empty(), "assembler: install_refusal allows cargo bay on other_1")
+	runner.check(
+		ShipAssembly.install_module(session, catalog, ship.id, slot, part_id),
+		"assembler: install_module agrees with empty refusal"
+	)
+	runner.check_eq(ship.get_module_id(slot), part_id, "assembler: install_refusal path installed the bay")
+	var bad := ShipAssembly.install_refusal(session, catalog, ship, "main_engine_1", part_id)
+	runner.check(not bad.is_empty(), "assembler: install_refusal rejects cargo on main engine")
+
+
+static func _test_fit_index_matches_brute_force(runner: TestRunner, catalog: Catalog) -> void:
+	var session := GameSession.new()
+	runner.check(session.start_new_game(catalog, "FIT-IDX", "trader"), "assembler: fit_index session starts")
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		runner.check(false, "assembler: fit_index has a ship")
+		return
+	var index := ShipAssembly.fit_index(session, catalog, ship)
+	var visible := ShipAssembler.list_visible_slots(catalog, ship)
+	var checked := 0
+	for part_entry in ShipAssembly.list_yard_parts(catalog):
+		var part_id := str(part_entry.get("id", ""))
+		if part_id.is_empty():
+			continue
+		var expected := false
+		for slot_variant in visible:
+			if ShipAssembly.install_refusal(session, catalog, ship, str(slot_variant), part_id).is_empty():
+				expected = true
+				break
+		runner.check_eq(
+			bool(index.get(part_id, false)),
+			expected,
+			"assembler: fit_index[%s] matches brute force" % part_id
+		)
+		checked += 1
+		if checked >= 40:
+			break
+	runner.check(checked >= 40, "assembler: fit_index checked a floor of modules")
+
+
+static func _test_assemble_owned_fit_matches_full(runner: TestRunner, catalog: Catalog) -> void:
+	var compared := 0
+	for ship_def in catalog.list_ships():
+		if typeof(ship_def) != TYPE_DICTIONARY:
+			continue
+		var template_id := str(ship_def.get("id", ""))
+		if template_id.is_empty():
+			continue
+		var owned := OwnedShip.from_template(
+			catalog,
+			{
+				"id": "fit_cmp_%s" % template_id,
+				"template_id": template_id,
+				"chassis_id": str(ship_def.get("chassis", "")),
+			}
+		)
+		var full := ShipAssembler.assemble_owned(catalog, owned)
+		var lean := ShipAssembler.assemble_owned_fit(catalog, owned)
+		runner.check_eq(
+			lean.envelope,
+			full.envelope,
+			"assembler: fit envelope matches full for %s" % template_id
+		)
+		runner.check_eq(
+			lean.capacities,
+			full.capacities,
+			"assembler: fit capacities match full for %s" % template_id
+		)
+		compared += 1
+	runner.check(compared >= 1, "assembler: fit build compared at least one template")
+
+
+static func _test_can_obtain_part(runner: TestRunner, catalog: Catalog) -> void:
+	var session := GameSession.new()
+	runner.check(session.start_new_game(catalog, "OBTAIN-1", "trader"), "assembler: can_obtain session starts")
+	var part_id := "cargo_bay_10"
+	var cost := ShipAssembly.get_part_cost(catalog, part_id)
+	runner.check(cost > 0, "assembler: can_obtain part has a price")
+	session.wallet.credits = 0
+	runner.check(
+		not ShipAssembly.can_obtain_part(session, catalog, part_id),
+		"assembler: can_obtain false when broke and no spare"
+	)
+	session.add_spare_part(part_id, 1)
+	runner.check(
+		ShipAssembly.can_obtain_part(session, catalog, part_id),
+		"assembler: can_obtain true with a spare"
+	)
+	session.remove_spare_part(part_id, 1)
+	session.wallet.credits = cost
+	runner.check(
+		ShipAssembly.can_obtain_part(session, catalog, part_id),
+		"assembler: can_obtain true when credits cover the price"
+	)
+	session.player.sandbox = true
+	session.wallet.credits = 0
+	runner.check(
+		ShipAssembly.can_obtain_part(session, catalog, part_id),
+		"assembler: can_obtain true in sandbox"
 	)

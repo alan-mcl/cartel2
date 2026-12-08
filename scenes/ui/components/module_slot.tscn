@@ -29,3 +29,4 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Numeric"
 text = "(empty)"
+text_overrun_behavior = 3

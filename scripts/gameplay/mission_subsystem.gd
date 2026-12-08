@@ -376,13 +376,19 @@ func committed_freight_reserves_for_ship(ship_id: String) -> Dictionary:
 func freight_hold_violation_reason(catalog: Catalog, ship: OwnedShip) -> String:
 	if ship == null or catalog == null:
 		return ""
-	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	var relevant: Array = []
 	for entry_variant in freight.accepted:
 		if typeof(entry_variant) != TYPE_DICTIONARY:
 			continue
 		var entry: Dictionary = entry_variant
 		if str(entry.get("ship_id", "")) != ship.id:
 			continue
+		relevant.append(entry)
+	if relevant.is_empty():
+		return ""
+	var assembled := ShipAssembler.assemble_owned_fit(catalog, ship)
+	for entry_variant in relevant:
+		var entry: Dictionary = entry_variant
 		var caps: Array = entry.get("requires_capabilities", [])
 		var reason := CargoRequirements.missing_hold_capability_reason(assembled, caps)
 		if not reason.is_empty():

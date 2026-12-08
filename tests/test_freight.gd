@@ -731,6 +731,22 @@ static func _test_accepted_secure_freight_blocks_refit_and_undock(
 		"caa_bonded_10",
 		"freight: bonded bay still fitted after refused remove"
 	)
+	session.add_spare_part("cargo_bay_10", 1)
+	var spare_before := session.get_spare_part_count("cargo_bay_10")
+	runner.check(
+		not ShipAssembly.install_module(session, catalog, ship.id, cargo_slot, "cargo_bay_10"),
+		"freight: refused bonded swap does not install plain bay"
+	)
+	runner.check_eq(
+		session.get_spare_part_count("cargo_bay_10"),
+		spare_before,
+		"freight: refused bonded swap keeps the spare"
+	)
+	runner.check_eq(
+		ship.get_module_id(cargo_slot),
+		"caa_bonded_10",
+		"freight: bonded bay still fitted after refused swap"
+	)
 	## Simulate a stripped hold while the charter remains accepted.
 	ship.set_module(cargo_slot, "cargo_bay_10")
 	runner.check(

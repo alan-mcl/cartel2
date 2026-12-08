@@ -48,6 +48,25 @@ static func assemble(catalog: Catalog, ship_id: String) -> AssembledShip:
 
 
 static func assemble_owned(catalog: Catalog, owned: OwnedShip, load_state: bool = true) -> AssembledShip:
+	var assembled := assemble_owned_fit(catalog, owned)
+	if assembled.id.is_empty():
+		return assembled
+
+	if load_state:
+		var loaded_mass := calculate_loaded_mass(catalog, owned, assembled)
+		assembled.stats = derive_stats(assembled, loaded_mass)
+		assembled.signature = SensorSystem.compute_ship_signature(assembled, loaded_mass)
+	else:
+		var dry_mass := float(assembled.envelope.get("dry_mass", 0.0))
+		assembled.stats = derive_stats(assembled, dry_mass)
+		assembled.signature = SensorSystem.compute_ship_signature(assembled, dry_mass)
+
+	assembled.sensor_profile = SensorSystem.compute_static_sensor_profile(assembled)
+	return assembled
+
+
+## Chassis, modules, mounts, capacities, and envelope only. Skips flight stats, signature, and sensor profile.
+static func assemble_owned_fit(catalog: Catalog, owned: OwnedShip) -> AssembledShip:
 	if owned == null or owned.id.is_empty():
 		push_error("Cannot assemble invalid owned ship.")
 		return AssembledShip.new()
@@ -71,18 +90,6 @@ static func assemble_owned(catalog: Catalog, owned: OwnedShip, load_state: bool 
 	assembled.capabilities = _aggregate_capabilities(assembled)
 	assembled.envelope = _calculate_envelope(assembled)
 	assembled.build_caches()
-
-	if load_state:
-		var loaded_mass := calculate_loaded_mass(catalog, owned, assembled)
-		assembled.stats = derive_stats(assembled, loaded_mass)
-		assembled.signature = SensorSystem.compute_ship_signature(assembled, loaded_mass)
-	else:
-		var dry_mass := float(assembled.envelope.get("dry_mass", 0.0))
-		assembled.stats = derive_stats(assembled, dry_mass)
-		assembled.signature = SensorSystem.compute_ship_signature(assembled, dry_mass)
-
-	assembled.sensor_profile = SensorSystem.compute_static_sensor_profile(assembled)
-
 	return assembled
 
 
@@ -188,7 +195,7 @@ static func validate_install(
 
 	var trial: OwnedShip = OwnedShip.from_dict(owned.to_dict())
 	trial.set_module(slot, module_id)
-	var assembled := assemble_owned(catalog, trial, false)
+	var assembled := assemble_owned_fit(catalog, trial)
 
 	var full_mass := projected_full_mass(catalog, trial, assembled)
 	var mass_limit := float(assembled.envelope.get("mass_limit", 0.0))

@@ -56,6 +56,8 @@ const SLOT_GROUPS := [
 @onready var _ship_name: Label = $Layout/Header/HeaderBox/ShipName
 @onready var _credits: Label = $Layout/Header/HeaderBox/Credits
 @onready var _close_button: Button = $Layout/Footer/FooterBox/CloseButton
+@onready var _engineering_host: VBoxContainer = $Layout/Body/Split/ConfigColumn/EngineeringHost
+@onready var _config_scroll: ScrollContainer = $Layout/Body/Split/ConfigColumn/ConfigScroll
 @onready var _config_body: VBoxContainer = $Layout/Body/Split/ConfigColumn/ConfigScroll/ConfigBody
 @onready var _inventory_column = $Layout/Body/Split/InventoryColumn
 @onready var _stock_tabs: TabContainer = $Layout/Body/Split/InventoryColumn/StockTabs
@@ -69,6 +71,16 @@ var _selected_slot: String = ""
 var _selected_stock_tab: int = 0
 var _engineering_panel: VBoxContainer
 var _refresh_pending := false
+var _slot_panels: Dictionary = {}
+var _slot_order: PackedStringArray = PackedStringArray()
+var _filter_owned := false
+var _filter_installable := false
+var _fit_index: Dictionary = {}
+var _fit_index_signature: String = ""
+var _tab_base_titles: Dictionary = {}
+var _tab_empty_labels: Dictionary = {}
+var _owned_filter_buttons: Array[Button] = []
+var _installable_filter_buttons: Array[Button] = []
 var _stock_sort: Dictionary = {
 	"propulsion": {"key": "price", "asc": true},
 	"power": {"key": "price", "asc": true},
@@ -81,9 +93,14 @@ var _stock_sort: Dictionary = {
 
 
 func _ready() -> void:
-	_close_button.pressed.connect(_on_close_pressed)
-	$Layout/Body/Split/InventoryColumn/Actions/BuyButton.pressed.connect(_on_buy_pressed)
-	$Layout/Body/Split/InventoryColumn/Actions/SellButton.pressed.connect(_on_sell_pressed)
+	if not _close_button.pressed.is_connected(_on_close_pressed):
+		_close_button.pressed.connect(_on_close_pressed)
+	var buy := $Layout/Body/Split/InventoryColumn/Actions/BuyButton
+	var sell := $Layout/Body/Split/InventoryColumn/Actions/SellButton
+	if not buy.pressed.is_connected(_on_buy_pressed):
+		buy.pressed.connect(_on_buy_pressed)
+	if not sell.pressed.is_connected(_on_sell_pressed):
+		sell.pressed.connect(_on_sell_pressed)
 	_bind_inventory_drop_target(_inventory_column)
 	_bind_inventory_drop_target(_stock_tabs)
 	_apply_sandbox_chrome()
@@ -117,6 +134,12 @@ func _apply_sandbox_chrome() -> void:
 	var sell := $Layout/Body/Split/InventoryColumn/Actions/SellButton
 	buy.visible = not _sandbox
 	sell.visible = not _sandbox
+	if _sandbox and _filter_owned:
+		_filter_owned = false
+	_sync_filter_buttons()
+	for button in _owned_filter_buttons:
+		if is_instance_valid(button):
+			button.visible = not _sandbox
 
 
 func set_ship_id(ship_id: String) -> void:
@@ -125,7 +148,9 @@ func set_ship_id(ship_id: String) -> void:
 	_ship_id = ship_id
 	_selected_slot = ""
 	_selected_part_id = ""
-	if is_node_ready() and _context != null:
+	_fit_index.clear()
+	_fit_index_signature = ""
+	if _context != null and _nodes_ready():
 		refresh()
 
 
@@ -135,6 +160,14 @@ func get_ship_id() -> String:
 
 func session_changed() -> void:
 	_request_refresh()
+
+
+func _nodes_ready() -> bool:
+	return (
+		_stock_tabs != null
+		and _config_body != null
+		and _engineering_host != null
+	)
 
 
 func _request_refresh() -> void:
@@ -150,7 +183,7 @@ func _run_deferred_refresh() -> void:
 
 
 func refresh() -> void:
-	if not is_node_ready() or _context == null:
+	if _context == null or not _nodes_ready():
 		return
 	if _ship_id.is_empty():
 		return
@@ -161,14 +194,16 @@ func refresh() -> void:
 
 
 func _can_soft_refresh() -> bool:
-	return _stock_tabs.get_tab_count() > 0
+	return _stock_tabs.get_tab_count() > 0 and _engineering_panel != null and is_instance_valid(_engineering_panel)
 
 
 func _soft_refresh() -> void:
-	_credits.text = "Credits: d%d" % _context.session.wallet.credits
+	_sync_header()
 	_sync_log()
+	_sync_engineering()
+	_sync_slot_board()
 	_sync_stock_spare_counts()
-	_rebuild_configuration()
+	_apply_stock_filters()
 	_update_actions()
 
 
@@ -176,17 +211,22 @@ func _full_refresh() -> void:
 	if _stock_tabs.get_tab_count() > 0:
 		_selected_stock_tab = _stock_tabs.current_tab
 
+	_sync_header()
+	_sync_log()
+	_ensure_engineering_panel()
+	_sync_engineering()
+	_rebuild_slot_board()
+	_rebuild_stock_tabs()
+	_update_actions()
+
+
+func _sync_header() -> void:
 	var ship := _context.session.get_owned_ship(_ship_id)
 	if ship != null:
 		_ship_name.text = ship.name
 	else:
 		_ship_name.text = ""
-
 	_credits.text = "Credits: d%d" % _context.session.wallet.credits
-	_sync_log()
-	_rebuild_configuration()
-	_rebuild_stock_tabs()
-	_update_actions()
 
 
 func _sync_log() -> void:
@@ -194,6 +234,23 @@ func _sync_log() -> void:
 	if bar == null or _context == null or _context.session == null:
 		return
 	bar.play_line(_context.session.player.last_log)
+
+
+func _ensure_engineering_panel() -> void:
+	if _engineering_panel != null and is_instance_valid(_engineering_panel):
+		return
+	_engineering_panel = SHIP_DETAIL_PANEL.instantiate()
+	_engineering_host.add_child(_engineering_panel)
+	_engineering_panel.configure(_REFIT_ENGINEERING_OPTS)
+
+
+func _sync_engineering() -> void:
+	_ensure_engineering_panel()
+	var ship := _context.session.get_owned_ship(_ship_id)
+	if ship == null:
+		return
+	_engineering_panel.bind_ship(_context.catalog, ship)
+	_engineering_panel.refresh()
 
 
 func _sync_stock_spare_counts() -> void:
@@ -210,36 +267,8 @@ func _sync_stock_spare_counts() -> void:
 		)
 
 
-func _rebuild_configuration() -> void:
-	for child in _config_body.get_children():
-		child.queue_free()
-
-	var ship := _context.session.get_owned_ship(_ship_id)
-	if ship == null:
-		_engineering_panel = null
-		return
-
-	if _engineering_panel == null or not is_instance_valid(_engineering_panel):
-		_engineering_panel = SHIP_DETAIL_PANEL.instantiate()
-		_config_body.add_child(_engineering_panel)
-
-	_engineering_panel.configure(_REFIT_ENGINEERING_OPTS)
-	_engineering_panel.bind_ship(_context.catalog, ship)
-	_engineering_panel.refresh()
-
-	_add_slot_board(ship)
-
-
-func _slot_group_for(slot: String) -> String:
-	var mount_type := ShipAssembler.slot_mount_type(slot)
-	for group in SLOT_GROUPS:
-		var prefixes: Array = group.get("prefixes", [])
-		if prefixes.has(mount_type):
-			return str(group.get("label", ""))
-	return ""
-
-
-func _add_slot_board(ship: OwnedShip) -> void:
+func _visible_slot_order(ship: OwnedShip) -> PackedStringArray:
+	var order := PackedStringArray()
 	var visible_slots := ShipAssembler.list_visible_slots(_context.catalog, ship)
 	var grouped: Dictionary = {}
 	for slot in visible_slots:
@@ -255,37 +284,95 @@ func _add_slot_board(ship: OwnedShip) -> void:
 		var label := str(group.get("label", ""))
 		if not grouped.has(label):
 			continue
-
-		_config_body.add_child(_section_label(label.to_upper()))
 		for slot_id in grouped[label]:
-			var module_id := ship.get_module_id(slot_id)
-			var module_name := "(empty)"
-			var slot_tooltip := ""
-			var module_category := ""
-			if not module_id.is_empty():
-				var module_def := _context.catalog.get_module_def(module_id)
-				if module_def != null:
-					module_name = module_def.name if module_def.has_source_key("name") else module_id
-					slot_tooltip = ModuleSpecText.format_tooltip(module_def.to_dict())
-					module_category = module_def.category
-				else:
-					module_name = module_id
+			order.append(str(slot_id))
+	return order
 
-			var slot_panel := MODULE_SLOT.instantiate()
-			var compatible := _selected_part_id if not _selected_part_id.is_empty() else ""
-			slot_panel.configure(
-				slot_id,
-				module_id,
-				module_name,
-				ship.id,
-				compatible,
-				Callable(self, "_validate_slot_drop"),
-				slot_tooltip,
-				module_category
-			)
-			slot_panel.slot_clicked.connect(_on_slot_clicked)
-			slot_panel.module_dropped.connect(_on_module_dropped_on_slot)
-			_config_body.add_child(slot_panel)
+
+func _slot_group_for(slot: String) -> String:
+	var mount_type := ShipAssembler.slot_mount_type(slot)
+	for group in SLOT_GROUPS:
+		var prefixes: Array = group.get("prefixes", [])
+		if prefixes.has(mount_type):
+			return str(group.get("label", ""))
+	return ""
+
+
+func _sync_slot_board() -> void:
+	var ship := _context.session.get_owned_ship(_ship_id)
+	if ship == null:
+		_clear_slot_board()
+		return
+	var order := _visible_slot_order(ship)
+	if order != _slot_order:
+		_rebuild_slot_board()
+		return
+	for slot_id in order:
+		var panel: ModuleSlot = _slot_panels.get(slot_id) as ModuleSlot
+		if panel == null:
+			_rebuild_slot_board()
+			return
+		_configure_slot_panel(panel, ship, slot_id)
+
+
+func _rebuild_slot_board() -> void:
+	var scroll_y := _config_scroll.scroll_vertical if _config_scroll != null else 0
+	_clear_slot_board()
+
+	var ship := _context.session.get_owned_ship(_ship_id)
+	if ship == null:
+		return
+
+	var order := _visible_slot_order(ship)
+	var last_group := ""
+	for slot_id in order:
+		var group_label := _slot_group_for(slot_id)
+		if group_label != last_group:
+			_config_body.add_child(_section_label(group_label.to_upper()))
+			last_group = group_label
+		var slot_panel: ModuleSlot = MODULE_SLOT.instantiate()
+		_configure_slot_panel(slot_panel, ship, slot_id)
+		slot_panel.slot_clicked.connect(_on_slot_clicked)
+		slot_panel.module_dropped.connect(_on_module_dropped_on_slot)
+		_config_body.add_child(slot_panel)
+		_slot_panels[slot_id] = slot_panel
+
+	_slot_order = order
+	if _config_scroll != null:
+		_config_scroll.set_deferred("scroll_vertical", scroll_y)
+
+
+func _clear_slot_board() -> void:
+	for child in _config_body.get_children():
+		_config_body.remove_child(child)
+		child.queue_free()
+	_slot_panels.clear()
+	_slot_order = PackedStringArray()
+
+
+func _configure_slot_panel(slot_panel: ModuleSlot, ship: OwnedShip, slot_id: String) -> void:
+	var module_id := ship.get_module_id(slot_id)
+	var module_name := "(empty)"
+	var slot_tooltip := ""
+	var module_category := ""
+	if not module_id.is_empty():
+		var module_def := _context.catalog.get_module_def(module_id)
+		if module_def != null:
+			module_name = module_def.name if module_def.has_source_key("name") else module_id
+			slot_tooltip = ModuleSpecText.format_tooltip(module_def.to_dict())
+			module_category = module_def.category
+		else:
+			module_name = module_id
+	slot_panel.configure(
+		slot_id,
+		module_id,
+		module_name,
+		ship.id,
+		"",
+		Callable(self, "_validate_slot_drop"),
+		slot_tooltip,
+		module_category
+	)
 
 
 func _validate_slot_drop(slot_id: String, data: Dictionary) -> bool:
@@ -363,6 +450,10 @@ func _rebuild_stock_tabs() -> void:
 	for child in _stock_tabs.get_children():
 		_stock_tabs.remove_child(child)
 		child.queue_free()
+	_tab_base_titles.clear()
+	_tab_empty_labels.clear()
+	_owned_filter_buttons.clear()
+	_installable_filter_buttons.clear()
 
 	var parts_by_category: Dictionary = {}
 	for category in STOCK_CATEGORIES:
@@ -380,42 +471,40 @@ func _rebuild_stock_tabs() -> void:
 		if entries.is_empty():
 			continue
 
-		var tab_root: Control
-		var list_parent: Control
-
 		if category in SORTABLE_STOCK_CATEGORIES:
 			entries = _sort_stock_entries(category, entries)
-			var tab_column := VBoxContainer.new()
-			tab_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			tab_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			tab_column.add_theme_constant_override("separation", 4)
-			tab_root = tab_column
-			tab_column.add_child(_build_stock_sort_bar(category))
-			var scroll := ScrollContainer.new()
-			scroll.set_script(INVENTORY_DROP_TARGET)
-			scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-			tab_column.add_child(scroll)
-			_bind_inventory_drop_target(scroll)
-			list_parent = VBoxContainer.new()
-			list_parent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			list_parent.add_theme_constant_override("separation", 4)
-			scroll.add_child(list_parent)
-		else:
-			var scroll := ScrollContainer.new()
-			scroll.set_script(INVENTORY_DROP_TARGET)
-			scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-			tab_root = scroll
-			_bind_inventory_drop_target(scroll)
-			list_parent = VBoxContainer.new()
-			list_parent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			list_parent.add_theme_constant_override("separation", 4)
-			scroll.add_child(list_parent)
 
-		_stock_tabs.add_child(tab_root)
+		var tab_column := VBoxContainer.new()
+		tab_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		tab_column.add_theme_constant_override("separation", 4)
+		tab_column.add_child(_build_stock_toolbar(category))
+
+		var scroll := ScrollContainer.new()
+		scroll.set_script(INVENTORY_DROP_TARGET)
+		scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		tab_column.add_child(scroll)
+		_bind_inventory_drop_target(scroll)
+
+		var list_parent := VBoxContainer.new()
+		list_parent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		list_parent.add_theme_constant_override("separation", 4)
+		scroll.add_child(list_parent)
+
+		var empty_label := Label.new()
+		empty_label.text = "No parts match the filters."
+		empty_label.theme_type_variation = &"Muted"
+		empty_label.visible = false
+		list_parent.add_child(empty_label)
+
+		_stock_tabs.add_child(tab_column)
+		var tab_index := _stock_tabs.get_tab_count() - 1
+		var base_title: String = str(category).capitalize()
+		_stock_tabs.set_tab_title(tab_index, base_title)
+		_tab_base_titles[tab_index] = base_title
+		_tab_empty_labels[tab_index] = empty_label
 
 		for part_entry in entries:
 			var part_id := str(part_entry.get("id", ""))
@@ -441,16 +530,106 @@ func _rebuild_stock_tabs() -> void:
 			row.module_dropped_on_stock.connect(_on_module_dropped_on_stock)
 			list_parent.add_child(row)
 
-		_stock_tabs.set_tab_title(_stock_tabs.get_tab_count() - 1, category.capitalize())
-
 	if _stock_tabs.get_tab_count() > 0:
 		_stock_tabs.current_tab = clampi(_selected_stock_tab, 0, _stock_tabs.get_tab_count() - 1)
+	_sync_filter_buttons()
+	_apply_stock_filters()
 
 
-func _refresh_part_selection() -> void:
-	_rebuild_configuration()
-	_update_stock_selection()
-	_update_actions()
+func _set_stock_filters(owned: bool, installable: bool) -> void:
+	_filter_owned = owned and not _sandbox
+	_filter_installable = installable
+	if not _filter_installable:
+		_fit_index.clear()
+		_fit_index_signature = ""
+	_sync_filter_buttons()
+	_apply_stock_filters()
+
+
+func _on_owned_filter_toggled(pressed: bool) -> void:
+	_set_stock_filters(pressed, _filter_installable)
+
+
+func _on_installable_filter_toggled(pressed: bool) -> void:
+	_set_stock_filters(_filter_owned, pressed)
+
+
+func _sync_filter_buttons() -> void:
+	for button in _owned_filter_buttons:
+		if not is_instance_valid(button):
+			continue
+		button.visible = not _sandbox
+		button.set_pressed_no_signal(_filter_owned)
+	for button in _installable_filter_buttons:
+		if not is_instance_valid(button):
+			continue
+		button.set_pressed_no_signal(_filter_installable)
+
+
+func _fit_signature(ship: OwnedShip) -> String:
+	var module_parts: PackedStringArray = PackedStringArray()
+	for entry in ship.modules:
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		module_parts.append("%s=%s" % [str(entry.get("slot", "")), str(entry.get("module_id", ""))])
+	module_parts.sort()
+	var cargo_parts: PackedStringArray = PackedStringArray()
+	for commodity_id in ship.cargo.keys():
+		cargo_parts.append("%s=%d" % [str(commodity_id), ship.get_cargo_count(str(commodity_id))])
+	cargo_parts.sort()
+	return "%s|%s" % [",".join(module_parts), ",".join(cargo_parts)]
+
+
+func _ensure_fit_index(ship: OwnedShip) -> void:
+	if not _filter_installable or ship == null:
+		return
+	var signature := _fit_signature(ship)
+	if signature == _fit_index_signature and not _fit_index.is_empty():
+		return
+	_fit_index_signature = signature
+	_fit_index = ShipAssembly.fit_index(_context.session, _context.catalog, ship)
+
+
+func _row_matches_filters(row: ModuleStockItem) -> bool:
+	if row.module_id == _selected_part_id:
+		return true
+	if _filter_owned and row.spare_count <= 0:
+		return false
+	if _filter_installable:
+		if not bool(_fit_index.get(row.module_id, false)):
+			return false
+		if not ShipAssembly.can_obtain_part(_context.session, _context.catalog, row.module_id):
+			return false
+	return true
+
+
+func _apply_stock_filters() -> void:
+	if _stock_tabs == null or _context == null:
+		return
+	var ship := _context.session.get_owned_ship(_ship_id)
+	_ensure_fit_index(ship)
+	var filters_active := _filter_owned or _filter_installable
+	for tab_index in range(_stock_tabs.get_tab_count()):
+		var tab_root := _stock_tabs.get_tab_control(tab_index)
+		if tab_root == null:
+			continue
+		## GDScript lambdas capture ints by value; mutate a one-slot array instead.
+		var match_count: Array = [0]
+		_for_each_stock_row(tab_root, func(row: ModuleStockItem) -> void:
+			var matches := not filters_active or _row_matches_filters(row)
+			row.visible = matches
+			if matches:
+				match_count[0] = int(match_count[0]) + 1
+		)
+		var count := int(match_count[0])
+		var empty_label: Label = _tab_empty_labels.get(tab_index) as Label
+		if empty_label != null:
+			empty_label.visible = filters_active and count == 0
+		var base_title := str(_tab_base_titles.get(tab_index, _stock_tabs.get_tab_title(tab_index)))
+		if filters_active:
+			_stock_tabs.set_tab_title(tab_index, "%s (%d)" % [base_title, count])
+		else:
+			_stock_tabs.set_tab_title(tab_index, base_title)
 
 
 func _update_stock_selection() -> void:
@@ -491,7 +670,9 @@ func _on_part_selected(part_id: String) -> void:
 			var slots := ShipAssembly.find_compatible_slots(_context.catalog, ship, part_id)
 			if slots.size() == 1:
 				_selected_slot = str(slots[0])
-	_refresh_part_selection()
+	_update_stock_selection()
+	_apply_stock_filters()
+	_update_actions()
 
 
 func _on_buy_pressed() -> void:
@@ -509,18 +690,42 @@ func _section_label(text: String) -> Label:
 	return label
 
 
-func _build_stock_sort_bar(category: String) -> HBoxContainer:
+func _build_stock_toolbar(category: String) -> HBoxContainer:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 8)
-	var sort_label := Label.new()
-	sort_label.text = "SORT"
-	sort_label.theme_type_variation = &"Section"
-	bar.add_child(sort_label)
-	for sort_key in STOCK_SORT_KEYS.get(category, []):
-		var button := Button.new()
-		button.text = _stock_sort_button_label(category, sort_key)
-		button.pressed.connect(_on_stock_sort_pressed.bind(category, sort_key))
-		bar.add_child(button)
+
+	var show_label := Label.new()
+	show_label.text = "SHOW"
+	show_label.theme_type_variation = &"Section"
+	bar.add_child(show_label)
+
+	var owned := Button.new()
+	owned.toggle_mode = true
+	owned.text = "Owned"
+	owned.visible = not _sandbox
+	owned.set_pressed_no_signal(_filter_owned)
+	owned.toggled.connect(_on_owned_filter_toggled)
+	bar.add_child(owned)
+	_owned_filter_buttons.append(owned)
+
+	var installable := Button.new()
+	installable.toggle_mode = true
+	installable.text = "Installable now"
+	installable.set_pressed_no_signal(_filter_installable)
+	installable.toggled.connect(_on_installable_filter_toggled)
+	bar.add_child(installable)
+	_installable_filter_buttons.append(installable)
+
+	if category in SORTABLE_STOCK_CATEGORIES:
+		var sort_label := Label.new()
+		sort_label.text = "SORT"
+		sort_label.theme_type_variation = &"Section"
+		bar.add_child(sort_label)
+		for sort_key in STOCK_SORT_KEYS.get(category, []):
+			var button := Button.new()
+			button.text = _stock_sort_button_label(category, sort_key)
+			button.pressed.connect(_on_stock_sort_pressed.bind(category, sort_key))
+			bar.add_child(button)
 	return bar
 
 

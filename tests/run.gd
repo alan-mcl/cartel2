@@ -70,6 +70,7 @@ func _suite_entries(runner: TestRunner) -> Array:
 		{"name": "TestUiRegistry", "run": func() -> void: TestUiRegistry.run(runner)},
 		{"name": "TestLibrary", "run": func() -> void: TestLibrary.run(runner)},
 		{"name": "TestGameScreen", "run": func() -> void: TestGameScreen.run(runner, self)},
+		{"name": "TestRefitScreen", "run": func() -> void: TestRefitScreen.run(runner, self)},
 		{"name": "TestSession", "run": func() -> void: TestSession.run(runner)},
 		{"name": "TestGameVersion", "run": func() -> void: TestGameVersion.run(runner)},
 		{"name": "TestBackgroundTimeline", "run": func() -> void: TestBackgroundTimeline.run(runner)},

@@ -11,10 +11,8 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |B5|tools|low|bgremove tool: use APIs which work better, also include an XCF layer with the original size image|
-|B2|ui|high|refit ui: jumpy around installing things, sometimes the stats vanish, need filters for 'owned' and 'installable now'|
 |B1|combat|med|are PDCs even working?|
 |B3|art|med|orbital remove background. move to mostly the habitat styles|
-|B4|ui|high|in flight pause menu -> leaderboard: unpauses the game|
 
 ## Features
 

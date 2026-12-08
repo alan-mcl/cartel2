@@ -219,6 +219,94 @@ static func sell_part(session: GameSession, catalog: Catalog, part_id: String) -
 	return true
 
 
+## Empty string means the install would succeed. Does not check spare availability.
+static func install_refusal(
+	session: GameSession,
+	catalog: Catalog,
+	ship: OwnedShip,
+	slot: String,
+	part_id: String
+) -> String:
+	if ship == null or catalog == null or slot.is_empty() or part_id.is_empty():
+		return "Invalid install request."
+	if session != null and ship.location != session.world.habitat_id:
+		return "Ship must be docked at this habitat."
+
+	var validation := ShipAssembler.validate_install(catalog, ship, slot, part_id)
+	if not bool(validation.get("ok", false)):
+		return str(validation.get("reason", "Cannot install module."))
+
+	var trial := OwnedShip.from_dict(ship.to_dict())
+	trial.remove_module(slot)
+	trial.set_module(slot, part_id)
+	var cargo_block := CargoRequirements.cargo_aboard_violation_reason(catalog, trial)
+	if not cargo_block.is_empty():
+		return cargo_block
+	var freight_block := _freight_hold_block(session, catalog, trial)
+	if not freight_block.is_empty():
+		return freight_block
+	return ""
+
+
+static func can_obtain_part(session: GameSession, catalog: Catalog, part_id: String) -> bool:
+	if session == null or catalog == null or part_id.is_empty():
+		return false
+	if session.player.sandbox:
+		return true
+	if session.get_spare_part_count(part_id) > 0:
+		return true
+	return session.wallet.credits >= get_part_cost(catalog, part_id)
+
+
+## module_id -> true when any visible slot accepts the part (free slot or swap).
+static func fit_index(session: GameSession, catalog: Catalog, ship: OwnedShip) -> Dictionary:
+	var index: Dictionary = {}
+	if catalog == null or ship == null:
+		return index
+
+	var visible_slots := ShipAssembler.list_visible_slots(catalog, ship)
+	var free_slot_by_mount: Dictionary = {}
+	var occupied_slots: Array = []
+	for slot_variant in visible_slots:
+		var slot_id := str(slot_variant)
+		if ship.get_module_id(slot_id).is_empty():
+			var mount := ShipAssembler.slot_mount_type(slot_id)
+			if not free_slot_by_mount.has(mount):
+				free_slot_by_mount[mount] = slot_id
+		else:
+			occupied_slots.append(slot_id)
+
+	var trial_base := OwnedShip.from_dict(ship.to_dict())
+	for part_entry in list_yard_parts(catalog):
+		var part_id := str(part_entry.get("id", ""))
+		if part_id.is_empty():
+			continue
+		var module_def := catalog.get_module_def(part_id)
+		if module_def == null:
+			index[part_id] = false
+			continue
+		var allowed_mounts := ShipAssembler.module_mounts(module_def)
+		var fits := false
+		for mount_variant in allowed_mounts:
+			var mount := str(mount_variant)
+			if free_slot_by_mount.has(mount):
+				var free_slot := str(free_slot_by_mount[mount])
+				if install_refusal(session, catalog, trial_base, free_slot, part_id).is_empty():
+					fits = true
+					break
+		if not fits:
+			for slot_id_variant in occupied_slots:
+				var slot_id := str(slot_id_variant)
+				var mount := ShipAssembler.slot_mount_type(slot_id)
+				if not allowed_mounts.has(mount):
+					continue
+				if install_refusal(session, catalog, trial_base, slot_id, part_id).is_empty():
+					fits = true
+					break
+		index[part_id] = fits
+	return index
+
+
 static func install_module(
 	session: GameSession,
 	catalog: Catalog,
@@ -230,19 +318,14 @@ static func install_module(
 	if ship == null:
 		return false
 
-	if ship.location != session.world.habitat_id:
-		session.player.last_log = "Ship must be docked at this habitat."
-		session.changed.emit()
-		return false
-
 	if not session.player.sandbox and session.get_spare_part_count(part_id) <= 0:
 		session.player.last_log = "No spare part available to install."
 		session.changed.emit()
 		return false
 
-	var validation := ShipAssembler.validate_install(catalog, ship, slot, part_id)
-	if not bool(validation.get("ok", false)):
-		session.player.last_log = str(validation.get("reason", "Cannot install module."))
+	var refusal := install_refusal(session, catalog, ship, slot, part_id)
+	if not refusal.is_empty():
+		session.player.last_log = refusal
 		session.changed.emit()
 		return false
 
@@ -253,20 +336,6 @@ static func install_module(
 	if not session.player.sandbox:
 		if not session.remove_spare_part(part_id, 1):
 			return false
-
-	var trial := OwnedShip.from_dict(ship.to_dict())
-	trial.remove_module(slot)
-	trial.set_module(slot, part_id)
-	var cargo_block := CargoRequirements.cargo_aboard_violation_reason(catalog, trial)
-	if not cargo_block.is_empty():
-		session.player.last_log = cargo_block
-		session.changed.emit()
-		return false
-	var freight_block := _freight_hold_block(session, catalog, trial)
-	if not freight_block.is_empty():
-		session.player.last_log = freight_block
-		session.changed.emit()
-		return false
 
 	var previous := ship.remove_module(slot)
 	if not session.player.sandbox and not previous.is_empty():
