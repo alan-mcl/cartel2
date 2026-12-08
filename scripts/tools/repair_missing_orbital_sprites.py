@@ -9,9 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-HABITATS_DIR = ROOT / "assets/world/habitats"
 ORBITALS_DIR = ROOT / "assets/world/orbitals"
-HABITAT_PREFIX = "res://assets/world/habitats/"
 ORBITAL_PREFIX = "res://assets/world/orbitals/"
 SVG_CYCLE = [
     "torus.svg",
@@ -21,6 +19,8 @@ SVG_CYCLE = [
     "tower.svg",
     "platform.svg",
 ]
+
+
 def size_of(name: str) -> str:
     """Size token is a path segment: factory_1_m.png or ring_l_10.png."""
     parts = Path(name).stem.lower().split("_")
@@ -34,20 +34,20 @@ def res_to_path(sprite: str) -> Path:
     return ROOT / sprite.replace("res://", "")
 
 
-def catalog_used_habitat_names(worlds: dict) -> set[str]:
+def catalog_used_png_names(worlds: dict) -> set[str]:
     used: set[str] = set()
     for data in worlds.values():
         for orbital in (data.get("orbital_ring") or {}).get("orbitals") or []:
             sprite = str(orbital.get("sprite", ""))
-            if "/habitats/" in sprite or sprite.endswith("habitat_proxima.png"):
+            if sprite.endswith(".png"):
                 used.add(Path(sprite).name)
     return used
 
 
-def unused_habitat_pool(worlds: dict) -> dict[str, list[str]]:
-    used = catalog_used_habitat_names(worlds)
+def unused_png_pool(worlds: dict) -> dict[str, list[str]]:
+    used = catalog_used_png_names(worlds)
     by_size: dict[str, list[str]] = defaultdict(list)
-    for path in sorted(HABITATS_DIR.glob("*.png")):
+    for path in sorted(ORBITALS_DIR.glob("*.png")):
         if path.name in used:
             continue
         by_size[size_of(path.name)].append(path.name)
@@ -118,7 +118,7 @@ def assign_missing(
         pool = pools.get(size) or []
         if pool:
             filename = pool.pop(0)
-            sprite = f"{HABITAT_PREFIX}{filename}"
+            sprite = f"{ORBITAL_PREFIX}{filename}"
             kind = "habitat"
             habitat_by_size[size] += 1
         else:
@@ -161,7 +161,7 @@ def main() -> int:
     worlds = json.loads(worlds_path.read_text(encoding="utf-8"))
     dock_ids = load_dock_ids()
     missing = collect_missing(worlds, dock_ids)
-    pools = unused_habitat_pool(worlds)
+    pools = unused_png_pool(worlds)
     assignments, habitat_by_size, svg_by_size = assign_missing(missing, pools)
 
     surviving = 0

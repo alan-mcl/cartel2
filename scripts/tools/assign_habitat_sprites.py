@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 SIZE_SLOTS = ("xl", "l", "m", "s")
 SIZE_COUNTS = {"xl": 7, "l": 19, "m": 28, "s": 11}
-SPRITE_PREFIX = "res://assets/world/habitats/"
+SPRITE_PREFIX = "res://assets/world/orbitals/"
 
 
 def habitat_record(habitats_by_id: dict, interactable: str) -> dict | None:

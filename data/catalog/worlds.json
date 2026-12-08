@@ -16,7 +16,7 @@
 					"id": "proxima_habitat_obj",
 					"kind": "habitat",
 					"interactable": "proxima_habitat",
-					"sprite": "res://assets/world/habitat_proxima.png"
+					"sprite": "res://assets/world/orbitals/habitat_proxima.png"
 				},
 				{
 					"id": "proxima_orbital_1",
@@ -33,13 +33,13 @@
 				{
 					"id": "proxima_orbital_3",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/ring_l_12.png",
+					"sprite": "res://assets/world/orbitals/ring_l_12.png",
 					"interactable": "sta_morrow_and_sons_proxima_dock"
 				},
 				{
 					"id": "proxima_orbital_4",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/ring_l_13.png",
+					"sprite": "res://assets/world/orbitals/ring_l_13.png",
 					"interactable": "sta_mercury_communications_proxima_dock"
 				},
 				{
@@ -91,18 +91,18 @@
 					"id": "tycho_habitat_obj",
 					"kind": "habitat",
 					"interactable": "tycho_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_1.png"
+					"sprite": "res://assets/world/orbitals/torus_m_1.png"
 				},
 				{
 					"id": "tycho_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/ring_l_4.png",
+					"sprite": "res://assets/world/orbitals/ring_l_4.png",
 					"interactable": "sta_galactic_outcomes_tycho_dock"
 				},
 				{
 					"id": "tycho_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/ring_l_7.png",
+					"sprite": "res://assets/world/orbitals/ring_l_7.png",
 					"interactable": "sta_general_industrial_tycho_dock"
 				}
 			]
@@ -151,12 +151,12 @@
 					"id": "bela_habitat_obj",
 					"kind": "habitat",
 					"interactable": "bela_habitat",
-					"sprite": "res://assets/world/habitats/cylinder_l_2.png"
+					"sprite": "res://assets/world/orbitals/cylinder_l_2.png"
 				},
 				{
 					"id": "bela_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_s_3.png"
+					"sprite": "res://assets/world/orbitals/sphere_s_3.png"
 				},
 				{
 					"id": "bela_orbital_2",
@@ -197,12 +197,12 @@
 					"id": "irasia_habitat_obj",
 					"kind": "habitat",
 					"interactable": "irasia_habitat",
-					"sprite": "res://assets/world/habitats/ring_xl_3.png"
+					"sprite": "res://assets/world/orbitals/ring_xl_3.png"
 				},
 				{
 					"id": "irasia_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/ring_l_11.png",
+					"sprite": "res://assets/world/orbitals/ring_l_11.png",
 					"interactable": "sta_orion_aerospace_irasia_dock"
 				},
 				{
@@ -254,7 +254,7 @@
 					"id": "tokirev_habitat_obj",
 					"kind": "habitat",
 					"interactable": "tokirev_habitat",
-					"sprite": "res://assets/world/habitats/ring_xl_1.png"
+					"sprite": "res://assets/world/orbitals/ring_xl_1.png"
 				},
 				{
 					"id": "tokirev_orbital_1",
@@ -310,7 +310,7 @@
 					"id": "fennet_habitat_obj",
 					"kind": "habitat",
 					"interactable": "fennet_habitat",
-					"sprite": "res://assets/world/habitats/ring_xl_4.png"
+					"sprite": "res://assets/world/orbitals/ring_xl_4.png"
 				},
 				{
 					"id": "fennet_orbital_1",
@@ -356,18 +356,18 @@
 					"id": "fortuna_habitat_obj",
 					"kind": "habitat",
 					"interactable": "fortuna_habitat",
-					"sprite": "res://assets/world/habitats/ring_xl_5.png"
+					"sprite": "res://assets/world/orbitals/ring_xl_5.png"
 				},
 				{
 					"id": "fortuna_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/ring_l_10.png",
+					"sprite": "res://assets/world/orbitals/ring_l_10.png",
 					"interactable": "sta_grc_fortuna_dock"
 				},
 				{
 					"id": "fortuna_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_m_5.png",
+					"sprite": "res://assets/world/orbitals/sphere_m_5.png",
 					"interactable": "sta_octagon_fortuna_dock"
 				},
 				{
@@ -409,12 +409,12 @@
 					"id": "new_carthage_habitat_obj",
 					"kind": "habitat",
 					"interactable": "new_carthage_habitat",
-					"sprite": "res://assets/world/habitats/ring_xl_6.png"
+					"sprite": "res://assets/world/orbitals/ring_xl_6.png"
 				},
 				{
 					"id": "new_carthage_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_m_6.png",
+					"sprite": "res://assets/world/orbitals/sphere_m_6.png",
 					"interactable": "sta_crown_and_anchor_new_carthage_dock"
 				},
 				{
@@ -467,7 +467,7 @@
 					"id": "horizon_habitat_obj",
 					"kind": "habitat",
 					"interactable": "horizon_habitat",
-					"sprite": "res://assets/world/habitats/ring_xl_2.png"
+					"sprite": "res://assets/world/orbitals/ring_xl_2.png"
 				},
 				{
 					"id": "horizon_orbital_1",
@@ -523,12 +523,12 @@
 					"id": "titania_habitat_obj",
 					"kind": "habitat",
 					"interactable": "titania_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_m_4.png"
+					"sprite": "res://assets/world/orbitals/dumbell_m_4.png"
 				},
 				{
 					"id": "titania_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_m_8.png",
+					"sprite": "res://assets/world/orbitals/sphere_m_8.png",
 					"interactable": "sta_cult_of_apex_titania_dock"
 				},
 				{
@@ -588,12 +588,12 @@
 					"id": "concordia_habitat_obj",
 					"kind": "habitat",
 					"interactable": "concordia_habitat",
-					"sprite": "res://assets/world/habitats/cylinder_l_1.png"
+					"sprite": "res://assets/world/orbitals/cylinder_l_1.png"
 				},
 				{
 					"id": "pelagos_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_m_7.png",
+					"sprite": "res://assets/world/orbitals/sphere_m_7.png",
 					"interactable": "sta_terra_nova_pelagos_dock"
 				},
 				{
@@ -633,7 +633,7 @@
 					"id": "centauri_a_beltworks_habitat_obj",
 					"kind": "habitat",
 					"interactable": "centauri_a_beltworks_habitat",
-					"sprite": "res://assets/world/habitats/ring_l_1.png"
+					"sprite": "res://assets/world/orbitals/ring_l_1.png"
 				},
 				{
 					"id": "centauri_a_beltworks_orbital_1",
@@ -684,7 +684,7 @@
 					"id": "acb1_habitat_obj",
 					"kind": "habitat",
 					"interactable": "acb1_habitat",
-					"sprite": "res://assets/world/habitats/ring_m_1.png"
+					"sprite": "res://assets/world/orbitals/ring_m_1.png"
 				},
 				{
 					"id": "acb1_orbital_1",
@@ -735,7 +735,7 @@
 					"id": "acb2_habitat_obj",
 					"kind": "habitat",
 					"interactable": "acb2_habitat",
-					"sprite": "res://assets/world/habitats/torus_l_2.png"
+					"sprite": "res://assets/world/orbitals/torus_l_2.png"
 				},
 				{
 					"id": "acb2_orbital_1",
@@ -786,7 +786,7 @@
 					"id": "acb3_habitat_obj",
 					"kind": "habitat",
 					"interactable": "acb3_habitat",
-					"sprite": "res://assets/world/habitats/ring_m_5.png"
+					"sprite": "res://assets/world/orbitals/ring_m_5.png"
 				},
 				{
 					"id": "acb3_orbital_1",
@@ -837,7 +837,7 @@
 					"id": "terminus_habitat_obj",
 					"kind": "habitat",
 					"interactable": "terminus_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_3.png"
+					"sprite": "res://assets/world/orbitals/torus_m_3.png"
 				},
 				{
 					"id": "terminus_orbital_1",
@@ -888,7 +888,7 @@
 					"id": "vulcan_research_habitat_obj",
 					"kind": "habitat",
 					"interactable": "vulcan_research_habitat",
-					"sprite": "res://assets/world/habitats/cylinder_s_1.png"
+					"sprite": "res://assets/world/orbitals/cylinder_s_1.png"
 				},
 				{
 					"id": "vulcan_research_orbital_1",
@@ -959,7 +959,7 @@
 					"id": "regulus_belt_habitat_obj",
 					"kind": "habitat",
 					"interactable": "regulus_belt_habitat",
-					"sprite": "res://assets/world/habitats/ring_l_6.png"
+					"sprite": "res://assets/world/orbitals/ring_l_6.png"
 				},
 				{
 					"id": "regulus_belt_orbital_1",
@@ -1010,7 +1010,7 @@
 					"id": "denarius_ii_habitat_obj",
 					"kind": "habitat",
 					"interactable": "denarius_ii_habitat",
-					"sprite": "res://assets/world/habitats/cylinder_m_2.png"
+					"sprite": "res://assets/world/orbitals/cylinder_m_2.png"
 				},
 				{
 					"id": "denarius_ii_orbital_1",
@@ -1083,7 +1083,7 @@
 					"id": "typhon_xvi_habitat_obj",
 					"kind": "habitat",
 					"interactable": "typhon_xvi_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_m_7.png"
+					"sprite": "res://assets/world/orbitals/dumbell_m_7.png"
 				},
 				{
 					"id": "typhon_xvi_orbital_1",
@@ -1158,7 +1158,7 @@
 					"id": "pelagos_belt_habitat_obj",
 					"kind": "habitat",
 					"interactable": "pelagos_belt_habitat",
-					"sprite": "res://assets/world/habitats/sphere_l_4.png"
+					"sprite": "res://assets/world/orbitals/sphere_l_4.png"
 				},
 				{
 					"id": "pelagos_belt_orbital_1",
@@ -1202,7 +1202,7 @@
 					"id": "aurelia_habitat_obj",
 					"kind": "habitat",
 					"interactable": "aurelia_habitat",
-					"sprite": "res://assets/world/habitats/wheel_l_4.png"
+					"sprite": "res://assets/world/orbitals/wheel_l_4.png"
 				},
 				{
 					"id": "aurelia_orbital_1",
@@ -1247,7 +1247,7 @@
 					"id": "boreas_habitat_obj",
 					"kind": "habitat",
 					"interactable": "boreas_habitat",
-					"sprite": "res://assets/world/habitats/sphere_m_1.png"
+					"sprite": "res://assets/world/orbitals/sphere_m_1.png"
 				},
 				{
 					"id": "boreas_orbital_1",
@@ -1292,7 +1292,7 @@
 					"id": "calypso_vi_habitat_obj",
 					"kind": "habitat",
 					"interactable": "calypso_vi_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_m_1.png"
+					"sprite": "res://assets/world/orbitals/dumbell_m_1.png"
 				},
 				{
 					"id": "calypso_vi_orbital_1",
@@ -1354,7 +1354,7 @@
 					"id": "hesper_habitat_obj",
 					"kind": "habitat",
 					"interactable": "hesper_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_s_5.png"
+					"sprite": "res://assets/world/orbitals/dumbell_s_5.png"
 				},
 				{
 					"id": "hesper_orbital_1",
@@ -1412,7 +1412,7 @@
 					"id": "kestrel_habitat_obj",
 					"kind": "habitat",
 					"interactable": "kestrel_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_4.png"
+					"sprite": "res://assets/world/orbitals/torus_m_4.png"
 				},
 				{
 					"id": "kestrel_orbital_1",
@@ -1458,7 +1458,7 @@
 					"id": "alecto_habitat_obj",
 					"kind": "habitat",
 					"interactable": "alecto_habitat",
-					"sprite": "res://assets/world/habitats/sphere_m_2.png"
+					"sprite": "res://assets/world/orbitals/sphere_m_2.png"
 				},
 				{
 					"id": "alecto_orbital_1",
@@ -1503,7 +1503,7 @@
 					"id": "new_ceres_habitat_obj",
 					"kind": "habitat",
 					"interactable": "new_ceres_habitat",
-					"sprite": "res://assets/world/habitats/ring_l_2.png"
+					"sprite": "res://assets/world/orbitals/ring_l_2.png"
 				},
 				{
 					"id": "new_ceres_orbital_1",
@@ -1548,7 +1548,7 @@
 					"id": "virginis_belt_habitat_obj",
 					"kind": "habitat",
 					"interactable": "virginis_belt_habitat",
-					"sprite": "res://assets/world/habitats/sphere_l_1.png"
+					"sprite": "res://assets/world/orbitals/sphere_l_1.png"
 				},
 				{
 					"id": "virginis_belt_orbital_1",
@@ -1586,7 +1586,7 @@
 					"id": "varda_iii_habitat_obj",
 					"kind": "habitat",
 					"interactable": "varda_iii_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_m_2.png"
+					"sprite": "res://assets/world/orbitals/dumbell_m_2.png"
 				},
 				{
 					"id": "varda_iii_orbital_1",
@@ -1648,7 +1648,7 @@
 					"id": "varda_belt_habitat_obj",
 					"kind": "habitat",
 					"interactable": "varda_belt_habitat",
-					"sprite": "res://assets/world/habitats/wheel_l_2.png"
+					"sprite": "res://assets/world/orbitals/wheel_l_2.png"
 				},
 				{
 					"id": "varda_belt_orbital_1",
@@ -1686,7 +1686,7 @@
 					"id": "cressida_habitat_obj",
 					"kind": "habitat",
 					"interactable": "cressida_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_s_2.png"
+					"sprite": "res://assets/world/orbitals/dumbell_s_2.png"
 				},
 				{
 					"id": "cressida_orbital_1",
@@ -1696,7 +1696,7 @@
 				{
 					"id": "cressida_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_l_6.png"
+					"sprite": "res://assets/world/orbitals/sphere_l_6.png"
 				}
 			]
 		},
@@ -1731,7 +1731,7 @@
 					"id": "scoria_habitat_obj",
 					"kind": "habitat",
 					"interactable": "scoria_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_m_3.png"
+					"sprite": "res://assets/world/orbitals/dumbell_m_3.png"
 				},
 				{
 					"id": "scoria_orbital_1",
@@ -1781,7 +1781,7 @@
 					"id": "ursa_belt_habitat_obj",
 					"kind": "habitat",
 					"interactable": "ursa_belt_habitat",
-					"sprite": "res://assets/world/habitats/ring_l_3.png"
+					"sprite": "res://assets/world/orbitals/ring_l_3.png"
 				},
 				{
 					"id": "ursa_belt_orbital_1",
@@ -1819,7 +1819,7 @@
 					"id": "ursa_belt_shipyard_habitat_obj",
 					"kind": "habitat",
 					"interactable": "ursa_belt_shipyard_habitat",
-					"sprite": "res://assets/world/habitats/sphere_l_5.png"
+					"sprite": "res://assets/world/orbitals/sphere_l_5.png"
 				},
 				{
 					"id": "ursa_belt_shipyard_orbital_1",
@@ -1857,7 +1857,7 @@
 					"id": "ursa_xvi_habitat_obj",
 					"kind": "habitat",
 					"interactable": "ursa_xvi_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_m_8.png"
+					"sprite": "res://assets/world/orbitals/dumbell_m_8.png"
 				},
 				{
 					"id": "ursa_xvi_orbital_1",
@@ -1917,7 +1917,7 @@
 					"id": "ursa_xxix_habitat_obj",
 					"kind": "habitat",
 					"interactable": "ursa_xxix_habitat",
-					"sprite": "res://assets/world/habitats/ring_m_3.png"
+					"sprite": "res://assets/world/orbitals/ring_m_3.png"
 				},
 				{
 					"id": "ursa_xxix_orbital_1",
@@ -1977,7 +1977,7 @@
 					"id": "long_drift_habitat_obj",
 					"kind": "habitat",
 					"interactable": "long_drift_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_s_6.png"
+					"sprite": "res://assets/world/orbitals/dumbell_s_6.png"
 				},
 				{
 					"id": "long_drift_orbital_1",
@@ -2023,7 +2023,7 @@
 					"id": "junkers_world_habitat_obj",
 					"kind": "habitat",
 					"interactable": "junkers_world_habitat",
-					"sprite": "res://assets/world/habitats/wheel_l_3.png"
+					"sprite": "res://assets/world/orbitals/wheel_l_3.png"
 				},
 				{
 					"id": "junkers_world_orbital_1",
@@ -2068,7 +2068,7 @@
 					"id": "swan_habitat_obj",
 					"kind": "habitat",
 					"interactable": "swan_habitat",
-					"sprite": "res://assets/world/habitats/cylinder_s_2.png"
+					"sprite": "res://assets/world/orbitals/cylinder_s_2.png"
 				},
 				{
 					"id": "swan_orbital_1",
@@ -2114,7 +2114,7 @@
 					"id": "freediver_habitat_obj",
 					"kind": "habitat",
 					"interactable": "freediver_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_5.png"
+					"sprite": "res://assets/world/orbitals/torus_m_5.png"
 				},
 				{
 					"id": "freediver_orbital_1",
@@ -2160,7 +2160,7 @@
 					"id": "nostromo_habitat_obj",
 					"kind": "habitat",
 					"interactable": "nostromo_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_s_3.png"
+					"sprite": "res://assets/world/orbitals/dumbell_s_3.png"
 				},
 				{
 					"id": "nostromo_orbital_1",
@@ -2206,12 +2206,12 @@
 					"id": "eternum_habitat_obj",
 					"kind": "habitat",
 					"interactable": "eternum_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_9.png"
+					"sprite": "res://assets/world/orbitals/torus_m_9.png"
 				},
 				{
 					"id": "eternum_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_l_7.png"
+					"sprite": "res://assets/world/orbitals/sphere_l_7.png"
 				},
 				{
 					"id": "eternum_orbital_2",
@@ -2252,17 +2252,17 @@
 					"id": "cocytus_habitat_obj",
 					"kind": "habitat",
 					"interactable": "cocytus_habitat",
-					"sprite": "res://assets/world/habitats/sphere_m_3.png"
+					"sprite": "res://assets/world/orbitals/sphere_m_3.png"
 				},
 				{
 					"id": "cocytus_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/ring_l_8.png"
+					"sprite": "res://assets/world/orbitals/ring_l_8.png"
 				},
 				{
 					"id": "cocytus_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/ring_l_9.png"
+					"sprite": "res://assets/world/orbitals/ring_l_9.png"
 				}
 			]
 		},
@@ -2297,7 +2297,7 @@
 					"id": "sapphire_xvi_habitat_obj",
 					"kind": "habitat",
 					"interactable": "sapphire_xvi_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_2.png"
+					"sprite": "res://assets/world/orbitals/torus_m_2.png"
 				},
 				{
 					"id": "sapphire_xvi_orbital_1",
@@ -2357,7 +2357,7 @@
 					"id": "vesuvius_v_habitat_obj",
 					"kind": "habitat",
 					"interactable": "vesuvius_v_habitat",
-					"sprite": "res://assets/world/habitats/ring_m_2.png"
+					"sprite": "res://assets/world/orbitals/ring_m_2.png"
 				},
 				{
 					"id": "vesuvius_v_orbital_1",
@@ -2417,7 +2417,7 @@
 					"id": "tc_inner_disc_habitat_obj",
 					"kind": "habitat",
 					"interactable": "tc_inner_disc_habitat",
-					"sprite": "res://assets/world/habitats/sphere_l_2.png"
+					"sprite": "res://assets/world/orbitals/sphere_l_2.png"
 				},
 				{
 					"id": "tc_inner_disc_orbital_1",
@@ -2455,7 +2455,7 @@
 					"id": "tc_outer_disc_habitat_obj",
 					"kind": "habitat",
 					"interactable": "tc_outer_disc_habitat",
-					"sprite": "res://assets/world/habitats/wheel_l_5.png"
+					"sprite": "res://assets/world/orbitals/wheel_l_5.png"
 				},
 				{
 					"id": "tc_outer_disc_orbital_1",
@@ -2493,7 +2493,7 @@
 					"id": "terminary_habitat_obj",
 					"kind": "habitat",
 					"interactable": "terminary_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_s_7.png"
+					"sprite": "res://assets/world/orbitals/dumbell_s_7.png"
 				},
 				{
 					"id": "terminary_orbital_1",
@@ -2531,7 +2531,7 @@
 					"id": "byrsa_habitat_obj",
 					"kind": "habitat",
 					"interactable": "byrsa_habitat",
-					"sprite": "res://assets/world/habitats/ring_xl_7.png"
+					"sprite": "res://assets/world/orbitals/ring_xl_7.png"
 				},
 				{
 					"id": "byrsa_orbital_1",
@@ -2541,7 +2541,7 @@
 				{
 					"id": "byrsa_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_s_4.png"
+					"sprite": "res://assets/world/orbitals/sphere_s_4.png"
 				},
 				{
 					"id": "byrsa_orbital_3",
@@ -2591,7 +2591,7 @@
 					"id": "depot_61c_habitat_obj",
 					"kind": "habitat",
 					"interactable": "depot_61c_habitat",
-					"sprite": "res://assets/world/habitats/torus_l_1.png"
+					"sprite": "res://assets/world/orbitals/torus_l_1.png"
 				},
 				{
 					"id": "depot_61c_orbital_1",
@@ -2635,7 +2635,7 @@
 					"id": "tanit_xx_habitat_obj",
 					"kind": "habitat",
 					"interactable": "tanit_xx_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_m_6.png"
+					"sprite": "res://assets/world/orbitals/dumbell_m_6.png"
 				},
 				{
 					"id": "tanit_xx_orbital_1",
@@ -2697,7 +2697,7 @@
 					"id": "nightjar_habitat_obj",
 					"kind": "habitat",
 					"interactable": "nightjar_habitat",
-					"sprite": "res://assets/world/habitats/ring_m_4.png"
+					"sprite": "res://assets/world/orbitals/ring_m_4.png"
 				},
 				{
 					"id": "nightjar_orbital_1",
@@ -2748,12 +2748,12 @@
 					"id": "alpha_disc_habitat_obj",
 					"kind": "habitat",
 					"interactable": "alpha_disc_habitat",
-					"sprite": "res://assets/world/habitats/ring_l_5.png"
+					"sprite": "res://assets/world/orbitals/ring_l_5.png"
 				},
 				{
 					"id": "alpha_disc_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/habitats/sphere_s_2.png"
+					"sprite": "res://assets/world/orbitals/sphere_s_2.png"
 				},
 				{
 					"id": "alpha_disc_orbital_2",
@@ -2786,7 +2786,7 @@
 					"id": "cueball_habitat_obj",
 					"kind": "habitat",
 					"interactable": "cueball_habitat",
-					"sprite": "res://assets/world/habitats/cylinder_l_3.png"
+					"sprite": "res://assets/world/orbitals/cylinder_l_3.png"
 				},
 				{
 					"id": "cueball_orbital_1",
@@ -2849,7 +2849,7 @@
 					"id": "halo_station_habitat_obj",
 					"kind": "habitat",
 					"interactable": "halo_station_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_m_5.png"
+					"sprite": "res://assets/world/orbitals/dumbell_m_5.png"
 				},
 				{
 					"id": "halo_station_orbital_1",
@@ -2900,7 +2900,7 @@
 					"id": "kb_station_i_habitat_obj",
 					"kind": "habitat",
 					"interactable": "kb_station_i_habitat",
-					"sprite": "res://assets/world/habitats/sphere_m_4.png"
+					"sprite": "res://assets/world/orbitals/sphere_m_4.png"
 				},
 				{
 					"id": "kb_station_i_orbital_1",
@@ -2938,7 +2938,7 @@
 					"id": "kb_station_ii_habitat_obj",
 					"kind": "habitat",
 					"interactable": "kb_station_ii_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_6.png"
+					"sprite": "res://assets/world/orbitals/torus_m_6.png"
 				},
 				{
 					"id": "kb_station_ii_orbital_1",
@@ -2971,7 +2971,7 @@
 					"id": "kb_station_iii_habitat_obj",
 					"kind": "habitat",
 					"interactable": "kb_station_iii_habitat",
-					"sprite": "res://assets/world/habitats/cylinder_s_3.png"
+					"sprite": "res://assets/world/orbitals/cylinder_s_3.png"
 				},
 				{
 					"id": "kb_station_iii_orbital_1",
@@ -3004,7 +3004,7 @@
 					"id": "nocturn_habitat_obj",
 					"kind": "habitat",
 					"interactable": "nocturn_habitat",
-					"sprite": "res://assets/world/habitats/sphere_s_1.png"
+					"sprite": "res://assets/world/orbitals/sphere_s_1.png"
 				},
 				{
 					"id": "nocturn_orbital_1",
@@ -3041,7 +3041,7 @@
 					"id": "titania_v_habitat_obj",
 					"kind": "habitat",
 					"interactable": "titania_v_habitat",
-					"sprite": "res://assets/world/habitats/cylinder_m_1.png"
+					"sprite": "res://assets/world/orbitals/cylinder_m_1.png"
 				},
 				{
 					"id": "titania_v_orbital_1",
@@ -3104,7 +3104,7 @@
 					"id": "titania_ixx_habitat_obj",
 					"kind": "habitat",
 					"interactable": "titania_ixx_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_7.png"
+					"sprite": "res://assets/world/orbitals/torus_m_7.png"
 				},
 				{
 					"id": "titania_ixx_orbital_1",
@@ -3162,7 +3162,7 @@
 					"id": "tartarus_habitat_obj",
 					"kind": "habitat",
 					"interactable": "tartarus_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_s_4.png"
+					"sprite": "res://assets/world/orbitals/dumbell_s_4.png"
 				},
 				{
 					"id": "tartarus_orbital_1",
@@ -3211,7 +3211,7 @@
 					"id": "janus_ii_habitat_obj",
 					"kind": "habitat",
 					"interactable": "janus_ii_habitat",
-					"sprite": "res://assets/world/habitats/torus_m_8.png"
+					"sprite": "res://assets/world/orbitals/torus_m_8.png"
 				},
 				{
 					"id": "janus_ii_orbital_1",
@@ -3273,7 +3273,7 @@
 					"id": "caldera_habitat_obj",
 					"kind": "habitat",
 					"interactable": "caldera_habitat",
-					"sprite": "res://assets/world/habitats/wheel_l_1.png"
+					"sprite": "res://assets/world/orbitals/wheel_l_1.png"
 				},
 				{
 					"id": "caldera_orbital_1",
@@ -3325,7 +3325,7 @@
 					"id": "tulima_habitat_obj",
 					"kind": "habitat",
 					"interactable": "tulima_habitat",
-					"sprite": "res://assets/world/habitats/dumbell_s_1.png"
+					"sprite": "res://assets/world/orbitals/dumbell_s_1.png"
 				},
 				{
 					"id": "tulima_orbital_1",
