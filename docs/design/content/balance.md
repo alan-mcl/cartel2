@@ -25,7 +25,7 @@ Every income source and cost is compared in the same units, for the same referen
 - **Credits per hop** is the primary unit. A hop is one gate translation to an adjacent sector, plus the in-system flying at each end.
 - **Credits per GST hour** is the secondary unit. It uses the charter deadline model: each translation's entry and exit lumps (`friction × 240` GST seconds each way on public 4-space routes), plus `deadline_orbit_hours_per_hop` (2 hours) per hop.
 - **Credits per real minute** is the player's experience. Realspace and menus run one GST second per real second, while translations are lumps that take only the unspace flight's real time ([gst.md](gst.md)). So GST hours per hop are mostly translation, and real minutes per hop are mostly in-system flight and docking. Real minutes per hop have not been measured yet. Measure them in playtests and record them here; until then, compare activities per hop.
-- **Reference hulls** are the starting kits (Pegasus P101, Krypton K2, Juno 1095-JSF for the Soldier and Juno 1088 for trade-ratio sampling, Flare-ON SS, Silhouette Mk8, Wolff Warrior, and Lancer 2SD for the Researcher) plus the Pegasus P105, the 20 t hauler the Entrepreneur buys.
+- **Reference hulls** are the starting kits (Pegasus P101, Krypton K2, Krypton K3 for the Gambler, Juno 1095-JSF for the Soldier and Juno 1088 for the Speculator and trade-ratio sampling, Flare-ON SS, Silhouette Mk8, Wolff Warrior, and Lancer 2SD for the Researcher) plus the Pegasus P105, the 20 t hauler the Broker starts in and the Entrepreneur buys.
 - **Statistics:** use the median over a 30-day market window and several board seeds, and the 10th percentile when the downside matters.
 
 ## Money flow
@@ -178,9 +178,13 @@ A typical career should draw income from at least two sources, and no single sou
 
 - Every other background except the Entrepreneur starts between d20,000 and d27,000 after the D-11 module repricing. The Outlaw and the Researcher sit near the top of that band.
 - The Entrepreneur starts at d32,000 with no ship, about a fifth above the top of that band.
-- Liquid credits run from d40, after the Outlaw pays the d500 fine, to the Entrepreneur's d32,000. The Outlaw starts with d540. The Researcher starts with d550.
+- Liquid credits run from d40, after the Outlaw pays the d500 fine, to the Entrepreneur's d32,000. The Outlaw starts with d540. The Researcher starts with d550. The Mall Rat starts with d1,500. The Gambler starts with d4,000. The Broker starts with d4,500. The Speculator starts with d10,000.
 - The Wolff Warrior template is the Outlaw's ship. The published fit drops the light plate, steps the tank from large to small, and fits a Glimmer Ember instead of a Hermes N6. The Almanac stays. Those three cuts leave a used price of d25,960. The remaining d210, which would have put d250 of cash over the cap, comes out of the Outlaw's credits. A full load is 30.4 t of the 42 t limit.
 - The Lancer 2SD is the Researcher's ship: a yard-stripped 2SV remnant on the Lancer chassis (list d23,000) with fission plant, hydro-thermal drive, Ember IR, Hermes N6 (waypoints / 4-space topology), Almanac, and a four-tonne hold. Used price is d26,179. With d550 cash the start is about d26,729, still under the d27,000 cap. The chassis floor keeps this start near the top of the band.
+- The Mall Rat flies the same Pegasus P101 as the Trader (used price d20,015) from Horizon Habitat. With d1,500 cash the start is d21,515.
+- The Gambler flies a Krypton K3 (used price d21,190) from Pelagos Habitat. With d4,000 cash the start is d25,190. A mid-price antimatter refill is about 17.6% of used price, so the cash covers one fill.
+- The Broker flies a Pegasus P105 (used price d19,670) from New Carthage Habitat. With d4,500 cash the start is d24,170.
+- The Speculator flies a Juno 1088 (used price d14,584) from Fennet Habitat. With d10,000 cash the start is d24,584.
 - Reputation stays Outlaw 5, Old Money 8, Influencer 25, and 0 for everyone else. Gates start at 15, then 25, 30, 40, 50, and 75. Five and eight still unlock nothing on day one.
 - Each on-time delivery adds 1 reputation, and each late or cancelled charter removes 1 ([missions.md](missions.md)). Realised profit from trade, share sales, dividends, and salvage also grants reputation at **d1,000 per point** ([commercial_credit.md](commercial_credit.md)); starting Value(R) still prices kit reputation only.
 

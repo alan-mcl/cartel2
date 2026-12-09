@@ -451,7 +451,7 @@
       "id": "researcher",
       "name": "Researcher",
       "description": "A field researcher who bought the posting's old survey ship.",
-      "background": "You came to Titania IX for work, expecting to spend a couple of months on the gig. Years later you were still there, and the work had become routine. One day your employer put a decommissioned survey ship on the secondary market, and suddenly you made up your mind to move on.",
+      "background": "You came to Titania IX for work, expecting to spend a couple of months on the gig. Years later you were still there, and the work had become boring. One day your employer put a decommissioned survey ship on the secondary market, and suddenly you made up your mind to move on.",
       "starting_location": "Titania Habitat, orbiting the moon Titania IX.",
       "ship": "A Lancer 2SD with plenty of AU on the clock, but still sound.",
       "money": "d550 of your savings are left after the ship.",
@@ -465,6 +465,90 @@
           "name": "Lancer 2SD",
           "template_id": "lancer_2sd",
           "chassis_id": "lancer_chassis"
+        }
+      ]
+    },
+    {
+      "id": "mall_rat",
+      "name": "Mall Rat",
+      "description": "A city mall kid who saved up and bought a ship.",
+      "background": "You grew up in the middle-class sprawl of a city mall, but you always dreamed of adventure. While your friends spent their money you saved yours: car washing, weekend jobs, holiday shifts at the food court. It took years, but you've finally bought yourself a spaceship. Your family expects you back in a month.",
+      "starting_location": "Horizon Habitat, a shuttle ride up from the mall.",
+      "ship": "A used Pegasus P101. Years of minimum wage and it's finally yours.",
+      "money": "d1500 is left after the ship and the shuttle ticket.",
+      "credits": 1500,
+      "reputation": 0,
+      "habitat_id": "horizon_habitat",
+      "spare_parts": {},
+      "ships": [
+        {
+          "id": "pegasus_p101_1",
+          "name": "Pegasus P101",
+          "template_id": "pegasus_p101",
+          "chassis_id": "pegasus_chassis"
+        }
+      ]
+    },
+    {
+      "id": "gambler",
+      "name": "Gambler",
+      "description": "A casino regular who walked away ahead.",
+      "background": "You made your living in the casinos and private gaming rooms, where fortunes change hands every night and nobody is quite as wealthy as they pretend. Finally you kicked the habit, in time to walk away ahead. This go round you've bought yourself a ship and decided to try your luck somewhere new.",
+      "starting_location": "Pelagos Habitat, where your new ship is docked.",
+      "ship": "The salesman sold you on a Krypton K3.",
+      "money": "d4000 of your winnings are left.",
+      "credits": 4000,
+      "reputation": 0,
+      "habitat_id": "concordia_habitat",
+      "spare_parts": {},
+      "ships": [
+        {
+          "id": "krypton_k3_1",
+          "name": "Krypton K3",
+          "template_id": "krypton_k3",
+          "chassis_id": "krypton_chassis"
+        }
+      ]
+    },
+    {
+      "id": "broker",
+      "name": "Broker",
+      "description": "A deal-maker who bought a stake in their own ship.",
+      "background": "You spent years arranging deals and bringing merchants and pilots together. You've always made money from other people's ventures; now you've decided to take a stake in your own.",
+      "starting_location": "New Carthage Habitat - there isn't a bar here where you haven't done a deal.",
+      "ship": "A Pegasus P105, acquired with your savings and a few well placed favours.",
+      "money": "d4500 of working capital is left.",
+      "credits": 4500,
+      "reputation": 0,
+      "habitat_id": "new_carthage_habitat",
+      "spare_parts": {},
+      "ships": [
+        {
+          "id": "pegasus_p105_1",
+          "name": "Pegasus P105",
+          "template_id": "pegasus_p105",
+          "chassis_id": "pegasus_chassis"
+        }
+      ]
+    },
+    {
+      "id": "speculator",
+      "name": "Speculator",
+      "description": "An investor who sold out and moved on.",
+      "background": "You made your fortune betting on the tail end of Fennet's rapid growth. You've finally sold your holdings at a profit, and there's little left to prove by staying.",
+      "starting_location": "Fennet Habitat has settled down a bit, but it's still pretty busy.",
+      "ship": "You decided to get into commodities and bought a used Juno 1088.",
+      "money": "d10000 remains, looking for the next opening.",
+      "credits": 10000,
+      "reputation": 0,
+      "habitat_id": "fennet_habitat",
+      "spare_parts": {},
+      "ships": [
+        {
+          "id": "juno_1088_1",
+          "name": "Juno 1088",
+          "template_id": "juno_1088",
+          "chassis_id": "juno_chassis"
         }
       ]
     }

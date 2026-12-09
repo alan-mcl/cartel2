@@ -11,6 +11,8 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |B3|art|med|orbital remove background. move to mostly the habitat styles|
+|B1|ui|med|mission popup dialogs don't work well from the info screen|
+balance report is broken / long running?
 
 ## Features
 
@@ -20,6 +22,9 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F4|ui|med|refit screen: 'sort by' controls for all module types |
 |F5|ui|med|remove remaining placeholder art (orbital SVG fillers, volatile props, retrieval kit)|
+|F7|ui|med|scan charter: on scanning the target, scan dialog popup should show a "scan data captured, charter XYZ fulfilled" message|
+move the Soldier to Tokirev, swap in the Silouette with Old Money, give Old Money a luxury ship
+backgrounds for Fennet (Speculator), Pelagos (Gambler), New Carthage (Broker)
 
 ## Addenda
 

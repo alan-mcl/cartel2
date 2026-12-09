@@ -118,6 +118,10 @@ static func run(runner: TestRunner) -> void:
 	runner.check(not catalog.get_background("old_money").is_empty(), "old_money background exists")
 	runner.check(not catalog.get_background("influencer").is_empty(), "influencer background exists")
 	runner.check(not catalog.get_background("white_collar").is_empty(), "white_collar background exists")
+	runner.check(not catalog.get_background("mall_rat").is_empty(), "mall_rat background exists")
+	runner.check(not catalog.get_background("gambler").is_empty(), "gambler background exists")
+	runner.check(not catalog.get_background("broker").is_empty(), "broker background exists")
+	runner.check(not catalog.get_background("speculator").is_empty(), "speculator background exists")
 
 	_validate_power_plants(runner, catalog)
 	_validate_compute_cores(runner, catalog)

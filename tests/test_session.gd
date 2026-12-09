@@ -64,6 +64,74 @@ static func run(runner: TestRunner) -> void:
 		"influencer ship can launch"
 	)
 
+	var mall_rat := GameSession.new()
+	runner.check(
+		mall_rat.start_new_game(catalog, "MALL-1", "mall_rat"),
+		"start_new_game mall_rat succeeds"
+	)
+	runner.check_eq(mall_rat.habitat_id, "horizon_habitat", "mall_rat starts at horizon")
+	runner.check(mall_rat.docked, "mall_rat begins docked")
+	runner.check_eq(mall_rat.credits, 1500, "mall_rat credits")
+	runner.check_eq(mall_rat.player.reputation, 0, "mall_rat reputation")
+	runner.check_eq(mall_rat.owned_ships.size(), 1, "mall_rat has one ship")
+	runner.check_eq(mall_rat.owned_ships[0].chassis_id, "pegasus_chassis", "mall_rat ship chassis")
+	runner.check_eq(mall_rat.owned_ships[0].template_id, "pegasus_p101", "mall_rat flies a P101")
+	runner.check(
+		ShipAssembly.undock_blockers(catalog, mall_rat.owned_ships[0]).is_empty(),
+		"mall_rat ship can launch"
+	)
+
+	var gambler := GameSession.new()
+	runner.check(
+		gambler.start_new_game(catalog, "GAM-1", "gambler"),
+		"start_new_game gambler succeeds"
+	)
+	runner.check_eq(gambler.habitat_id, "concordia_habitat", "gambler starts at pelagos")
+	runner.check(gambler.docked, "gambler begins docked")
+	runner.check_eq(gambler.credits, 4000, "gambler credits")
+	runner.check_eq(gambler.player.reputation, 0, "gambler reputation")
+	runner.check_eq(gambler.owned_ships.size(), 1, "gambler has one ship")
+	runner.check_eq(gambler.owned_ships[0].chassis_id, "krypton_chassis", "gambler ship chassis")
+	runner.check_eq(gambler.owned_ships[0].template_id, "krypton_k3", "gambler flies a K3")
+	runner.check(
+		ShipAssembly.undock_blockers(catalog, gambler.owned_ships[0]).is_empty(),
+		"gambler ship can launch"
+	)
+
+	var broker := GameSession.new()
+	runner.check(
+		broker.start_new_game(catalog, "BRK-1", "broker"),
+		"start_new_game broker succeeds"
+	)
+	runner.check_eq(broker.habitat_id, "new_carthage_habitat", "broker starts at new carthage")
+	runner.check(broker.docked, "broker begins docked")
+	runner.check_eq(broker.credits, 4500, "broker credits")
+	runner.check_eq(broker.player.reputation, 0, "broker reputation")
+	runner.check_eq(broker.owned_ships.size(), 1, "broker has one ship")
+	runner.check_eq(broker.owned_ships[0].chassis_id, "pegasus_chassis", "broker ship chassis")
+	runner.check_eq(broker.owned_ships[0].template_id, "pegasus_p105", "broker flies a P105")
+	runner.check(
+		ShipAssembly.undock_blockers(catalog, broker.owned_ships[0]).is_empty(),
+		"broker ship can launch"
+	)
+
+	var speculator := GameSession.new()
+	runner.check(
+		speculator.start_new_game(catalog, "SPEC-1", "speculator"),
+		"start_new_game speculator succeeds"
+	)
+	runner.check_eq(speculator.habitat_id, "fennet_habitat", "speculator starts at fennet")
+	runner.check(speculator.docked, "speculator begins docked")
+	runner.check_eq(speculator.credits, 10000, "speculator credits")
+	runner.check_eq(speculator.player.reputation, 0, "speculator reputation")
+	runner.check_eq(speculator.owned_ships.size(), 1, "speculator has one ship")
+	runner.check_eq(speculator.owned_ships[0].chassis_id, "juno_chassis", "speculator ship chassis")
+	runner.check_eq(speculator.owned_ships[0].template_id, "juno_1088", "speculator flies a 1088")
+	runner.check(
+		ShipAssembly.undock_blockers(catalog, speculator.owned_ships[0]).is_empty(),
+		"speculator ship can launch"
+	)
+
 	var entrepreneur := GameSession.new()
 	runner.check(
 		entrepreneur.start_new_game(catalog, "ENT-1", "entrepreneur"),

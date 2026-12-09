@@ -1,6 +1,6 @@
 # Ships
 
-**Status:** Eight ship families below are **setting intent** from original `Ships.doc` plus the Mantis interceptor line. The **Tester** background starts with **Flare-ON SS** (first in fleet) plus one parked instance of every catalog template for shipyard testing at Proxima Habitat. Other backgrounds start with a single hull appropriate to their kit - see `data/catalog/backgrounds.json` (including **White Collar** at Irasia Habitat in a **Pegasus P103**, and **Researcher** at Titania Habitat in a **Lancer 2SD**).
+**Status:** Eight ship families below are **setting intent** from original `Ships.doc` plus the Mantis interceptor line. The **Tester** background starts with **Flare-ON SS** (first in fleet) plus one parked instance of every catalog template for shipyard testing at Proxima Habitat. Other backgrounds start with a single hull appropriate to their kit - see `data/catalog/backgrounds.json` (including **White Collar** at Irasia Habitat in a **Pegasus P103**, **Researcher** at Titania Habitat in a **Lancer 2SD**, **Mall Rat** at Horizon Habitat in a **Pegasus P101**, **Gambler** at Pelagos Habitat in a **Krypton K3**, **Broker** at New Carthage Habitat in a **Pegasus P105**, and **Speculator** at Fennet Habitat in a **Juno 1088**).
 
 **Hull sales at E-world hubs:** Each of the eleven major habitats has a **chassis dealer** (unfitted frames) and a **used-ship dealer** (manufacturer-fitted templates). **Skyedge Space Ships** and **Concord Scouts** on Proxima Habitat are the flagship lots; other hubs run local frame yards and trade-in rows. Every dealer refreshes its lot each GST day. The fraction of the catalog on offer scales with the world’s population from **20%** (Tycho) to **75%** (Proxima). **Centauri Shipyard** (and each habitat’s shipyard) fits modules on registered frames. Used ship price is chassis list cost plus half the fitted module value.
 
@@ -57,7 +57,7 @@ Just before the liquidation of GVW, they released the P103a Pegasus. This craft 
 
 ### P105
 
-Long-haul trim: spartan habitat bunks, a large hold, generous fuel, and hydro-thermal drive. Built for crews who sleep aboard between ports rather than day hops.
+Long-haul trim: spartan habitat bunks, a large hold, generous fuel, and hydro-thermal drive. Built for crews who sleep aboard between ports rather than day hops. The **Broker** background starts in a P105; the Entrepreneur buys the same hull.
 
 ### P107
 
@@ -111,7 +111,7 @@ This solid craft carries a Bellatrix Main 44 hydro-thermal engine and mounts a b
 
 ### K3
 
-The K3 is a large improvement on the K2, sporting a Bellatrix Trace antimatter engine that provides significantly more thrust and acceleration.
+The K3 is a large improvement on the K2, sporting a Bellatrix Trace antimatter engine that provides significantly more thrust and acceleration. The **Gambler** background starts in a K3.
 
 ### K4
 
@@ -165,7 +165,7 @@ Translation courier: alpha hyperdrive, compact fusion, light laser, no plasma. B
 
 ## Juno
 
-The stubby Juno is an old design now built by **General Industrial**. It is a light craft that is only slightly less popular than the older Pegasus. Known configurations include unarmed freighter **1030**, budget scout **1045**, picket **1060**, mid scout **1088**, long-hop **1090**, and upgunned scout **1095-JSF**.
+The stubby Juno is an old design now built by **General Industrial**. It is a light craft that is only slightly less popular than the older Pegasus. Known configurations include unarmed freighter **1030**, budget scout **1045**, picket **1060**, mid scout **1088**, long-hop **1090**, and upgunned scout **1095-JSF**. The **Speculator** background starts in a **1088**.
 
 ### 1030
 
