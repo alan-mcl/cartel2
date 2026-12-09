@@ -1891,6 +1891,10 @@ MESSAGE_PLACEHOLDERS = {
     "desk",
     "product",
     "title",
+    "dividend-date",
+    "dividend",
+    "pay-date",
+    "sector",
 }
 
 MESSAGE_INTEGER_RANGE_RE = re.compile(r"^\d+-\d+$")
@@ -2096,8 +2100,102 @@ def check_message_emitters(emitters: list) -> list[str]:
 
 ENCOUNTER_LOCATION_CLASSES = frozenset({"hub", "branch", "volatile", "unspace"})
 ENCOUNTER_ATTITUDES = frozenset({"passive", "hostile_player", "hostile_peer"})
-ENCOUNTER_EFFECT_KINDS = frozenset({"message", "spawn_ship", "ascidian_cluster"})
+ENCOUNTER_EFFECT_KINDS = frozenset({"message", "spawn_ship", "ascidian_cluster", "share_event"})
 ENCOUNTER_PLUGIN_IDS = frozenset()
+SHARE_EVENT_CORP_PICKS = frozenset({"local", "any"})
+
+
+def check_share_market(doc: dict, corporations: dict) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(doc, dict):
+        errors.append("share_market.json: root must be an object")
+        return errors
+    for key in (
+        "dealing_spread",
+        "drift_band",
+        "price_floor",
+        "price_ceiling",
+        "event_half_life_days",
+    ):
+        value = doc.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            errors.append(f"share_market.json: {key} must be a number")
+        elif float(value) < 0.0:
+            errors.append(f"share_market.json: {key} must be non-negative")
+    spread = doc.get("dealing_spread", 0.0)
+    if isinstance(spread, (int, float)) and not isinstance(spread, bool) and float(spread) >= 1.0:
+        errors.append("share_market.json: dealing_spread must be less than 1")
+    floor_v = doc.get("price_floor", 0.0)
+    ceiling_v = doc.get("price_ceiling", 0.0)
+    if (
+        isinstance(floor_v, (int, float))
+        and isinstance(ceiling_v, (int, float))
+        and not isinstance(floor_v, bool)
+        and not isinstance(ceiling_v, bool)
+        and float(floor_v) > float(ceiling_v)
+    ):
+        errors.append("share_market.json: price_floor must be <= price_ceiling")
+    yields = doc.get("weekly_dividend_yield", [])
+    if not isinstance(yields, list) or len(yields) < 2:
+        errors.append("share_market.json: weekly_dividend_yield must be [low, high]")
+    else:
+        for index, value in enumerate(yields[:2]):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or float(value) < 0.0:
+                errors.append(
+                    f"share_market.json: weekly_dividend_yield[{index}] must be a non-negative number"
+                )
+    tiers = doc.get("tiers", [])
+    if not isinstance(tiers, list) or not tiers:
+        errors.append("share_market.json: tiers must be a non-empty array")
+    else:
+        previous_shares = -1
+        seen_ids: set[str] = set()
+        for index, tier in enumerate(tiers):
+            label = f"share_market.json tiers[{index}]"
+            if not isinstance(tier, dict):
+                errors.append(f"{label}: must be an object")
+                continue
+            tier_id = str(tier.get("id", "")).strip()
+            if not tier_id:
+                errors.append(f"{label}: missing id")
+            elif tier_id in seen_ids:
+                errors.append(f"{label}: duplicate id '{tier_id}'")
+            else:
+                seen_ids.add(tier_id)
+            if not str(tier.get("name", "")).strip():
+                errors.append(f"{label}: missing name")
+            min_shares = tier.get("min_shares")
+            if not isinstance(min_shares, int) or isinstance(min_shares, bool) or min_shares < 1:
+                errors.append(f"{label}: min_shares must be an integer >= 1")
+            elif min_shares <= previous_shares:
+                errors.append(f"{label}: min_shares must ascend")
+            else:
+                previous_shares = min_shares
+            desk_offers = tier.get("desk_offers")
+            if not isinstance(desk_offers, int) or isinstance(desk_offers, bool) or desk_offers < 0:
+                errors.append(f"{label}: desk_offers must be a non-negative integer")
+            bonus = tier.get("charter_rate_bonus", 0.0)
+            if isinstance(bonus, bool) or not isinstance(bonus, (int, float)) or float(bonus) < 0.0:
+                errors.append(f"{label}: charter_rate_bonus must be a non-negative number")
+            if "principal_fares" in tier and not isinstance(tier.get("principal_fares"), bool):
+                errors.append(f"{label}: principal_fares must be a boolean")
+    prices = doc.get("nominal_prices", {})
+    if not isinstance(prices, dict):
+        errors.append("share_market.json: nominal_prices must be an object")
+    else:
+        for corp_id in corporations:
+            if corp_id not in prices:
+                errors.append(f"share_market.json: missing nominal_prices for '{corp_id}'")
+                continue
+            price = prices.get(corp_id)
+            if not isinstance(price, int) or isinstance(price, bool) or price <= 0:
+                errors.append(
+                    f"share_market.json: nominal_prices['{corp_id}'] must be a positive integer"
+                )
+        for corp_id in prices:
+            if corp_id not in corporations:
+                errors.append(f"share_market.json: unknown corporation '{corp_id}' in nominal_prices")
+    return errors
 
 
 def check_encounters(doc: dict, ships: dict) -> list[str]:
@@ -2188,6 +2286,30 @@ def check_encounters(doc: dict, ships: dict) -> list[str]:
                 extra = effect.get("extra_count", 0)
                 if not isinstance(extra, int) or extra < 0:
                     errors.append(f"{fx_label}: extra_count must be a non-negative integer")
+            if kind == "share_event":
+                if not set(str(cls) for cls in classes).issubset({"hub", "branch"}):
+                    errors.append(f"{fx_label}: share_event limited to hub and branch")
+                corp_pick = str(effect.get("corporation", "")).strip()
+                if corp_pick not in SHARE_EVENT_CORP_PICKS:
+                    errors.append(
+                        f"{fx_label}: corporation must be one of {sorted(SHARE_EVENT_CORP_PICKS)}"
+                    )
+                for range_key in ("price_shift", "special_dividend", "dividend_scale"):
+                    if range_key not in effect:
+                        continue
+                    pair = effect.get(range_key)
+                    if not isinstance(pair, list) or len(pair) != 2:
+                        errors.append(f"{fx_label}: {range_key} must be [min, max]")
+                        continue
+                    for bound_index, bound in enumerate(pair):
+                        if isinstance(bound, bool) or not isinstance(bound, (int, float)):
+                            errors.append(
+                                f"{fx_label}: {range_key}[{bound_index}] must be a number"
+                            )
+                if "dividend_weeks" in effect:
+                    weeks = effect.get("dividend_weeks")
+                    if not isinstance(weeks, int) or isinstance(weeks, bool) or weeks < 1:
+                        errors.append(f"{fx_label}: dividend_weeks must be an integer >= 1")
     return errors
 
 
@@ -2557,6 +2679,7 @@ def main() -> int:
             load_object(CATALOG / "corporate_office_ticker.json"),
         )
     )
+    errors.extend(check_share_market(load_object(CATALOG / "share_market.json"), corporations))
 
     if "gst" not in player:
         errors.append("player.json: missing gst block")

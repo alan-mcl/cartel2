@@ -1,0 +1,90 @@
+{
+  "dealing_spread": 0.02,
+  "drift_band": 0.12,
+  "price_floor": 0.7,
+  "price_ceiling": 1.3,
+  "event_half_life_days": 10,
+  "weekly_dividend_yield": [
+    0.002,
+    0.005
+  ],
+  "tiers": [
+    {
+      "id": "shareholder",
+      "name": "Shareholder",
+      "min_shares": 1,
+      "desk_offers": 2,
+      "charter_rate_bonus": 0.0,
+      "principal_fares": false
+    },
+    {
+      "id": "associate",
+      "name": "Associate",
+      "min_shares": 5,
+      "desk_offers": 3,
+      "charter_rate_bonus": 0.05,
+      "principal_fares": false
+    },
+    {
+      "id": "partner",
+      "name": "Partner",
+      "min_shares": 10,
+      "desk_offers": 4,
+      "charter_rate_bonus": 0.1,
+      "principal_fares": false
+    },
+    {
+      "id": "principal",
+      "name": "Principal",
+      "min_shares": 20,
+      "desk_offers": 4,
+      "charter_rate_bonus": 0.15,
+      "principal_fares": true
+    }
+  ],
+  "nominal_prices": {
+    "andean_consolidated": 1175,
+    "atlas_concern": 1525,
+    "biogenesis": 1475,
+    "carthage_mercantile": 1325,
+    "chettiar": 950,
+    "chimera": 1325,
+    "continuity_foundation": 1575,
+    "creus": 1100,
+    "crown_and_anchor": 1400,
+    "cult_of_apex": 1225,
+    "dar_al_nour": 1000,
+    "deepspace": 1675,
+    "evergreen": 950,
+    "four_rivers_zaibatsu": 1750,
+    "galactic_outcomes": 975,
+    "general_industrial": 1575,
+    "grc": 1625,
+    "greenfields": 1150,
+    "guangzhou_mercantile": 1625,
+    "hanseatic_guild": 1550,
+    "himalaya_triad": 1050,
+    "holt_winters": 1675,
+    "house_of_roth": 1725,
+    "karaquazen": 1750,
+    "liveworlds": 1025,
+    "mercury_communications": 1725,
+    "meridian": 1100,
+    "microdonald": 1050,
+    "monday": 950,
+    "morrow_and_sons": 1350,
+    "octagon": 1575,
+    "oklahoma_combine": 1650,
+    "orion_aerospace": 1175,
+    "orion_spur": 1050,
+    "pacific_triad": 1350,
+    "pararamcovidia": 925,
+    "praetorium": 1125,
+    "sakuraya_shinise": 1300,
+    "seven_bells": 1075,
+    "snedecorp": 1250,
+    "terra_nova": 1400,
+    "tukey": 1050,
+    "universal_house": 1275
+  }
+}

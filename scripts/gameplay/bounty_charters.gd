@@ -37,6 +37,9 @@ static func evaluate_offer_for_ship(
 			"reason": "Requires reputation %d (yours %d)."
 			% [min_reputation, session.player.reputation],
 		}
+	var share_gate := ShareholderStanding.offer_share_gate(session, catalog, offer)
+	if not bool(share_gate.get("ok", false)):
+		return share_gate
 	var assembled := ShipAssembler.assemble_owned(catalog, ship)
 	if assembled.modules_in_category("weapon").is_empty():
 		return {"ok": false, "reason": "Contract requires an armed ship."}

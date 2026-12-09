@@ -6,6 +6,40 @@ static func run(runner: TestRunner) -> void:
 	_test_weighted_splits(runner)
 	_test_peacekeeping_desk_total(runner)
 	_test_bar_desk_total(runner)
+	_test_corporate_shareholder_slice(runner)
+
+
+static func _test_corporate_shareholder_slice(runner: TestRunner) -> void:
+	var catalog := Catalog.load_default()
+	var habitat_id := "proxima_habitat"
+	var building_id := "corp_creus_proxima_office"
+	var day := 11
+	var run_seed := 9090
+	var counts := DeskCharterBoards.counts_for_building(
+		catalog, habitat_id, building_id, ScanCharters.BOARD_CORPORATE, day, run_seed
+	)
+	var rolled := int(counts["scan"]) + int(counts["bounty"]) + int(counts["retrieval"])
+	var slice := ShareholderStanding.max_desk_offers(catalog)
+	var generated := DeskCharterBoards.generate_for_habitat(catalog, habitat_id, day, run_seed)
+	var scan_rows: Array = generated["scan"].get(building_id, [])
+	var bounty_rows: Array = generated["bounty"].get(building_id, [])
+	var retrieval_rows: Array = generated["retrieval"].get(building_id, [])
+	var posted := scan_rows.size() + bounty_rows.size() + retrieval_rows.size()
+	runner.check_eq(posted, rolled + slice, "desk total: corporate posts roll plus shareholder slice")
+	var shareholder := 0
+	for group in [scan_rows, bounty_rows, retrieval_rows]:
+		for offer_variant in group:
+			var offer: Dictionary = offer_variant
+			if not bool(offer.get("shareholder_offer", false)):
+				continue
+			shareholder += 1
+			runner.check(int(offer.get("min_shares", 0)) > 0, "desk total: shareholder offer has min_shares")
+			runner.check_eq(
+				str(offer.get("corporation_id", "")),
+				"creus",
+				"desk total: shareholder offer carries corporation_id"
+			)
+	runner.check_eq(shareholder, slice, "desk total: shareholder slice count")
 
 
 static func _test_weighted_splits(runner: TestRunner) -> void:

@@ -26,6 +26,28 @@ static func reputation_line(entry: Dictionary) -> String:
 	return "Requires reputation %d" % minimum
 
 
+static func shareholder_line(session: GameSession, catalog: Catalog, entry: Dictionary) -> String:
+	var minimum := int(entry.get("min_shares", 0))
+	var corp_id := str(entry.get("corporation_id", "")).strip_edges()
+	if corp_id.is_empty():
+		return ""
+	var ticker := ""
+	if catalog != null:
+		ticker = MessageEmitterTokens.corp_ticker(catalog.get_corporation(corp_id))
+	if ticker.is_empty():
+		ticker = corp_id
+	if minimum > 0:
+		return "Shareholders: %d+ %s shares" % [minimum, ticker]
+	if session == null or catalog == null:
+		return ""
+	var bonus := ShareholderStanding.charter_rate_bonus(session, catalog, corp_id)
+	if bonus <= 0.0:
+		return ""
+	var tier := ShareholderStanding.tier_for(session, catalog, corp_id)
+	var tier_name := str(tier.get("name", "Shareholder")).strip_edges()
+	return "%s %s rate +%d%%" % [ticker, tier_name, int(round(bonus * 100.0))]
+
+
 static func habitat_name(catalog: Catalog, habitat_id: String) -> String:
 	if catalog == null:
 		return habitat_id

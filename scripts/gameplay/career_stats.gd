@@ -7,6 +7,8 @@ const REV_CHARTERS := "charters"
 const REV_COMMODITIES := "commodities"
 const REV_SALVAGE := "salvage"
 const REV_PARTS := "parts"
+const REV_DIVIDENDS := "dividends"
+const REV_SHARES := "shares"
 
 const EXP_COMMODITIES := "commodities"
 const EXP_SHIPS := "ships"
@@ -16,6 +18,7 @@ const EXP_AMMUNITION := "ammunition"
 const EXP_REPAIRS := "repairs"
 const EXP_SANCTIONS := "sanctions"
 const EXP_MISSION_PENALTIES := "mission_penalties"
+const EXP_SHARES := "shares"
 
 static var _career_id_factory: Callable = Callable()
 
@@ -295,6 +298,21 @@ func record_part_sale(proceeds: int) -> void:
 func record_part_purchase(cost: int) -> void:
 	if cost > 0:
 		_add_expense(EXP_PARTS, cost)
+
+
+func record_dividend_income(amount: int) -> void:
+	if amount > 0:
+		_add_revenue(REV_DIVIDENDS, amount)
+
+
+func record_share_sale(proceeds: int) -> void:
+	if proceeds > 0:
+		_add_revenue(REV_SHARES, proceeds)
+
+
+func record_share_purchase(cost: int) -> void:
+	if cost > 0:
+		_add_expense(EXP_SHARES, cost)
 
 
 func record_fuel_spend(cost: int) -> void:

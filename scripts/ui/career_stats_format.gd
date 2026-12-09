@@ -31,6 +31,10 @@ static func revenue_label(source: String) -> String:
 			return "Salvage"
 		CareerStats.REV_PARTS:
 			return "Spare parts sold"
+		CareerStats.REV_DIVIDENDS:
+			return "Dividends"
+		CareerStats.REV_SHARES:
+			return "Share sales"
 		_:
 			return source.capitalize()
 
@@ -49,5 +53,7 @@ static func expense_label(source: String) -> String:
 			return "Sanctions"
 		CareerStats.EXP_MISSION_PENALTIES:
 			return "Mission penalties"
+		CareerStats.EXP_SHARES:
+			return "Share purchases"
 		_:
 			return source.capitalize()

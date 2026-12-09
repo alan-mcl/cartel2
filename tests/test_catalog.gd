@@ -127,6 +127,7 @@ static func run(runner: TestRunner) -> void:
 	_validate_habitat_buildings(runner, catalog)
 	_validate_corporate_headquarters(runner, catalog)
 	_validate_corporation_logos(runner, catalog)
+	_validate_share_market(runner, catalog)
 
 
 static func _validate_corporation_logos(runner: TestRunner, catalog: Catalog) -> void:
@@ -140,6 +141,34 @@ static func _validate_corporation_logos(runner: TestRunner, catalog: Catalog) ->
 			ResourceLoader.exists(logo_path),
 			"corporation %s logo path loads" % corp_id
 		)
+
+
+static func _validate_share_market(runner: TestRunner, catalog: Catalog) -> void:
+	var cfg := catalog.get_share_market_config()
+	runner.check(not cfg.is_empty(), "share market config loads")
+	var tiers: Variant = cfg.get("tiers", [])
+	runner.check(typeof(tiers) == TYPE_ARRAY and tiers.size() >= 4, "share market has ascending tiers")
+	var previous := 0
+	for tier_variant in tiers:
+		var tier: Dictionary = tier_variant
+		var minimum := int(tier.get("min_shares", 0))
+		runner.check(minimum > previous, "share market tier min_shares ascend")
+		previous = minimum
+	var prices: Dictionary = cfg.get("nominal_prices", {})
+	for corp_variant in catalog.list_corporations():
+		var corp_id := str(corp_variant.get("id", ""))
+		runner.check(int(prices.get(corp_id, 0)) > 0, "share market prices %s" % corp_id)
+	var encounters: Array = catalog.get_encounters_config().get("encounters", [])
+	var share_kinds := 0
+	for entry_variant in encounters:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		for effect_variant in entry_variant.get("effects", []):
+			if typeof(effect_variant) != TYPE_DICTIONARY:
+				continue
+			if str(effect_variant.get("kind", "")) == "share_event":
+				share_kinds += 1
+	runner.check(share_kinds >= 4, "share market encounters present")
 
 
 static func _validate_habitat_buildings(runner: TestRunner, catalog: Catalog) -> void:

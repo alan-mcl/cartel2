@@ -136,6 +136,9 @@ func _describe_scan_offer(offer: Dictionary, ship_id: String) -> Dictionary:
 func _describe_bounty_offer(offer: Dictionary, ship_id: String) -> Dictionary:
 	var lines: Array = []
 	lines.append(VolatileTranslation.charter_site_fee_line(offer, false))
+	var share_line := CharterBoard.shareholder_line(_context.session, _context.catalog, offer)
+	if not share_line.is_empty():
+		lines.append(share_line)
 	var timing := _charter_timing_line(offer)
 	if not timing.is_empty():
 		lines.append(timing)
@@ -289,6 +292,9 @@ func _scan_offer_lines(offer: Dictionary) -> Array:
 	var reputation_line := CharterBoard.reputation_line(offer)
 	if not reputation_line.is_empty():
 		lines.append(reputation_line)
+	var share_line := CharterBoard.shareholder_line(_context.session, _context.catalog, offer)
+	if not share_line.is_empty():
+		lines.append(share_line)
 	var timing := _charter_timing_line(offer)
 	if not timing.is_empty():
 		lines.append(timing)
@@ -379,6 +385,9 @@ func _cancel_retrieval(charter: Dictionary, _ship_id: String) -> bool:
 func _retrieval_offer_lines(offer: Dictionary) -> Array:
 	var lines: Array = []
 	lines.append(VolatileTranslation.charter_site_fee_line(offer, true))
+	var share_line := CharterBoard.shareholder_line(_context.session, _context.catalog, offer)
+	if not share_line.is_empty():
+		lines.append(share_line)
 	var timing := _charter_timing_line(offer)
 	if not timing.is_empty():
 		lines.append(timing)

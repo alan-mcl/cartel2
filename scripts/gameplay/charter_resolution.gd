@@ -36,7 +36,8 @@ static func settle_on_dock(
 	penalty: int,
 	late_log: String,
 	paid_log: String,
-	unpaid_log: String
+	unpaid_log: String,
+	catalog: Catalog = null
 ) -> void:
 	if session == null:
 		return
@@ -49,11 +50,15 @@ static func settle_on_dock(
 			session.career.record_mission_penalty(penalty)
 	elif reward > 0:
 		var bonus := early_finish_bonus_amount(reward, session, charter)
-		var total := reward + bonus
+		var rate_bonus := shareholder_rate_bonus_amount(reward, session, catalog, charter)
+		var total := reward + bonus + rate_bonus
 		session.add_credits(total)
 		var message := paid_log
 		if bonus > 0:
-			message = "%s Early bonus d%d." % [paid_log.strip_edges(), bonus]
+			message = "%s Early bonus d%d." % [message.strip_edges(), bonus]
+		if rate_bonus > 0:
+			var tier_name := shareholder_tier_name(session, catalog, charter)
+			message = "%s %s rate d%d." % [message.strip_edges(), tier_name, rate_bonus]
 		log_with_reputation_delta(session, 1, message)
 		if not session.player.sandbox:
 			session.career.missions_completed_on_time += 1
@@ -63,6 +68,36 @@ static func settle_on_dock(
 		if not session.player.sandbox:
 			session.career.missions_completed_on_time += 1
 	session.changed.emit()
+
+
+static func shareholder_rate_bonus_amount(
+	reward: int,
+	session: GameSession,
+	catalog: Catalog,
+	charter: Dictionary
+) -> int:
+	if reward <= 0 or session == null or catalog == null:
+		return 0
+	if is_late(session, charter):
+		return 0
+	var corp_id := str(charter.get("corporation_id", "")).strip_edges()
+	if corp_id.is_empty():
+		return 0
+	var fraction := ShareholderStanding.charter_rate_bonus(session, catalog, corp_id)
+	if fraction <= 0.0:
+		return 0
+	return int(round(float(reward) * fraction))
+
+
+static func shareholder_tier_name(
+	session: GameSession,
+	catalog: Catalog,
+	charter: Dictionary
+) -> String:
+	var corp_id := str(charter.get("corporation_id", "")).strip_edges()
+	var tier := ShareholderStanding.tier_for(session, catalog, corp_id)
+	var name := str(tier.get("name", "")).strip_edges()
+	return name if not name.is_empty() else "Shareholder"
 
 
 static func fail_missed_deadline(session: GameSession, penalty: int, log_line: String) -> void:

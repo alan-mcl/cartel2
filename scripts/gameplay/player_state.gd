@@ -24,6 +24,10 @@ var hyperdrive_calc: Dictionary = {}
 var volatile_translations: Array = []
 ## Active bounty contracts: target contact id -> volatile sector id for kill/disable credit.
 var bounty_contract_sectors: Dictionary = {}
+## Corporation id -> share count.
+var share_holdings: Dictionary = {}
+## Corporation id -> total credits paid for current lot (for average cost display).
+var share_cost_basis: Dictionary = {}
 
 
 func player_to_dict() -> Dictionary:
@@ -98,6 +102,8 @@ func to_session_dict() -> Dictionary:
 		"hyperdrive_calc": _hyperdrive_calc_to_save(hyperdrive_calc),
 		"volatile_translations": VolatileTranslation.to_save_array(volatile_translations),
 		"bounty_contract_sectors": bounty_contract_sectors.duplicate(),
+		"share_holdings": share_holdings.duplicate(),
+		"share_cost_basis": share_cost_basis.duplicate(),
 	}
 
 
@@ -112,6 +118,8 @@ func load_session_dict(data: Dictionary) -> void:
 	hyperdrive_calc = _hyperdrive_calc_from_variant(data.get("hyperdrive_calc", {}))
 	volatile_translations = VolatileTranslation.from_save_array(data.get("volatile_translations", []))
 	bounty_contract_sectors = _string_dict_from_variant(data.get("bounty_contract_sectors", {}))
+	share_holdings = _int_dict_from_variant(data.get("share_holdings", {}))
+	share_cost_basis = _int_dict_from_variant(data.get("share_cost_basis", {}))
 
 
 func is_salvaged(interactable_id: String) -> bool:

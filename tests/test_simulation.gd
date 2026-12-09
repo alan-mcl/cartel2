@@ -91,6 +91,11 @@ static func _test_default_economy_registration(runner: TestRunner, _catalog: Cat
 		simulation.get_subsystem("economy") is EconomySubsystem,
 		"simulation: economy subsystem type"
 	)
+	runner.check(simulation.has_subsystem("share_market"), "simulation: share_market registered by default")
+	runner.check(
+		simulation.get_subsystem("share_market") is ShareMarketSubsystem,
+		"simulation: share_market subsystem type"
+	)
 
 
 static func _test_day_crossing_reposts_quotes(runner: TestRunner, catalog: Catalog) -> void:

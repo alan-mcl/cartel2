@@ -14,14 +14,14 @@
         "{product} - manufactured to specification, supplied with confidence.",
         "For crews who know the difference: {product} from {brand}.",
         "{product}. No compromises hidden in the small print.",
-        "{product} — a considered investment in operational continuity.",
+        "{product} \u2014 a considered investment in operational continuity.",
         "Specify {product} with confidence; {brand} maintains the documentation.",
         "For demanding schedules, {product} offers a dependable standard.",
-        "{product} — performance supported by clear service terms.",
+        "{product} \u2014 performance supported by clear service terms.",
         "Discover how {product} can support your vessel's operating profile.",
         "{brand} supplies {product} to operators who value consistency.",
         "An informed choice today: {product}, available through {brand}.",
-        "{product} — designed to integrate with professional workflows."
+        "{product} \u2014 designed to integrate with professional workflows."
       ],
       "job": [
         "Contract posted: {title}, destination {destination}; {2-6} berths still open.",
@@ -36,7 +36,7 @@
         "{brand} invites expressions of interest for {title} at {destination}.",
         "A new contract opportunity is available: {title}, destination {destination}.",
         "Operators with suitable capacity are invited to review {title} for {destination}.",
-        "{title} at {destination} — clear terms and particulars available at this desk.",
+        "{title} at {destination} \u2014 clear terms and particulars available at this desk.",
         "Consider your next deployment: {title}, with work scheduled at {destination}."
       ],
       "recruitment": [
@@ -57,21 +57,21 @@
       ],
       "brand": [
         "Ask at this desk about {brand}.",
-        "{brand} — services for serious operators.",
+        "{brand} \u2014 services for serious operators.",
         "Enquire regarding {brand}; particulars available here.",
         "Our {brand} desk serves clients throughout the sector.",
         "{brand}: established standards, clear terms.",
-        "{brand} — a considered choice for established operators.",
+        "{brand} \u2014 a considered choice for established operators.",
         "Ask our desk about the services available through {brand}.",
         "{brand} maintains a professional presence across the sector.",
         "Learn more about {brand}; our team can provide the relevant particulars.",
         "An established name, with terms available for review: {brand}.",
-        "{brand} — professional service, clearly presented."
+        "{brand} \u2014 professional service, clearly presented."
       ]
     },
     "blunt": {
       "sku": [
-        "{product}. Built to take a beating — ask about our {2-12}-month service plans.",
+        "{product}. Built to take a beating \u2014 ask about our {2-12}-month service plans.",
         "Need {product}? We sell what works, not brochures.",
         "{brand} {product} - fit it and fly.",
         "{product}. It works. That's the point.",
@@ -133,7 +133,7 @@
       "brand": [
         "{brand}. We do the work.",
         "Need {brand}? Talk to the desk.",
-        "{brand} — no brochure required.",
+        "{brand} \u2014 no brochure required.",
         "We run {brand} out of this office. Ask.",
         "{brand}. Straight deal or walk.",
         "{brand}. Get what you came for.",
@@ -162,7 +162,7 @@
         "Great news for your next run: {product} is available!",
         "Come say hello and see what {product} can do for your ship!",
         "Your next upgrade could be {product} from {brand}!",
-        "Fresh equipment, fresh possibilities — ask us about {product}!",
+        "Fresh equipment, fresh possibilities \u2014 ask us about {product}!",
         "Make room for better journeys with {product}!",
         "Need a hand choosing? Our team can help you find the right {product}.",
         "{product} is ready for a new home aboard your ship!"
@@ -183,7 +183,7 @@
         "Make today a working day! {title} is available for {destination}.",
         "Got a destination in mind? There's work waiting at {destination}!",
         "One more contract, one more story to tell: {title}, {destination}!",
-        "Let's get those engines earning — ask about {title} at {destination}!",
+        "Let's get those engines earning \u2014 ask about {title} at {destination}!",
         "Your schedule has room for one more adventure, doesn't it?"
       ],
       "recruitment": [
@@ -196,7 +196,7 @@
         "Looking for flexible work? Our independent contracts could be just the ticket.",
         "Fly your way, work with us!",
         "New opportunities are opening for independent pilots and crews.",
-        "We love working with independent pilots — let's find something that suits you!",
+        "We love working with independent pilots \u2014 let's find something that suits you!",
         "There's room in our network for good people and well-run ships.",
         "Bring your experience; we'll bring the opportunities!",
         "Let's make your next contract a good one. Ask about joining {brand}.",
@@ -206,13 +206,13 @@
         "Let's talk contracts, destinations and what works for your crew!"
       ],
       "brand": [
-        "Come ask about {brand} — we'd love to help!",
+        "Come ask about {brand} \u2014 we'd love to help!",
         "{brand} is available right here at the desk!",
         "Looking for {brand}? You're in the right place!",
-        "Try {brand} — customers keep coming back!",
+        "Try {brand} \u2014 customers keep coming back!",
         "Good news: {brand} is open for business today!",
         "Good to see you! Ask us about {brand}!",
-        "Come on over — the {brand} team is ready to help!",
+        "Come on over \u2014 the {brand} team is ready to help!",
         "There's always something happening at {brand}. Take a look!",
         "Your next good decision might start with {brand}!",
         "Pop by the desk and discover what {brand} can do for you!",
@@ -284,7 +284,7 @@
         "{brand}. Compliance documentation available on request.",
         "Authorised {brand} services only at this desk.",
         "Operators must meet standards before {brand} engagement.",
-        "{brand} — mandatory procedures apply.",
+        "{brand} \u2014 mandatory procedures apply.",
         "Procure {brand} through approved channels only.",
         "{brand}. Approved procedures apply without exception.",
         "Use of {brand} services is subject to eligibility review.",
@@ -296,33 +296,33 @@
     },
     "slick": {
       "sku": [
-        "{product} — ask how {brand} fits your ship.",
+        "{product} \u2014 ask how {brand} fits your ship.",
         "Limited run on {product}. {brand} clients get first look.",
         "{product} moves fast. {brand} desk can hold one.",
         "You want {product}? {brand} makes it simple.",
-        "{product} — franchise pricing for {brand} partners.",
+        "{product} \u2014 franchise pricing for {brand} partners.",
         "Smart money buys {product} through {brand}.",
         "{product} on the board today. {brand} terms apply.",
         "Don't fly without {product}. {brand} has stock.",
         "{product} is moving. The question is whether you'll get yours.",
         "Smart operators are already asking about {product}. Ask before they do.",
         "There's a reason {product} keeps coming up in the right conversations.",
-        "{product} — get ahead of the market while the terms are good.",
+        "{product} \u2014 get ahead of the market while the terms are good.",
         "Your competitors have seen {product}. Have you?",
         "Ask now about {product}; availability can change between shifts.",
         "{brand} knows how to put {product} in the right hands.",
         "Make your next move look obvious in hindsight: {product}.",
         "Good timing is a competitive advantage. Ask about {product}.",
-        "{product} — the kind of upgrade people notice after you've bought it."
+        "{product} \u2014 the kind of upgrade people notice after you've bought it."
       ],
       "brand": [
-        "{brand} — limited availability, ask today.",
+        "{brand} \u2014 limited availability, ask today.",
         "Smart operators know {brand} when they see it.",
         "Your next contract starts with {brand}.",
         "{brand}: the desk favourite this quarter.",
         "Don't leave without hearing about {brand}.",
         "Everybody's talking {brand}. Find out why.",
-        "{brand}. You didn't hear it here first — you heard it here early.",
+        "{brand}. You didn't hear it here first \u2014 you heard it here early.",
         "People in the know are asking about {brand}.",
         "Get acquainted with {brand} before everyone else catches on.",
         "{brand}: the name behind a few very interesting opportunities.",
@@ -332,13 +332,13 @@
         "There's the public offer, and then there's the conversation. Ask {brand}."
       ],
       "job": [
-        "{title} to {destination} — {brand} is paying.",
+        "{title} to {destination} \u2014 {brand} is paying.",
         "Hot contract: {title}, {destination}. Ask {brand}.",
         "{brand} needs a ship for {title} at {destination}.",
         "Easy money: {title}, {destination}. {brand} desk.",
         "{title} at {destination}. {brand} bonus if you leave today.",
         "Still open: {title} bound for {destination}.",
-        "{title} to {destination} — get in before another operator does.",
+        "{title} to {destination} \u2014 get in before another operator does.",
         "{brand} has a ship-sized opening: {title}, {destination}.",
         "Good contract, useful destination. Ask about {title} at {destination}.",
         "{title} at {destination}. The board won't hold your place for long.",
@@ -351,7 +351,7 @@
       ],
       "recruitment": [
         "Independent? {brand} wants your callsign on file.",
-        "Join the {brand} network — terms you'll like.",
+        "Join the {brand} network \u2014 terms you'll like.",
         "Crew wanted. {brand} pays on time.",
         "Bring your ship to {brand}. We keep you busy.",
         "Qualified pilots: {brand} has contracts waiting.",
@@ -360,7 +360,7 @@
         "Your callsign has value. Make sure the right desks know it.",
         "Good operators get remembered. Sign on with {brand} and stay in circulation.",
         "We have contracts, you have a ship. Let's make the introduction.",
-        "Keep your options open — the {brand} network is worth knowing.",
+        "Keep your options open \u2014 the {brand} network is worth knowing.",
         "Want better access to work? Put your name where the contracts start.",
         "Qualified pilots don't need a permanent employer. They need the right contacts.",
         "Bring your ship, keep your freedom, and let {brand} find you work.",
@@ -369,19 +369,19 @@
     },
     "courtly": {
       "sku": [
-        "{product} — supplied under {brand} warrant.",
+        "{product} \u2014 supplied under {brand} warrant.",
         "The house recommends {product} for discerning crews.",
         "{product}, as offered through {brand}.",
         "Enquire after {product}; {brand} maintains the line.",
-        "{product} — quality befitting {brand} clients.",
+        "{product} \u2014 quality befitting {brand} clients.",
         "Permit us to mention {product} from {brand}.",
         "{product} remains available to {brand} patrons.",
         "A considered choice: {product}, by {brand}.",
-        "{product} — selected for those who value a proper standard.",
+        "{product} \u2014 selected for those who value a proper standard.",
         "The house would commend {product} to a discerning operator.",
         "{product}, supplied with the care and discretion our clients expect.",
         "May we draw your attention to {product}, maintained by {brand}.",
-        "{product} — a fitting choice for a vessel of distinction.",
+        "{product} \u2014 a fitting choice for a vessel of distinction.",
         "The quality of {product} speaks quietly, as quality should.",
         "We would be pleased to arrange the supply of {product}.",
         "{product}, offered to established clients in good standing."
@@ -389,7 +389,7 @@
       "brand": [
         "The house is pleased to offer {brand}.",
         "Enquire discreetly regarding {brand}.",
-        "{brand} — a long-standing obligation honoured here.",
+        "{brand} \u2014 a long-standing obligation honoured here.",
         "Guests may ask after {brand} at this desk.",
         "It is our custom to provide {brand} to qualified clients.",
         "{brand}, maintained as tradition demands.",
@@ -397,7 +397,7 @@
         "Those acquainted with {brand} will know where to enquire.",
         "The house continues its association with {brand}.",
         "An introduction to {brand} may be arranged at this desk.",
-        "{brand} — a name carried forward with care.",
+        "{brand} \u2014 a name carried forward with care.",
         "We remain at your service for matters concerning {brand}.",
         "Clients of standing may enquire privately about {brand}.",
         "{brand} is available here, as it has been for generations."
@@ -408,7 +408,7 @@
         "{brand} seeks an operator for {title} at {destination}.",
         "Field service: {title}, {destination}. Enquire within.",
         "Qualified crews may tender for {title}, {destination}.",
-        "{title} — passage to {destination} under published terms.",
+        "{title} \u2014 passage to {destination} under published terms.",
         "The house posts {title}, with destination {destination}, for suitable operators.",
         "Those of proven standing may enquire after {title} at {destination}.",
         "{brand} would welcome a discreet enquiry regarding {title}, {destination}.",
@@ -435,5 +435,10 @@
         "Let us speak privately about future engagements and mutually agreeable terms."
       ]
     }
-  }
+  },
+  "quote": [
+    "{corporation-ticker} last {price}, day {move}.",
+    "IR quote: {corporation-ticker} {price} ({move}). Next dividend {dividend-date}.",
+    "{corporation} marked {price}; day move {move}."
+  ]
 }

@@ -608,8 +608,12 @@ static func evaluate_offer_for_ship(
 
 	if bool(offer.get("requires_player_affiliation", false)):
 		var corp_id := str(offer.get("corporation_id", ""))
-		if not PlayerAffiliation.is_affiliated(session, corp_id):
-			return {"ok": false, "reason": "Requires affiliation with %s." % offer.get("corporation_name", corp_id)}
+		if not PlayerAffiliation.is_affiliated(session, corp_id, catalog):
+			return {
+				"ok": false,
+				"reason": "Requires Principal standing in %s (20 shares)."
+				% offer.get("corporation_name", corp_id),
+			}
 
 	var min_reputation := int(offer.get("min_reputation", 0))
 	if min_reputation > 0 and session.player.reputation < min_reputation:

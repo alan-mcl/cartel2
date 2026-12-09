@@ -12,6 +12,26 @@ static func run(runner: TestRunner) -> void:
 	_test_peer_combat_aim(runner, catalog)
 	_test_celebrity_ships(runner, catalog)
 	_test_forced_grant_run_seed(runner, catalog)
+	_test_share_event(runner, catalog)
+
+
+static func _test_share_event(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(catalog)
+	session.enter_sector(catalog, "proxima", false)
+	var encounters := EncounterSubsystem.new()
+	runner.check(
+		encounters.grant_for_location(session, catalog, "share_rally", "proxima", "hub"),
+		"encounters: share_rally grants"
+	)
+	var plan := encounters.get_active_plan()
+	runner.check_eq(str(plan.get("id", "")), "share_rally", "encounters: share_rally plan id")
+	var bindings: Dictionary = plan.get("bindings", {})
+	runner.check(not str(bindings.get("corporation", "")).is_empty(), "encounters: share_event binds corporation")
+	runner.check(not str(bindings.get("move", "")).is_empty(), "encounters: share_event binds move")
+	runner.check(session.world.share_events.size() >= 1, "encounters: share_event applied once on grant")
+	var count := session.world.share_events.size()
+	encounters._apply_share_event_if_needed(session, catalog)
+	runner.check_eq(session.world.share_events.size(), count, "encounters: share_event not reapplied")
 
 
 static func _session(catalog: Catalog) -> GameSession:
@@ -73,9 +93,9 @@ static func _test_once_flag(runner: TestRunner, catalog: Catalog) -> void:
 		"once": true,
 		"effects": [{"kind": "message", "log": "Once."}],
 	}
-	var entries: Array = catalog.encounters_config.get("encounters", [])
-	entries.append(extra)
-	catalog.encounters_config["encounters"] = entries
+	var previous: Array = catalog.encounters_config.get("encounters", []).duplicate(true)
+	## Isolate the roll so catalog weight changes do not miss this fixture.
+	catalog.encounters_config["encounters"] = [extra]
 	session.enter_sector(catalog, "centauri_a_beltworks", false)
 	encounters.on_event(
 		session,
@@ -99,6 +119,7 @@ static func _test_once_flag(runner: TestRunner, catalog: Catalog) -> void:
 		str(encounters.get_active_plan().get("id", "")) != "test_once",
 		"encounters: once id not rolled again"
 	)
+	catalog.encounters_config["encounters"] = previous
 
 
 static func _test_peer_combat_aim(_runner: TestRunner, catalog: Catalog) -> void:

@@ -77,6 +77,7 @@ func grant_for_location(
 	if _plan_requires_celebrity(def) and str(plan.get("bindings", {}).get("celebrity_pilot_id", "")).is_empty():
 		return false
 	_active = plan
+	_apply_share_event_if_needed(session, catalog)
 	return true
 
 
@@ -264,6 +265,7 @@ func _handle_arrival(session: GameSession, catalog: Catalog, evt: Dictionary) ->
 		return
 
 	_active = plan
+	_apply_share_event_if_needed(session, catalog)
 	var encounter_id := str(plan.get("id", ""))
 	if bool(picked.get("once", false)) and not encounter_id.is_empty():
 		if not _seen_ids.has(encounter_id):
@@ -367,6 +369,7 @@ func _resolve_encounter(
 	var spawns: Array = []
 	var ascidians := {}
 	var messages := {}
+	var share_event := {}
 	for effect in effects:
 		var kind := str(effect.get("kind", ""))
 		match kind:
@@ -382,6 +385,9 @@ func _resolve_encounter(
 				spawns.append(spawn_row)
 			"ascidian_cluster":
 				ascidians = _ascidian_cluster_record(effect, session, catalog, rng)
+			"share_event":
+				if share_event.is_empty():
+					share_event = _share_event_record(session, catalog, effect, bindings, rng)
 
 	return {
 		"id": encounter_id,
@@ -393,6 +399,8 @@ func _resolve_encounter(
 		"messages": messages,
 		"spawns": spawns,
 		"ascidians": ascidians,
+		"share_event": share_event,
+		"share_event_applied": false,
 	}
 
 
@@ -479,7 +487,93 @@ func _substitute(
 	out = out.replace("{celebrity}", str(bindings.get("celebrity", "")))
 	out = out.replace("{sector}", str(bindings.get("sector", "")))
 	out = out.replace("{habitat}", str(bindings.get("habitat", "")))
+	out = out.replace("{corporation}", str(bindings.get("corporation", "")))
+	out = out.replace("{corporation-ticker}", str(bindings.get("corporation-ticker", "")))
+	out = out.replace("{move}", str(bindings.get("move", "")))
+	out = out.replace("{dividend}", str(bindings.get("dividend", "")))
+	out = out.replace("{pay-date}", str(bindings.get("pay-date", "")))
 	return out.strip_edges()
+
+
+func _apply_share_event_if_needed(session: GameSession, catalog: Catalog) -> void:
+	if session == null or _active.is_empty():
+		return
+	if bool(_active.get("share_event_applied", false)):
+		return
+	var record: Variant = _active.get("share_event", {})
+	if typeof(record) != TYPE_DICTIONARY or record.is_empty():
+		_active["share_event_applied"] = true
+		return
+	ShareMarket.apply_event(session, record)
+	_active["share_event_applied"] = true
+
+
+func _share_event_record(
+	session: GameSession,
+	catalog: Catalog,
+	effect: Dictionary,
+	bindings: Dictionary,
+	rng: RandomNumberGenerator
+) -> Dictionary:
+	var pick := str(effect.get("corporation", "local")).strip_edges()
+	var corp := {}
+	if pick == "any":
+		var corps := catalog.list_corporations()
+		if not corps.is_empty():
+			corp = corps[rng.randi_range(0, corps.size() - 1)]
+	else:
+		corp = CorporatePresence.pick_corporation(catalog, session.world.sector_id, rng.randf())
+	var corp_id := str(corp.get("id", "")).strip_edges()
+	if corp_id.is_empty():
+		return {}
+	var corp_name := str(corp.get("name", corp_id))
+	var ticker := MessageEmitterTokens.corp_ticker(corp)
+	if ticker.is_empty():
+		ticker = corp_name
+	bindings["corporation"] = corp_name
+	bindings["corporation-ticker"] = ticker
+
+	var day := CommodityEconomy.gst_day(session.world.gst_seconds)
+	var week := ShareMarket.gst_week(day)
+	var record := {
+		"corporation_id": corp_id,
+		"start_day": day,
+		"headline": "",
+	}
+	if effect.has("price_shift"):
+		var shift := _roll_range(effect.get("price_shift"), rng)
+		record["price_shift"] = shift
+		var pct := int(round(absf(shift) * 100.0))
+		bindings["move"] = ("+%d%%" if shift >= 0.0 else "-%d%%") % pct
+	if effect.has("special_dividend"):
+		var special := int(round(_roll_range(effect.get("special_dividend"), rng)))
+		record["special_dividend"] = maxi(0, special)
+		record["special_dividend_week"] = week + 1
+		bindings["dividend"] = "d%d" % maxi(0, special)
+		var pay_gst := float((week + 1) * 7) * float(GalacticCalendar.SECONDS_PER_DAY)
+		bindings["pay-date"] = GalacticCalendar.format_date_only(pay_gst)
+	if effect.has("dividend_scale"):
+		var scale := _roll_range(effect.get("dividend_scale"), rng)
+		record["dividend_scale"] = scale
+		record["dividend_scale_start_week"] = week + 1
+		record["dividend_weeks"] = maxi(1, int(effect.get("dividend_weeks", 1)))
+		if not bindings.has("move"):
+			bindings["move"] = "suspended" if scale <= 0.0 else ("×%.2f" % scale)
+	if effect.has("headline"):
+		record["headline"] = str(effect.get("headline", ""))
+	return record
+
+
+func _roll_range(value: Variant, rng: RandomNumberGenerator) -> float:
+	if typeof(value) == TYPE_ARRAY and value.size() >= 2:
+		var low := float(value[0])
+		var high := float(value[1])
+		if high < low:
+			var swap := low
+			low = high
+			high = swap
+		return rng.randf_range(low, high)
+	return float(value)
 
 
 func _plan_requires_celebrity(def: Dictionary) -> bool:

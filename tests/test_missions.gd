@@ -325,8 +325,12 @@ static func _test_affiliation_gate_blocks(runner: TestRunner, catalog: Catalog) 
 		"corporation_id": "creus",
 		"corporation_name": "Creus Corporation",
 	}
-	var check := PassengerCharters.evaluate_offer_for_ship(session, catalog, offer, ship.id, 0)
-	runner.check(not bool(check.get("ok", false)), "missions: affiliation gate blocks accept")
+	session.player.share_holdings["creus"] = 19
+	var blocked := PassengerCharters.evaluate_offer_for_ship(session, catalog, offer, ship.id, 0)
+	runner.check(not bool(blocked.get("ok", false)), "missions: affiliation gate blocks at 19 shares")
+	session.player.share_holdings["creus"] = 20
+	var allowed := PassengerCharters.evaluate_offer_for_ship(session, catalog, offer, ship.id, 0)
+	runner.check(bool(allowed.get("ok", false)), "missions: affiliation gate allows at 20 shares")
 
 
 static func _test_cancel_before_departure(runner: TestRunner, catalog: Catalog) -> void:

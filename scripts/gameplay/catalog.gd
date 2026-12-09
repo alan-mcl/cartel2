@@ -33,6 +33,7 @@ const PLOTLINES_PATH := "res://data/catalog/plotlines.json"
 const ENCOUNTERS_PATH := "res://data/catalog/encounters.json"
 const CELEBRITY_PILOTS_PATH := "res://data/catalog/celebrity_pilots.json"
 const CORPORATE_OFFICE_TICKER_PATH := "res://data/catalog/corporate_office_ticker.json"
+const SHARE_MARKET_PATH := "res://data/catalog/share_market.json"
 const STARS_PATH := "res://data/catalog/stars.json"
 const TUTORIAL_TIPS_PATH := "res://data/catalog/tutorial_tips.json"
 const CORP_LOGO_DIR := "res://assets/ui/corps/logos"
@@ -73,6 +74,7 @@ var plotlines_by_id: Dictionary = {}
 var encounters_config: Dictionary = {}
 var celebrity_pilots_by_id: Dictionary = {}
 var corporate_office_ticker_config: Dictionary = {}
+var share_market_config: Dictionary = {}
 var stars_by_name: Dictionary = {}
 var tutorial_tips_by_id: Dictionary = {}
 ## File order preserved for tip presentation when several are pending.
@@ -123,6 +125,7 @@ func load_all() -> void:
 	encounters_config = _load_json_object(ENCOUNTERS_PATH)
 	celebrity_pilots_by_id = _load_indexed_array(CELEBRITY_PILOTS_PATH)
 	corporate_office_ticker_config = _load_json_object(CORPORATE_OFFICE_TICKER_PATH)
+	share_market_config = _load_json_object(SHARE_MARKET_PATH)
 	stars_by_name = _load_json_object(STARS_PATH)
 	_load_tutorial_tips()
 
@@ -405,6 +408,10 @@ func list_corporations() -> Array:
 
 func get_corporate_office_ticker_config() -> Dictionary:
 	return corporate_office_ticker_config
+
+
+func get_share_market_config() -> Dictionary:
+	return share_market_config
 
 
 func get_message_emitter(id: String) -> Dictionary:

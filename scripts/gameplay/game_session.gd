@@ -288,6 +288,10 @@ func start_new_game(
 	world.fuel_quotes.clear()
 	world.fuel_quotes_day = -1
 	world.route_friction_delta.clear()
+	player.share_holdings.clear()
+	player.share_cost_basis.clear()
+	world.share_events.clear()
+	world.share_dividend_week = ShareMarket.gst_week(CommodityEconomy.gst_day(world.gst_seconds))
 
 	var ships: Variant = kit.get("ships", [])
 	if typeof(ships) != TYPE_ARRAY:

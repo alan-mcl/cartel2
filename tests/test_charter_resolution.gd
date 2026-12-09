@@ -15,6 +15,7 @@ static func run(runner: TestRunner) -> void:
 	_test_sandbox_skips_career(runner, catalog)
 	_test_scan_satisfaction(runner, catalog)
 	_test_books_keep_save_keys(runner)
+	_test_shareholder_rate_bonus(runner, catalog)
 
 
 static func _session(runner: TestRunner, catalog: Catalog, callsign: String) -> GameSession:
@@ -355,6 +356,52 @@ static func _test_books_keep_save_keys(runner: TestRunner) -> void:
 	runner.check_eq(loaded.passengers.allocate_id(), "charter_2", "charter book: passenger ids keep the charter_ prefix")
 	runner.check_eq(loaded.scans.allocate_id(), "scan_4", "charter book: scan ids keep the scan_ prefix")
 	runner.check_eq(loaded.bounties.allocate_id(), "bounty_5", "charter book: bounty ids keep the bounty_ prefix")
+
+
+static func _test_shareholder_rate_bonus(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "RES-SHARE")
+	if session == null:
+		return
+	session.player.share_holdings["creus"] = 10
+	var before := session.credits
+	var charter := _charter(100, session.gst_seconds + 100.0)
+	charter["corporation_id"] = "creus"
+	CharterResolution.settle_on_dock(
+		session,
+		charter,
+		25,
+		"late",
+		"Charter complete.",
+		"unpaid",
+		catalog
+	)
+	## Partner tier is +10% of reward.
+	runner.check_eq(session.credits, before + 110, "charter resolution: shareholder rate bonus when on time")
+	runner.check(
+		session.last_log.find("Partner rate d10") >= 0,
+		"charter resolution: shareholder rate log line"
+	)
+
+	var late_session := _session(runner, catalog, "RES-SHARE-LATE")
+	late_session.player.share_holdings["creus"] = 10
+	late_session.world.gst_seconds = 500.0
+	var late_before := late_session.credits
+	var late_charter := _charter(100, 100.0)
+	late_charter["corporation_id"] = "creus"
+	CharterResolution.settle_on_dock(
+		late_session,
+		late_charter,
+		25,
+		"late",
+		"Charter complete.",
+		"unpaid",
+		catalog
+	)
+	runner.check_eq(
+		late_session.credits,
+		late_before - 25,
+		"charter resolution: shareholder rate not paid when late"
+	)
 
 
 static func _best_docked_ship(session: GameSession, catalog: Catalog, habitat_id: String) -> OwnedShip:

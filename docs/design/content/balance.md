@@ -33,6 +33,7 @@ Every income source and cost is compared in the same units, for the same referen
 | Flow | Today | Target |
 | --- | --- | --- |
 | Commodity trade | Listing quantity is the book at the posted price. Trades move that price and recover over GST days. | A book-limited hold earns 1.5 to 3 times the best charter hop for the same hull. |
+| Share dealing | Buy at mid quote; sell at mid less dealing spread. Weekly dividends are modest (catalog yield band). | Principal (20 shares) costs roughly one starting kit; rate bonus and Principal fares are the main income path, not dividend farming. |
 | Passenger charters | Terminal and bar boards. Pay scales by role, comfort tier, and route. | The benchmark for a 1-hop run. |
 | Freight charters | Terminal board. Lots reserve tonnes; several can stack to one destination when the hold fits. | At least half of passenger pay per GST hour on a stacked 1-hop run (P101/P105). |
 | Scan contracts | Low, narrow pay band for an active scan at a volatile site or planet. Volatile-site pay scales **×1 … ×3.5** for translation N 4–9; 7–9 roll more often at high-population habitats. | Below charters per hop at 4-space, unless the site carries combat risk or a deeper layer. |
@@ -173,7 +174,7 @@ A typical career should draw income from at least two sources, and no single sou
 
 ## Backgrounds
 
-**Today:** starting nett worth is credits, plus the kit at the used-price rule on its current fit, plus spare parts at 50%, minus unpaid fines. Every player start, including the Tester fleet, loads the catalog template. None of them carries a private module list. The Tester kit is outside the wealth band.
+**Today:** starting nett worth is credits, plus the kit at the used-price rule on its current fit, plus spare parts at 50%, plus corporate shares at current sell prices, minus unpaid fines. Every player start, including the Tester fleet, loads the catalog template. None of them carries a private module list. The Tester kit is outside the wealth band. Share purchases and sales book through career expense/revenue `shares`; dividends book as revenue `dividends`.
 
 - Every other background except the Entrepreneur starts between d20,000 and d27,000 after the D-11 module repricing. The Outlaw sits near the top of that band.
 - The Entrepreneur starts at d32,000 with no ship, about a fifth above the top of that band.

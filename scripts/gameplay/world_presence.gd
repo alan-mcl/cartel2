@@ -33,6 +33,10 @@ var market_pressure_day: int = -1
 var fuel_quotes: Dictionary = {}
 var fuel_quotes_day: int = -1
 var route_friction_delta: Dictionary = {}
+## Active share-market event records (price shifts, special dividends, yield scales).
+var share_events: Array = []
+## Last GST week for which dividends were settled; -1 means unset (legacy load).
+var share_dividend_week: int = -1
 
 
 func advance_gst(seconds: float) -> void:
@@ -196,6 +200,8 @@ func to_session_dict() -> Dictionary:
 		"route_friction_delta": route_friction_delta.duplicate(),
 		"market_pressure_day": market_pressure_day,
 		"market_pressure": _pressure_to_save(market_pressure),
+		"share_events": share_events.duplicate(true),
+		"share_dividend_week": share_dividend_week,
 	}
 
 
@@ -227,6 +233,22 @@ func load_session_dict(data: Dictionary, default_gst_seconds: float) -> void:
 	else:
 		market_pressure_day = -1
 	market_pressure = _pressure_from_save(data.get("market_pressure", {}))
+	share_events = _share_events_from_save(data.get("share_events", []))
+	if data.has("share_dividend_week"):
+		share_dividend_week = int(data.get("share_dividend_week", -1))
+	else:
+		share_dividend_week = -1
+
+
+static func _share_events_from_save(value: Variant) -> Array:
+	if typeof(value) != TYPE_ARRAY:
+		return []
+	var out: Array = []
+	for entry_variant in value:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		out.append((entry_variant as Dictionary).duplicate(true))
+	return out
 
 
 static func _pressure_to_save(pressure: Dictionary) -> Dictionary:

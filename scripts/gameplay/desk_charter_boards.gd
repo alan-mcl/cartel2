@@ -14,6 +14,7 @@ const BAR_WEIGHT_BOUNTY := 5
 const BAR_WEIGHT_RETRIEVAL := 10
 
 const BAR_ROUND_OFFER_INDEX_START := 1000
+const SHAREHOLDER_OFFER_INDEX_START := 2000
 
 const VOLATILE_DESK_KINDS: PackedStringArray = ["scan", "bounty", "retrieval"]
 
@@ -24,6 +25,10 @@ static func bar_round_run_seed(session_run_seed: int, building_id: String) -> in
 
 static func desk_seed(day: int, habitat_id: String, building_id: String, run_seed: int) -> int:
 	return int(hash("%d:%d:%s:%s:desk" % [run_seed, day, habitat_id, building_id]))
+
+
+static func shareholder_seed(day: int, habitat_id: String, building_id: String, run_seed: int) -> int:
+	return int(hash("%d:%d:%s:%s:shareholder" % [run_seed, day, habitat_id, building_id]))
 
 
 static func roll_desk_total(rng: RandomNumberGenerator, population_billions: float) -> int:
@@ -248,6 +253,58 @@ static func _empty_bar_slices() -> Dictionary:
 	}
 
 
+static func generate_shareholder_offers_for_building(
+	catalog: Catalog,
+	habitat_id: String,
+	building_id: String,
+	day: int,
+	run_seed: int,
+	index_start: int
+) -> Dictionary:
+	var out := {"scan": [], "bounty": [], "retrieval": []}
+	var total := ShareholderStanding.max_desk_offers(catalog)
+	if total <= 0:
+		return out
+	var building := catalog.get_building(building_id)
+	if building.is_empty():
+		return out
+	if catalog.get_building_type(building) != ScanCharters.BOARD_CORPORATE:
+		return out
+	var corp_id := str(building.get("corporation_id", "")).strip_edges()
+	if corp_id.is_empty():
+		return out
+	var corp_name := str(catalog.get_corporation(corp_id).get("name", corp_id))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = shareholder_seed(day, habitat_id, building_id, run_seed)
+	var split := split_dual_desk(total, rng)
+	var kind_index := index_start
+	for kind_key in VOLATILE_DESK_KINDS:
+		var count := int(split.get(kind_key, 0))
+		if count <= 0:
+			continue
+		var offers := generate_volatile_offers_for_building(
+			catalog,
+			habitat_id,
+			building_id,
+			ScanCharters.BOARD_CORPORATE,
+			day,
+			run_seed + 17,
+			kind_key,
+			kind_index,
+			count
+		)
+		for offer_index in range(offers.size()):
+			var offer: Dictionary = offers[offer_index]
+			var slot := kind_index - index_start + offer_index
+			offer["min_shares"] = ShareholderStanding.min_shares_for_desk_slot(catalog, slot)
+			offer["corporation_id"] = corp_id
+			offer["corporation_name"] = corp_name
+			offer["shareholder_offer"] = true
+		out[kind_key] = offers
+		kind_index += offers.size()
+	return out
+
+
 ## Same desk totals and mixes as `MissionSubsystem._populate_habitat_boards`.
 static func generate_for_habitat(
 	catalog: Catalog,
@@ -346,6 +403,23 @@ static func generate_for_habitat(
 			volatile_indices[kind_key] = int(volatile_indices[kind_key]) + offers.size()
 			if not offers.is_empty():
 				volatile_boards[kind_key][building_id] = offers
+		if building_type == ScanCharters.BOARD_CORPORATE:
+			var shareholder_slices := generate_shareholder_offers_for_building(
+				catalog,
+				habitat_id,
+				building_id,
+				day,
+				run_seed,
+				SHAREHOLDER_OFFER_INDEX_START
+			)
+			for kind_key in VOLATILE_DESK_KINDS:
+				var extra: Array = shareholder_slices.get(kind_key, [])
+				if extra.is_empty():
+					continue
+				var existing: Array = volatile_boards[kind_key].get(building_id, [])
+				existing.append_array(extra)
+				volatile_boards[kind_key][building_id] = existing
+				volatile_indices[kind_key] = int(volatile_indices[kind_key]) + extra.size()
 		scan_index = int(volatile_indices["scan"])
 		bounty_index = int(volatile_indices["bounty"])
 		retrieval_index = int(volatile_indices["retrieval"])

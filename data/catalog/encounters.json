@@ -21,6 +21,75 @@
       ]
     },
     {
+      "id": "share_rally",
+      "location_classes": ["hub", "branch"],
+      "weight": 0.5,
+      "effects": [
+        {
+          "kind": "message",
+          "log": "{corporation} shares jump {move} on heavy IR desk traffic.",
+          "headline": "WIRE — {corporation-ticker} rallies {move}."
+        },
+        {
+          "kind": "share_event",
+          "corporation": "local",
+          "price_shift": [0.04, 0.12]
+        }
+      ]
+    },
+    {
+      "id": "share_slump",
+      "location_classes": ["hub", "branch"],
+      "weight": 0.5,
+      "effects": [
+        {
+          "kind": "message",
+          "log": "{corporation} marks a {move} slide after a thin IR briefing.",
+          "headline": "WIRE — {corporation-ticker} slips {move}."
+        },
+        {
+          "kind": "share_event",
+          "corporation": "local",
+          "price_shift": [-0.12, -0.04]
+        }
+      ]
+    },
+    {
+      "id": "special_dividend",
+      "location_classes": ["hub", "branch"],
+      "weight": 0.35,
+      "effects": [
+        {
+          "kind": "message",
+          "log": "{corporation} declares a special dividend of {dividend} a share, payable {pay-date}.",
+          "headline": "WIRE — {corporation-ticker} special dividend {dividend}."
+        },
+        {
+          "kind": "share_event",
+          "corporation": "any",
+          "special_dividend": [8, 35]
+        }
+      ]
+    },
+    {
+      "id": "dividend_suspension",
+      "location_classes": ["hub", "branch"],
+      "weight": 0.35,
+      "effects": [
+        {
+          "kind": "message",
+          "log": "{corporation} suspends its ordinary weekly dividend pending a board review.",
+          "headline": "WIRE — {corporation-ticker} dividend suspended."
+        },
+        {
+          "kind": "share_event",
+          "corporation": "any",
+          "dividend_scale": [0.0, 0.0],
+          "dividend_weeks": 2
+        }
+      ]
+    },
+    {
       "id": "salvage_dispute",
       "location_classes": ["branch"],
       "weight": 1,

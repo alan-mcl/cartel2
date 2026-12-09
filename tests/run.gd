@@ -102,6 +102,7 @@ func _suite_entries(runner: TestRunner) -> Array:
 		{"name": "TestUnspaceShards", "run": func() -> void: TestUnspaceShards.run(runner)},
 		{"name": "TestUnspaceAscidianHazards", "run": func() -> void: TestUnspaceAscidianHazards.run(runner)},
 		{"name": "TestEconomy", "run": func() -> void: TestEconomy.run(runner)},
+		{"name": "TestShareMarket", "run": func() -> void: TestShareMarket.run(runner)},
 		{"name": "TestCommodityCargo", "run": func() -> void: TestCommodityCargo.run(runner)},
 		{"name": "TestCargoRequirements", "run": func() -> void: TestCargoRequirements.run(runner)},
 		{"name": "TestClock", "run": func() -> void: TestClock.run(runner)},

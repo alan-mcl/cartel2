@@ -6,6 +6,7 @@ const SOURCE_BRAND := "brand"
 const SOURCE_JOB := "job"
 const SOURCE_TRADE := "trade"
 const SOURCE_RECRUITMENT := "recruitment"
+const SOURCE_QUOTE := "quote"
 
 const _VOICE_FALLBACK := "polished"
 const _VALID_VOICES: Array[String] = [
@@ -65,6 +66,8 @@ static func next_line(
 		if not trade.is_empty():
 			sources.append(SOURCE_TRADE)
 		sources.append(SOURCE_RECRUITMENT)
+		if ShareMarket.nominal_price(catalog, corp_id) > 0:
+			sources.append(SOURCE_QUOTE)
 
 	if sources.is_empty():
 		return ""
@@ -87,6 +90,8 @@ static func next_line(
 			)
 		SOURCE_RECRUITMENT:
 			return _sample_recruitment(session, catalog, corp, voice_def, rng)
+		SOURCE_QUOTE:
+			return _sample_quote(session, catalog, corp, corp_id, rng)
 		_:
 			return ""
 
@@ -286,6 +291,39 @@ static func _sample_recruitment(
 		return ""
 	var template: String = str(templates[rng.randi_range(0, templates.size() - 1)])
 	return _apply_desk_template(session, catalog, corp, rng, template)
+
+
+static func _sample_quote(
+	session: GameSession,
+	catalog: Catalog,
+	corp: Dictionary,
+	corp_id: String,
+	rng: RandomNumberGenerator
+) -> String:
+	var cfg := catalog.get_corporate_office_ticker_config()
+	var templates: Array = _string_array(cfg.get("quote", []))
+	if templates.is_empty():
+		return ""
+	var day := CommodityEconomy.gst_day(session.world.gst_seconds)
+	var price := ShareMarket.quote(catalog, session, corp_id, day)
+	if price <= 0:
+		return ""
+	var change := ShareMarket.day_change(catalog, session, corp_id, day)
+	var move := ("%+d" % change) if change != 0 else "unch"
+	var next_gst := ShareMarket.next_dividend_gst_seconds(day)
+	var template: String = str(templates[rng.randi_range(0, templates.size() - 1)])
+	return _apply_desk_template(
+		session,
+		catalog,
+		corp,
+		rng,
+		template,
+		{
+			"price": "d%d" % price,
+			"move": move,
+			"dividend-date": GalacticCalendar.format_date_only(next_gst),
+		}
+	)
 
 
 static func _string_array(value: Variant) -> Array:

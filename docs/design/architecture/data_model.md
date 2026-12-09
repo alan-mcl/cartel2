@@ -45,6 +45,7 @@ All catalog arrays are indexed by string `id` at load time. Duplicate ids log er
 | `plotlines.json` | array | Background arc state machines (states, transitions, optional ticker lines and desk gigs) |
 | `celebrity_pilots.json` | array | Celebrity pilots for tickers and hub encounters (signature ships, livery) |
 | `encounters.json` | object | Random encounter definitions (`chance`, `encounters[]` effects by location class) |
+| `share_market.json` | object | Share dealing spread, drift clamp, dividend yield, shareholder tiers, and per-corporation nominal prices |
 | `tutorial_tips.json` | array | First-encounter tutorial cards (triggers, optional UI anchors, title/body copy) |
 
 Loader: `scripts/gameplay/catalog.gd` - `Catalog.load_default()`. Modules merge from `data/catalog/modules/*.json` into `ModuleDef` records; `AssembledShip.installed_modules[].data` is `ModuleDef`. `chassis.json` materialises as `ChassisDef`; `AssembledShip.chassis_def` is the single chassis source after assembly (gameplay reads the record; dictionary `to_dict()` is for UI boundaries only). `commodities.json` and `economies.json` materialise as `CommodityDef` / `EconomyDef`; `economies.json` `produce`/`consume` object keys are schema-validated against commodity ids. `fuels.json` materialises as `FuelDef`. `unspaces.json` materialises as `UnspaceDef` (nested `spawn`, `gst`, and `field` blocks stay dictionaries; completeness validated in `validate_catalog_refs.py`). Typed getters (`get_module_def`, `get_chassis_def`, `list_module_defs`, `get_unspace_def`, `get_fuel_def`, …) are preferred in assembly/combat/sensors; dictionary getters still return `to_dict()` for presentation UI. `worlds.json`, `buildings.json`, `traffic.json`, and `interactables.json` stay open for hand-edited fields and records; CI must not fail solely because a new key or an unwired id appears there. `backgrounds.json`, `scan_missions.json`, `bounty_missions.json`, `retrieval_missions.json`, `volatile_sites.json`, `sanctions.json`, and `stars.json` load as indexed dictionaries. `stars.json`, `message_emitters.json`, `plotlines.json`, `celebrity_pilots.json`, and `tutorial_tips.json` stay dictionaries; `validate_catalog_refs.py` checks their shape, ids, and ticker placeholders (plotline transition and gig shape when entries exist; tutorial tips also check `{key:action}` tokens against `project.godot` input actions). File order in `tutorial_tips.json` is preserved for presentation when several tips queue together.
@@ -227,8 +228,10 @@ Fuel lives on the owned ship. Heat/signature simulation is deferred beyond the c
 | `hull` / `max_hull` | Hull stress during 4-space (from chassis + armour hits) |
 | `gst_seconds` | Elapsed GST since 1 January Q1, year 0 (float; persisted in saves) |
 | `run_seed` | Per-save int mixed into daily procedural rolls (e.g. passenger charter boards); set on new game |
+| `share_holdings` / `share_cost_basis` | On `PlayerState`: corporation id → share count / total credits paid for the lot |
+| `share_events` / `share_dividend_week` | On `WorldPresence`: active market event records; last GST week dividends were settled |
 
-Cargo is **per ship**, not session-wide. Exchange buy/sell targets the selected docked ship (defaults to `current_ship_id`).
+Cargo is **per ship**, not session-wide. Exchange buy/sell targets the selected docked ship (defaults to `current_ship_id`). Corporate share rules: [shares.md](../content/shares.md).
 
 ### Galactic Standard Time
 
@@ -239,6 +242,8 @@ Cargo is **per ship**, not session-wide. Exchange buy/sell targets the selected 
 | `SimClock` | `sim_clock.gd` | Real-time and unspace GST advance (no subsystem dispatch) |
 | `SimSubsystem` | `sim_subsystem.gd` | Base contract: `on_tick`, `on_hour`, `on_day`, `on_event`, save hooks |
 | `EconomySubsystem` | `economy_subsystem.gd` | Reposts market quotes on day rollover |
+| `ShareMarketSubsystem` | `share_market_subsystem.gd` | Settles weekly corporate dividends on day rollover |
+| `ShareMarket` / `ShareholderStanding` | `share_market.gd` / `shareholder_standing.gd` | Quotes, dealing, dividends, events; tier gates |
 | `GameClock` | `game_clock.gd` | Facade over `Simulation` for tests and legacy callers |
 
 `Simulation.step` runs from `main.gd` when the game is active and GST is not frozen (menus, game menu / pause overlay, settings overlay, save/load overlay, jump picker, tutorial cards). Habitat UI keeps GST running at 1:1 while docked unless the game menu or a tutorial card is open.
@@ -382,7 +387,7 @@ Daily offers are generated per habitat (terminal board; bar board where a `bar` 
 | `cancel_penalty_fraction` | Share of reward charged on origin cancel or missed deadline |
 | `max_hops`, `deadline_slack_hours`, `deadline_orbit_hours_per_hop`, `hop_offer_weights` | Multi-hop generation and deadline tuning (deadlines count entry+exit GST per edge) |
 
-Accepted charters persist under `Simulation` save key `missions` (`accepted`, `offers_by_habitat`, `generated_day`). Completion fires on `SimEvent.DOCKED` at the destination habitat with the contracted ship active. `PlayerAffiliation.is_affiliated` is a stub (always false) until standing exists.
+Accepted charters persist under `Simulation` save key `missions` (`accepted`, `offers_by_habitat`, `generated_day`). Completion fires on `SimEvent.DOCKED` at the destination habitat with the contracted ship active. `PlayerAffiliation.is_affiliated(session, corporation_id, catalog)` is Principal shareholder standing (20 shares) for that corporation; see [shares.md](../content/shares.md).
 
 ### Celebrity pilots (`celebrity_pilots.json`)
 

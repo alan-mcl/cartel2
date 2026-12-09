@@ -57,6 +57,12 @@ static func _test_round_trip(runner: TestRunner, catalog: Catalog) -> void:
 	session.orbital_phase_by_sector = {"proxima": 2.25}
 	session.gst_seconds += 3.0 * float(GalacticCalendar.SECONDS_PER_DAY)
 	session.career.record_charter_reward(321)
+	session.player.share_holdings = {"creus": 7}
+	session.player.share_cost_basis = {"creus": 7700}
+	session.world.share_events = [
+		{"corporation_id": "creus", "start_day": 12, "price_shift": 0.05},
+	]
+	session.world.share_dividend_week = 4
 
 	var first_ship: OwnedShip = session.owned_ships[0]
 	var assembled := ShipAssembler.assemble_owned(catalog, first_ship)
@@ -110,6 +116,10 @@ static func _test_round_trip(runner: TestRunner, catalog: Catalog) -> void:
 		"save: orbital phase survives"
 	)
 	runner.check_eq(loaded.gst_seconds, session.gst_seconds, "save: gst survives")
+	runner.check_eq(int(loaded.player.share_holdings.get("creus", 0)), 7, "save: share holdings survive")
+	runner.check_eq(int(loaded.player.share_cost_basis.get("creus", 0)), 7700, "save: share cost basis survives")
+	runner.check_eq(loaded.world.share_events.size(), 1, "save: share events survive")
+	runner.check_eq(loaded.world.share_dividend_week, 4, "save: share dividend week survives")
 	runner.check_eq(loaded.hull, session.max_hull - 6.5, "save: hull survives")
 	runner.check_eq(loaded.max_hull, session.max_hull, "save: max hull survives")
 	runner.check_eq(loaded.power_integrity_lost, 0.25, "save: power integrity loss survives")

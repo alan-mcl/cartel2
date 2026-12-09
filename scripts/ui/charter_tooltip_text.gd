@@ -239,6 +239,10 @@ static func _build_retrieval(
 	var min_reputation := int(entry.get("min_reputation", 0))
 	if min_reputation > 0:
 		lines.append(BULLET + "Reputation %d" % min_reputation)
+	var share_reqs := PackedStringArray()
+	_append_shareholding_requirement(share_reqs, entry)
+	for req in share_reqs:
+		lines.append(BULLET + req)
 
 	_append_extra(lines, extra)
 	return "\n".join(lines)
@@ -282,6 +286,13 @@ static func _build_bounty(
 	if not deadline.is_empty():
 		_append_section(lines, deadline)
 	_append_early_finish_bonus(lines)
+
+	var share_reqs := PackedStringArray()
+	_append_shareholding_requirement(share_reqs, entry)
+	if not share_reqs.is_empty():
+		_append_section(lines, "Requirements")
+		for req in share_reqs:
+			lines.append(BULLET + req)
 
 	_append_extra(lines, extra)
 	return "\n".join(lines)
@@ -439,7 +450,21 @@ static func _scan_requirement_lines(entry: Dictionary) -> PackedStringArray:
 	var min_reputation := int(entry.get("min_reputation", 0))
 	if min_reputation > 0:
 		out.append("Reputation %d" % min_reputation)
+	_append_shareholding_requirement(out, entry)
 	return out
+
+
+static func _append_shareholding_requirement(out: PackedStringArray, entry: Dictionary) -> void:
+	var minimum := int(entry.get("min_shares", 0))
+	if minimum <= 0:
+		return
+	var corp := str(entry.get("corporation_name", "")).strip_edges()
+	if corp.is_empty():
+		corp = str(entry.get("corporation_id", "")).strip_edges()
+	if corp.is_empty():
+		out.append("%d+ shares in posting corporation" % minimum)
+	else:
+		out.append("%d+ shares in %s" % [minimum, corp])
 
 
 static func _freight_title(entry: Dictionary) -> String:
@@ -493,9 +518,10 @@ static func _passenger_requirement_lines(entry: Dictionary) -> PackedStringArray
 		if corp.is_empty():
 			corp = str(entry.get("corporation_id", "")).strip_edges()
 		if corp.is_empty():
-			out.append("Affiliation with posting corporation")
+			out.append("Principal shareholder in posting corporation (20 shares)")
 		else:
-			out.append("Affiliation with %s" % corp)
+			out.append("Principal shareholder in %s (20 shares)" % corp)
+	_append_shareholding_requirement(out, entry)
 	return out
 
 

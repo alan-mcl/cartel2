@@ -2,10 +2,12 @@ extends GameScreen
 
 const SCAN_PANEL := preload("res://scenes/ui/scan_charter_panel.tscn")
 const TAPE_TOP_UP_MAX_TRIES := 12
+const INVESTOR_TAB_TITLE := "Investor relations"
 
 var _layout: VBoxContainer
 var _tape_bar: MessageBar
 var _scan_panel: Control
+var _investor_panel: Control
 var _tabs: TabContainer
 var _solutions_board: CharterBoard
 var _building: Dictionary = {}
@@ -72,6 +74,10 @@ func _soft_refresh_session() -> void:
 		_scan_panel.session_changed()
 	elif _scan_panel != null and _scan_panel.has_method("refresh"):
 		_scan_panel.refresh()
+	if _investor_panel != null and _investor_panel.has_method("session_changed"):
+		_investor_panel.session_changed()
+	elif _investor_panel != null and _investor_panel.has_method("refresh"):
+		_investor_panel.refresh()
 	_present_solutions()
 
 
@@ -85,11 +91,22 @@ func refresh() -> void:
 			_scan_panel.configure(_building)
 		if _scan_panel.has_method("refresh"):
 			_scan_panel.refresh()
+	if _investor_panel != null and is_instance_valid(_investor_panel):
+		if _investor_panel.has_method("configure"):
+			_investor_panel.configure(_building)
+		if _investor_panel.has_method("refresh"):
+			_investor_panel.refresh()
 	_present_solutions()
 
 
 func _can_soft_refresh() -> bool:
-	return _tape_started and _scan_panel != null and is_instance_valid(_scan_panel)
+	return (
+		_tape_started
+		and _scan_panel != null
+		and is_instance_valid(_scan_panel)
+		and _investor_panel != null
+		and is_instance_valid(_investor_panel)
+	)
 
 
 func _process(_delta: float) -> void:
@@ -147,31 +164,42 @@ func _ensure_structure() -> void:
 	if _layout == null or not is_instance_valid(_layout):
 		return
 	var selling := _selling()
-	if _structure_ready and selling == _built_selling and _scan_panel != null and is_instance_valid(_scan_panel):
+	if (
+		_structure_ready
+		and selling == _built_selling
+		and _scan_panel != null
+		and is_instance_valid(_scan_panel)
+		and _investor_panel != null
+		and is_instance_valid(_investor_panel)
+	):
 		_apply_tab_titles()
 		return
 	_destroy_structure()
 	_built_selling = selling
 	_structure_ready = true
-	if not selling:
-		_mount_scan_panel(_layout)
-		return
 	_tabs = TabContainer.new()
 	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_layout.add_child(_tabs)
+
 	var charter_host := _tab_host()
 	_tabs.add_child(charter_host)
 	_mount_scan_panel(charter_host)
-	var solutions_host := _tab_host()
-	_tabs.add_child(solutions_host)
-	_solutions_board = CharterBoard.new()
-	_solutions_board.include_ship_line = false
-	_solutions_board.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_solutions_board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_solutions_board.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_solutions_board.rerender = Callable(self, "refresh")
-	solutions_host.add_child(_solutions_board)
+
+	var investor_host := _tab_host()
+	_tabs.add_child(investor_host)
+	_mount_investor_panel(investor_host)
+
+	if selling:
+		var solutions_host := _tab_host()
+		_tabs.add_child(solutions_host)
+		_solutions_board = CharterBoard.new()
+		_solutions_board.include_ship_line = false
+		_solutions_board.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_solutions_board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_solutions_board.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_solutions_board.rerender = Callable(self, "refresh")
+		solutions_host.add_child(_solutions_board)
 	_apply_tab_titles()
 
 
@@ -186,11 +214,14 @@ func _apply_tab_titles() -> void:
 	if _tabs == null or not is_instance_valid(_tabs) or _tabs.get_tab_count() < 2:
 		return
 	var voice := ""
-	if _context != null and _context.catalog != null:
-		var corp := _context.catalog.get_corporation(str(_building.get("corporation_id", "")))
+	var corp_id := str(_building.get("corporation_id", "")).strip_edges()
+	if not corp_id.is_empty() and _context != null and _context.catalog != null:
+		var corp := _context.catalog.get_corporation(corp_id)
 		voice = str(corp.get("ad_voice", ""))
 	_tabs.set_tab_title(0, TranslationMarket.charter_tab_title(voice))
-	_tabs.set_tab_title(1, TranslationMarket.SOLUTIONS_TAB_TITLE)
+	_tabs.set_tab_title(1, INVESTOR_TAB_TITLE)
+	if _tabs.get_tab_count() >= 3:
+		_tabs.set_tab_title(2, TranslationMarket.SOLUTIONS_TAB_TITLE)
 
 
 func _present_solutions() -> void:
@@ -229,9 +260,8 @@ func _solution_sections() -> Array:
 func _destroy_structure() -> void:
 	if _tabs != null and is_instance_valid(_tabs):
 		_tabs.queue_free()
-	elif _scan_panel != null and is_instance_valid(_scan_panel):
-		_scan_panel.queue_free()
 	_scan_panel = null
+	_investor_panel = null
 	_tabs = null
 	_solutions_board = null
 	_structure_ready = false
@@ -247,3 +277,16 @@ func _mount_scan_panel(parent: Node) -> void:
 		_scan_panel.bind(_context)
 	if _scan_panel.has_method("configure"):
 		_scan_panel.configure(_building)
+
+
+func _mount_investor_panel(parent: Node) -> void:
+	_investor_panel = preload("res://scripts/ui/investor_relations_panel.gd").new()
+	_investor_panel.layout_mode = 2
+	_investor_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_investor_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_investor_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parent.add_child(_investor_panel)
+	if _investor_panel.has_method("bind"):
+		_investor_panel.bind(_context)
+	if _investor_panel.has_method("configure"):
+		_investor_panel.configure(_building)

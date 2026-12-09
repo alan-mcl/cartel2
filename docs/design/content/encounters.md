@@ -1,8 +1,8 @@
 # Random encounters
 
-**Status:** Framework live with one sample encounter per location class (hub, branch, volatile, Unspace).
+**Status:** Framework live with hub/branch market news, celebrity arrivals, branch salvage disputes, volatile ambushes, and Unspace ascidian clusters.
 
-Optional events roll when the pilot **arrives** at a place — fresh `sector_entered` or `unspace_entered`, not on save load. Default catalog chance is **10%** (`encounters.json` → `chance`). A successful roll picks one weighted definition for that location class, builds a persisted **plan** (messages, ship spawns, or ascidian extras), and publishes `SimEvent.encounter_started` for future plotlines.
+Optional events roll when the pilot **arrives** at a place — fresh `sector_entered` or `unspace_entered`, not on save load. Default catalog chance is **10%** (`encounters.json` → `chance`). A successful roll picks one weighted definition for that location class, builds a persisted **plan** (messages, ship spawns, share-market shocks, or ascidian extras), and publishes `SimEvent.encounter_started` for future plotlines.
 
 ## Location classes
 
@@ -24,6 +24,7 @@ Effect kinds:
 - **`message`** — `log` and optional `headline` (WIRE on hubs only when announced).
 - **`spawn_ship`** — `slot`, `template_id` (omit when `callsign_from: celebrity`), `attitude` (`passive`, `hostile_player`, `hostile_peer` + `peer` slot), `transponder`, optional `callsign_from: celebrity` (binds a living pilot from `celebrity_pilots.json` and one of their signature ships; persisted plan carries `celebrity_loadout`).
 - **`ascidian_cluster`** — `extra_count`, `spread_fraction` (Unspace only).
+- **`share_event`** — hub/branch only. `corporation` is `local` (sector presence) or `any`. Optional `price_shift`, `special_dividend`, `dividend_scale`, and `dividend_weeks`. Applied once when the plan becomes active; fills `{corporation}`, `{corporation-ticker}`, `{move}`, `{dividend}`, and `{pay-date}` for messages. See [shares.md](shares.md).
 
 Optional **`plugin`** ids must appear in [`EncounterPlugins`](../../../scripts/gameplay/encounter_plugins.gd) and pass catalog validation.
 

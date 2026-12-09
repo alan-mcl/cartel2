@@ -451,7 +451,7 @@ static func charters_section(ctx: Dictionary) -> Dictionary:
 			var offer: Dictionary = offer_variant
 			var reward := int(offer.get("reward", 0))
 			rewards.append(reward)
-			if int(offer.get("min_reputation", 0)) > 0:
+			if int(offer.get("min_reputation", 0)) > 0 or int(offer.get("min_shares", 0)) > 0:
 				gated += 1
 			if cfg.is_empty():
 				continue
