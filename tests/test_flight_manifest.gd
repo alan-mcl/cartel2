@@ -20,6 +20,7 @@ static func run(runner: TestRunner) -> void:
 	_test_zero_generation_marks_engine_not_live(runner, catalog)
 	_test_manage_powered_flag_follows_live(runner, catalog)
 	_test_unpowered_computer_drops_compute_budget(runner, catalog)
+	_test_pilot_snapshot(runner, catalog)
 
 
 static func _simulation() -> Simulation:
@@ -626,3 +627,47 @@ static func _test_unpowered_computer_drops_compute_budget(runner: TestRunner, ca
 		not assembled.has_capability("local_sensor", offline.live_slots, true),
 		"flight manifest cu: local_sensor drops with shed sensor"
 	)
+
+
+static func _test_pilot_snapshot(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "MNF-PLT")
+	session.player.sanctions = [
+		{"infraction_id": "unlawful_fire", "fine": 250, "recorded_gst": session.world.gst_seconds},
+	]
+	var missions := _missions(_simulation())
+	var snap := _snapshot(session, catalog, missions)
+	runner.check(snap.has("pilot"), "flight manifest: pilot key present")
+	var pilot: Dictionary = snap.get("pilot", {})
+	runner.check_eq(str(pilot.get("callsign", "")), "MNF-PLT", "flight manifest: pilot callsign")
+	runner.check(not str(pilot.get("background_id", "")).is_empty(), "flight manifest: pilot background id")
+	runner.check(not str(pilot.get("background_name", "")).is_empty(), "flight manifest: pilot background name")
+	runner.check_eq(int(pilot.get("credits", -1)), session.wallet.credits, "flight manifest: pilot credits")
+	runner.check_eq(int(pilot.get("reputation", -1)), session.player.reputation, "flight manifest: pilot reputation")
+	runner.check_eq(int(pilot.get("sanctions_total", 0)), 250, "flight manifest: pilot sanctions total")
+	var sanctions: Array = pilot.get("sanctions", [])
+	runner.check_eq(sanctions.size(), 1, "flight manifest: pilot sanctions list")
+	if not sanctions.is_empty() and typeof(sanctions[0]) == TYPE_DICTIONARY:
+		runner.check_eq(int((sanctions[0] as Dictionary).get("fine", 0)), 250, "flight manifest: pilot sanction fine")
+		runner.check(
+			not str((sanctions[0] as Dictionary).get("label", "")).is_empty(),
+			"flight manifest: pilot sanction label"
+		)
+	runner.check(pilot.has("credit_outstanding"), "flight manifest: pilot credit outstanding")
+	runner.check(pilot.has("nett_worth"), "flight manifest: pilot nett worth")
+	runner.check(pilot.has("nett_profit"), "flight manifest: pilot nett profit")
+	runner.check(int(pilot.get("ships_owned", 0)) >= 1, "flight manifest: pilot ships owned")
+	runner.check(not str(pilot.get("current_ship", "")).is_empty(), "flight manifest: pilot current ship")
+	runner.check(not str(pilot.get("location", "")).is_empty(), "flight manifest: pilot location")
+	runner.check(not str(pilot.get("gst_date", "")).is_empty(), "flight manifest: pilot GST date")
+	runner.check(not str(pilot.get("time_mode", "")).is_empty(), "flight manifest: pilot time mode")
+
+	session.fleet.owned_ships.clear()
+	session.fleet.current_ship_id = ""
+	var empty_ship := _snapshot(session, catalog, missions)
+	var empty_pilot: Dictionary = empty_ship.get("pilot", {})
+	runner.check_eq(
+		str(empty_pilot.get("callsign", "")),
+		"MNF-PLT",
+		"flight manifest: pilot persists without current ship"
+	)
+	runner.check_eq(int(empty_pilot.get("ships_owned", -1)), 0, "flight manifest: ships owned zero when cleared")

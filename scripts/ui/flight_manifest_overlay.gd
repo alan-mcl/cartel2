@@ -5,6 +5,8 @@ const MISSION_COLUMNS := 2
 
 @onready var _title: Label = $Center/Panel/VBox/Title
 @onready var _tabs: TabContainer = $Center/Panel/VBox/Tabs
+@onready var _pilot_portrait: TextureRect = $Center/Panel/VBox/Tabs/Pilot/PortraitColumn/Portrait
+@onready var _pilot_list: VBoxContainer = $Center/Panel/VBox/Tabs/Pilot/DetailsScroll/DetailsList
 @onready var _stats_list: VBoxContainer = $Center/Panel/VBox/Tabs/Ship/RightColumn/StatsList
 @onready var _signature_list: VBoxContainer = $Center/Panel/VBox/Tabs/Ship/RightColumn/SignatureList
 @onready var _modules_list: VBoxContainer = $Center/Panel/VBox/Tabs/Ship/ModulesColumn/ModulesScroll/ModulesList
@@ -28,10 +30,11 @@ func _ready() -> void:
 	if panel != null:
 		panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	if _tabs != null:
-		_tabs.set_tab_title(0, "Ship")
-		_tabs.set_tab_title(1, "Cargo & Passengers")
-		_tabs.set_tab_title(2, "Missions")
-		_tabs.set_tab_title(3, "Manage")
+		_tabs.set_tab_title(0, "Pilot")
+		_tabs.set_tab_title(1, "Ship")
+		_tabs.set_tab_title(2, "Cargo & Passengers")
+		_tabs.set_tab_title(3, "Missions")
+		_tabs.set_tab_title(4, "Manage")
 
 
 func bind(session: GameSession, catalog: Catalog, simulation: Simulation) -> void:
@@ -90,6 +93,7 @@ func _refresh_content() -> void:
 	var missions := _missions_subsystem()
 	var snapshot := FlightManifest.build(_session, _catalog, missions)
 	_title.text = str(snapshot.get("ship_name", "Ship"))
+	_populate_pilot(snapshot.get("pilot", {}) as Dictionary)
 	_populate_stats(snapshot.get("stats", {}) as Dictionary)
 	_populate_signature(snapshot.get("signature", {}) as Dictionary)
 	_populate_modules(snapshot.get("modules", []) as Array)
@@ -107,6 +111,64 @@ func _missions_subsystem() -> MissionSubsystem:
 	if _simulation == null:
 		return null
 	return _simulation.get_subsystem("missions") as MissionSubsystem
+
+
+func _populate_pilot(pilot: Dictionary) -> void:
+	_update_pilot_portrait(str(pilot.get("portrait_path", "")))
+	_clear_children(_pilot_list)
+	if pilot.is_empty():
+		_pilot_list.add_child(_muted_label("No pilot data"))
+		return
+	var callsign := str(pilot.get("callsign", "")).strip_edges()
+	_pilot_list.add_child(
+		UiPatterns.status_row("Callsign", '"%s"' % callsign if not callsign.is_empty() else "—")
+	)
+	var background := str(pilot.get("background_name", "")).strip_edges()
+	if background.is_empty():
+		background = str(pilot.get("background_id", "")).strip_edges()
+	_pilot_list.add_child(UiPatterns.status_row("Background", background if not background.is_empty() else "—"))
+	_pilot_list.add_child(UiPatterns.status_row("Coin", "d%d" % int(pilot.get("credits", 0))))
+	_pilot_list.add_child(UiPatterns.status_row("Reputation", "%d" % int(pilot.get("reputation", 0))))
+	var sanctions_total := int(pilot.get("sanctions_total", 0))
+	if sanctions_total > 0:
+		_pilot_list.add_child(UiPatterns.status_row("Sanctions", "d%d" % sanctions_total))
+		for entry_variant in pilot.get("sanctions", []) as Array:
+			if typeof(entry_variant) != TYPE_DICTIONARY:
+				continue
+			var entry: Dictionary = entry_variant
+			var label := str(entry.get("label", "")).strip_edges()
+			if label.is_empty():
+				label = str(entry.get("line", "Infraction")).strip_edges()
+			_pilot_list.add_child(UiPatterns.status_row(label, "d%d" % int(entry.get("fine", 0))))
+	var credit_outstanding := int(pilot.get("credit_outstanding", 0))
+	if credit_outstanding > 0:
+		_pilot_list.add_child(UiPatterns.status_row("Credit outstanding", "d%d" % credit_outstanding))
+	_pilot_list.add_child(UiPatterns.status_row("Nett worth", "d%d" % int(pilot.get("nett_worth", 0))))
+	_pilot_list.add_child(UiPatterns.status_row("Nett profit", "d%d" % int(pilot.get("nett_profit", 0))))
+	var ships_owned := int(pilot.get("ships_owned", 0))
+	var current_ship := str(pilot.get("current_ship", "")).strip_edges()
+	var ships_value := "%d" % ships_owned
+	if not current_ship.is_empty():
+		ships_value = "%d · %s" % [ships_owned, current_ship]
+	_pilot_list.add_child(UiPatterns.status_row("Ships", ships_value))
+	var location := str(pilot.get("location", "")).strip_edges()
+	_pilot_list.add_child(UiPatterns.status_row("Location", location if not location.is_empty() else "—"))
+	var gst_date := str(pilot.get("gst_date", "")).strip_edges()
+	_pilot_list.add_child(UiPatterns.status_row("GST date", gst_date if not gst_date.is_empty() else "—"))
+	var time_mode := str(pilot.get("time_mode", "")).strip_edges()
+	_pilot_list.add_child(UiPatterns.status_row("Career time", time_mode if not time_mode.is_empty() else "—"))
+
+
+func _update_pilot_portrait(portrait_path: String) -> void:
+	if _pilot_portrait == null:
+		return
+	if portrait_path.is_empty() or not ResourceLoader.exists(portrait_path):
+		_pilot_portrait.texture = null
+		_pilot_portrait.visible = false
+		return
+	var texture := load(portrait_path) as Texture2D
+	_pilot_portrait.texture = texture
+	_pilot_portrait.visible = texture != null
 
 
 func _populate_stats(stats: Dictionary) -> void:

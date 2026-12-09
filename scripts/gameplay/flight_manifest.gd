@@ -9,15 +9,20 @@ static func build(
 	catalog: Catalog,
 	missions: MissionSubsystem
 ) -> Dictionary:
-	var ship := session.get_current_owned_ship()
-	if ship == null or catalog == null:
+	if session == null or catalog == null:
 		return _empty_snapshot("")
+	var pilot := _build_pilot(session, catalog)
+	var ship := session.get_current_owned_ship()
+	if ship == null:
+		var empty := _empty_snapshot("")
+		empty["pilot"] = pilot
+		return empty
 	if missions == null:
 		missions = MissionSubsystem.new()
 
 	var assembled := ShipAssembler.assemble_owned(catalog, ship)
-	var combat_state := session.build_combat_state(assembled) if session != null else null
-	var in_flight := session != null and not session.world.docked
+	var combat_state := session.build_combat_state(assembled)
+	var in_flight := not session.world.docked
 	var operating := ShipOperations.tick(
 		catalog,
 		assembled,
@@ -63,6 +68,7 @@ static func build(
 		"freight_lots": freight_lots,
 		"scans": scans,
 		"missions": missions_rows,
+		"pilot": pilot,
 	}
 
 
@@ -82,7 +88,61 @@ static func _empty_snapshot(ship_name: String) -> Dictionary:
 		"freight_lots": [],
 		"scans": [],
 		"missions": [],
+		"pilot": {},
 	}
+
+
+static func _build_pilot(session: GameSession, catalog: Catalog) -> Dictionary:
+	var background_id := session.player.background_id
+	var background := catalog.get_background(background_id)
+	var background_name := str(background.get("name", background_id))
+	if background_name.is_empty():
+		background_name = background_id
+	var ship := session.get_current_owned_ship()
+	var current_ship := ship.name if ship != null else ""
+	var sanctions: Array = []
+	for entry_variant in session.player.sanctions:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		sanctions.append({
+			"label": Sanctions.infraction_label(catalog, str(entry.get("infraction_id", ""))),
+			"fine": maxi(0, int(entry.get("fine", 0))),
+			"line": Sanctions.format_terminal_line(catalog, entry),
+		})
+	return {
+		"callsign": session.player.callsign,
+		"portrait_path": session.player.portrait_path,
+		"background_id": background_id,
+		"background_name": background_name,
+		"credits": session.wallet.credits,
+		"reputation": session.player.reputation,
+		"sanctions_total": Sanctions.total_fine(session.player.sanctions),
+		"sanctions": sanctions,
+		"credit_outstanding": CommercialCredit.credit_liability(session),
+		"nett_worth": CareerWorth.nett_worth(session, catalog),
+		"nett_profit": CommercialCredit.published_profit(session),
+		"ships_owned": session.fleet.owned_ships.size(),
+		"current_ship": current_ship,
+		"location": _location_line(session, catalog),
+		"gst_date": GalacticCalendar.format_date_only(session.world.gst_seconds),
+		"time_mode": CareerTimeMode.display_label(session.career.time_mode),
+	}
+
+
+static func _location_line(session: GameSession, catalog: Catalog) -> String:
+	if session.world.in_unspace:
+		var unspace_name := str(session.world.location_name).strip_edges()
+		return unspace_name if not unspace_name.is_empty() else "Unspace"
+	var sector := catalog.get_sector_def(session.world.sector_id)
+	var sector_name := session.world.sector_id
+	if sector != null and sector.has_source_key("name"):
+		sector_name = sector.name
+	if session.world.docked:
+		var loc := str(session.world.location_name).strip_edges()
+		if not loc.is_empty():
+			return "%s · %s" % [sector_name, loc]
+	return sector_name
 
 
 static func _build_stats(
