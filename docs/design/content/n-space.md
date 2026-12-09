@@ -79,7 +79,7 @@ Implemented in `scripts/presentation/nspace_field.gd`, configured from the catal
 
 - One host face chosen at configure time: centroid in an annulus (`origin_min_fraction`–`origin_max_fraction` of `play_bounds`), away from entry spawn hint (`spawn_separation_fraction`), scored with `score_spawn_weight`.
 - Interactable id `unspace_exit` (requires **`4_space_topology`** sensor capability for nav labelling).
-- 3D disc in `NspaceBackdrop3D`; 2D `Area2D` for `[E]` interact.
+- 3D exit in `NspaceBackdrop3D`: slow-pulsing black sphere inside a large irregular translucent orange membrane (vertex-coloured alpha mesh; not the ascidian outline), floated above the host face (below the player overlay). Additive surface splash plus nearby face wash shed light on the terrain; an `OmniLight3D` pulses with the membrane. Flux flashes raise membrane alpha without bleaching. 2D `Area2D` for `[E]` interact only (`interact_radius` unchanged).
 
 ### Ascidians
 

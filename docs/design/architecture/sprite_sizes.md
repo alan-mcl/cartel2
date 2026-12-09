@@ -114,8 +114,8 @@ Paths under `assets/world/`. Referenced from `data/catalog/worlds.json` entity `
 
 | Asset | Path(s) | POC | **Author at (W×H)** | Role |
 |-------|---------|-----|---------------------|------|
-| Orbital art (habitats and stations) | `world/orbitals/*.png` | (varies) | **128×128** (S) / **256×256** (M) / **384×384** (L) / **512×512** (XL) | Square PNG, 1 px = 1 world unit. Habitats are `kind: habitat` (Proxima uses `habitat_proxima.png` at XL); other stations are `kind: orbital`. Temporary fillers may still use legacy SVG placeholders in the same folder (`torus`, `yard`, `tank_farm`, `array`, `tower`, `platform`). Unused legacy habitat SVGs: `world/habitat_proxima.svg`, `habitat_bela.svg`, `habitat.svg`. |
-| Jump gate | `world/jump_gate.svg` | 240×240 | **400×400** | Sector landmark |
+| Orbital art (habitats and stations) | `world/orbitals/*.png` | (varies) | **128×128** (S) / **256×256** (M) / **384×384** (L) / **512×512** (XL) | Square PNG, 1 px = 1 world unit. Habitats are `kind: habitat` (Proxima uses `habitat_proxima.png` at XL); other stations are `kind: orbital`. Temporary fillers may still use legacy SVG placeholders in the same folder (`torus`, `yard`, `tank_farm`, `array`, `tower`, `platform`). |
+| Jump gate | `world/jump_gate.svg` | 240×240 | **240×240** (accepted two-ring silhouette) | Sector landmark; pulse, plasma halo, and arcs from `JumpGateFx` |
 | Debris rock | procedural (`AsteroidView`) | 80×64 | **80×80** author view | Shootable catalog rocks; seed from entity id |
 | Cargo container | `world/cargo_container.svg` | 72×56 | **72×56** | Intact container; volatile-site ambient cargo |
 | Nav buoy | `world/nav_buoy.svg` | 64×64 | **64×64** | Volatile marker variant `buoy` |
@@ -200,7 +200,7 @@ Building art paths live in `data/catalog/buildings.json` and `habitats.json` (`a
 | Thrust FX | 20×24 |
 | Mass driver | 16×16 |
 | Orbital art (PNG) | 128×128 … 512×512 (square) |
-| Jump gate | 400×400 |
+| Jump gate | 240×240 (two-ring SVG; FX on top) |
 | Orbitals | 100×220 … 240×240 |
 | Debris rock | 16×20 |
 | Star tiles | 512×512 |

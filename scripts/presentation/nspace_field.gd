@@ -328,6 +328,7 @@ func get_portal_host_height() -> float:
 
 
 func get_portal_visual_radius() -> float:
+	## Orange rim sphere radius (black core is ~0.42×). Interact radius stays catalog.
 	return float(_portal_config.get("interact_radius", 220.0)) * 0.5
 
 
@@ -728,6 +729,7 @@ func _update_backdrop(delta: float) -> void:
 		_backdrop_3d.rebuild_static()
 		_static_backdrop_built = true
 	_backdrop_3d.update_ascidians(delta)
+	_backdrop_3d.update_portal(delta, _palette)
 	_backdrop_3d.update_flux_strobe(delta, _flux_storm_active, _palette)
 	queue_redraw()
 
@@ -1060,7 +1062,15 @@ func _compute_face_fill(
 	fill = fill.lerp(fill.lightened(0.12), 0.55)
 	fill.a = 1.0
 	if face_index == _portal_face_index:
-		fill = fill.lerp(portal_host, 0.35)
+		fill = fill.lerp(portal_host, 0.42)
+	elif _portal_world_pos != Vector2.INF:
+		# Soft orange wash on neighbouring faces (topo is unshaded; splash + this read as shed light).
+		var light_radius := float(_portal_config.get("interact_radius", 220.0)) * 2.8
+		var dist := centroid.distance_to(_portal_world_pos)
+		if dist < light_radius:
+			var strength := (1.0 - dist / light_radius)
+			strength *= strength
+			fill = fill.lerp(portal_host.lightened(0.15), 0.12 + 0.38 * strength)
 
 	return fill
 

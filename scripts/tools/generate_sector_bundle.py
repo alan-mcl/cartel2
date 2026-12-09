@@ -15,7 +15,7 @@ if str(TOOLS) not in sys.path:
 from catalog_io import CATALOG, index_by_id, load_array, load_object
 from generate_corporate_presence import build_sector_presence, godot_string_hash
 
-DEFAULT_HABITAT_SPRITE = "res://assets/world/habitat_proxima.svg"
+DEFAULT_HABITAT_SPRITE = "res://assets/world/orbitals/habitat_proxima.png"
 DEFAULT_PLANET_SPRITE = "res://assets/world/planet.png"
 ORBITAL_SPRITE_DIR = Path(__file__).resolve().parents[2] / "assets" / "world" / "orbitals"
 

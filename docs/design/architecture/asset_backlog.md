@@ -35,7 +35,7 @@ After replacing art: `godot --path . --headless --import --quit`.
 | Module category icons | 17 PNG | **17** 64×64 icons |
 | Corporation logos | 43 PNG | **43** brand marks |
 | Pilot portraits | 38 PNG | **38** (or expand set if roster grows) |
-| World landmark SVG | 9 paths used in worlds | **Upscale / refresh** per sprite_sizes table |
+| World landmark SVG fillers | 6 orbital SVGs still in `worlds.json` | **Replace / reassign** per sprite_sizes; jump gate accepted with FX |
 | Starfield (procedural) | shader + presets | **done** — optional further art direction via harness |
 | Ship FX SVG | 2 | **Thrust** production; mass driver likely keep |
 | Music + ambience OGG | 21 files | **20** silent stubs → real loops; **menu_01** may already be authored |
@@ -99,14 +99,12 @@ N-space transit backdrops are **shader-driven** ([n-space.md](../content/n-space
 
 ---
 
-## World landmarks (in-flight SVG)
+## World landmarks (in-flight)
 
-`worlds.json` currently references **nine** sprite paths (shared across sectors): Proxima/Bela habitat SVGs, seven orbital kit pieces, and legacy `planet.png` on the planet stub. All listed orbitals and habitats are still at **POC canvas sizes**; production targets are in [sprite_sizes.md](sprite_sizes.md#world-landmarks-svg).
+Habitats and most stations use square PNGs under `world/orbitals/` (see [sprite_sizes.md](sprite_sizes.md#world-landmarks-svg)). Legacy SVG fillers still assigned in `worlds.json` for some orbitals:
 
 | Asset | Path | POC (current) | Author at |
 |-------|------|---------------|-----------|
-| Proxima habitat | `world/habitat_proxima.svg` | 280×180 | **480×320** |
-| Bela habitat | `world/habitat_bela.svg` | 280×180 | **480×320** |
 | Torus | `world/orbitals/torus.svg` | 140×140 | **200×200** |
 | Yard | `world/orbitals/yard.svg` | 160×100 | **240×150** |
 | Tank farm | `world/orbitals/tank_farm.svg` | 150×110 | **220×160** |
@@ -114,11 +112,11 @@ N-space transit backdrops are **shader-driven** ([n-space.md](../content/n-space
 | Tower | `world/orbitals/tower.svg` | 90×160 | **100×220** |
 | Platform | `world/orbitals/platform.svg` | 170×90 | **240×120** |
 
+**Jump gate** (`world/jump_gate.svg`, 240×240 two-ring silhouette) is the accepted landmark art; `JumpGateFx` adds pulse, plasma, and arcs. Translation beacons and volatile return gates reuse the same scene.
+
 **Retrieval clutter** (`world/retrieval/*.svg`) is catalogued in `retrieval_missions.json` and summarised in [sprite_sizes.md](sprite_sizes.md).
 
-**Not yet in catalog but present on disk**: `world/habitat.svg`, `world/jump_gate.svg` — refresh to sprite_sizes if used.
-
-New neighborhoods reuse Proxima habitat and generic orbitals today; **sector-specific** habitat or station silhouettes are a future art pass when worlds stop sharing sprites.
+New neighbourhoods reuse Proxima habitat and generic orbitals today; **sector-specific** habitat or station silhouettes are a future art pass when worlds stop sharing sprites.
 
 ---
 

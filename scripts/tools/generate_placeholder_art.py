@@ -319,22 +319,6 @@ def main() -> None:
 </svg>""",
     )
 
-    write_text(
-        ASSETS / "world/habitat_proxima.svg",
-        """<svg xmlns="http://www.w3.org/2000/svg" width="280" height="180" viewBox="-140 -90 280 180">
-  <polygon points="-120,-75 120,-75 145,0 120,75 -120,75 -145,0" fill="#d99e38" stroke="#f2c85a" stroke-width="5"/>
-  <rect x="-35" y="-15" width="70" height="30" rx="4" fill="#f2c85a" opacity="0.45"/>
-</svg>""",
-    )
-
-    write_text(
-        ASSETS / "world/habitat_bela.svg",
-        """<svg xmlns="http://www.w3.org/2000/svg" width="280" height="180" viewBox="-140 -90 280 180">
-  <ellipse cx="0" cy="0" rx="130" ry="70" fill="#5a9ec8" stroke="#9fd4f5" stroke-width="5"/>
-  <ellipse cx="0" cy="0" rx="95" ry="48" fill="none" stroke="#d8f0ff" stroke-width="3"/>
-</svg>""",
-    )
-
     orbitals = {
         "torus.svg": """<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="-70 -70 140 140">
   <ellipse cx="0" cy="0" rx="55" ry="22" fill="none" stroke="#8aa0b8" stroke-width="6"/>

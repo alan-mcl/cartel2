@@ -13,13 +13,19 @@ var _camera: Camera3D
 var _fold_root: Node3D
 var _topo_mesh_instance: MeshInstance3D
 var _edge_mesh_instance: MeshInstance3D
-var _portal_mesh_instance: MeshInstance3D
+var _portal_root: Node3D
+var _portal_core: MeshInstance3D
+var _portal_halo: MeshInstance3D
+var _portal_splash: MeshInstance3D
+var _portal_light: OmniLight3D
 var _ascidian_root: Node3D
 var _ascidian_instances: Array = []
 
 var _topo_material: StandardMaterial3D
 var _edge_material: StandardMaterial3D
-var _portal_material: StandardMaterial3D
+var _portal_core_material: StandardMaterial3D
+var _portal_halo_material: StandardMaterial3D
+var _portal_splash_material: StandardMaterial3D
 var _ascidian_material: StandardMaterial3D
 var _ascidian_mesh_timer: float = 0.0
 var _flux_strobe_active: bool = false
@@ -27,6 +33,23 @@ var _flux_lightning_topo: FluxLightningPulse = FluxLightningPulse.new()
 var _flux_lightning_edge: FluxLightningPulse = FluxLightningPulse.new()
 var _base_topo_albedo: Color = Color.WHITE
 var _base_edge_albedo: Color = Color.WHITE
+var _portal_pulse_phase: float = 0.0
+var _portal_drift_phase: float = 0.0
+var _portal_halo_rebuild_timer: float = 0.0
+var _portal_surface_z: float = 0.0
+var _portal_lift: float = 72.0
+var _portal_radius: float = 0.0
+var _portal_idle_pulse: float = 0.0
+var _portal_flux_flash: float = 0.0
+var _portal_palette: Dictionary = {}
+
+const PORTAL_PULSE_PERIOD := 4.0
+const PORTAL_DRIFT_PERIOD := 7.2
+const PORTAL_HALO_REBUILD_SEC := 0.08
+const PORTAL_HALO_SEGMENTS := 28
+const PORTAL_CORE_COLOR := Color(0.02, 0.02, 0.03, 1.0)
+## Float above the host face; stay well below the orthographic camera.
+const PORTAL_LIFT_ABOVE_SURFACE := 72.0
 
 
 func configure(field: NspaceField, height_scale: float) -> void:
@@ -34,6 +57,8 @@ func configure(field: NspaceField, height_scale: float) -> void:
 	_height_scale = height_scale
 	_flux_lightning_topo.reset(90210)
 	_flux_lightning_edge.reset(90211)
+	_portal_pulse_phase = randf_range(0.0, TAU)
+	_portal_drift_phase = randf_range(0.0, TAU)
 	_setup_camera()
 	_setup_materials()
 	_setup_mesh_instances()
@@ -63,11 +88,25 @@ func _setup_materials() -> void:
 	_edge_material.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 	_edge_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-	_portal_material = StandardMaterial3D.new()
-	_portal_material.vertex_color_use_as_albedo = true
-	_portal_material.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-	_portal_material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_portal_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_portal_core_material = StandardMaterial3D.new()
+	_portal_core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_portal_core_material.cull_mode = BaseMaterial3D.CULL_BACK
+	_portal_core_material.albedo_color = PORTAL_CORE_COLOR
+
+	# Vertex-coloured irregular membrane (alpha, not additive — avoids washout).
+	_portal_halo_material = StandardMaterial3D.new()
+	_portal_halo_material.vertex_color_use_as_albedo = true
+	_portal_halo_material.albedo_color = Color.WHITE
+	_portal_halo_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_portal_halo_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_portal_halo_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+
+	_portal_splash_material = StandardMaterial3D.new()
+	_portal_splash_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_portal_splash_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_portal_splash_material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_portal_splash_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_portal_splash_material.albedo_color = Color(0.95, 0.55, 0.25, 0.35)
 
 	_ascidian_material = StandardMaterial3D.new()
 	_ascidian_material.vertex_color_use_as_albedo = true
@@ -94,11 +133,36 @@ func _setup_mesh_instances() -> void:
 	_edge_mesh_instance.sorting_offset = 0.5
 	_fold_root.add_child(_edge_mesh_instance)
 
-	_portal_mesh_instance = MeshInstance3D.new()
-	_portal_mesh_instance.name = "PortalMesh"
-	_portal_mesh_instance.material_override = _portal_material
-	_portal_mesh_instance.sorting_offset = 1.0
-	_fold_root.add_child(_portal_mesh_instance)
+	_portal_splash = MeshInstance3D.new()
+	_portal_splash.name = "PortalSplash"
+	_portal_splash.material_override = _portal_splash_material
+	_portal_splash.sorting_offset = 0.75
+	_fold_root.add_child(_portal_splash)
+
+	_portal_root = Node3D.new()
+	_portal_root.name = "PortalRoot"
+	_fold_root.add_child(_portal_root)
+
+	_portal_halo = MeshInstance3D.new()
+	_portal_halo.name = "PortalHalo"
+	_portal_halo.material_override = _portal_halo_material
+	_portal_halo.sorting_offset = 1.0
+	_portal_root.add_child(_portal_halo)
+
+	_portal_core = MeshInstance3D.new()
+	_portal_core.name = "PortalCore"
+	_portal_core.material_override = _portal_core_material
+	_portal_core.sorting_offset = 1.2
+	_portal_root.add_child(_portal_core)
+
+	_portal_light = OmniLight3D.new()
+	_portal_light.name = "PortalLight"
+	_portal_light.light_color = Color(1.0, 0.62, 0.28)
+	_portal_light.light_energy = 2.4
+	_portal_light.omni_range = 520.0
+	_portal_light.omni_attenuation = 1.35
+	_portal_light.shadow_enabled = false
+	_portal_root.add_child(_portal_light)
 
 	_ascidian_root = Node3D.new()
 	_ascidian_root.name = "Ascidians"
@@ -141,25 +205,42 @@ func rebuild_static() -> void:
 
 	_topo_mesh_instance.mesh = _build_topo_mesh()
 	_edge_mesh_instance.mesh = _build_edge_mesh()
-	_portal_mesh_instance.mesh = _build_portal_mesh()
+	_sync_portal_placement()
+	_apply_portal_pulse_visuals()
+
+
+func update_portal(delta: float, palette: Dictionary) -> void:
+	if _field == null or _portal_root == null:
+		return
+	_portal_palette = palette
+	if delta > 0.0:
+		_portal_pulse_phase = fmod(_portal_pulse_phase + delta * TAU / PORTAL_PULSE_PERIOD, TAU)
+		_portal_drift_phase = fmod(_portal_drift_phase + delta * TAU / PORTAL_DRIFT_PERIOD, TAU)
+	_portal_idle_pulse = 0.5 + 0.5 * sin(_portal_pulse_phase)
+	_portal_halo_rebuild_timer -= delta
+	if _portal_halo_rebuild_timer <= 0.0:
+		_portal_halo_rebuild_timer = PORTAL_HALO_REBUILD_SEC
+		_rebuild_portal_halo_mesh()
+	_apply_portal_pulse_visuals(palette)
 
 
 func update_flux_strobe(delta: float, active: bool, palette: Dictionary) -> void:
 	_flux_strobe_active = active
+	_portal_palette = palette
 	if not active:
 		_flux_lightning_topo.reset(90210)
 		_flux_lightning_edge.reset(90211)
+		_portal_flux_flash = 0.0
 		if _topo_material != null:
 			_topo_material.albedo_color = _base_topo_albedo
 		if _edge_material != null:
 			_edge_material.albedo_color = _base_edge_albedo
-		if _portal_material != null:
-			_portal_material.albedo_color = Color.WHITE
+		_apply_portal_pulse_visuals(palette)
 		return
 
 	var flash_topo := _flux_lightning_topo.advance(delta)
 	var flash_edge := _flux_lightning_edge.advance(delta)
-	var flash_portal := maxf(flash_topo, flash_edge * 0.85)
+	_portal_flux_flash = maxf(flash_topo, flash_edge * 0.85)
 
 	var peak := _palette_color(palette, "peak", Color(0.49, 0.91, 1.0, 1.0))
 	var trough := _palette_color(palette, "trough", Color(0.10, 0.05, 0.23, 1.0))
@@ -173,11 +254,7 @@ func update_flux_strobe(delta: float, active: bool, palette: Dictionary) -> void
 		_topo_material.albedo_color = flash_lo.lerp(flash_hi, flash_topo)
 	if _edge_material != null:
 		_edge_material.albedo_color = ridge.lerp(peak, flash_edge)
-	if _portal_material != null:
-		var portal_host := _palette_color(
-			palette, "portal_host", Color(0.95, 0.55, 0.25, 1.0)
-		)
-		_portal_material.albedo_color = Color.WHITE.lerp(portal_host, 0.12 + 0.55 * flash_portal)
+	_apply_portal_pulse_visuals(palette)
 
 
 func _palette_color(palette: Dictionary, key: String, fallback: Color) -> Color:
@@ -282,32 +359,188 @@ func _build_edge_mesh() -> ArrayMesh:
 	return st.commit()
 
 
-func _build_portal_mesh() -> ArrayMesh:
-	if _field == null:
-		return ArrayMesh.new()
+func _sync_portal_placement() -> void:
+	if _field == null or _portal_root == null:
+		return
 
 	var portal_pos := _field.get_portal_position()
 	if portal_pos == Vector2.INF:
-		return ArrayMesh.new()
+		_portal_root.visible = false
+		if _portal_splash != null:
+			_portal_splash.visible = false
+		_portal_radius = 0.0
+		return
 
-	var host_height := _field.get_portal_host_height()
-	var z := host_height * _height_scale + 2.0
-	var center := Vector3(portal_pos.x, -portal_pos.y, z)
-	var radius := _field.get_portal_visual_radius()
+	_portal_root.visible = true
+	if _portal_splash != null:
+		_portal_splash.visible = true
 
-	var rim_col := _field.get_palette_color("portal_rim", Color(1.0, 0.94, 0.66, 1.0))
-	var glow_col := _field.get_palette_color("portal_glow", Color(0.95, 0.55, 0.25, 0.65))
-	var core_col := _field.get_palette_color("portal_core", Color(0.04, 0.02, 0.08, 0.88))
-	rim_col.a = 1.0
-	glow_col.a = 1.0
-	core_col.a = 1.0
+	_portal_surface_z = _field.get_portal_host_height() * _height_scale
+	_portal_lift = PORTAL_LIFT_ABOVE_SURFACE
+	_portal_radius = _field.get_portal_visual_radius()
+	_portal_root.position = Vector3(portal_pos.x, -portal_pos.y, _portal_surface_z + _portal_lift)
+
+	_ensure_sphere_mesh(_portal_core, _portal_radius * 0.42, 24, 16)
+	_rebuild_portal_halo_mesh()
+	_portal_halo_rebuild_timer = PORTAL_HALO_REBUILD_SEC
+	_portal_splash.mesh = _build_splash_disc(_portal_radius * 2.4)
+	_portal_splash.position = Vector3(portal_pos.x, -portal_pos.y, _portal_surface_z + 1.5)
+
+	if _portal_light != null:
+		_portal_light.omni_range = maxf(360.0, _portal_radius * 4.2)
+
+
+func _ensure_sphere_mesh(instance: MeshInstance3D, radius: float, rings: int, radial: int) -> void:
+	if instance == null or radius <= 0.001:
+		return
+	var sphere := instance.mesh as SphereMesh
+	if sphere == null:
+		sphere = SphereMesh.new()
+		instance.mesh = sphere
+	sphere.radius = radius
+	sphere.height = radius * 2.0
+	sphere.radial_segments = radial
+	sphere.rings = rings
+
+
+func _build_splash_disc(radius: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var glow := Color(1.0, 1.0, 1.0, 1.0)
+	# Local disc in XY; portal splash node carries world position.
+	_add_disc_fan(st, Vector3.ZERO, radius, glow, 40)
+	# Softer outer falloff ring.
+	var outer := Color(1.0, 1.0, 1.0, 0.45)
+	_add_annulus(st, Vector3.ZERO, radius * 0.55, radius, outer, 40)
+	return st.commit()
+
+
+func _rebuild_portal_halo_mesh() -> void:
+	if _portal_halo == null or _portal_radius <= 0.001:
+		return
+	_portal_halo.mesh = _build_portal_halo_mesh()
+
+
+func _build_portal_halo_mesh() -> ArrayMesh:
+	var glow_col := _palette_color(_portal_palette, "portal_glow", Color(0.95, 0.55, 0.25, 0.65))
+	var host_col := _palette_color(_portal_palette, "portal_host", Color(0.95, 0.55, 0.25, 1.0))
+	var orange := glow_col.lerp(host_col, 0.4)
+	orange.r = maxf(orange.r, 0.85)
+	orange.g = clampf(orange.g, 0.35, 0.62)
+	orange.b = minf(orange.b, 0.28)
+
+	var pulse := _portal_idle_pulse
+	var flash := _portal_flux_flash
+	var membrane_r := _portal_radius * lerpf(1.75, 2.1, pulse)
+	var aura_r := _portal_radius * lerpf(2.45, 2.85, pulse)
+	var membrane_outline := _portal_irregular_outline(membrane_r)
+	var aura_outline := _portal_irregular_outline(aura_r)
 
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	_add_disc_fan(st, center, radius * 1.08, glow_col, 32)
-	_add_disc_fan(st, center, radius * 0.92, rim_col, 28)
-	_add_disc_fan(st, center, radius * 0.42, core_col, 20)
+
+	var aura_col := orange.lightened(0.08)
+	aura_col.a = lerpf(0.14, 0.22, pulse) + 0.08 * flash
+	_add_polygon_fan(st, aura_outline, aura_col)
+
+	var membrane_col := orange
+	membrane_col.a = lerpf(0.38, 0.52, pulse) + 0.12 * flash
+	_add_polygon_fan(st, membrane_outline, membrane_col)
+
+	# Slightly denser inner veil so the black core sits in an orange pocket.
+	var veil_outline := PackedVector2Array()
+	for point in membrane_outline:
+		veil_outline.append(point * 0.72)
+	var veil_col := orange.darkened(0.12)
+	veil_col.a = lerpf(0.22, 0.34, pulse)
+	_add_polygon_fan(st, veil_outline, veil_col)
+
 	return st.commit()
+
+
+func _portal_irregular_outline(base_radius: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	var t := _portal_drift_phase
+	var pulse := _portal_idle_pulse
+	var wobble := base_radius * lerpf(0.14, 0.22, pulse)
+	for i in range(PORTAL_HALO_SEGMENTS):
+		var angle := TAU * float(i) / float(PORTAL_HALO_SEGMENTS)
+		# Larger, slower lobes than ascidians — radial spikes, not organic swim wobble.
+		var radial := base_radius
+		radial += sin(t * 0.85 + angle * 2.0) * wobble * 0.55
+		radial += cos(t * 0.55 + angle * 3.5 + 0.7) * wobble * 0.38
+		radial += sin(t * 1.1 + angle * 5.0 - 1.3) * wobble * 0.22
+		radial += cos(angle * 1.0 + t * 0.35) * wobble * 0.12
+		points.append(Vector2.from_angle(angle) * maxf(radial, base_radius * 0.55))
+	return points
+
+
+func _apply_portal_pulse_visuals(palette: Dictionary = {}) -> void:
+	if _portal_root == null or not _portal_root.visible:
+		return
+	if palette.is_empty():
+		palette = _portal_palette
+
+	var pulse := _portal_idle_pulse
+	var flash := _portal_flux_flash
+	var glow_col := _palette_color(palette, "portal_glow", Color(0.95, 0.55, 0.25, 0.65))
+	var host_col := _palette_color(palette, "portal_host", Color(0.95, 0.55, 0.25, 1.0))
+
+	if _portal_core_material != null:
+		_portal_core_material.albedo_color = PORTAL_CORE_COLOR
+
+	if _portal_splash_material != null:
+		var splash := glow_col.lerp(host_col, 0.35)
+		splash.a = lerpf(0.14, 0.32, pulse) + 0.16 * flash
+		_portal_splash_material.albedo_color = splash
+
+	# Slow breathe on the black core only — no colour brightening.
+	_portal_core.scale = Vector3.ONE * lerpf(0.94, 1.06, pulse)
+
+	if _portal_halo != null:
+		_portal_halo.position = Vector3.ZERO
+		_portal_halo.scale = Vector3.ONE
+
+	if _portal_splash != null:
+		var splash_scale := lerpf(0.92, 1.14, pulse) + 0.06 * flash
+		_portal_splash.scale = Vector3(splash_scale, splash_scale, 1.0)
+
+	if _portal_light != null:
+		_portal_light.light_color = glow_col.lerp(host_col, 0.3 + 0.2 * pulse)
+		_portal_light.light_energy = lerpf(1.4, 2.8, pulse) + 1.6 * flash
+		_portal_light.omni_range = maxf(360.0, _portal_radius * lerpf(3.6, 4.8, pulse))
+
+
+func _add_annulus(
+	st: SurfaceTool,
+	center: Vector3,
+	inner_radius: float,
+	outer_radius: float,
+	color: Color,
+	segments: int
+) -> void:
+	if outer_radius <= 0.001 or outer_radius <= inner_radius:
+		return
+	inner_radius = maxf(0.0, inner_radius)
+	for i in range(segments):
+		var a0 := TAU * float(i) / float(segments)
+		var a1 := TAU * float(i + 1) / float(segments)
+		var outer0 := center + Vector3(cos(a0), sin(a0), 0.0) * outer_radius
+		var outer1 := center + Vector3(cos(a1), sin(a1), 0.0) * outer_radius
+		var inner0 := center + Vector3(cos(a0), sin(a0), 0.0) * inner_radius
+		var inner1 := center + Vector3(cos(a1), sin(a1), 0.0) * inner_radius
+		st.set_color(color)
+		st.add_vertex(outer0)
+		st.set_color(color)
+		st.add_vertex(outer1)
+		st.set_color(color)
+		st.add_vertex(inner1)
+		st.set_color(color)
+		st.add_vertex(outer0)
+		st.set_color(color)
+		st.add_vertex(inner1)
+		st.set_color(color)
+		st.add_vertex(inner0)
 
 
 func _add_disc_fan(st: SurfaceTool, center: Vector3, radius: float, color: Color, segments: int) -> void:
