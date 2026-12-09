@@ -1,0 +1,44 @@
+{
+  "min_draw": 500,
+  "term_days": [7, 14],
+  "overdue_rate_factor": 2.0,
+  "reputation_profit_per_point": 1000,
+  "bands": [
+    {
+      "min_reputation": 1,
+      "limit": 2500,
+      "daily_rate": 0.01,
+      "max_advances": 1
+    },
+    {
+      "min_reputation": 15,
+      "limit": 8000,
+      "daily_rate": 0.007,
+      "max_advances": 2
+    },
+    {
+      "min_reputation": 25,
+      "limit": 12000,
+      "daily_rate": 0.0055,
+      "max_advances": 2
+    },
+    {
+      "min_reputation": 40,
+      "limit": 20000,
+      "daily_rate": 0.004,
+      "max_advances": 3
+    },
+    {
+      "min_reputation": 50,
+      "limit": 28000,
+      "daily_rate": 0.003,
+      "max_advances": 4
+    },
+    {
+      "min_reputation": 75,
+      "limit": 40000,
+      "daily_rate": 0.002,
+      "max_advances": 5
+    }
+  ]
+}

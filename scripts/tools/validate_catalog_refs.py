@@ -1443,7 +1443,7 @@ def check_volatile_sites(doc: object) -> list[str]:
     return errors
 
 
-KNOWN_CORPORATION_DESKS = frozenset({"translation_solutions"})
+KNOWN_CORPORATION_DESKS = frozenset({"translation_solutions", "commercial_credit"})
 
 
 def check_corporation_desks(corporations: dict[str, dict]) -> list[str]:
@@ -1456,6 +1456,10 @@ def check_corporation_desks(corporations: dict[str, dict]) -> list[str]:
             if not isinstance(desks, list) or not desks:
                 errors.append(f"corporations.json: {corp_id} desks must be a non-empty array")
             else:
+                if len(desks) > 1:
+                    errors.append(
+                        f"corporations.json: {corp_id} desks may list at most one extra desk"
+                    )
                 for desk in desks:
                     if str(desk) not in KNOWN_CORPORATION_DESKS:
                         errors.append(f"corporations.json: {corp_id} unknown desk '{desk}'")
@@ -2177,6 +2181,14 @@ def check_share_market(doc: dict, corporations: dict) -> list[str]:
             bonus = tier.get("charter_rate_bonus", 0.0)
             if isinstance(bonus, bool) or not isinstance(bonus, (int, float)) or float(bonus) < 0.0:
                 errors.append(f"{label}: charter_rate_bonus must be a non-negative number")
+            discount = tier.get("credit_rate_discount", 0.0)
+            if (
+                isinstance(discount, bool)
+                or not isinstance(discount, (int, float))
+                or float(discount) < 0.0
+                or float(discount) > 1.0
+            ):
+                errors.append(f"{label}: credit_rate_discount must be a number from 0 to 1")
             if "principal_fares" in tier and not isinstance(tier.get("principal_fares"), bool):
                 errors.append(f"{label}: principal_fares must be a boolean")
     prices = doc.get("nominal_prices", {})
@@ -2195,6 +2207,68 @@ def check_share_market(doc: dict, corporations: dict) -> list[str]:
         for corp_id in prices:
             if corp_id not in corporations:
                 errors.append(f"share_market.json: unknown corporation '{corp_id}' in nominal_prices")
+    return errors
+
+
+def check_commercial_credit(doc: dict) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(doc, dict):
+        errors.append("commercial_credit.json: root must be an object")
+        return errors
+    min_draw = doc.get("min_draw")
+    if not isinstance(min_draw, int) or isinstance(min_draw, bool) or min_draw < 1:
+        errors.append("commercial_credit.json: min_draw must be a positive integer")
+    term_days = doc.get("term_days")
+    if not isinstance(term_days, list) or not term_days:
+        errors.append("commercial_credit.json: term_days must be a non-empty array")
+    else:
+        for index, days in enumerate(term_days):
+            if not isinstance(days, int) or isinstance(days, bool) or days < 1:
+                errors.append(
+                    f"commercial_credit.json: term_days[{index}] must be a positive integer"
+                )
+    overdue = doc.get("overdue_rate_factor")
+    if isinstance(overdue, bool) or not isinstance(overdue, (int, float)) or float(overdue) < 1.0:
+        errors.append("commercial_credit.json: overdue_rate_factor must be a number >= 1")
+    profit_point = doc.get("reputation_profit_per_point")
+    if (
+        not isinstance(profit_point, int)
+        or isinstance(profit_point, bool)
+        or profit_point < 1
+    ):
+        errors.append(
+            "commercial_credit.json: reputation_profit_per_point must be a positive integer"
+        )
+    bands = doc.get("bands")
+    if not isinstance(bands, list) or not bands:
+        errors.append("commercial_credit.json: bands must be a non-empty array")
+        return errors
+    previous_rep = -1
+    for index, band in enumerate(bands):
+        label = f"commercial_credit.json bands[{index}]"
+        if not isinstance(band, dict):
+            errors.append(f"{label}: must be an object")
+            continue
+        min_rep = band.get("min_reputation")
+        if not isinstance(min_rep, int) or isinstance(min_rep, bool) or min_rep < 1:
+            errors.append(f"{label}: min_reputation must be an integer >= 1")
+        elif min_rep <= previous_rep:
+            errors.append(f"{label}: min_reputation must ascend")
+        else:
+            previous_rep = min_rep
+        limit = band.get("limit")
+        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+            errors.append(f"{label}: limit must be a positive integer")
+        rate = band.get("daily_rate")
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or float(rate) <= 0.0:
+            errors.append(f"{label}: daily_rate must be a positive number")
+        max_advances = band.get("max_advances")
+        if (
+            not isinstance(max_advances, int)
+            or isinstance(max_advances, bool)
+            or max_advances < 1
+        ):
+            errors.append(f"{label}: max_advances must be a positive integer")
     return errors
 
 
@@ -2680,6 +2754,7 @@ def main() -> int:
         )
     )
     errors.extend(check_share_market(load_object(CATALOG / "share_market.json"), corporations))
+    errors.extend(check_commercial_credit(load_object(CATALOG / "commercial_credit.json")))
 
     if "gst" not in player:
         errors.append("player.json: missing gst block")

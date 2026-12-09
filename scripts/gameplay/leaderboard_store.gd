@@ -112,7 +112,7 @@ static func _build_entry_from_session(
 		"career_id": session.career.career_id,
 		"callsign": session.player.callsign,
 		"time_mode": CareerTimeMode.normalise(board_mode),
-		"profit": session.career.nett_profit(),
+		"profit": CommercialCredit.published_profit(session),
 		"revenue": session.career.total_revenue(),
 		"expenses": session.career.total_expenses(),
 		"tonnes_traded": session.career.tonnes_traded(),

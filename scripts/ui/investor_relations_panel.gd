@@ -183,6 +183,9 @@ func _present() -> void:
 		var bonus := float(tier.get("charter_rate_bonus", 0.0))
 		if bonus > 0.0:
 			benefits.append("+%d%% charter rate" % int(round(bonus * 100.0)))
+		var credit_discount := float(tier.get("credit_rate_discount", 0.0))
+		if credit_discount > 0.0:
+			benefits.append("-%d%% credit rate" % int(round(credit_discount * 100.0)))
 		if bool(tier.get("principal_fares", false)):
 			benefits.append("Principal fares")
 		_tier_label.text = "Standing: %s (%s)" % [

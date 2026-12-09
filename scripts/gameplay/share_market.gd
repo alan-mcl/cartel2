@@ -140,16 +140,19 @@ static func sell(session: GameSession, catalog: Catalog, corporation_id: String,
 	var total := unit * quantity
 	var basis := int(session.player.share_cost_basis.get(corp_id, 0))
 	var remaining := held - quantity
+	var sold_basis := 0
 	if remaining <= 0:
+		sold_basis = maxi(0, basis)
 		session.player.share_holdings.erase(corp_id)
 		session.player.share_cost_basis.erase(corp_id)
 	else:
-		var sold_basis := int(round(float(basis) * float(quantity) / float(held)))
+		sold_basis = int(round(float(basis) * float(quantity) / float(held)))
 		session.player.share_holdings[corp_id] = remaining
 		session.player.share_cost_basis[corp_id] = maxi(0, basis - sold_basis)
 	session.add_credits(total)
 	if not session.player.sandbox:
 		session.career.record_share_sale(total)
+		CommercialCredit.award_reputation_from_profit(session, catalog, maxi(0, total - sold_basis))
 	var corp_name := str(catalog.get_corporation(corp_id).get("name", corp_id))
 	session.player.last_log = "Sold %d %s shares for d%d." % [quantity, corp_name, total]
 	session.changed.emit()
@@ -229,6 +232,7 @@ static func settle_dividends(session: GameSession, catalog: Catalog, day: int) -
 	session.add_credits(total_paid)
 	if not session.player.sandbox:
 		session.career.record_dividend_income(total_paid)
+		CommercialCredit.award_reputation_from_profit(session, catalog, total_paid)
 	if lines.size() == 1:
 		session.player.last_log = "Dividend paid: %s." % str(lines[0])
 	else:

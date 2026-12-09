@@ -42,7 +42,7 @@ static func nett_worth(session: GameSession, catalog: Catalog) -> int:
 		total += ship_book_value(catalog, ship)
 		total += _cargo_value(session, catalog, ship)
 	total += ShareMarket.portfolio_value(session, catalog)
-	total -= session.player.outstanding_sanction_fine()
+	total -= CommercialCredit.liabilities(session)
 	return total
 
 

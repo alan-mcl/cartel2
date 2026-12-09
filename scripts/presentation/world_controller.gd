@@ -175,7 +175,7 @@ func try_interact(target: Interactable) -> void:
 		InteractableDef.Kind.ARRIVE:
 			arrive_from_unspace()
 		_:
-			var result := target.interact(_main.session)
+			var result := target.interact(_main.session, _catalog)
 			if result.is_empty():
 				return
 			_on_session_changed.call()

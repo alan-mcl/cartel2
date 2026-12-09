@@ -11,6 +11,7 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |B3|art|med|orbital remove background. move to mostly the habitat styles|
+Info screen should show pilot details too?
 
 ## Features
 
@@ -18,7 +19,8 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 |----|------|-----|------|
 |F3|gameplay|low|Plotlines: authored arc content in `plotlines.json` now that desk wiring is landed|
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
-|F14|gameplay|low|financial engineering options at some corporate offices - micro loans|
+|F4|ui|med|refit screen: 'sort by' controls for all module types |
+|F5|ui|med|remove remaining placeholder art (e.g. jump gates)|
 
 ## Addenda
 

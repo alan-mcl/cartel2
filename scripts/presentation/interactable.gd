@@ -36,14 +36,14 @@ func can_interact() -> bool:
 	return true
 
 
-func interact(session: GameSession) -> String:
+func interact(session: GameSession, catalog: Catalog = null) -> String:
 	if not can_interact() or session == null:
 		return ""
 
 	if definition.kind == InteractableDef.Kind.SALVAGE:
 		if session.is_salvaged(definition.id):
 			return session.inspect(definition)
-		if session.salvage(definition):
+		if session.salvage(definition, catalog):
 			is_consumed = true
 			_set_focused(false)
 			_update_prompt()

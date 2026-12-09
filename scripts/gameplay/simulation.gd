@@ -18,6 +18,7 @@ func _init() -> void:
 	register(PlotlineSubsystem.new())
 	register(EncounterSubsystem.new())
 	register(ShareMarketSubsystem.new())
+	register(CreditSubsystem.new())
 
 
 func register(subsystem: SimSubsystem) -> bool:

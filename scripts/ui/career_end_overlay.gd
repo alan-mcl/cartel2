@@ -27,7 +27,9 @@ func open(session: GameSession, catalog: Catalog) -> void:
 	_title.text = "Career ended"
 	_callsign.text = session.player.callsign
 	_reason.text = "Ship destroyed."
-	_profit.text = "Nett profit: %s" % CareerStatsFormat.format_credits(session.career.nett_profit())
+	_profit.text = "Nett profit: %s" % CareerStatsFormat.format_credits(
+		CommercialCredit.published_profit(session)
+	)
 	if catalog != null:
 		_worth.text = "Nett worth: %s" % CareerStatsFormat.format_credits(
 			CareerWorth.nett_worth(session, catalog)

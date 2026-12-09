@@ -315,20 +315,25 @@ func record_cargo_purchase(commodity_id: String, amount: int, total_cost: int) -
 
 
 ## Call before remove_cargo while the sold units are still counted in the hold.
-func record_cargo_sale(commodity_id: String, amount: int) -> void:
+## Returns the cost basis released for the sold units (0 when none was recorded).
+func record_cargo_sale(commodity_id: String, amount: int) -> int:
 	var id := commodity_id.strip_edges()
 	if id.is_empty() or amount <= 0:
-		return
+		return 0
 	var held := get_cargo_count(id)
 	if held <= 0 or amount > held:
-		return
+		return 0
 	var basis := int(cargo_cost_basis.get(id, 0))
 	var remaining := held - amount
-	if remaining <= 0 or basis <= 0:
+	if remaining <= 0:
 		cargo_cost_basis.erase(id)
-		return
+		return maxi(0, basis)
+	if basis <= 0:
+		cargo_cost_basis.erase(id)
+		return 0
 	var sold_basis := int(round(float(basis) * float(amount) / float(held)))
 	cargo_cost_basis[id] = maxi(0, basis - sold_basis)
+	return maxi(0, sold_basis)
 
 
 func get_ammo_count(ammo_id: String) -> int:

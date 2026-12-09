@@ -35,6 +35,8 @@ static func revenue_label(source: String) -> String:
 			return "Dividends"
 		CareerStats.REV_SHARES:
 			return "Share sales"
+		CareerStats.REV_ADVANCES:
+			return "Commercial advances"
 		_:
 			return source.capitalize()
 
@@ -55,5 +57,9 @@ static func expense_label(source: String) -> String:
 			return "Mission penalties"
 		CareerStats.EXP_SHARES:
 			return "Share purchases"
+		CareerStats.EXP_ADVANCES:
+			return "Advance repayments"
+		CareerStats.EXP_INTEREST:
+			return "Credit interest"
 		_:
 			return source.capitalize()

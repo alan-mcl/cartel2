@@ -44,9 +44,15 @@ func _rebuild() -> void:
 	_add_section("Accounts")
 	_add_row("Reputation", str(_session.player.reputation))
 	_add_row("Ships owned", str(_session.fleet.owned_ships.size()))
-	_add_row("Nett profit", CareerStatsFormat.format_credits(career.nett_profit()))
+	_add_row("Nett profit", CareerStatsFormat.format_credits(CommercialCredit.published_profit(_session)))
 	if _catalog != null:
 		_add_row("Nett worth", CareerStatsFormat.format_credits(CareerWorth.nett_worth(_session, _catalog)))
+	var credit_outstanding := CommercialCredit.credit_liability(_session)
+	if credit_outstanding > 0:
+		_add_row("Credit outstanding", CareerStatsFormat.format_credits(credit_outstanding))
+	var sanction_fine := _session.player.outstanding_sanction_fine()
+	if sanction_fine > 0:
+		_add_row("Sanctions outstanding", CareerStatsFormat.format_credits(sanction_fine))
 	_add_row("Total revenue", CareerStatsFormat.format_credits(career.total_revenue()))
 	_add_money_map("Revenue", career.revenue_by_source, true)
 	_add_row("Total expenses", CareerStatsFormat.format_credits(career.total_expenses()))
@@ -115,6 +121,9 @@ func _add_money_map(title: String, amounts: Dictionary, revenue: bool) -> void:
 			CareerStats.REV_COMMODITIES,
 			CareerStats.REV_SALVAGE,
 			CareerStats.REV_PARTS,
+			CareerStats.REV_DIVIDENDS,
+			CareerStats.REV_SHARES,
+			CareerStats.REV_ADVANCES,
 		])
 	else:
 		known = PackedStringArray([
@@ -124,6 +133,9 @@ func _add_money_map(title: String, amounts: Dictionary, revenue: bool) -> void:
 			CareerStats.EXP_FUEL,
 			CareerStats.EXP_SANCTIONS,
 			CareerStats.EXP_MISSION_PENALTIES,
+			CareerStats.EXP_SHARES,
+			CareerStats.EXP_ADVANCES,
+			CareerStats.EXP_INTEREST,
 		])
 	var other_total := 0
 	for key in amounts.keys():

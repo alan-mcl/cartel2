@@ -58,6 +58,13 @@ static func charter_rate_bonus(session: GameSession, catalog: Catalog, corporati
 	return maxf(0.0, float(tier.get("charter_rate_bonus", 0.0)))
 
 
+static func credit_rate_discount(session: GameSession, catalog: Catalog, corporation_id: String) -> float:
+	var tier := tier_for(session, catalog, corporation_id)
+	if tier.is_empty():
+		return 0.0
+	return clampf(float(tier.get("credit_rate_discount", 0.0)), 0.0, 1.0)
+
+
 static func has_principal_standing(session: GameSession, catalog: Catalog, corporation_id: String) -> bool:
 	var tier := tier_for(session, catalog, corporation_id)
 	if tier.is_empty():

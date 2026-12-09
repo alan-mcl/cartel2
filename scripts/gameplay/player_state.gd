@@ -28,6 +28,12 @@ var bounty_contract_sectors: Dictionary = {}
 var share_holdings: Dictionary = {}
 ## Corporation id -> total credits paid for current lot (for average cost display).
 var share_cost_basis: Dictionary = {}
+## Open commercial credit advances (`CommercialCredit` records).
+var commercial_advances: Array = []
+## Monotonic id counter for new advances.
+var next_advance_id: int = 0
+## Remainder toward the next reputation point from realised profit.
+var reputation_profit_remainder: int = 0
 
 
 func player_to_dict() -> Dictionary:
@@ -104,6 +110,9 @@ func to_session_dict() -> Dictionary:
 		"bounty_contract_sectors": bounty_contract_sectors.duplicate(),
 		"share_holdings": share_holdings.duplicate(),
 		"share_cost_basis": share_cost_basis.duplicate(),
+		"commercial_advances": _advances_to_save(commercial_advances),
+		"next_advance_id": next_advance_id,
+		"reputation_profit_remainder": reputation_profit_remainder,
 	}
 
 
@@ -120,6 +129,9 @@ func load_session_dict(data: Dictionary) -> void:
 	bounty_contract_sectors = _string_dict_from_variant(data.get("bounty_contract_sectors", {}))
 	share_holdings = _int_dict_from_variant(data.get("share_holdings", {}))
 	share_cost_basis = _int_dict_from_variant(data.get("share_cost_basis", {}))
+	commercial_advances = _advances_from_variant(data.get("commercial_advances", []))
+	next_advance_id = maxi(0, int(data.get("next_advance_id", 0)))
+	reputation_profit_remainder = maxi(0, int(data.get("reputation_profit_remainder", 0)))
 
 
 func is_salvaged(interactable_id: String) -> bool:
@@ -444,4 +456,64 @@ static func _sanctions_from_variant(value: Variant) -> Array:
 		if entry.has("recorded_gst"):
 			loaded["recorded_gst"] = maxf(0.0, float(entry.get("recorded_gst", 0.0)))
 		out.append(loaded)
+	return out
+
+
+static func _advances_to_save(entries: Array) -> Array:
+	var out: Array = []
+	for entry_variant in entries:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var advance_id := str(entry.get("id", "")).strip_edges()
+		var corp_id := str(entry.get("corporation_id", "")).strip_edges()
+		if advance_id.is_empty() or corp_id.is_empty():
+			continue
+		var principal := maxi(0, int(entry.get("principal", 0)))
+		var drawn := maxi(0, int(entry.get("principal_drawn", 0)))
+		if drawn <= 0:
+			drawn = principal
+		out.append({
+			"id": advance_id,
+			"corporation_id": corp_id,
+			"principal": principal,
+			"principal_drawn": drawn,
+			"interest_owed": maxi(0, int(entry.get("interest_owed", 0))),
+			"daily_rate": maxf(0.0, float(entry.get("daily_rate", 0.0))),
+			"draw_day": int(entry.get("draw_day", 0)),
+			"due_day": int(entry.get("due_day", 0)),
+			"term_days": maxi(1, int(entry.get("term_days", 7))),
+			"last_settled_day": int(entry.get("last_settled_day", 0)),
+		})
+	return out
+
+
+static func _advances_from_variant(value: Variant) -> Array:
+	var out: Array = []
+	if typeof(value) != TYPE_ARRAY:
+		return out
+	for entry_variant in value:
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		var advance_id := str(entry.get("id", "")).strip_edges()
+		var corp_id := str(entry.get("corporation_id", "")).strip_edges()
+		if advance_id.is_empty() or corp_id.is_empty():
+			continue
+		var principal := maxi(0, int(entry.get("principal", 0)))
+		var drawn := maxi(0, int(entry.get("principal_drawn", 0)))
+		if drawn <= 0:
+			drawn = principal
+		out.append({
+			"id": advance_id,
+			"corporation_id": corp_id,
+			"principal": principal,
+			"principal_drawn": drawn,
+			"interest_owed": maxi(0, int(entry.get("interest_owed", 0))),
+			"daily_rate": maxf(0.0, float(entry.get("daily_rate", 0.0))),
+			"draw_day": int(entry.get("draw_day", 0)),
+			"due_day": int(entry.get("due_day", 0)),
+			"term_days": maxi(1, int(entry.get("term_days", 7))),
+			"last_settled_day": int(entry.get("last_settled_day", 0)),
+		})
 	return out

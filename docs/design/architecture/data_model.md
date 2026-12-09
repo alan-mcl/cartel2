@@ -45,7 +45,8 @@ All catalog arrays are indexed by string `id` at load time. Duplicate ids log er
 | `plotlines.json` | array | Background arc state machines (states, transitions, optional ticker lines and desk gigs) |
 | `celebrity_pilots.json` | array | Celebrity pilots for tickers and hub encounters (signature ships, livery) |
 | `encounters.json` | object | Random encounter definitions (`chance`, `encounters[]` effects by location class) |
-| `share_market.json` | object | Share dealing spread, drift clamp, dividend yield, shareholder tiers, and per-corporation nominal prices |
+| `share_market.json` | object | Share dealing spread, drift clamp, dividend yield, shareholder tiers (including `credit_rate_discount`), and per-corporation nominal prices |
+| `commercial_credit.json` | object | Reputation bands, min draw, term days, overdue rate factor, and reputation-from-profit threshold for commercial advances |
 | `tutorial_tips.json` | array | First-encounter tutorial cards (triggers, optional UI anchors, title/body copy) |
 
 Loader: `scripts/gameplay/catalog.gd` - `Catalog.load_default()`. Modules merge from `data/catalog/modules/*.json` into `ModuleDef` records; `AssembledShip.installed_modules[].data` is `ModuleDef`. `chassis.json` materialises as `ChassisDef`; `AssembledShip.chassis_def` is the single chassis source after assembly (gameplay reads the record; dictionary `to_dict()` is for UI boundaries only). `commodities.json` and `economies.json` materialise as `CommodityDef` / `EconomyDef`; `economies.json` `produce`/`consume` object keys are schema-validated against commodity ids. `fuels.json` materialises as `FuelDef`. `unspaces.json` materialises as `UnspaceDef` (nested `spawn`, `gst`, and `field` blocks stay dictionaries; completeness validated in `validate_catalog_refs.py`). Typed getters (`get_module_def`, `get_chassis_def`, `list_module_defs`, `get_unspace_def`, `get_fuel_def`, …) are preferred in assembly/combat/sensors; dictionary getters still return `to_dict()` for presentation UI. `worlds.json`, `buildings.json`, `traffic.json`, and `interactables.json` stay open for hand-edited fields and records; CI must not fail solely because a new key or an unwired id appears there. `backgrounds.json`, `scan_missions.json`, `bounty_missions.json`, `retrieval_missions.json`, `volatile_sites.json`, `sanctions.json`, and `stars.json` load as indexed dictionaries. `stars.json`, `message_emitters.json`, `plotlines.json`, `celebrity_pilots.json`, and `tutorial_tips.json` stay dictionaries; `validate_catalog_refs.py` checks their shape, ids, and ticker placeholders (plotline transition and gig shape when entries exist; tutorial tips also check `{key:action}` tokens against `project.godot` input actions). File order in `tutorial_tips.json` is preserved for presentation when several tips queue together.
@@ -230,6 +231,7 @@ Fuel lives on the owned ship. Heat/signature simulation is deferred beyond the c
 | `gst_seconds` | Elapsed GST since 1 January Q1, year 0 (float; persisted in saves) |
 | `run_seed` | Per-save int mixed into daily procedural rolls (e.g. passenger charter boards); set on new game |
 | `share_holdings` / `share_cost_basis` | On `PlayerState`: corporation id → share count / total credits paid for the lot |
+| `commercial_advances` / `next_advance_id` / `reputation_profit_remainder` | On `PlayerState`: open credit advances, id counter, and remainder toward the next reputation point from realised profit |
 | `share_events` / `share_dividend_week` | On `WorldPresence`: active market event records; last GST week dividends were settled |
 
 Cargo is **per ship**, not session-wide. Exchange buy/sell targets the selected docked ship (defaults to `current_ship_id`). Corporate share rules: [shares.md](../content/shares.md).
@@ -245,6 +247,7 @@ Cargo is **per ship**, not session-wide. Exchange buy/sell targets the selected 
 | `EconomySubsystem` | `economy_subsystem.gd` | Reposts market quotes on day rollover |
 | `ShareMarketSubsystem` | `share_market_subsystem.gd` | Settles weekly corporate dividends on day rollover |
 | `ShareMarket` / `ShareholderStanding` | `share_market.gd` / `shareholder_standing.gd` | Quotes, dealing, dividends, events; tier gates |
+| `CreditSubsystem` / `CommercialCredit` | `credit_subsystem.gd` / `commercial_credit.gd` | Daily interest and collection; draw/repay; published profit liabilities |
 | `GameClock` | `game_clock.gd` | Facade over `Simulation` for tests and legacy callers |
 
 `Simulation.step` runs from `main.gd` when the game is active and GST is not frozen (menus, game menu / pause overlay, settings overlay, save/load overlay, jump picker, tutorial cards). Habitat UI keeps GST running at 1:1 while docked unless the game menu or a tutorial card is open.
@@ -368,7 +371,7 @@ Ephemeral civilian ships in sector orbit only (not Unspace). Implemented by `Tra
 | `trade` | corporations | One-sentence trade advertising line for corporate office ticker |
 | `brands` | corporations | Three to five non-SKU advertising labels (services, franchises, desks); must not duplicate catalogue module or ship `name` or `brand` |
 | `description` | corporations | Player-facing corporate write-up (sourced from setting prose; shown in habitat libraries) |
-| `desks` | corporations | Optional extra office desks beyond the shared charter board. `translation_solutions` sells private translations |
+| `desks` | corporations | Optional extra office desks beyond the shared charter board. At most one entry. `translation_solutions` sells private translations; `commercial_credit` offers unsecured advances |
 | `translation_max_n` | corporations | Deepest N that desk lists before the Proxima-scale 9-space bump. Required when `desks` includes `translation_solutions`; integer 4–8 |
 | *(sector id)* | corporate_presence | Key matching `sectors.json` |
 | *(corp id)* | corporate_presence | Percent share of **corporate** traffic on that world (not including independents) |

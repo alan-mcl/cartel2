@@ -174,14 +174,14 @@ A typical career should draw income from at least two sources, and no single sou
 
 ## Backgrounds
 
-**Today:** starting nett worth is credits, plus the kit at the used-price rule on its current fit, plus spare parts at 50%, plus corporate shares at current sell prices, minus unpaid fines. Every player start, including the Tester fleet, loads the catalog template. None of them carries a private module list. The Tester kit is outside the wealth band. Share purchases and sales book through career expense/revenue `shares`; dividends book as revenue `dividends`.
+**Today:** starting nett worth is credits, plus the kit at the used-price rule on its current fit, plus spare parts at 50%, plus corporate shares at current sell prices, minus liabilities (unpaid fines and any commercial credit). Every player start, including the Tester fleet, loads the catalog template. None of them carries a private module list. The Tester kit is outside the wealth band. Share purchases and sales book through career expense/revenue `shares`; dividends book as revenue `dividends`. Commercial advances book revenue/expense `advances`; collected interest books expense `interest`. Published nett profit is the cash ledger minus outstanding principal, unpaid interest, and unpaid sanction fines.
 
 - Every other background except the Entrepreneur starts between d20,000 and d27,000 after the D-11 module repricing. The Outlaw sits near the top of that band.
 - The Entrepreneur starts at d32,000 with no ship, about a fifth above the top of that band.
 - Liquid credits run from d40, after the Outlaw pays the d500 fine, to the Entrepreneur's d32,000. The Outlaw starts with d540.
 - The Wolff Warrior template is the Outlaw's ship. The published fit drops the light plate, steps the tank from large to small, and fits a Glimmer Ember instead of a Hermes N6. The Almanac stays. Those three cuts leave a used price of d25,960. The remaining d210, which would have put d250 of cash over the cap, comes out of the Outlaw's credits. A full load is 30.4 t of the 42 t limit.
 - Reputation stays Outlaw 5, Old Money 8, Influencer 25, and 0 for everyone else. Gates start at 15, then 25, 30, 40, 50, and 75. Five and eight still unlock nothing on day one.
-- Each on-time delivery adds 1 reputation, and each late or cancelled charter removes 1 ([missions.md](missions.md)).
+- Each on-time delivery adds 1 reputation, and each late or cancelled charter removes 1 ([missions.md](missions.md)). Realised profit from trade, share sales, dividends, and salvage also grants reputation at **d1,000 per point** ([commercial_credit.md](commercial_credit.md)); starting Value(R) still prices kit reputation only.
 
 A start at reputation R is R successful charters ahead of a start at 0. For each gate G that lead is `min(R, G)` deliveries on which the higher start can take work that opens at G. Let P(g) be the median, over sampled boards, of the best charter a reference hull can complete at reputation g, and let D(G) be `max(0, P(G) - P(previous))`, with P(0) the ungated board. Then
 

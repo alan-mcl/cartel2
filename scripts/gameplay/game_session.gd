@@ -290,6 +290,9 @@ func start_new_game(
 	world.route_friction_delta.clear()
 	player.share_holdings.clear()
 	player.share_cost_basis.clear()
+	player.commercial_advances.clear()
+	player.next_advance_id = 0
+	player.reputation_profit_remainder = 0
 	world.share_events.clear()
 	world.share_dividend_week = ShareMarket.gst_week(CommodityEconomy.gst_day(world.gst_seconds))
 
@@ -863,7 +866,7 @@ func inspect(definition: InteractableDef) -> String:
 	return definition.inspect_text
 
 
-func salvage(definition: InteractableDef) -> bool:
+func salvage(definition: InteractableDef, catalog: Catalog = null) -> bool:
 	if definition.kind != InteractableDef.Kind.SALVAGE:
 		return false
 	if player.is_salvaged(definition.id):
@@ -878,6 +881,8 @@ func salvage(definition: InteractableDef) -> bool:
 		_publish_credits_changed(reward)
 	if _track_career_enabled():
 		career.record_salvage(reward)
+		if catalog != null and reward > 0:
+			CommercialCredit.award_reputation_from_profit(self, catalog, reward)
 	changed.emit()
 	return true
 
@@ -1266,6 +1271,8 @@ func sell_commodity(
 			sell_mass = (commodity as CommodityDef).mass
 		var tonnes := sell_mass * float(amount)
 		career.record_commodity_sell(amount, tonnes, total)
+		var sold_basis := int(result.get("sold_basis", 0))
+		CommercialCredit.award_reputation_from_profit(self, catalog, maxi(0, total - sold_basis))
 	changed.emit()
 	return true
 

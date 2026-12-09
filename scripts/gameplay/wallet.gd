@@ -111,7 +111,7 @@ func sell_commodity(
 	var price := int(listing.get("price", base_price))
 	var sell_price := CommodityEconomy.sell_price(price)
 	var total := sell_price * amount
-	ship.record_cargo_sale(commodity_id, amount)
+	var sold_basis := ship.record_cargo_sale(commodity_id, amount)
 	if not ship.remove_cargo(commodity_id, amount):
 		return fail
 	apply(total)
@@ -123,6 +123,7 @@ func sell_commodity(
 		"ok": true,
 		"sell_price": sell_price,
 		"total": total,
+		"sold_basis": sold_basis,
 		"commodity_name": commodity_name,
 		"commodity": commodity,
 	}

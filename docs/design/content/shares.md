@@ -22,15 +22,16 @@ Catalog: [`data/catalog/share_market.json`](../../../data/catalog/share_market.j
 
 Tiers are catalog strings (`id`, `name`, `min_shares`, `desk_offers`, `charter_rate_bonus`, `principal_fares`). Default ladder:
 
-| Tier | Shares | Desk charters | Charter rate | Principal fares |
-|------|--------|---------------|--------------|-----------------|
-| Shareholder | 1 | 2 | — | no |
-| Associate | 5 | 3 | +5% | no |
-| Partner | 10 | 4 | +10% | no |
-| Principal | 20 | 4 | +15% | yes |
+| Tier | Shares | Desk charters | Charter rate | Credit rate | Principal fares |
+|------|--------|---------------|--------------|-------------|-----------------|
+| Shareholder | 1 | 2 | — | — | no |
+| Associate | 5 | 3 | +5% | −5% | no |
+| Partner | 10 | 4 | +10% | −10% | no |
+| Principal | 20 | 4 | +15% | −20% | yes |
 
 - Corporate desks post their ordinary roll plus a shareholder slice. Slice offers carry `min_shares` and are visible to everyone; Accept is gated.
 - On-time charter settlement adds a separate rate-bonus line for the charter's `corporation_id`, based on shares held when paid (same pattern as the early-finish bonus).
+- Commercial credit desks discount the quoted daily rate by `credit_rate_discount` for shares held in that corporation when the advance is drawn ([commercial_credit.md](commercial_credit.md)).
 - `PlayerAffiliation.is_affiliated` is Principal standing (20 shares) for that corporation, unlocking Corporate principal passenger fares.
 
 ## Encounters
@@ -40,7 +41,7 @@ Effect kind `share_event` on hub/branch encounters can pick `local` or `any` cor
 ## Money flow and nett worth
 
 - Share purchases are career expenses (`shares`); sales and dividends are revenue (`shares` / `dividends`).
-- Hall-of-fame **nett worth** includes the portfolio valued at current sell prices (`ShareMarket.portfolio_value`), alongside credits, ships, spares, cargo, and unpaid fines.
+- Hall-of-fame **nett worth** includes the portfolio valued at current sell prices (`ShareMarket.portfolio_value`), alongside credits, ships, spares, cargo, minus liabilities (unpaid fines and commercial credit).
 
 ## Code map
 
