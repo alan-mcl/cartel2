@@ -240,6 +240,12 @@
           "chassis_id": "blackbird_chassis"
         },
         {
+          "id": "lancer_2sd_1",
+          "name": "Lancer 2SD",
+          "template_id": "lancer_2sd",
+          "chassis_id": "lancer_chassis"
+        },
+        {
           "id": "lancer_2sv_1",
           "name": "Lancer 2SV",
           "template_id": "lancer_2sv",
@@ -302,8 +308,8 @@
       "id": "hotshot",
       "name": "Hotshot",
       "description": "A young punk looking for adventure.",
-      "background": "Delinquent child of affluent parents, you have decided that it's time to strike off on your own. After a furious row at the planet-side resort, you've shuttled up to the Habitat where your ship is docked.",
-      "starting_location": "La Bella Vista Habitat.",
+      "background": "Delinquent child of affluent parents, you have decided that it's time to strike off on your own. After a furious row at the planet-side resort you stormed off and decided to go your own way.",
+      "starting_location": "You've shuttled up to La Bella Vista Habitat, where your ship is docked.",
       "ship": "Daddy bought you a Flare-ON SS for your last birthday.",
       "money": "Your irate folks have frozen your accounts, but you have d9000 in a wallet they didn't know about.",
       "credits": 9000,
@@ -324,7 +330,7 @@
       "name": "Entrepreneur",
       "description": "A self-made businessman planning to buy a new ship.",
       "background": "Your last startup was a mixed success but you managed to exit with a small profit. Always on the lookout for an opportunity, you reckon that now might be a good time to get into the shipping industry.",
-      "starting_location": "Fortuna Habitat.",
+      "starting_location": "Fortuna Habitat, no better place to do some deals.",
       "ship": "None, but a hull is at the top of your shopping list.",
       "money": "d32000 left from your last venture.",
       "credits": 32000,
@@ -338,7 +344,7 @@
       "name": "Outlaw",
       "description": "A known trouble maker with an outstanding sanction.",
       "background": "Several years experience of smuggling, merc work and bounty hunting on the rim paid your bills. The last job wasn't a success, and you need a sure thing next up to stay afloat.",
-      "starting_location": "Tycho Habitat.",
+      "starting_location": "You're docked at Tycho Habitat, having come in hot.",
       "ship": "You pilot a battle-scarred Wolff Warrior.",
       "money": "d540, barely more than the sanction you picked up shooting your way out of trouble on the way in.",
       "credits": 540,
@@ -383,7 +389,7 @@
       "name": "Old Money",
       "description": "A wealthy scion whose family fortune has collapsed.",
       "background": "Your parents' money bought education, travel, and influence and a life of leisure. That all changed with they died suddenly in an unfortunate Unspace incident and you learned that, after satisfying the creditors, the estate was bankrupt.",
-      "starting_location": "Proxima Habitat.",
+      "starting_location": "Proxima Habitat, where your family operated for generations.",
       "ship": "You still have a Silhouette Mk8 that was registered in your name, but you'll need to do without the driver now.",
       "money": "d1500 is all you have left of the family fortune.",
       "credits": 1500,
@@ -404,7 +410,7 @@
       "name": "Influencer",
       "description": "A streamer who cashed out.",
       "background": "You built a moderately successful channel streaming trading and financial advice, but you fell out of love with it. You sold the brand, bought a ship and decided to try out the hustle for real.",
-      "starting_location": "Horizon Habitat.",
+      "starting_location": "Horizon Habitat, where you just bought a ship.",
       "ship": "The Krypton always caught your eye, now your K2 is fitted and ready to go.",
       "money": "d4000 remains after the purchase and a few celebratory nights.",
       "credits": 4000,
@@ -425,7 +431,7 @@
       "name": "White Collar",
       "description": "A corporate drone who burned out.",
       "background": "After a decade at a major corp you had the apartment, the salary and the pension. Slowly you realised that there must be more to life than late nights at the office and after-work drinking sessions. You resigned, ended your unhappy marriage, and liquidated your assets.",
-      "starting_location": "Irasia Habitat.",
+      "starting_location": "Irasia Habitat, where your appartment used to be.",
       "ship": "You always dreamed of weekends in a Pegasus P103, now you have one to fly every day.",
       "money": "d3800 remains after the mortgage closure, divorce settlement and ship purchase. It's less than you expected.",
       "credits": 3800,
@@ -438,6 +444,27 @@
           "name": "Pegasus P103",
           "template_id": "pegasus_p103",
           "chassis_id": "pegasus_chassis"
+        }
+      ]
+    },
+    {
+      "id": "researcher",
+      "name": "Researcher",
+      "description": "A field researcher who bought the posting's old survey ship.",
+      "background": "You came to Titania IX for work, expecting to spend a couple of months on the gig. Years later you were still there, and the work had become routine. One day your employer put a decommissioned survey ship on the secondary market, and suddenly you made up your mind to move on.",
+      "starting_location": "Titania Habitat, orbiting the moon Titania IX.",
+      "ship": "A Lancer 2SD with plenty of AU on the clock, but still sound.",
+      "money": "d550 of your savings are left after the ship.",
+      "credits": 550,
+      "reputation": 0,
+      "habitat_id": "titania_habitat",
+      "spare_parts": {},
+      "ships": [
+        {
+          "id": "lancer_2sd_1",
+          "name": "Lancer 2SD",
+          "template_id": "lancer_2sd",
+          "chassis_id": "lancer_chassis"
         }
       ]
     }

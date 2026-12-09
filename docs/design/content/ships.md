@@ -1,6 +1,6 @@
 # Ships
 
-**Status:** Eight ship families below are **setting intent** from original `Ships.doc` plus the Mantis interceptor line. The **Tester** background starts with **Flare-ON SS** (first in fleet) plus one parked instance of every catalog template for shipyard testing at Proxima Habitat. Other backgrounds start with a single hull appropriate to their kit - see `data/catalog/backgrounds.json` (including **White Collar** at Irasia Habitat in a **Pegasus P103**).
+**Status:** Eight ship families below are **setting intent** from original `Ships.doc` plus the Mantis interceptor line. The **Tester** background starts with **Flare-ON SS** (first in fleet) plus one parked instance of every catalog template for shipyard testing at Proxima Habitat. Other backgrounds start with a single hull appropriate to their kit - see `data/catalog/backgrounds.json` (including **White Collar** at Irasia Habitat in a **Pegasus P103**, and **Researcher** at Titania Habitat in a **Lancer 2SD**).
 
 **Hull sales at E-world hubs:** Each of the eleven major habitats has a **chassis dealer** (unfitted frames) and a **used-ship dealer** (manufacturer-fitted templates). **Skyedge Space Ships** and **Concord Scouts** on Proxima Habitat are the flagship lots; other hubs run local frame yards and trade-in rows. Every dealer refreshes its lot each GST day. The fraction of the catalog on offer scales with the world’s population from **20%** (Tycho) to **75%** (Proxima). **Centauri Shipyard** (and each habitat’s shipyard) fits modules on registered frames. Used ship price is chassis list cost plus half the fitted module value.
 
@@ -237,7 +237,11 @@ Premium scout: same passive listen as the BB-10R, Oracle Well core, and an Orion
 
 ## Lancer
 
-Mercury Communications' **Lancer** is a survey hull with stacked listen packages, modest cargo, and optional weapons. Not a player starting ship; Concord Scouts and Skyedge stock the fitted templates and bare frames respectively.
+Mercury Communications' **Lancer** is a survey hull with stacked listen packages, modest cargo, and optional weapons. Concord Scouts and Skyedge stock the fitted templates and bare frames respectively. The **Researcher** background starts in a yard-stripped **2SD**.
+
+### 2SD
+
+Depot remnant of the 2SV: GI PP-18 fission, hydro-thermal drive, Ember IR listen, Hermes N6 for waypoints and 4-space topology, Almanac nav, and a four-tonne hold. No Wellhead and no weapon.
 
 ### 2SV
 
@@ -283,7 +287,7 @@ Flight behaviour uses derived thrust, speed, and maneuver from assembled modules
 
 ### In catalog (`ships.json`)
 
-**Forty-three** manufacturer templates with launch-legal loadouts. Juno 1045/1088/1090 and Wolff Gladius configurations remain **invented placeholders** where the design doc is sparse; role trims (P105–P115, CX, K4, Logistico, Post, Warden, Juno 1030/1060, Blackbird, Lancer) extend the roster on existing chassis.
+**Forty-four** manufacturer templates with launch-legal loadouts. Juno 1045/1088/1090 and Wolff Gladius configurations remain **invented placeholders** where the design doc is sparse; role trims (P105–P115, CX, K4, Logistico, Post, Warden, Juno 1030/1060, Blackbird, Lancer) extend the roster on existing chassis.
 
 | Template id | Chassis | Notes |
 |-------------|---------|-------|
@@ -296,5 +300,5 @@ Flight behaviour uses derived thrust, speed, and maneuver from assembled modules
 | `silhouette_mk8`, `silhouette_mk6`, `silhouette_warden` | `silhouette_chassis` | Mk8 contract fighter; Warden picket |
 | `mantis_xf900`, `mantis_xf4400`, `mantis_xf5700` | `mantis_chassis` | Praetorium interceptors; XF900 legacy |
 | `blackbird_bb_10s`, `bb_10r`, `bb_10x` | `blackbird_chassis` | Stealth scout; BB-10X = Needle hyperdrive |
-| `lancer_2sv`, `2st`, `25s`, `2sx` | `lancer_chassis` | Survey listen; 2SV unarmed, 2SX armed premium |
+| `lancer_2sd`, `2sv`, `2st`, `25s`, `2sx` | `lancer_chassis` | Survey listen; 2SD yard-stripped starter, 2SV unarmed, 2SX armed premium |
 | `ave_one`, `ave_x` | `ave_chassis` | Ember + Section nav; One = Handy trim, X = OEM swap |

@@ -757,6 +757,26 @@
     ]
   },
   {
+    "id": "lancer_2sd",
+    "name": "Lancer 2SD",
+    "maker": "Mercury Communications",
+    "description": "Yard-stripped survey Lancer: GI PP-18 fission, hydro-thermal drive, Ember IR listen, Hermes N6 for waypoints and 4-space topology, Almanac nav, and a four-tonne hold. No Wellhead and no weapon; the remnant of a 2SV after the depot pulled the survey stack.",
+    "chassis": "lancer_chassis",
+    "modules": [
+      "gi_pp_18",
+      "gi_ht_18",
+      "hg_relay_pack_8",
+      "tmc_transit_air",
+      "mdc_almanac",
+      "vessel_registration_beacon",
+      "hw_glimmer_ember",
+      "hg_hermes_n6",
+      "cargo_bay_4",
+      "gi_yard_tank_hydrogen_80",
+      "gi_yard_tank_fission_40"
+    ]
+  },
+  {
     "id": "lancer_2sv",
     "name": "Lancer 2SV",
     "maker": "Mercury Communications",
