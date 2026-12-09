@@ -5,6 +5,7 @@ extends RefCounted
 static func run(runner: TestRunner) -> void:
 	_test_null_space_misses(runner)
 	_test_apply_passes_packets_and_velocity(runner)
+	_test_apply_passes_point_defence_resolved(runner)
 	_test_apply_drops_a_freed_shooter(runner)
 	_test_apply_ignores_a_self_hit(runner)
 	_test_mine_uses_apply_without_impulse(runner)
@@ -25,11 +26,27 @@ static func _test_apply_passes_packets_and_velocity(runner: TestRunner) -> void:
 		is_equal_approx(float(probe.hits[0]["packets"].get("kinetic", 0.0)), 12.0),
 		"ballistic hit: packets are passed through"
 	)
+	runner.check(
+		not bool(probe.hits[0]["point_defence_resolved"]),
+		"ballistic hit: point defence resolved defaults to false"
+	)
 	runner.check(probe.impulses.is_empty(), "ballistic hit: zero velocity imparts no impulse")
 
 	BallisticHit.apply(probe, "ballistic", {"kinetic": 12.0}, null, Vector2.RIGHT * 40.0, null)
 	runner.check_eq(probe.impulses.size(), 1, "ballistic hit: a moving shot imparts impulse")
 	runner.check(probe.impulses[0].x > 0.0, "ballistic hit: impulse follows the shot direction")
+
+
+static func _test_apply_passes_point_defence_resolved(runner: TestRunner) -> void:
+	var probe := _Probe.new()
+	BallisticHit.apply(
+		probe, "ballistic", {"kinetic": 4.0}, null, Vector2.ZERO, null, Vector2.ZERO, true
+	)
+	runner.check_eq(probe.hits.size(), 1, "ballistic hit: resolved flag reaches take_combat_hit")
+	runner.check(
+		bool(probe.hits[0]["point_defence_resolved"]),
+		"ballistic hit: point defence resolved is passed through"
+	)
 
 
 static func _test_apply_drops_a_freed_shooter(runner: TestRunner) -> void:
@@ -103,11 +120,15 @@ class _Probe:
 	var impulses: Array = []
 
 	func take_combat_hit(
-		delivery_type: String, packets: Dictionary, _impact_pos: Vector2 = Vector2(NAN, NAN)
+		delivery_type: String,
+		packets: Dictionary,
+		_impact_pos: Vector2 = Vector2(NAN, NAN),
+		point_defence_resolved: bool = false
 	) -> Dictionary:
 		hits.append({
 			"delivery": delivery_type,
 			"packets": packets.duplicate(true),
+			"point_defence_resolved": point_defence_resolved,
 		})
 		return {"intercepted": false}
 

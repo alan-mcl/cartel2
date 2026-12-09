@@ -574,19 +574,51 @@ func _wants_to_fire() -> bool:
 	return true
 
 
+func _live_slots():
+	if operating_state != null and operating_state.live_slots_resolved:
+		return operating_state.live_slots
+	return null
+
+
+func point_defence_active() -> bool:
+	if session == null or catalog == null or assembled_ship == null:
+		return false
+	if session.world.docked or session.combat.hull <= 0.0:
+		return false
+	return ShipCombat.point_defence_active(
+		assembled_ship, owned_ship, catalog, _live_slots(), global_position
+	)
+
+
+func roll_point_defence(inbound_pos: Vector2) -> bool:
+	if session == null or catalog == null or assembled_ship == null:
+		return false
+	if session.world.docked or session.combat.hull <= 0.0:
+		return false
+	return ShipCombat.roll_point_defence(
+		assembled_ship, owned_ship, catalog, _live_slots(), inbound_pos, global_position
+	)
+
+
 func take_combat_hit(
 	delivery_type: String,
 	packets: Dictionary,
-	impact_pos: Vector2 = Vector2(NAN, NAN)
+	impact_pos: Vector2 = Vector2(NAN, NAN),
+	point_defence_resolved: bool = false
 ) -> Dictionary:
 	if session == null or catalog == null or assembled_ship == null:
 		return {}
 	var hull_pos := global_position
-	var live = null
-	if operating_state != null and operating_state.live_slots_resolved:
-		live = operating_state.live_slots
+	var live = _live_slots()
 	var result := session.apply_combat_hit(
-		catalog, assembled_ship, delivery_type, packets, impact_pos, hull_pos, live
+		catalog,
+		assembled_ship,
+		delivery_type,
+		packets,
+		impact_pos,
+		hull_pos,
+		live,
+		point_defence_resolved
 	)
 	refresh_hull_destroyed_presentation()
 	if _defence_visual != null:

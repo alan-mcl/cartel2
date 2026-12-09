@@ -11,6 +11,10 @@ static func run(runner: TestRunner) -> void:
 	_test_cyber_ignores_armour(runner)
 	_test_packet_conversion(runner)
 	_test_point_defence_intercept(runner)
+	_test_point_defence_resolved_skips_roll(runner)
+	_test_roll_point_defence_and_active(runner)
+	_test_point_defence_threatens(runner)
+	_test_traffic_actor_point_defence(runner)
 	_test_drone_point_defence_shares_roll(runner)
 	_test_fight_to_death_attitude(runner)
 	_test_typed_chassis_beats_stub(runner)
@@ -205,6 +209,135 @@ static func _test_point_defence_intercept(runner: TestRunner) -> void:
 			intercepted = true
 			break
 	runner.check(intercepted, "point defence intercepts ballistic at 100% chance")
+
+
+static func _test_point_defence_resolved_skips_roll(runner: TestRunner) -> void:
+	var pd := [{
+		"slot": "other_3",
+		"module_id": "test_pd",
+		"data": {"category": "point_defence", "intercept_chance": 1.0},
+	}]
+	var assembled := _assembled_with_modules(pd)
+	var state := ShipCombatState.from_assembled(assembled)
+	var result := ShipCombat.resolve_hit(
+		assembled,
+		state,
+		"ballistic",
+		{"kinetic": 10.0},
+		Vector2.ZERO,
+		Vector2.ZERO,
+		null,
+		null,
+		null,
+		true
+	)
+	runner.check(not bool(result.get("intercepted", false)), "resolved flag skips point defence")
+	runner.check(float(result.get("hull_damage", 0.0)) > 0.0, "resolved flag still applies hull damage")
+
+
+static func _test_roll_point_defence_and_active(runner: TestRunner) -> void:
+	var pd := [{
+		"slot": "other_3",
+		"module_id": "test_pd",
+		"data": {"category": "point_defence", "intercept_chance": 1.0},
+	}]
+	var assembled := _assembled_with_modules(pd)
+	var live_on := {"other_3": true}
+	var live_off := {}
+	runner.check(
+		ShipCombat.point_defence_active(assembled, null, null, live_on, Vector2.ZERO),
+		"point defence active with live mount"
+	)
+	runner.check(
+		not ShipCombat.point_defence_active(assembled, null, null, live_off, Vector2.ZERO),
+		"point defence inactive when mount is not live"
+	)
+	runner.check(
+		ShipCombat.roll_point_defence(assembled, null, null, live_on, Vector2.ZERO, Vector2.ZERO),
+		"roll_point_defence succeeds at 100% with live mount"
+	)
+	runner.check(
+		not ShipCombat.roll_point_defence(assembled, null, null, live_off, Vector2.ZERO, Vector2.ZERO),
+		"roll_point_defence fails when mount is not live"
+	)
+	var bare := _assembled_with_modules([])
+	var hits := 0
+	for _i in range(50):
+		if ShipCombat.roll_point_defence(bare, null, null, null, Vector2.ZERO, Vector2.ZERO):
+			hits += 1
+	runner.check(hits == 0, "roll_point_defence never succeeds with no mounts")
+	runner.check(
+		not ShipCombat.point_defence_active(bare, null, null, null, Vector2.ZERO),
+		"point defence inactive with no mounts"
+	)
+
+
+static func _test_point_defence_threatens(runner: TestRunner) -> void:
+	var hull := Vector2.ZERO
+	var hull_vel := Vector2.ZERO
+	runner.check(
+		ShipCombat.point_defence_threatens(Vector2(200, 0), Vector2(-400, 0), hull, hull_vel),
+		"head-on inbound round threatens"
+	)
+	runner.check(
+		not ShipCombat.point_defence_threatens(Vector2(400, 0), Vector2(-400, 0), hull, hull_vel),
+		"outside envelope does not threaten"
+	)
+	runner.check(
+		not ShipCombat.point_defence_threatens(Vector2(200, 0), Vector2(400, 0), hull, hull_vel),
+		"receding round does not threaten"
+	)
+	runner.check(
+		not ShipCombat.point_defence_threatens(Vector2(200, 200), Vector2(-400, 0), hull, hull_vel),
+		"wide crossing does not threaten"
+	)
+	runner.check(
+		not ShipCombat.point_defence_threatens(Vector2(200, 0), Vector2.ZERO, hull, hull_vel),
+		"zero relative velocity does not threaten"
+	)
+
+
+static func _test_traffic_actor_point_defence(runner: TestRunner) -> void:
+	var pd := [{
+		"slot": "other_3",
+		"module_id": "test_pd",
+		"data": {"category": "point_defence", "intercept_chance": 1.0},
+	}]
+	var actor = TrafficActorScript.new()
+	actor.owned_ship = OwnedShip.new()
+	actor.assembled_ship = _assembled_with_modules(pd)
+	actor.combat_state = ShipCombatState.from_assembled(actor.assembled_ship)
+	actor.hull_current = actor.combat_state.hull_current
+	actor.hull_max = actor.combat_state.hull_max
+	actor.position = Vector2.ZERO
+	actor.operating_state = ShipOperatingState.new()
+	actor.operating_state.live_slots_resolved = true
+	actor.operating_state.live_slots = {"other_3": true}
+	actor._bound_catalog = Catalog.load_default()
+
+	runner.check(actor.point_defence_active(), "traffic actor PD active with live mount")
+	runner.check(actor.roll_point_defence(Vector2(100, 0)), "traffic actor rolls PD at 100%")
+
+	actor.operating_state.live_slots = {}
+	runner.check(not actor.point_defence_active(), "traffic actor PD inactive without live mount")
+	runner.check(not actor.roll_point_defence(Vector2(100, 0)), "traffic actor PD roll fails without live mount")
+
+	actor.operating_state.live_slots = {"other_3": true}
+	actor.ai_state = TrafficActorScript.STATE_DESTROYED
+	runner.check(not actor.point_defence_active(), "destroyed traffic actor has no PD")
+	runner.check(not actor.roll_point_defence(Vector2(100, 0)), "destroyed traffic actor cannot roll PD")
+
+	actor.ai_state = TrafficActorScript.AiState.TRAFFIC
+	var before_hull: float = float(actor.hull_current)
+	var result := actor.take_combat_hit(
+		"ballistic",
+		{"kinetic": 5.0},
+		_traffic_config(),
+		Vector2(10, 0),
+		true
+	)
+	runner.check(not bool(result.get("intercepted", false)), "traffic take_combat_hit skips PD when resolved")
+	runner.check(actor.hull_current < before_hull, "traffic take_combat_hit applies damage when PD resolved")
 
 
 static func _test_drone_point_defence_shares_roll(runner: TestRunner) -> void:

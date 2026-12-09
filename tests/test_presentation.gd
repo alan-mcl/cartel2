@@ -19,6 +19,8 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	_test_npc_play_destroyed_breakup(runner)
 	_test_traffic_detection_fade(runner)
 	_test_interactable_range_octagon(runner, tree)
+	_test_point_defence_group_membership(runner, tree)
+	_test_point_defence_engagement(runner, tree)
 
 
 static func _test_sector_nav_adapter(runner: TestRunner, tree: SceneTree) -> void:
@@ -306,3 +308,196 @@ static func _test_interactable_range_octagon(runner: TestRunner, tree: SceneTree
 	interactable.set_range_indicator(true)
 	runner.check(ring != null and not ring.visible, "interact octagon: portal indicator inactive")
 	interactable.queue_free()
+
+
+static func _test_point_defence_group_membership(runner: TestRunner, tree: SceneTree) -> void:
+	if tree == null or tree.root == null:
+		runner.check(false, "pd group: SceneTree available")
+		return
+	var host := Node2D.new()
+	tree.root.add_child(host)
+	var MassDriverRound := load("res://scripts/presentation/mass_driver_round.gd")
+	var RocketProjectile := load("res://scripts/presentation/rocket_projectile.gd")
+
+	var ballistic = MassDriverRound.new()
+	host.add_child(ballistic)
+	ballistic.configure(Vector2.ZERO, Vector2.RIGHT, 800.0, 1200.0, "ballistic", {"kinetic": 1.0})
+	runner.check(
+		ballistic.is_in_group(PointDefenceTrack.GROUP),
+		"pd group: ballistic mass-driver round joins"
+	)
+
+	var plasma = MassDriverRound.new()
+	host.add_child(plasma)
+	plasma.configure(Vector2.ZERO, Vector2.RIGHT, 800.0, 1200.0, "plasma", {"energy": 1.0})
+	runner.check(
+		not plasma.is_in_group(PointDefenceTrack.GROUP),
+		"pd group: plasma bolt does not join"
+	)
+
+	var guided = RocketProjectile.new()
+	host.add_child(guided)
+	guided.configure(Vector2.ZERO, Vector2.RIGHT, 650.0, 1500.0, "guided", {"kinetic": 1.0})
+	runner.check(
+		guided.is_in_group(PointDefenceTrack.GROUP),
+		"pd group: guided rocket joins"
+	)
+
+	host.free()
+
+
+static func _engage_round_once(owner: Node, round_node: Node) -> void:
+	if owner == null or round_node == null:
+		return
+	if not bool(owner.call("point_defence_active")):
+		return
+	if not round_node.has_method("point_defence_track"):
+		return
+	if not round_node.has_method("threat_velocity"):
+		return
+	var track: PointDefenceTrack = round_node.call("point_defence_track")
+	if track == null or track.intercepted or track.was_checked(owner):
+		return
+	var shooter: Variant = round_node.get("_shooter")
+	if shooter != null and is_instance_valid(shooter) and shooter == owner:
+		return
+	var round_pos: Vector2 = (round_node as Node2D).global_position
+	var round_vel: Vector2 = round_node.call("threat_velocity")
+	var hull_pos: Vector2 = (owner as Node2D).global_position
+	var hull_vel := Vector2.ZERO
+	if "velocity" in owner:
+		hull_vel = owner.velocity
+	if not ShipCombat.point_defence_threatens(round_pos, round_vel, hull_pos, hull_vel):
+		return
+	track.mark_checked(owner)
+	if bool(owner.call("roll_point_defence", round_pos)):
+		track.schedule_kill(0.05)
+
+
+static func _test_point_defence_engagement(runner: TestRunner, tree: SceneTree) -> void:
+	if tree == null or tree.root == null:
+		runner.check(false, "pd engage: SceneTree available")
+		return
+	var host := Node2D.new()
+	tree.root.add_child(host)
+
+	var MassDriverRound := load("res://scripts/presentation/mass_driver_round.gd")
+
+	var owner := _PdOwner.new()
+	owner.position = Vector2.ZERO
+	owner.velocity = Vector2.ZERO
+	owner.pd_active = true
+	owner.pd_roll_result = true
+	host.add_child(owner)
+
+	var round = MassDriverRound.new()
+	host.add_child(round)
+	round.configure(Vector2(200, 0), Vector2.LEFT, 400.0, 1200.0, "ballistic", {"kinetic": 5.0})
+	round._shooter = null
+
+	_engage_round_once(owner, round)
+	runner.check_eq(owner.roll_count, 1, "pd engage: successful roll happens once")
+	runner.check(round.point_defence_track().intercepted, "pd engage: round marked intercepted")
+	_engage_round_once(owner, round)
+	runner.check_eq(owner.roll_count, 1, "pd engage: second pass does not re-roll")
+
+	var track: PointDefenceTrack = round.point_defence_track()
+	runner.check(track.tick(0.2), "pd engage: kill delay elapses")
+	round._destroy_by_point_defence()
+	runner.check(
+		not is_instance_valid(round) or round.is_queued_for_deletion(),
+		"pd engage: intercepted round is freed after delay"
+	)
+
+	var miss_owner := _PdOwner.new()
+	miss_owner.position = Vector2.ZERO
+	miss_owner.velocity = Vector2.ZERO
+	miss_owner.pd_active = true
+	miss_owner.pd_roll_result = false
+	host.add_child(miss_owner)
+	var miss_round = MassDriverRound.new()
+	host.add_child(miss_round)
+	miss_round.configure(Vector2(200, 0), Vector2.LEFT, 400.0, 1200.0, "ballistic", {"kinetic": 5.0})
+	_engage_round_once(miss_owner, miss_round)
+	runner.check_eq(miss_owner.roll_count, 1, "pd engage: failed roll still marks checked")
+	runner.check(
+		not miss_round.point_defence_track().intercepted,
+		"pd engage: failed roll does not intercept"
+	)
+	miss_round._resolve_impact(miss_owner)
+	runner.check_eq(miss_owner.hit_count, 1, "pd engage: missed round still impacts")
+	runner.check(
+		miss_owner.last_pd_resolved,
+		"pd engage: missed in-flight roll passes resolved flag"
+	)
+
+	var unchecked = MassDriverRound.new()
+	host.add_child(unchecked)
+	unchecked.configure(Vector2(40, 0), Vector2.LEFT, 400.0, 1200.0, "ballistic", {"kinetic": 3.0})
+	unchecked._resolve_impact(miss_owner)
+	runner.check(
+		not miss_owner.last_pd_resolved,
+		"pd engage: unchecked round keeps impact PD roll"
+	)
+
+	var inactive := _PdOwner.new()
+	inactive.position = Vector2.ZERO
+	inactive.pd_active = false
+	inactive.pd_roll_result = true
+	host.add_child(inactive)
+	var idle = MassDriverRound.new()
+	host.add_child(idle)
+	idle.configure(Vector2(200, 0), Vector2.LEFT, 400.0, 1200.0, "ballistic", {"kinetic": 1.0})
+	_engage_round_once(inactive, idle)
+	runner.check_eq(inactive.roll_count, 0, "pd engage: inactive owner does not roll")
+
+	var friendly_owner := _PdOwner.new()
+	friendly_owner.position = Vector2.ZERO
+	friendly_owner.pd_active = true
+	friendly_owner.pd_roll_result = true
+	host.add_child(friendly_owner)
+	var own_round = MassDriverRound.new()
+	host.add_child(own_round)
+	own_round.configure(Vector2(200, 0), Vector2.LEFT, 400.0, 1200.0, "ballistic", {"kinetic": 1.0})
+	own_round._shooter = friendly_owner
+	_engage_round_once(friendly_owner, own_round)
+	runner.check_eq(friendly_owner.roll_count, 0, "pd engage: own rounds are ignored")
+
+	var visual := CombatDefenceVisual.new()
+	visual.bind_owner(owner)
+	host.add_child(visual)
+	runner.check(
+		visual.is_inside_tree() or visual.get_parent() == host,
+		"pd engage: defence visual parents under host"
+	)
+
+	host.free()
+
+
+class _PdOwner:
+	extends Node2D
+
+	var velocity := Vector2.ZERO
+	var pd_active := false
+	var pd_roll_result := false
+	var roll_count := 0
+	var hit_count := 0
+	var last_pd_resolved := false
+	var owned_ship = null
+
+	func point_defence_active() -> bool:
+		return pd_active
+
+	func roll_point_defence(_inbound_pos: Vector2) -> bool:
+		roll_count += 1
+		return pd_roll_result
+
+	func take_combat_hit(
+		_delivery_type: String,
+		_packets: Dictionary,
+		_impact_pos: Vector2 = Vector2(NAN, NAN),
+		point_defence_resolved: bool = false
+	) -> Dictionary:
+		hit_count += 1
+		last_pd_resolved = point_defence_resolved
+		return {"intercepted": false, "hull_damage": 1.0}

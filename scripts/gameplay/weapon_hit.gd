@@ -9,7 +9,8 @@ static func apply(
 	shooter: Variant = null,
 	shot_velocity: Vector2 = Vector2.ZERO,
 	context: WeaponHitContext = null,
-	impact_pos: Vector2 = Vector2(NAN, NAN)
+	impact_pos: Vector2 = Vector2(NAN, NAN),
+	point_defence_resolved: bool = false
 ) -> void:
 	if collider == null:
 		return
@@ -18,7 +19,9 @@ static func apply(
 		return
 	var result: Dictionary = {}
 	if collider.has_method("take_combat_hit"):
-		result = collider.call("take_combat_hit", delivery_type, packets, impact_pos)
+		result = collider.call(
+			"take_combat_hit", delivery_type, packets, impact_pos, point_defence_resolved
+		)
 	elif collider.has_method("take_weapon_hit"):
 		collider.call("take_weapon_hit", ShipCombat.sum_packets(packets))
 	else:

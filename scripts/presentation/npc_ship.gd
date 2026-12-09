@@ -53,15 +53,32 @@ func take_weapon_hit(damage: float) -> void:
 	take_combat_hit("ballistic", {"kinetic": damage})
 
 
+func point_defence_active() -> bool:
+	if actor == null:
+		return false
+	return bool(actor.point_defence_active())
+
+
+func roll_point_defence(inbound_pos: Vector2) -> bool:
+	if actor == null:
+		return false
+	return bool(actor.roll_point_defence(inbound_pos))
+
+
 func take_combat_hit(
 	delivery_type: String,
 	packets: Dictionary,
-	impact_pos: Vector2 = Vector2(NAN, NAN)
+	impact_pos: Vector2 = Vector2(NAN, NAN),
+	point_defence_resolved: bool = false
 ) -> Dictionary:
 	if actor == null or catalog == null:
 		return {}
 	var result: Dictionary = actor.take_combat_hit(
-		delivery_type, packets, catalog.get_traffic_config(), impact_pos
+		delivery_type,
+		packets,
+		catalog.get_traffic_config(),
+		impact_pos,
+		point_defence_resolved
 	)
 	if _defence_visual != null:
 		_defence_visual.play_hit_layers(result.get("defence_layers", {}))

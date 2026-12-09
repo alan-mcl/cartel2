@@ -2,6 +2,7 @@ extends Area2D
 
 const BallisticHitScript := preload("res://scripts/presentation/ballistic_hit.gd")
 const WeaponAttributionScript := preload("res://scripts/presentation/weapon_attribution.gd")
+const WarheadBlast := preload("res://scripts/presentation/warhead_blast.gd")
 const ROUND_RADIUS := 5.0
 const ROUND_COLOR := Color(1.0, 0.7, 0.27, 1.0)
 const ROUND_OUTLINE := Color(1.0, 0.55, 0.2, 1.0)
@@ -28,6 +29,7 @@ var _exclude: Array = []
 var _shooter: Node = null
 var _hit_context: WeaponHitContext
 var _visual_variant := "mass_driver"
+var _pd_track := PointDefenceTrack.new()
 
 
 static func spawn(
@@ -104,14 +106,21 @@ func configure(
 		rotation = _velocity.angle() + PI / 2.0
 	else:
 		rotation = direction.angle() + PI / 2.0
+	PointDefenceTrack.join_if_interceptable(self, _delivery_type)
 	queue_redraw()
+
+
+func point_defence_track() -> PointDefenceTrack:
+	return _pd_track
+
+
+func threat_velocity() -> Vector2:
+	return _velocity
 
 
 func _ready() -> void:
 	monitoring = true
 	body_entered.connect(_on_body_entered)
-	if _delivery_type == "ballistic":
-		add_to_group("interceptable_round")
 	queue_redraw()
 
 
@@ -133,6 +142,10 @@ func _draw() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _pd_track.tick(delta):
+		_destroy_by_point_defence()
+		return
+
 	var range_step := _velocity.length() * delta
 	var next_traveled := _traveled + range_step
 	if next_traveled >= _max_range:
@@ -144,15 +157,19 @@ func _physics_process(delta: float) -> void:
 	var hit := _sweep(from, to)
 	if not hit.is_empty():
 		global_position = hit.position
-		_apply_hit(hit.collider)
-		queue_free()
+		_resolve_impact(hit.collider)
 		return
 
 	global_position = to
 	_traveled = next_traveled
 
 
-func _apply_hit(collider: Object) -> void:
+func _resolve_impact(collider: Object) -> void:
+	if is_queued_for_deletion():
+		return
+	if _pd_track.intercepted:
+		_destroy_by_point_defence()
+		return
 	BallisticHitScript.apply(
 		collider,
 		_delivery_type,
@@ -160,8 +177,20 @@ func _apply_hit(collider: Object) -> void:
 		_shooter,
 		_velocity,
 		_hit_context,
-		global_position
+		global_position,
+		_pd_track.was_checked(collider)
 	)
+	queue_free()
+
+
+func _destroy_by_point_defence() -> void:
+	if is_queued_for_deletion():
+		return
+	var parent := get_parent()
+	if parent != null and parent is Node2D:
+		WarheadBlast.spawn(parent as Node2D, global_position, true)
+	remove_from_group(PointDefenceTrack.GROUP)
+	queue_free()
 
 
 func _sweep(from: Vector2, to: Vector2) -> Dictionary:
@@ -175,5 +204,4 @@ func _sweep(from: Vector2, to: Vector2) -> Dictionary:
 
 
 func _on_body_entered(body: Node) -> void:
-	_apply_hit(body)
-	queue_free()
+	_resolve_impact(body)

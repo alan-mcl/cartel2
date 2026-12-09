@@ -10,7 +10,6 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
-|B1|combat|med|are PDCs even working?|
 |B3|art|med|orbital remove background. move to mostly the habitat styles|
 
 ## Features

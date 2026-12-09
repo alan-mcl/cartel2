@@ -4,7 +4,6 @@ const BallisticHitScript := preload("res://scripts/presentation/ballistic_hit.gd
 const WeaponAttributionScript := preload("res://scripts/presentation/weapon_attribution.gd")
 const ProjectGuidance := preload("res://scripts/gameplay/project_guidance.gd")
 const WarheadBlast := preload("res://scripts/presentation/warhead_blast.gd")
-const INTERCEPTABLE_GROUP := "interceptable_round"
 const ROCKET_RADIUS := 10.0
 const DEFAULT_SOLID_MASK := 2
 const NPC_MASK := 16
@@ -30,6 +29,7 @@ var _guidance_turn_rate := 2.8
 var _visual_variant := "rocket"
 var _splash := false
 var _exhaust_phase := 0.0
+var _pd_track := PointDefenceTrack.new()
 
 
 static func spawn(
@@ -118,14 +118,21 @@ func configure(
 		rotation = _velocity.angle() + PI / 2.0
 	else:
 		rotation = direction.angle() + PI / 2.0
+	PointDefenceTrack.join_if_interceptable(self, _delivery_type)
 	queue_redraw()
+
+
+func point_defence_track() -> PointDefenceTrack:
+	return _pd_track
+
+
+func threat_velocity() -> Vector2:
+	return _velocity
 
 
 func _ready() -> void:
 	monitoring = true
 	body_entered.connect(_on_body_entered)
-	if _delivery_type in ["ballistic", "guided"]:
-		add_to_group(INTERCEPTABLE_GROUP)
 	queue_redraw()
 
 
@@ -172,6 +179,10 @@ func _draw() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _pd_track.tick(delta):
+		_destroy_by_point_defence()
+		return
+
 	_exhaust_phase += delta * 18.0
 	_apply_guidance(delta)
 	var range_step := _velocity.length() * delta
@@ -185,8 +196,7 @@ func _physics_process(delta: float) -> void:
 	var hit := _sweep(from, to)
 	if not hit.is_empty():
 		global_position = hit.position
-		_apply_hit(hit.collider)
-		_despawn(false)
+		_resolve_impact(hit.collider)
 		return
 
 	global_position = to
@@ -201,7 +211,36 @@ func _despawn(range_fizzle: bool) -> void:
 		var parent := get_parent()
 		if parent != null:
 			WarheadBlast.spawn(parent, global_position, range_fizzle)
-	remove_from_group(INTERCEPTABLE_GROUP)
+	remove_from_group(PointDefenceTrack.GROUP)
+	queue_free()
+
+
+func _resolve_impact(collider: Object) -> void:
+	if is_queued_for_deletion():
+		return
+	if _pd_track.intercepted:
+		_destroy_by_point_defence()
+		return
+	BallisticHitScript.apply(
+		collider,
+		_delivery_type,
+		_packets,
+		_shooter,
+		_velocity,
+		_hit_context,
+		global_position,
+		_pd_track.was_checked(collider)
+	)
+	_despawn(false)
+
+
+func _destroy_by_point_defence() -> void:
+	if is_queued_for_deletion():
+		return
+	var parent := get_parent()
+	if parent != null and parent is Node2D:
+		WarheadBlast.spawn(parent as Node2D, global_position, true)
+	remove_from_group(PointDefenceTrack.GROUP)
 	queue_free()
 
 
@@ -228,18 +267,6 @@ func _apply_guidance(delta: float) -> void:
 	)
 
 
-func _apply_hit(collider: Object) -> void:
-	BallisticHitScript.apply(
-		collider,
-		_delivery_type,
-		_packets,
-		_shooter,
-		_velocity,
-		_hit_context,
-		global_position
-	)
-
-
 func _sweep(from: Vector2, to: Vector2) -> Dictionary:
 	return BallisticHitScript.sweep(
 		get_world_2d().direct_space_state,
@@ -251,5 +278,4 @@ func _sweep(from: Vector2, to: Vector2) -> Dictionary:
 
 
 func _on_body_entered(body: Node) -> void:
-	_apply_hit(body)
-	_despawn(false)
+	_resolve_impact(body)

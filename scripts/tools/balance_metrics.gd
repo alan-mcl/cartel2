@@ -1544,14 +1544,9 @@ static func _volley_damage(target: AssembledShip, state: ShipCombatState, volley
 	return totals
 
 
-## Same product of miss chances that `ShipCombat._roll_point_defence_intercept` rolls against.
+## Same product of miss chances that `ShipCombat.point_defence_miss_chance` uses.
 static func point_defence_intercept_chance(target: AssembledShip) -> float:
-	var miss := 1.0
-	for entry_variant in target.modules_in_category("point_defence"):
-		var def: ModuleDef = (entry_variant as Dictionary).get("data", null)
-		if def != null:
-			miss *= 1.0 - clampf(def.intercept_chance, 0.0, 1.0)
-	return 1.0 - miss
+	return 1.0 - ShipCombat.point_defence_miss_chance(target)
 
 
 ## Trigger pulls until the target breaks, or loses all power when `allow_disable`. -1 if never.

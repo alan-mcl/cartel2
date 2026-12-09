@@ -191,11 +191,34 @@ func take_weapon_hit(damage: float, traffic_config: Dictionary) -> void:
 	take_combat_hit("ballistic", {"kinetic": damage}, traffic_config)
 
 
+func _live_slots():
+	if operating_state != null and operating_state.live_slots_resolved:
+		return operating_state.live_slots
+	return null
+
+
+func point_defence_active() -> bool:
+	if ai_state == AiState.DESTROYED:
+		return false
+	return ShipCombat.point_defence_active(
+		assembled_ship, owned_ship, _bound_catalog, _live_slots(), position
+	)
+
+
+func roll_point_defence(inbound_pos: Vector2) -> bool:
+	if ai_state == AiState.DESTROYED:
+		return false
+	return ShipCombat.roll_point_defence(
+		assembled_ship, owned_ship, _bound_catalog, _live_slots(), inbound_pos, position
+	)
+
+
 func take_combat_hit(
 	delivery_type: String,
 	packets: Dictionary,
 	traffic_config: Dictionary,
-	impact_pos: Vector2 = Vector2(NAN, NAN)
+	impact_pos: Vector2 = Vector2(NAN, NAN),
+	point_defence_resolved: bool = false
 ) -> Dictionary:
 	if ai_state == AiState.DESTROYED:
 		return {"intercepted": false, "hull_damage": 0.0}
@@ -203,9 +226,7 @@ func take_combat_hit(
 		combat_state = ShipCombatState.from_assembled(assembled_ship)
 
 	var hull_pos := position
-	var live = null
-	if operating_state != null and operating_state.live_slots_resolved:
-		live = operating_state.live_slots
+	var live = _live_slots()
 	var result := ShipCombat.resolve_hit(
 		assembled_ship,
 		combat_state,
@@ -214,8 +235,9 @@ func take_combat_hit(
 		impact_pos,
 		hull_pos,
 		owned_ship,
-		null,
-		live
+		_bound_catalog,
+		live,
+		point_defence_resolved
 	)
 	if bool(result.get("intercepted", false)):
 		return result

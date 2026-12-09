@@ -769,7 +769,8 @@ func apply_combat_hit(
 	packets: Dictionary,
 	impact_pos: Vector2 = Vector2(NAN, NAN),
 	owner_hull_pos: Vector2 = Vector2(NAN, NAN),
-	live_slots = null
+	live_slots = null,
+	point_defence_resolved: bool = false
 ) -> Dictionary:
 	var state := combat.build_combat_state(assembled_ship)
 	var hull_was_disabled := state.is_hull_disabled()
@@ -783,7 +784,8 @@ func apply_combat_hit(
 		owner_hull_pos,
 		owned,
 		catalog,
-		live_slots
+		live_slots,
+		point_defence_resolved
 	)
 	combat.apply_combat_state(state)
 	if _track_career_enabled():

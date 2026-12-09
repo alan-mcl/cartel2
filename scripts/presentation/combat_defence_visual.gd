@@ -3,8 +3,8 @@ extends Node2D
 
 const PointDefencePellet := preload("res://scripts/presentation/point_defence_pellet.gd")
 const FLASH_DURATION := 0.35
-const PD_ENVELOPE := 320.0
 const PD_SHOTS_PER_SEC := 16.0
+const PD_KILL_VOLLEY := 3
 
 var _assembled: AssembledShip
 var _combat_state: ShipCombatState
@@ -62,8 +62,60 @@ func _process(delta: float) -> void:
 	_tick_point_defence(delta)
 
 
+func _physics_process(_delta: float) -> void:
+	_engage_threats()
+
+
+func _owner_pd_active() -> bool:
+	if _owner_ship == null or not is_instance_valid(_owner_ship):
+		return false
+	if not _owner_ship.has_method("point_defence_active"):
+		return false
+	return bool(_owner_ship.call("point_defence_active"))
+
+
+func _engage_threats() -> void:
+	if not _owner_pd_active():
+		return
+	if not _owner_ship.has_method("roll_point_defence"):
+		return
+	var tree := _defence_tree()
+	if tree == null:
+		return
+	var hull_pos: Vector2 = _owner_ship.global_position
+	var hull_vel := Vector2.ZERO
+	if "velocity" in _owner_ship:
+		hull_vel = _owner_ship.velocity
+	for node in tree.get_nodes_in_group(PointDefenceTrack.GROUP):
+		if not is_instance_valid(node) or not node is Node2D:
+			continue
+		if not node.has_method("point_defence_track"):
+			continue
+		if _is_friendly_round(node):
+			continue
+		var track: PointDefenceTrack = node.call("point_defence_track")
+		if track == null or track.intercepted or track.was_checked(_owner_ship):
+			continue
+		var threat := node as Node2D
+		var round_vel := Vector2.ZERO
+		if node.has_method("threat_velocity"):
+			round_vel = node.call("threat_velocity")
+		if not ShipCombat.point_defence_threatens(
+			threat.global_position, round_vel, hull_pos, hull_vel
+		):
+			continue
+		track.mark_checked(_owner_ship)
+		if not bool(_owner_ship.call("roll_point_defence", threat.global_position)):
+			continue
+		var distance: float = hull_pos.distance_to(threat.global_position)
+		var delay := clampf(distance / PointDefencePellet.PELLET_SPEED, 0.03, 0.12)
+		track.schedule_kill(delay)
+		for _i in PD_KILL_VOLLEY:
+			_fire_pd_shot(threat)
+
+
 func _tick_point_defence(delta: float) -> void:
-	if not _has_point_defence():
+	if not _owner_pd_active():
 		return
 	var threat := _nearest_interceptable_threat()
 	if threat == null:
@@ -74,22 +126,39 @@ func _tick_point_defence(delta: float) -> void:
 		_fire_pd_shot(threat)
 
 
-func _has_point_defence() -> bool:
-	if _assembled == null:
-		return false
-	return not _assembled.modules_in_category("point_defence").is_empty()
+func _defence_tree() -> SceneTree:
+	if is_inside_tree():
+		return get_tree()
+	if _owner_ship != null and is_instance_valid(_owner_ship) and _owner_ship.is_inside_tree():
+		return _owner_ship.get_tree()
+	return null
 
 
 func _nearest_interceptable_threat() -> Node2D:
+	if _owner_ship == null or not is_instance_valid(_owner_ship):
+		return null
+	var tree := _defence_tree()
+	if tree == null:
+		return null
 	var best: Node2D = null
-	var best_dist_sq := PD_ENVELOPE * PD_ENVELOPE
+	var best_dist_sq := ShipCombat.PD_ENVELOPE * ShipCombat.PD_ENVELOPE
 	var origin := global_position
-	for node in get_tree().get_nodes_in_group("interceptable_round"):
+	var hull_vel := Vector2.ZERO
+	if "velocity" in _owner_ship:
+		hull_vel = _owner_ship.velocity
+	for node in tree.get_nodes_in_group(PointDefenceTrack.GROUP):
 		if not is_instance_valid(node) or not node is Node2D:
 			continue
-		if _is_own_projectile(node):
+		if _is_friendly_round(node):
 			continue
 		var threat := node as Node2D
+		var round_vel := Vector2.ZERO
+		if node.has_method("threat_velocity"):
+			round_vel = node.call("threat_velocity")
+		if not ShipCombat.point_defence_threatens(
+			threat.global_position, round_vel, _owner_ship.global_position, hull_vel
+		):
+			continue
 		var dist_sq := origin.distance_squared_to(threat.global_position)
 		if dist_sq <= best_dist_sq:
 			best_dist_sq = dist_sq
@@ -97,10 +166,21 @@ func _nearest_interceptable_threat() -> Node2D:
 	return best
 
 
-func _is_own_projectile(node: Node) -> bool:
+func _is_friendly_round(node: Node) -> bool:
 	if _owner_ship == null or not is_instance_valid(_owner_ship):
 		return false
-	return node.get("_shooter") == _owner_ship
+	var shooter: Variant = node.get("_shooter")
+	if shooter == null or not is_instance_valid(shooter):
+		return false
+	if shooter == _owner_ship:
+		return true
+	var owner_owned: Variant = _owner_ship.get("owned_ship")
+	if owner_owned == null:
+		return false
+	var shooter_owned: Variant = shooter.get("_owned_ship")
+	if shooter_owned == null:
+		shooter_owned = shooter.get("owned_ship")
+	return shooter_owned != null and shooter_owned == owner_owned
 
 
 func _fire_pd_shot(threat: Node2D) -> void:

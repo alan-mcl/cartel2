@@ -36,9 +36,19 @@ static func apply(
 	shooter: Variant,
 	shot_velocity: Vector2,
 	context: WeaponHitContext = null,
-	impact_pos: Vector2 = Vector2(NAN, NAN)
+	impact_pos: Vector2 = Vector2(NAN, NAN),
+	point_defence_resolved: bool = false
 ) -> void:
 	var attributed: Variant = shooter
 	if not is_instance_valid(shooter):
 		attributed = null
-	WeaponHit.apply(collider, delivery_type, packets, attributed, shot_velocity, context, impact_pos)
+	WeaponHit.apply(
+		collider,
+		delivery_type,
+		packets,
+		attributed,
+		shot_velocity,
+		context,
+		impact_pos,
+		point_defence_resolved
+	)

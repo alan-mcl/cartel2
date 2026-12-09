@@ -5,6 +5,8 @@ const DroneRuntimeScript := preload("res://scripts/gameplay/drone_runtime.gd")
 
 const PACKET_TYPES := ["kinetic", "concussive", "energy", "cyber"]
 const PD_DELIVERIES := ["ballistic", "guided"]
+const PD_ENVELOPE := 320.0
+const PD_THREAT_RADIUS := 120.0
 const IMPULSE_SCALE := 8.0
 
 const RESOURCE_CONVERSION := {
@@ -74,7 +76,8 @@ static func resolve_hit(
 	owner_hull_pos: Vector2 = Vector2(NAN, NAN),
 	owned_ship: OwnedShip = null,
 	catalog: Catalog = null,
-	live_slots = null
+	live_slots = null,
+	point_defence_resolved: bool = false
 ) -> Dictionary:
 	var result := {
 		"intercepted": false,
@@ -93,20 +96,13 @@ static func resolve_hit(
 	if working.is_empty():
 		return result
 
-	var pd_extras: Array = []
 	if (
-		delivery_type in PD_DELIVERIES
-		and catalog != null
-		and owned_ship != null
-		and impact_pos.is_finite()
-		and owner_hull_pos.is_finite()
-	):
-		var drone_pd := DroneRuntimeScript.point_defence_module_if_covering(
-			catalog, owned_ship, impact_pos, owner_hull_pos
+		not point_defence_resolved
+		and delivery_type in PD_DELIVERIES
+		and roll_point_defence(
+			assembled, owned_ship, catalog, live_slots, impact_pos, owner_hull_pos
 		)
-		if drone_pd != null:
-			pd_extras.append(drone_pd.intercept_chance)
-	if delivery_type in PD_DELIVERIES and _roll_point_defence_intercept(assembled, pd_extras, owned_ship, live_slots):
+	):
 		result["intercepted"] = true
 		result["remaining_packets"] = {}
 		result["defence_layers"]["point_defence_intercepted"] = true
@@ -253,13 +249,15 @@ static func _packets_total(packets: Dictionary) -> float:
 	return total
 
 
-static func _roll_point_defence_intercept(
+static func point_defence_miss_chance(
 	assembled: AssembledShip,
 	extra_chances: Array = [],
 	owned_ship: OwnedShip = null,
 	live_slots = null
-) -> bool:
+) -> float:
 	var miss_chance := 1.0
+	if assembled == null:
+		return miss_chance
 	for entry in assembled.modules_in_category("point_defence"):
 		var module_def: ModuleDef = entry.get("data", null)
 		if module_def == null:
@@ -271,7 +269,84 @@ static func _roll_point_defence_intercept(
 		miss_chance *= 1.0 - chance
 	for ch in extra_chances:
 		miss_chance *= 1.0 - clampf(float(ch), 0.0, 1.0)
+	return miss_chance
+
+
+static func roll_point_defence(
+	assembled: AssembledShip,
+	owned_ship: OwnedShip = null,
+	catalog: Catalog = null,
+	live_slots = null,
+	inbound_pos: Vector2 = Vector2(NAN, NAN),
+	owner_hull_pos: Vector2 = Vector2(NAN, NAN)
+) -> bool:
+	var extras: Array = []
+	if (
+		catalog != null
+		and owned_ship != null
+		and inbound_pos.is_finite()
+		and owner_hull_pos.is_finite()
+	):
+		var drone_pd := DroneRuntimeScript.point_defence_module_if_covering(
+			catalog, owned_ship, inbound_pos, owner_hull_pos
+		)
+		if drone_pd != null:
+			extras.append(drone_pd.intercept_chance)
+	var miss_chance := point_defence_miss_chance(assembled, extras, owned_ship, live_slots)
+	if miss_chance >= 1.0:
+		return false
 	return randf() >= miss_chance
+
+
+static func point_defence_active(
+	assembled: AssembledShip,
+	owned_ship: OwnedShip = null,
+	catalog: Catalog = null,
+	live_slots = null,
+	owner_hull_pos: Vector2 = Vector2(NAN, NAN)
+) -> bool:
+	if assembled != null:
+		for entry in assembled.modules_in_category("point_defence"):
+			var module_def: ModuleDef = entry.get("data", null)
+			if module_def == null:
+				continue
+			var slot := str(entry.get("slot", ""))
+			if _slot_online(slot, owned_ship, live_slots):
+				return true
+	if (
+		catalog != null
+		and owned_ship != null
+		and owner_hull_pos.is_finite()
+		and DroneRuntimeScript.point_defence_module_if_covering(
+			catalog, owned_ship, owner_hull_pos, owner_hull_pos
+		)
+		!= null
+	):
+		return true
+	return false
+
+
+static func point_defence_threatens(
+	round_pos: Vector2,
+	round_vel: Vector2,
+	hull_pos: Vector2,
+	hull_vel: Vector2
+) -> bool:
+	var relative := round_pos - hull_pos
+	var dist_sq := relative.length_squared()
+	if dist_sq > PD_ENVELOPE * PD_ENVELOPE or dist_sq < 0.0001:
+		return false
+	var relative_vel := round_vel - hull_vel
+	if relative_vel.length_squared() < 0.0001:
+		return false
+	if relative.dot(relative_vel) >= 0.0:
+		return false
+	var speed_sq := relative_vel.length_squared()
+	var t := -relative.dot(relative_vel) / speed_sq
+	if t < 0.0:
+		return false
+	var closest := relative + relative_vel * t
+	return closest.length_squared() <= PD_THREAT_RADIUS * PD_THREAT_RADIUS
 
 
 static func _empty_defence_layers() -> Dictionary:

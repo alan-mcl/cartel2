@@ -90,7 +90,8 @@ func take_weapon_hit(_damage: float) -> void:
 func take_combat_hit(
 	_delivery_type: String,
 	_packets: Dictionary,
-	impact_pos: Vector2 = Vector2(NAN, NAN)
+	impact_pos: Vector2 = Vector2(NAN, NAN),
+	_point_defence_resolved: bool = false
 ) -> Dictionary:
 	if _owned_ship == null:
 		return {}
