@@ -135,7 +135,7 @@ Eight categories require installed cargo-bay **capabilities** on the carrying sh
 | Military Goods | `military_grade` |
 | Compute Cores | `compute_integrated` |
 
-Consumer Goods, Energy, Industrial Components, Advanced Raw Materials, and Minerals use ordinary dry holds. The Exchange **blocks buys** when the selected ship lacks the required hold; **sells** remain allowed so you can offload cargo after refitting. Buys also count **accepted freight tonnes** reserved on that ship, so trade cargo and charter lots share one hold. The exchange fills the **selected docked ship** (the terminal charter selection when set, otherwise the current ship at the habitat); that ship’s freight tonnes count against the hold line and buy checks.
+Consumer Goods, Energy, Industrial Components, Advanced Raw Materials, and Minerals use ordinary dry holds. The Exchange **blocks buys** when the selected ship lacks the required hold; **sells** remain allowed so you can offload cargo after refitting. Buys also count **accepted freight tonnes** reserved on that ship, so trade cargo and charter lots share one hold. The exchange fills the **selected docked ship** (the terminal charter selection when set, otherwise the current ship at the habitat); that ship’s freight tonnes count against the hold line and buy checks. Exchange detail and the flight-manifest cargo list show **your average cost per unit** for holdings bought at the exchange (unknown for legacy lots without a recorded basis), beside the current sell quote.
 
 ## Current implementation
 

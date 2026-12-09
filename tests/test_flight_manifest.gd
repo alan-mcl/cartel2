@@ -69,6 +69,7 @@ static func _test_trade_cargo_listed(runner: TestRunner, catalog: Catalog) -> vo
 	if ship == null:
 		return
 	ship.add_cargo("food_products", 2)
+	ship.cargo_cost_basis["food_products"] = 240
 	var missions := _missions(_simulation())
 	var snap := _snapshot(session, catalog, missions)
 	var cargo: Array = snap.get("cargo", [])
@@ -81,6 +82,7 @@ static func _test_trade_cargo_listed(runner: TestRunner, catalog: Catalog) -> vo
 		if str(row.get("commodity_id", "")) == "food_products":
 			found = true
 			runner.check_eq(int(row.get("quantity", 0)), 2, "flight manifest: cargo quantity")
+			runner.check_eq(int(row.get("average_cost", 0)), 120, "flight manifest: cargo average cost")
 	runner.check(found, "flight manifest: food_products listed")
 
 

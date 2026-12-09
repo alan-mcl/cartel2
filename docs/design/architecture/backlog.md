@@ -21,7 +21,6 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 |F3|gameplay|low|Plotlines: authored arc content in `plotlines.json` now that desk wiring is landed|
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F14|gameplay|low|financial engineering options at some corporate offices - micro loans|
-|F1|ui|med|commodities exchange to show the cost-price of player cargo manifest before sale|
 
 ## Addenda
 

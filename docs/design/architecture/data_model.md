@@ -159,6 +159,7 @@ New Game reads this template once; runtime progress is stored in save slots unde
 | `fuels` | object | Map of fuel chemistry id → stored units (every chemistry required by the fitted drive and/or reactor) |
 | `ammunition` | object | `{ ammo_type_id: qty }` |
 | `cargo` | object | `{ commodity_id: qty }` per-ship hold |
+| `cargo_cost_basis` | object | `{ commodity_id: total_credits_paid }` for average cost display; missing on legacy loads |
 | `location` | string | `"aboard"` or habitat id |
 
 Save v1 ships with `engine_id` / `armour_id` are migrated on load to `main_engine_1` / `other_1`. Legacy `internal_*` and `utility_*` slot names migrate to `other_*` / next free `system_*`.

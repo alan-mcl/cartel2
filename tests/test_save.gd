@@ -73,6 +73,7 @@ static func _test_round_trip(runner: TestRunner, catalog: Catalog) -> void:
 	session.shield_charges = {"forward": 2.0}
 	session.persist_combat_to_ship(first_ship.id)
 	first_ship.add_cargo("food_products", 4)
+	first_ship.cargo_cost_basis["food_products"] = 480
 	var fuel_id := ShipFuel.active_fuel_id(catalog, first_ship)
 	if fuel_id.is_empty():
 		fuel_id = "chemical"
@@ -120,6 +121,14 @@ static func _test_round_trip(runner: TestRunner, catalog: Catalog) -> void:
 	runner.check_eq(int(loaded.player.share_cost_basis.get("creus", 0)), 7700, "save: share cost basis survives")
 	runner.check_eq(loaded.world.share_events.size(), 1, "save: share events survive")
 	runner.check_eq(loaded.world.share_dividend_week, 4, "save: share dividend week survives")
+	var loaded_ship := loaded.get_owned_ship(first_ship.id)
+	runner.check(loaded_ship != null, "save: cargo ship loads")
+	if loaded_ship != null:
+		runner.check_eq(
+			int(loaded_ship.cargo_cost_basis.get("food_products", 0)),
+			480,
+			"save: cargo cost basis survives"
+		)
 	runner.check_eq(loaded.hull, session.max_hull - 6.5, "save: hull survives")
 	runner.check_eq(loaded.max_hull, session.max_hull, "save: max hull survives")
 	runner.check_eq(loaded.power_integrity_lost, 0.25, "save: power integrity loss survives")

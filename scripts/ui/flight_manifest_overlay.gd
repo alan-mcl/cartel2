@@ -223,6 +223,9 @@ func _populate_cargo(snapshot: Dictionary) -> void:
 			continue
 		var row: Dictionary = row_variant
 		var value := "%d (%.1f t)" % [int(row.get("quantity", 0)), float(row.get("tonnes", 0.0))]
+		var avg_cost := int(row.get("average_cost", 0))
+		if avg_cost > 0:
+			value = "%s · cost d%d" % [value, avg_cost]
 		_cargo_list.add_child(UiPatterns.status_row(str(row.get("name", "")), value))
 
 

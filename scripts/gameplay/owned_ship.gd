@@ -11,6 +11,8 @@ var chassis_id: String = ""
 var location: String = "aboard"
 var modules: Array = []
 var cargo: Dictionary = {}
+## Commodity id → total credits paid for the current lot (average-cost display).
+var cargo_cost_basis: Dictionary = {}
 var fuels: Dictionary = {}
 var ammunition: Dictionary = {}
 var transponder_enabled: bool = true
@@ -48,6 +50,7 @@ static func from_dict(data: Dictionary) -> OwnedShip:
 		ship.modules = _migrate_legacy_modules(data)
 
 	ship.cargo = _dict_from_variant(data.get("cargo", {}))
+	ship.cargo_cost_basis = _dict_from_variant(data.get("cargo_cost_basis", {}))
 	ship.ammunition = _float_dict_from_variant(data.get("ammunition", {}))
 	ship.combat_hull = float(data.get("combat_hull", -1.0))
 	ship.combat_power_lost = float(data.get("combat_power_lost", 0.0))
@@ -98,6 +101,7 @@ static func from_template(catalog: Catalog, ship_data: Dictionary) -> OwnedShip:
 		ShipFuel.reconcile_after_fit(catalog, ship)
 
 	ship.cargo = _dict_from_variant(ship_data.get("cargo", {}))
+	ship.cargo_cost_basis = _dict_from_variant(ship_data.get("cargo_cost_basis", {}))
 	ship.ammunition = _float_dict_from_variant(ship_data.get("ammunition", {}))
 	if ship.ammunition.is_empty():
 		ShipAssembler.seed_ammunition(catalog, ship)
@@ -124,6 +128,7 @@ func to_dict() -> Dictionary:
 		"location": location,
 		"modules": modules.duplicate(true),
 		"cargo": cargo.duplicate(),
+		"cargo_cost_basis": cargo_cost_basis.duplicate(),
 		"fuels": ShipFuel.fuels_to_dict(self),
 		"ammunition": ammunition.duplicate(),
 		"transponder_enabled": transponder_enabled,
@@ -290,6 +295,40 @@ func remove_cargo(commodity_id: String, amount: int) -> bool:
 	else:
 		cargo[commodity_id] = remaining
 	return true
+
+
+func average_cargo_cost(commodity_id: String) -> int:
+	var qty := get_cargo_count(commodity_id)
+	if qty <= 0:
+		return 0
+	var basis := int(cargo_cost_basis.get(commodity_id, 0))
+	if basis <= 0:
+		return 0
+	return int(round(float(basis) / float(qty)))
+
+
+func record_cargo_purchase(commodity_id: String, amount: int, total_cost: int) -> void:
+	var id := commodity_id.strip_edges()
+	if id.is_empty() or amount <= 0 or total_cost <= 0:
+		return
+	cargo_cost_basis[id] = int(cargo_cost_basis.get(id, 0)) + total_cost
+
+
+## Call before remove_cargo while the sold units are still counted in the hold.
+func record_cargo_sale(commodity_id: String, amount: int) -> void:
+	var id := commodity_id.strip_edges()
+	if id.is_empty() or amount <= 0:
+		return
+	var held := get_cargo_count(id)
+	if held <= 0 or amount > held:
+		return
+	var basis := int(cargo_cost_basis.get(id, 0))
+	var remaining := held - amount
+	if remaining <= 0 or basis <= 0:
+		cargo_cost_basis.erase(id)
+		return
+	var sold_basis := int(round(float(basis) * float(amount) / float(held)))
+	cargo_cost_basis[id] = maxi(0, basis - sold_basis)
 
 
 func get_ammo_count(ammo_id: String) -> int:

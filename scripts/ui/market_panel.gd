@@ -236,6 +236,10 @@ func _rebuild_commodity_detail(detail: VBoxContainer) -> void:
 
 	detail.add_child(UiPatterns.metric_block("Price", "d%d" % price))
 	detail.add_child(UiPatterns.metric_block("Sell price", "d%d" % _context.session.commodity_sell_price(price)))
+	if cargo_ship != null and cargo_qty > 0:
+		var avg_cost := cargo_ship.average_cargo_cost(_selected_commodity_id)
+		var cost_text := "—" if avg_cost <= 0 else "d%d" % avg_cost
+		detail.add_child(UiPatterns.metric_block("Your cost", cost_text))
 	detail.add_child(UiPatterns.status_row("Contract depth", str(store_qty)))
 	if cargo_ship != null:
 		detail.add_child(UiPatterns.status_row("Cargo ship", cargo_ship.name))

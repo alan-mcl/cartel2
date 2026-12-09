@@ -63,6 +63,7 @@ func buy_commodity(
 	if not try_spend(total_cost):
 		return fail
 	ship.add_cargo(commodity_id, amount)
+	ship.record_cargo_purchase(commodity_id, amount, total_cost)
 	var commodity_name := commodity_id
 	if commodity.has_source_key("name"):
 		commodity_name = commodity.name
@@ -110,6 +111,7 @@ func sell_commodity(
 	var price := int(listing.get("price", base_price))
 	var sell_price := CommodityEconomy.sell_price(price)
 	var total := sell_price * amount
+	ship.record_cargo_sale(commodity_id, amount)
 	if not ship.remove_cargo(commodity_id, amount):
 		return fail
 	apply(total)

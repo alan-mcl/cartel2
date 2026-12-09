@@ -9,6 +9,7 @@ static func run(runner: TestRunner) -> void:
 	_test_cannot_remove_hold_with_food_aboard(runner, catalog)
 	_test_sell_allowed_without_hold_capability(runner, catalog)
 	_test_compute_cores_need_a_vault(runner, catalog)
+	_test_cargo_cost_basis(runner, catalog)
 
 
 static func _session(runner: TestRunner, catalog: Catalog, callsign: String) -> GameSession:
@@ -111,4 +112,57 @@ static func _test_compute_cores_need_a_vault(runner: TestRunner, catalog: Catalo
 	runner.check(
 		not session.buy_commodity(catalog, "proxima_exchange", "compute_cores", available),
 		"commodity cargo: a buy larger than the remaining book is refused"
+	)
+
+
+static func _test_cargo_cost_basis(runner: TestRunner, catalog: Catalog) -> void:
+	var session := _session(runner, catalog, "CARGO-COST")
+	runner.check(session.visit(catalog, "proxima_exchange"), "commodity cargo: cost visit market")
+	var ship := session.get_cargo_ship()
+	if ship == null:
+		return
+	ship.set_module(_cargo_slot(ship), "ok_coolstore_10")
+	var listing := CommodityEconomy.quote_for_sector(
+		session,
+		catalog,
+		session.get_market_sector_id(catalog),
+		"food_products"
+	)
+	var unit := int(listing.get("price", 0))
+	runner.check(unit > 0, "commodity cargo: food quote for cost test")
+	runner.check(
+		session.buy_commodity(catalog, "proxima_exchange", "food_products", 2),
+		"commodity cargo: buy stamps cost basis"
+	)
+	runner.check_eq(
+		int(ship.cargo_cost_basis.get("food_products", 0)),
+		unit * 2,
+		"commodity cargo: basis equals spend"
+	)
+	runner.check_eq(
+		ship.average_cargo_cost("food_products"),
+		unit,
+		"commodity cargo: average cost equals unit price"
+	)
+	runner.check(
+		session.sell_commodity(catalog, "proxima_exchange", "food_products", 1),
+		"commodity cargo: partial sell for basis"
+	)
+	runner.check_eq(ship.get_cargo_count("food_products"), 1, "commodity cargo: one unit remains")
+	runner.check_eq(
+		int(ship.cargo_cost_basis.get("food_products", 0)),
+		unit,
+		"commodity cargo: basis reduces proportionally"
+	)
+	runner.check(
+		session.sell_commodity(catalog, "proxima_exchange", "food_products", 1),
+		"commodity cargo: sell clears lot"
+	)
+	runner.check(not ship.cargo_cost_basis.has("food_products"), "commodity cargo: basis cleared")
+
+	ship.add_cargo("food_products", 3)
+	runner.check_eq(
+		ship.average_cargo_cost("food_products"),
+		0,
+		"commodity cargo: legacy cargo without basis is unknown"
 	)

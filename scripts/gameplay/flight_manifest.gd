@@ -158,6 +158,7 @@ static func _build_cargo(catalog: Catalog, ship: OwnedShip) -> Array:
 			"name": name,
 			"quantity": qty,
 			"tonnes": mass_each * float(qty),
+			"average_cost": ship.average_cargo_cost(commodity_id),
 		})
 	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return str(a.get("name", "")) < str(b.get("name", ""))
