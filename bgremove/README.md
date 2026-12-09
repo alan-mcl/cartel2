@@ -30,7 +30,7 @@ python3 bgremove/bgremove.py INPUT_DIR OUTPUT_DIR --model isnet-anime --force
 
 ## Quality notes
 
-For hard-edged art (sprites, logos, icons), local `birefnet-general` is usually on par with hosted “remove background” tools. Hair, fur, glass, and busy photos may need manual touch-up in GIMP on the `cutout` layer.
+Local rembg cutouts were noticeably weaker than Microsoft Designer's on Cartel space-station renders. The shipped batch used `u2net` after `birefnet-general` failed partway through on a machine without a usable GPU (likely out of memory). Designer has no API, so for the best quality remove backgrounds by hand in Designer, then load the cutout into GIMP if you still need to touch up the `cutout` layer.
 
 ## Tests
 

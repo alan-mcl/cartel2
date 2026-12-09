@@ -8,7 +8,7 @@
 		"reputation": 0,
 		"sanctions": []
 	},
-	"saved_at": "2026-12-09T10:26:43",
+	"saved_at": "2026-12-09T11:02:16",
 	"session": {
 		"bounty_contract_sectors": {},
 		"building_id": "proxima_habitat_terminal",
@@ -54,7 +54,7 @@
 		"power_integrity_lost": 0.0,
 		"revenue_by_source": {},
 		"route_friction_delta": {},
-		"run_seed": 2967346293,
+		"run_seed": 925853674,
 		"salvage_count": 0,
 		"salvaged_ids": [],
 		"sanctions_paid_total": 0,
@@ -153,7 +153,7 @@
 				}
 			],
 			"name": "Pegasus P101",
-			"registration": "VR-PGS-6262",
+			"registration": "VR-PGS-2140",
 			"template_id": "pegasus_p101",
 			"transponder_enabled": true
 		}
