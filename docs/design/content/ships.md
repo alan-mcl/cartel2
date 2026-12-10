@@ -1,6 +1,6 @@
 # Ships
 
-**Status:** Eight ship families below are **setting intent** from original `Ships.doc` plus the Mantis interceptor line. The **Tester** background starts with **Flare-ON SS** (first in fleet) plus one parked instance of every catalog template for shipyard testing at Proxima Habitat. Other backgrounds start with a single hull appropriate to their kit - see `data/catalog/backgrounds.json` (including **White Collar** at Irasia Habitat in a **Pegasus P103**, **Researcher** at Titania Habitat in a **Lancer 2SD**, **Mall Rat** at Horizon Habitat in a **Pegasus P101**, **Gambler** at Pelagos Habitat in a **Krypton K3**, **Broker** at New Carthage Habitat in a **Pegasus P105**, and **Speculator** at Fennet Habitat in a **Juno 1088**).
+**Status:** Eight ship families below are **setting intent** from original `Ships.doc` plus the Mantis interceptor line. The **Tester** background starts with **Flare-ON SS** (first in fleet) plus one parked instance of every catalog template for shipyard testing at Proxima Habitat. Other backgrounds start with a single hull appropriate to their kit - see `data/catalog/backgrounds.json` (including **White Collar** at Irasia Habitat in a **Pegasus P103**, **Researcher** at Titania Habitat in a **Lancer 2SD**, **Mall Rat** at Horizon Habitat in a **Pegasus P101**, **Gambler** at Pelagos Habitat in a **Krypton K3**, **Broker** at New Carthage Habitat in a **Pegasus P105**, **Speculator** at Fennet Habitat in a **Juno 1088**, **Soldier** at Tokirev Habitat in a **Silhouette Mk8**, and **Old Money** at Proxima Habitat in a **Krypton K5**).
 
 **Hull sales at E-world hubs:** Each of the eleven major habitats has a **chassis dealer** (unfitted frames) and a **used-ship dealer** (manufacturer-fitted templates). **Skyedge Space Ships** and **Concord Scouts** on Proxima Habitat are the flagship lots; other hubs run local frame yards and trade-in rows. Every dealer refreshes its lot each GST day. The fraction of the catalog on offer scales with the world’s population from **20%** (Tycho) to **75%** (Proxima). **Centauri Shipyard** (and each habitat’s shipyard) fits modules on registered frames. Used ship price is chassis list cost plus half the fitted module value.
 
@@ -27,7 +27,7 @@ SpaceShip
 |--------|-----------------|------|----------------|
 | Pegasus | GVW Corp (defunct) | Civilian cargo / workhorse | P101, P103, P103a, P105, P107, P109, P111, P113, P115 |
 | Flare-ON | Holt-Winters | Sporty light craft | SS, SK, CX |
-| Krypton | Orion Aerospace | Mid-range saucer | K2, K3, K4 |
+| Krypton | Orion Aerospace | Mid-range saucer | K2, K3, K4, K5 |
 | Wolff | Bayes Inc (defunct) | Armed freighter / gunship | Warrior, Gladius, Bastion, Logistico |
 | Dragon | Seven Bells Inc | Interceptor w/ hyperdrive | Bronze, Gold, Post |
 | Juno | General Industrial | Light scout / freighter | 1030, 1045, 1060, 1088, 1090, 1095-JSF |
@@ -117,6 +117,10 @@ The K3 is a large improvement on the K2, sporting a Bellatrix Trace antimatter e
 
 Passenger trim: Orion cabin life support, small cargo, and a light laser. The K2 hauls freight; the K3 is fast; the K4 carries people.
 
+### K5
+
+Limousine trim: Continuance Quiet Cabin, AP-56 fusion, Bellatrix hydro-thermal, Hermes N6, and a light laser. No shields and no hold — the volume goes to the cabin. The **Old Money** background starts in a K5.
+
 ---
 
 ## Wolff
@@ -187,7 +191,7 @@ The Silhouette is a medium weight tactical fighter from the **Oklahoma Combine**
 
 ### Mk8
 
-The **Mk8** configuration is the popular contract fighter - dual medium hardpoints and a heavy sensor fit.
+The **Mk8** configuration is the popular contract fighter - dual medium hardpoints and a heavy sensor fit. The **Soldier** background starts in a Mk8.
 
 ### Mk6
 
@@ -287,13 +291,13 @@ Flight behaviour uses derived thrust, speed, and maneuver from assembled modules
 
 ### In catalog (`ships.json`)
 
-**Forty-four** manufacturer templates with launch-legal loadouts. Juno 1045/1088/1090 and Wolff Gladius configurations remain **invented placeholders** where the design doc is sparse; role trims (P105–P115, CX, K4, Logistico, Post, Warden, Juno 1030/1060, Blackbird, Lancer) extend the roster on existing chassis.
+**Forty-six** manufacturer templates with launch-legal loadouts. Juno 1045/1088/1090 and Wolff Gladius configurations remain **invented placeholders** where the design doc is sparse; role trims (P105–P115, CX, K4, K5, Logistico, Post, Warden, Juno 1030/1060, Blackbird, Lancer) extend the roster on existing chassis.
 
 | Template id | Chassis | Notes |
 |-------------|---------|-------|
 | `flare_on_ss`, `flare_on_sk`, `flare_on_cx` | `flare_on_chassis` | SS = player default; SK = gravitic + turbo laser; CX = unarmed courier |
 | `pegasus_p101`, `p103`, `p103a`, `p105`–`p115` | `pegasus_chassis` | P103a = law-enforcement antimatter + plasma; P105–P115 = role trims |
-| `krypton_k2`, `krypton_k3`, `krypton_k4` | `krypton_chassis` | K2 fusion / K3 antimatter / K4 passenger |
+| `krypton_k2`, `krypton_k3`, `krypton_k4`, `krypton_k5` | `krypton_chassis` | K2 fusion / K3 antimatter / K4 passenger / K5 Quiet Cabin limo |
 | `wolff_warrior`, `wolff_gladius`, `wolff_bastion`, `wolff_logistico`, `wolff_mothership` | `wolff_chassis` | Bastion = armed freighter; Logistico = bulk hold; Mothership = all-drone weapon fit |
 | `dragon_bronze`, `dragon_gold`, `dragon_post` | `dragon_chassis` | Gold/Post = alpha hyperdrive |
 | `juno_1030`, `1045`, `1060`, `1088`, `1090`, `juno_1095_jsf` | `juno_chassis` | 1030 unarmed cargo; scouts 1045–1095-JSF |

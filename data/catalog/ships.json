@@ -293,6 +293,24 @@
     ]
   },
   {
+    "id": "krypton_k5",
+    "name": "Krypton K5",
+    "maker": "Orion Aerospace",
+    "description": "Orion limousine trim: Continuance Quiet Cabin, Bellatrix hydro-thermal, AP-56 fusion, Hermes N6, and a light laser. No shields and no hold — the volume goes to the cabin. The K4 is the workaday passenger saucer; the K5 is the family car.",
+    "chassis": "krypton_chassis",
+    "modules": [
+      "ora_ap_56",
+      "ora_bellatrix_main_44",
+      "ora_avionics_a40",
+      "mns_quiet_cabin",
+      "hg_hermes_n6",
+      "vessel_registration_beacon",
+      "hw_helios_light_laser",
+      "gi_yard_tank_hydrogen_40",
+      "gi_yard_tank_fusion_40"
+    ]
+  },
+  {
     "id": "wolff_warrior",
     "name": "Wolff Warrior",
     "maker": "Bayes Inc",

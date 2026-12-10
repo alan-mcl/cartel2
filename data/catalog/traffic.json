@@ -161,6 +161,7 @@
       "juno_1090",
       "krypton_k3",
       "krypton_k4",
+      "krypton_k5",
       "dragon_post"
     ],
     "dock_cycle": [
@@ -191,6 +192,7 @@
     "krypton_k2": "DW",
     "krypton_k3": "DW",
     "krypton_k4": "DW",
+    "krypton_k5": "DW",
     "wolff_warrior": "WLF",
     "wolff_gladius": "WLF",
     "wolff_bastion": "WLF",

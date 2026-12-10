@@ -23,8 +23,6 @@ balance report is broken / long running?
 |F4|ui|med|refit screen: 'sort by' controls for all module types |
 |F5|ui|med|remove remaining placeholder art (orbital SVG fillers, volatile props, retrieval kit)|
 |F7|ui|med|scan charter: on scanning the target, scan dialog popup should show a "scan data captured, charter XYZ fulfilled" message|
-move the Soldier to Tokirev, swap in the Silouette with Old Money, give Old Money a luxury ship
-backgrounds for Fennet (Speculator), Pelagos (Gambler), New Carthage (Broker)
 
 ## Addenda
 

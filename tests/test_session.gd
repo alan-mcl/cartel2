@@ -39,13 +39,31 @@ static func run(runner: TestRunner) -> void:
 	)
 	runner.check_eq(old_money.habitat_id, "proxima_habitat", "old_money starts at proxima")
 	runner.check(old_money.docked, "old_money begins docked")
-	runner.check_eq(old_money.credits, 1500, "old_money credits")
+	runner.check_eq(old_money.credits, 4000, "old_money credits")
 	runner.check_eq(old_money.player.reputation, 8, "old_money reputation")
 	runner.check_eq(old_money.owned_ships.size(), 1, "old_money has one ship")
-	runner.check_eq(old_money.owned_ships[0].chassis_id, "silhouette_chassis", "old_money ship chassis")
+	runner.check_eq(old_money.owned_ships[0].chassis_id, "krypton_chassis", "old_money ship chassis")
+	runner.check_eq(old_money.owned_ships[0].template_id, "krypton_k5", "old_money flies a K5")
 	runner.check(
 		ShipAssembly.undock_blockers(catalog, old_money.owned_ships[0]).is_empty(),
 		"old_money ship can launch"
+	)
+
+	var soldier := GameSession.new()
+	runner.check(
+		soldier.start_new_game(catalog, "SOL-1", "soldier"),
+		"start_new_game soldier succeeds"
+	)
+	runner.check_eq(soldier.habitat_id, "tokirev_habitat", "soldier starts at tokirev")
+	runner.check(soldier.docked, "soldier begins docked")
+	runner.check_eq(soldier.credits, 2500, "soldier credits")
+	runner.check_eq(soldier.player.reputation, 0, "soldier reputation")
+	runner.check_eq(soldier.owned_ships.size(), 1, "soldier has one ship")
+	runner.check_eq(soldier.owned_ships[0].chassis_id, "silhouette_chassis", "soldier ship chassis")
+	runner.check_eq(soldier.owned_ships[0].template_id, "silhouette_mk8", "soldier flies a Mk8")
+	runner.check(
+		ShipAssembly.undock_blockers(catalog, soldier.owned_ships[0]).is_empty(),
+		"soldier ship can launch"
 	)
 
 	var influencer := GameSession.new()

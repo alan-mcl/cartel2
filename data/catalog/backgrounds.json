@@ -108,6 +108,12 @@
           "chassis_id": "krypton_chassis"
         },
         {
+          "id": "krypton_k5_1",
+          "name": "Krypton K5",
+          "template_id": "krypton_k5",
+          "chassis_id": "krypton_chassis"
+        },
+        {
           "id": "wolff_warrior_1",
           "name": "Wolff Warrior",
           "template_id": "wolff_warrior",
@@ -368,33 +374,12 @@
       "name": "Soldier",
       "description": "An ex-military pilot tired of taking orders.",
       "background": "You have just resigned your dead-end commission in one of the corporate armies to strike out on your own. You know you can fly and fight, but you're not sure how far those skills will take you in civilian life.",
-      "starting_location": "Proxima Habitat.",
-      "ship": "Your savings have bought a fully kitted Juno 1095-JSF, still a step down from the Dragon you used to pilot.",
-      "money": "After the ship you have d925 left.",
-      "credits": 925,
+      "starting_location": "Two years of patrol duty at Tokirev Habitat was enough for you.",
+      "ship": "Your savings have bought a Silhouette Mk8, a step down from the Dragon you used to pilot.",
+      "money": "After the ship you have d2500 left.",
+      "credits": 2500,
       "reputation": 0,
-      "habitat_id": "proxima_habitat",
-      "spare_parts": {},
-      "ships": [
-        {
-          "id": "juno_1095_jsf_1",
-          "name": "Juno 1095-JSF",
-          "template_id": "juno_1095_jsf",
-          "chassis_id": "juno_chassis"
-        }
-      ]
-    },
-    {
-      "id": "old_money",
-      "name": "Old Money",
-      "description": "A wealthy scion whose family fortune has collapsed.",
-      "background": "Your parents' money bought education, travel, and influence and a life of leisure. That all changed with they died suddenly in an unfortunate Unspace incident and you learned that, after satisfying the creditors, the estate was bankrupt.",
-      "starting_location": "Proxima Habitat, where your family operated for generations.",
-      "ship": "You still have a Silhouette Mk8 that was registered in your name, but you'll need to do without the driver now.",
-      "money": "d1500 is all you have left of the family fortune.",
-      "credits": 1500,
-      "reputation": 8,
-      "habitat_id": "proxima_habitat",
+      "habitat_id": "tokirev_habitat",
       "spare_parts": {},
       "ships": [
         {
@@ -402,6 +387,27 @@
           "name": "Silhouette Mk8",
           "template_id": "silhouette_mk8",
           "chassis_id": "silhouette_chassis"
+        }
+      ]
+    },
+    {
+      "id": "old_money",
+      "name": "Old Money",
+      "description": "A wealthy scion whose family fortune has collapsed.",
+      "background": "Your parents' money bought education, travel, and influence and a life of leisure. That all changed with they died suddenly in an unfortunate unspace incident and you learned that, after satisfying the creditors, the estate was bankrupt.",
+      "starting_location": "Proxima Habitat, where your family operated for generations.",
+      "ship": "You still have a Krypton K5 that was registered in your name, but you'll need to do without the driver now.",
+      "money": "d4000 is all you have left of the family fortune.",
+      "credits": 4000,
+      "reputation": 8,
+      "habitat_id": "proxima_habitat",
+      "spare_parts": {},
+      "ships": [
+        {
+          "id": "krypton_k5_1",
+          "name": "Krypton K5",
+          "template_id": "krypton_k5",
+          "chassis_id": "krypton_chassis"
         }
       ]
     },
@@ -535,10 +541,10 @@
       "id": "speculator",
       "name": "Speculator",
       "description": "An investor who sold out and moved on.",
-      "background": "You made your fortune betting on the tail end of Fennet's rapid growth. You've finally sold your holdings at a profit, and there's little left to prove by staying.",
+      "background": "You made a living betting on the tail end of Fennet's rapid growth. Sensing the rising tide slowing and tired of You've finally sold your holdings at a profit, and there's little left to prove by staying.",
       "starting_location": "Fennet Habitat has settled down a bit, but it's still pretty busy.",
       "ship": "You decided to get into commodities and bought a used Juno 1088.",
-      "money": "d10000 remains, looking for the next opening.",
+      "money": "d10000 savings, all liquid.",
       "credits": 10000,
       "reputation": 0,
       "habitat_id": "fennet_habitat",
