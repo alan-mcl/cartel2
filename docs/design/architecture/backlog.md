@@ -22,11 +22,10 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 
 ## Balance
 
-From [balance_pass_2026-12.md](../../reports/balance_pass_2026-12.md). Targets in [balance.md](../content/balance.md). Suggested order: D-16–D-17, then D-19, then D-20. D-14, D-15, and D-18 are done (Lancer payback fell into band with the D-14/D-15 trade retune).
+From [balance_pass_2026-12.md](../../reports/balance_pass_2026-12.md). Targets in [balance.md](../content/balance.md). Suggested order: D-17, then D-19, then D-20. D-14–D-16 and D-18 are done.
 
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
-|D16|balance|med|Outlaw (d26,689) and Researcher (d26,729) start value above the d26,000 design target. Trim credits or kit used value|
 |D17|balance|med|Wolff Mothership bounty completion 0% (`merc_lark_survey`, 0 hull DPS). Give it a hull-damage weapon, or stop rolling it as a bounty target/hunter|
 |D19|balance|med|Module price-curve outliers outside 0.7–1.4 (life support, cargo, fuel). Split curve groups by flag, or price flags as stated premiums|
 |D20|balance|low|Template earning-power 1-hop charter column reads 0 for most hulls while Charter pay median 1-hop is d905. Tighten feasibility / board aggregation in `BalanceMetrics`|

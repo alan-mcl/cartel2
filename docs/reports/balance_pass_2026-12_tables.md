@@ -41,11 +41,11 @@ Build cost is the chassis plus every module at full price. Parts sale is what `S
 | krypton_k3 | 30,380 | 21,190 | 11,028 | 22 | 4.00 | 1 | 780 | hw_helios_light_laser | 13.2 |
 | krypton_k4 | 21,450 | 16,725 | 5,670 | 22 | 4.00 | 1 | 420 | hw_helios_light_laser | 13.2 |
 | krypton_k5 | 24,850 | 18,425 | 7,710 | 22 | 0.00 | 1 | 420 | hw_helios_light_laser | 13.2 |
-| lancer_25s | 41,140 | 32,070 | 10,884 | 22 | 4.00 | 1 | 680 | hw_helios_light_laser | 13.2 |
-| lancer_2sd | 29,359 | 26,179 | 3,815 | 22 | 4.00 | 1 | 420 | - | 0.00 |
-| lancer_2st | 36,380 | 29,690 | 8,028 | 22 | 4.00 | 1 | 420 | hw_helios_light_laser | 13.2 |
-| lancer_2sv | 34,030 | 28,515 | 6,618 | 22 | 4.00 | 1 | 420 | - | 0.00 |
-| lancer_2sx | 45,300 | 34,150 | 13,380 | 34 | 0.00 | 1 | 680 | hw_helios_turbo_laser | 19.8 |
+| lancer_25s | 40,390 | 31,320 | 10,884 | 22 | 4.00 | 1 | 680 | hw_helios_light_laser | 13.2 |
+| lancer_2sd | 28,609 | 25,429 | 3,815 | 22 | 4.00 | 1 | 420 | - | 0.00 |
+| lancer_2st | 35,630 | 28,940 | 8,028 | 22 | 4.00 | 1 | 420 | hw_helios_light_laser | 13.2 |
+| lancer_2sv | 33,280 | 27,765 | 6,618 | 22 | 4.00 | 1 | 420 | - | 0.00 |
+| lancer_2sx | 44,550 | 33,400 | 13,380 | 34 | 0.00 | 1 | 680 | hw_helios_turbo_laser | 19.8 |
 | mantis_xf4400 | 32,910 | 22,455 | 12,546 | 16 | 0.00 | 0 | 715 | hw_helios_turbo_laser | 19.8 |
 | mantis_xf5700 | 41,460 | 26,730 | 17,676 | 16 | 0.00 | 0 | 790 | hw_helios_turbo_laser | 19.8 |
 | mantis_xf900 | 21,073 | 16,536 | 5,443 | 16 | 0.00 | 0 | 560 | hw_helios_light_laser | 13.2 |
@@ -61,11 +61,11 @@ Build cost is the chassis plus every module at full price. Parts sale is what `S
 | silhouette_mk6 | 24,465 | 19,232 | 6,279 | 34 | 0.00 | 0 | 430 | hw_helios_light_laser | 13.2 |
 | silhouette_mk8 | 28,085 | 21,042 | 8,451 | 34 | 0.00 | 0 | 460 | hw_helios_turbo_laser | 19.8 |
 | silhouette_warden | 27,735 | 20,867 | 8,241 | 34 | 0.00 | 0 | 430 | hw_helios_turbo_laser | 19.8 |
-| wolff_bastion | 34,340 | 26,170 | 9,804 | 42 | 10.0 | 1 | 700 | ora_bellatrix_rocket_launcher | 15.8 |
-| wolff_gladius | 44,060 | 31,030 | 15,636 | 52 | 0.00 | 1 | 790 | go_brutus_scatter_cannon | 22.2 |
-| wolff_logistico | 30,990 | 24,495 | 7,794 | 30 | 10.0 | 1 | 700 | hw_helios_light_laser | 13.2 |
-| wolff_mothership | 50,410 | 34,205 | 19,446 | 30 | 0.00 | 1 | 700 | merc_lark_survey | 0.00 |
-| wolff_warrior | 35,299 | 26,649 | 10,379 | 30 | 0.00 | 1 | 775 | go_brutus_scatter_cannon | 22.2 |
+| wolff_bastion | 33,640 | 25,470 | 9,804 | 42 | 10.0 | 1 | 700 | ora_bellatrix_rocket_launcher | 15.8 |
+| wolff_gladius | 43,360 | 30,330 | 15,636 | 52 | 0.00 | 1 | 790 | go_brutus_scatter_cannon | 22.2 |
+| wolff_logistico | 30,290 | 23,795 | 7,794 | 30 | 10.0 | 1 | 700 | hw_helios_light_laser | 13.2 |
+| wolff_mothership | 49,710 | 33,505 | 19,446 | 30 | 0.00 | 1 | 700 | merc_lark_survey | 0.00 |
+| wolff_warrior | 34,599 | 25,949 | 10,379 | 30 | 0.00 | 1 | 775 | go_brutus_scatter_cannon | 22.2 |
 
 ## Template mass and power
 
@@ -147,11 +147,11 @@ Trade per hop is the median, over the trade window, of the best 1-hop run the hu
 | krypton_k3 | 21,190 | 1,418 | 1,095 | 14.9 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
 | krypton_k4 | 16,725 | 1,418 | 1,095 | 11.8 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
 | krypton_k5 | 18,425 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| lancer_25s | 32,070 | 1,418 | 1,095 | 22.6 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| lancer_2sd | 26,179 | 1,418 | 1,095 | 18.5 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
-| lancer_2st | 29,690 | 1,418 | 1,095 | 20.9 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| lancer_2sv | 28,515 | 1,418 | 1,095 | 20.1 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
-| lancer_2sx | 34,150 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
+| lancer_25s | 31,320 | 1,418 | 1,095 | 22.1 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| lancer_2sd | 25,429 | 1,418 | 1,095 | 17.9 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
+| lancer_2st | 28,940 | 1,418 | 1,095 | 20.4 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| lancer_2sv | 27,765 | 1,418 | 1,095 | 19.6 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
+| lancer_2sx | 33,400 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | mantis_xf4400 | 22,455 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | mantis_xf5700 | 26,730 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | mantis_xf900 | 16,536 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
@@ -167,11 +167,11 @@ Trade per hop is the median, over the trade window, of the best 1-hop run the hu
 | silhouette_mk6 | 19,232 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | silhouette_mk8 | 21,042 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | silhouette_warden | 20,867 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| wolff_bastion | 26,170 | 2,545 | 1,899 | 10.3 | energy | 0.00 | 0.00 | 3,263 |
-| wolff_gladius | 31,030 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| wolff_logistico | 24,495 | 2,545 | 1,899 | 9.62 | energy | 0.00 | 0.00 | 3,263 |
-| wolff_mothership | 34,205 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 0.00 |
-| wolff_warrior | 26,649 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
+| wolff_bastion | 25,470 | 2,545 | 1,899 | 10.0 | energy | 0.00 | 0.00 | 3,263 |
+| wolff_gladius | 30,330 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
+| wolff_logistico | 23,795 | 2,545 | 1,899 | 9.35 | energy | 0.00 | 0.00 | 3,263 |
+| wolff_mothership | 33,505 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 0.00 |
+| wolff_warrior | 25,949 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 
 ## Hold after a cargo refit
 
@@ -462,11 +462,11 @@ Use per thrust-second is `ShipOperations` fuel consumption with the engine on an
 | krypton_k3 | antimatter | 7.00 | 0.02 | 302 | 1,400 | 3,500 | 5,600 | 11.6 | 16.5 |
 | krypton_k4 | hydrogen | 92.0 | 0.30 | 304 | 368 | 644 | 920 | 2.12 | 3.85 |
 | krypton_k5 | hydrogen | 52.0 | 0.29 | 178 | 208 | 364 | 520 | 2.05 | 1.98 |
-| lancer_25s | reaction_mass | 128 | 0.06 | 1,988 | 1,024 | 1,664 | 2,304 | 0.84 | 5.19 |
-| lancer_2sd | hydrogen | 92.0 | 0.31 | 302 | 368 | 644 | 920 | 2.14 | 2.46 |
-| lancer_2st | hydrogen | 92.0 | 0.29 | 318 | 368 | 644 | 920 | 2.02 | 2.17 |
-| lancer_2sv | hydrogen | 92.0 | 0.29 | 318 | 368 | 644 | 920 | 2.02 | 2.26 |
-| lancer_2sx | fusion | 94.0 | 0.13 | 711 | 1,880 | 3,290 | 4,700 | 4.63 | 9.63 |
+| lancer_25s | reaction_mass | 128 | 0.06 | 1,988 | 1,024 | 1,664 | 2,304 | 0.84 | 5.31 |
+| lancer_2sd | hydrogen | 92.0 | 0.31 | 302 | 368 | 644 | 920 | 2.14 | 2.53 |
+| lancer_2st | hydrogen | 92.0 | 0.29 | 318 | 368 | 644 | 920 | 2.02 | 2.23 |
+| lancer_2sv | hydrogen | 92.0 | 0.29 | 318 | 368 | 644 | 920 | 2.02 | 2.32 |
+| lancer_2sx | fusion | 94.0 | 0.13 | 711 | 1,880 | 3,290 | 4,700 | 4.63 | 9.85 |
 | mantis_xf4400 | fusion | 54.0 | 0.11 | 491 | 1,080 | 1,890 | 2,700 | 3.85 | 8.42 |
 | mantis_xf5700 | antimatter | 5.00 | 0.02 | 263 | 1,000 | 2,500 | 4,000 | 9.50 | 9.35 |
 | mantis_xf900 | hydrogen | 52.0 | 0.27 | 193 | 208 | 364 | 520 | 1.88 | 2.20 |
@@ -482,11 +482,11 @@ Use per thrust-second is `ShipOperations` fuel consumption with the engine on an
 | silhouette_mk6 | hydrogen | 52.0 | 0.32 | 163 | 208 | 364 | 520 | 2.24 | 1.89 |
 | silhouette_mk8 | hydrogen | 92.0 | 0.35 | 263 | 368 | 644 | 920 | 2.45 | 3.06 |
 | silhouette_warden | hydrogen | 92.0 | 0.32 | 288 | 368 | 644 | 920 | 2.24 | 3.09 |
-| wolff_bastion | fusion | 134 | 0.11 | 1,171 | 2,680 | 4,690 | 6,700 | 4.00 | 17.9 |
-| wolff_gladius | antimatter | 9.00 | 0.02 | 385 | 1,800 | 4,500 | 7,200 | 11.7 | 14.5 |
-| wolff_logistico | fusion | 134 | 0.11 | 1,171 | 2,680 | 4,690 | 6,700 | 4.00 | 19.1 |
-| wolff_mothership | fusion | 134 | 0.11 | 1,171 | 2,680 | 4,690 | 6,700 | 4.00 | 13.7 |
-| wolff_warrior | antimatter | 5.00 | 0.03 | 182 | 1,000 | 2,500 | 4,000 | 13.7 | 9.38 |
+| wolff_bastion | fusion | 134 | 0.11 | 1,171 | 2,680 | 4,690 | 6,700 | 4.00 | 18.4 |
+| wolff_gladius | antimatter | 9.00 | 0.02 | 385 | 1,800 | 4,500 | 7,200 | 11.7 | 14.8 |
+| wolff_logistico | fusion | 134 | 0.11 | 1,171 | 2,680 | 4,690 | 6,700 | 4.00 | 19.7 |
+| wolff_mothership | fusion | 134 | 0.11 | 1,171 | 2,680 | 4,690 | 6,700 | 4.00 | 14.0 |
+| wolff_warrior | antimatter | 5.00 | 0.03 | 182 | 1,000 | 2,500 | 4,000 | 13.7 | 9.63 |
 
 ## Repair price proposal
 
@@ -497,10 +497,10 @@ Rates match `ShipAssembly` paid repair, scaled by the local industrial_component
 | Index commodity base price | 255 | - |
 | Index at the cheapest, median, and dearest shipyard | 0.78 / 1.51 / 1.73 | tokirev_habitat / proxima_habitat / fennet_habitat |
 | Hull repair per point (cheapest / median / dearest) | 23 / 45 / 52 | ShipAssembly.REPAIR_HULL_PER_POINT times the local index |
-| Median chassis value per hull point | 600 | Chassis cost over chassis hits |
+| Median chassis value per hull point | 577 | Chassis cost over chassis hits |
 | Repair price as a share of hull value | 0.05 | - |
-| Power repair per unit at index 1.0 | 3.31 | Same share of the median power-plant cost per unit of generation (66.2) |
-| Compute repair per unit at index 1.0 | 3.52 | Same share of the median computer cost per compute unit (70.5) |
+| Power repair per unit at index 1.0 | 3.45 | Same share of the median power-plant cost per unit of generation (66.2) |
+| Compute repair per unit at index 1.0 | 3.67 | Same share of the median computer cost per compute unit (70.5) |
 | Breach target band per hull point (median hull) | 117 to 233 | 1 to 2 typical runs per breach |
 | Bounty target ceiling per hull point (median armed hull) | 186 | Keep 60% of pay after rearming and a 25% hull repair |
 
@@ -550,11 +550,11 @@ Bills cover hull points only. Power and compute damage are priced separately in 
 | krypton_k3 | 22 | 22 | 0 | 545 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
 | krypton_k4 | 22 | 22 | 0 | 545 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
 | krypton_k5 | 22 | 22 | 0 | 545 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
-| lancer_25s | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
-| lancer_2sd | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 515 | 999 | 1,140 | 0.00 | - |
-| lancer_2st | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
-| lancer_2sv | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 515 | 999 | 1,140 | 0.00 | - |
-| lancer_2sx | 34 | 22 | 12 | 1,045 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
+| lancer_25s | 22 | 22 | 0 | 1,011 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
+| lancer_2sd | 22 | 22 | 0 | 1,011 | - | 250 | 599 | 515 | 999 | 1,140 | 0.00 | - |
+| lancer_2st | 22 | 22 | 0 | 1,011 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
+| lancer_2sv | 22 | 22 | 0 | 1,011 | - | 250 | 599 | 515 | 999 | 1,140 | 0.00 | - |
+| lancer_2sx | 34 | 22 | 12 | 1,011 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
 | mantis_xf4400 | 16 | 16 | 0 | 750 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
 | mantis_xf5700 | 16 | 16 | 0 | 750 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
 | mantis_xf900 | 16 | 16 | 0 | 750 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
@@ -570,11 +570,11 @@ Bills cover hull points only. Power and compute damage are priced separately in 
 | silhouette_mk6 | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
 | silhouette_mk8 | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
 | silhouette_warden | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
-| wolff_bastion | 42 | 30 | 12 | 600 | 66.7 | 477 | 1,144 | 983 | 1,907 | 2,177 | 3,263 | 0.58 |
-| wolff_gladius | 52 | 30 | 22 | 600 | 81.8 | 590 | 1,417 | 1,217 | 2,361 | 2,695 | 3,263 | 0.72 |
-| wolff_logistico | 30 | 30 | 0 | 600 | - | 341 | 817 | 702 | 1,362 | 1,555 | 3,263 | 0.42 |
-| wolff_mothership | 30 | 30 | 0 | 600 | - | 341 | 817 | 702 | 1,362 | 1,555 | 0.00 | - |
-| wolff_warrior | 30 | 30 | 0 | 600 | - | 341 | 817 | 702 | 1,362 | 1,555 | 3,263 | 0.42 |
+| wolff_bastion | 42 | 30 | 12 | 577 | 66.7 | 477 | 1,144 | 983 | 1,907 | 2,177 | 3,263 | 0.58 |
+| wolff_gladius | 52 | 30 | 22 | 577 | 81.8 | 590 | 1,417 | 1,217 | 2,361 | 2,695 | 3,263 | 0.72 |
+| wolff_logistico | 30 | 30 | 0 | 577 | - | 341 | 817 | 702 | 1,362 | 1,555 | 3,263 | 0.42 |
+| wolff_mothership | 30 | 30 | 0 | 577 | - | 341 | 817 | 702 | 1,362 | 1,555 | 0.00 | - |
+| wolff_warrior | 30 | 30 | 0 | 577 | - | 341 | 817 | 702 | 1,362 | 1,555 | 3,263 | 0.42 |
 
 ## Repair cost of one hit
 
@@ -582,52 +582,52 @@ One trigger pull from each of the most-fitted weapons against the template with 
 
 | Template | Hit from hw_helios_light_laser | Hit from hw_helios_turbo_laser | Hit from oc_river_light_mass_driver | Hit from go_brutus_scatter_cannon | Full repair | Defence cost | Saving per hit | Payback hits |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ave_one | 317 | 633 | 689 | 676 | 727 | 0 | 0.00 | - |
-| ave_x | 317 | 633 | 689 | 676 | 727 | 0 | 0.00 | - |
-| blackbird_bb_10r | 317 | 633 | 689 | 676 | 727 | 0 | 0.00 | - |
-| blackbird_bb_10s | 317 | 633 | 689 | 676 | 727 | 0 | 0.00 | - |
-| blackbird_bb_10x | 317 | 633 | 689 | 676 | 727 | 0 | 0.00 | - |
-| dragon_bronze | 269 | 538 | 448 | 453 | 1,635 | 800 | 47.5 | 16.8 |
-| dragon_gold | 269 | 538 | 448 | 453 | 1,635 | 800 | 47.5 | 16.8 |
-| dragon_post | 269 | 538 | 448 | 453 | 1,635 | 800 | 47.5 | 16.8 |
-| flare_on_cx | 317 | 633 | 689 | 676 | 817 | 0 | 0.00 | - |
-| flare_on_sk | 317 | 633 | 689 | 676 | 817 | 0 | 0.00 | - |
-| flare_on_ss | 317 | 633 | 689 | 676 | 817 | 0 | 0.00 | - |
-| juno_1030 | 317 | 633 | 689 | 676 | 908 | 0 | 0.00 | - |
-| juno_1045 | 317 | 633 | 689 | 676 | 908 | 0 | 0.00 | - |
-| juno_1060 | 317 | 633 | 689 | 676 | 908 | 0 | 0.00 | - |
-| juno_1088 | 317 | 633 | 689 | 676 | 908 | 0 | 0.00 | - |
-| juno_1090 | 317 | 633 | 689 | 676 | 908 | 0 | 0.00 | - |
-| juno_1095_jsf | 210 | 420 | 77.5 | 87.5 | 1,907 | 5,000 | 107 | 46.9 |
-| krypton_k2 | 317 | 633 | 689 | 676 | 999 | 0 | 0.00 | - |
-| krypton_k3 | 317 | 633 | 689 | 676 | 999 | 0 | 0.00 | - |
-| krypton_k4 | 317 | 633 | 689 | 676 | 999 | 0 | 0.00 | - |
-| krypton_k5 | 317 | 633 | 689 | 676 | 999 | 0 | 0.00 | - |
-| lancer_25s | 317 | 633 | 689 | 676 | 999 | 0 | 0.00 | - |
-| lancer_2sd | 317 | 633 | 689 | 676 | 999 | 0 | 0.00 | - |
-| lancer_2st | 317 | 633 | 689 | 676 | 999 | 0 | 0.00 | - |
-| lancer_2sv | 317 | 633 | 689 | 676 | 999 | 0 | 0.00 | - |
-| lancer_2sx | 269 | 538 | 448 | 453 | 1,544 | 800 | 47.5 | 16.8 |
-| mantis_xf4400 | 317 | 633 | 689 | 676 | 727 | 0 | 0.00 | - |
-| mantis_xf5700 | 253 | 507 | 689 | 676 | 727 | 2,800 | 63.3 | 44.2 |
-| mantis_xf900 | 317 | 633 | 689 | 676 | 727 | 0 | 0.00 | - |
-| pegasus_p101 | 269 | 538 | 448 | 453 | 1,816 | 800 | 47.5 | 16.8 |
-| pegasus_p103 | 269 | 538 | 448 | 453 | 1,816 | 800 | 47.5 | 16.8 |
-| pegasus_p103a | 317 | 633 | 689 | 676 | 1,272 | 0 | 0.00 | - |
-| pegasus_p105 | 317 | 633 | 689 | 676 | 1,272 | 0 | 0.00 | - |
-| pegasus_p107 | 317 | 633 | 689 | 676 | 1,272 | 0 | 0.00 | - |
-| pegasus_p109 | 269 | 538 | 448 | 453 | 1,816 | 800 | 47.5 | 16.8 |
-| pegasus_p111 | 67.3 | 135 | 158 | 158 | 1,272 | 6,600 | 249 | 26.5 |
-| pegasus_p113 | 269 | 538 | 448 | 453 | 1,816 | 800 | 47.5 | 16.8 |
-| pegasus_p115 | 317 | 633 | 689 | 676 | 1,272 | 0 | 0.00 | - |
-| silhouette_mk6 | 269 | 538 | 448 | 453 | 1,544 | 800 | 47.5 | 16.8 |
-| silhouette_mk8 | 269 | 538 | 448 | 453 | 1,544 | 800 | 47.5 | 16.8 |
-| silhouette_warden | 269 | 538 | 448 | 453 | 1,544 | 800 | 47.5 | 16.8 |
-| wolff_bastion | 269 | 538 | 448 | 453 | 1,907 | 800 | 47.5 | 16.8 |
-| wolff_gladius | 210 | 420 | 77.5 | 87.5 | 2,361 | 5,000 | 107 | 46.9 |
-| wolff_logistico | 317 | 633 | 689 | 676 | 1,362 | 0 | 0.00 | - |
-| wolff_mothership | 317 | 633 | 689 | 676 | 1,362 | 0 | 0.00 | - |
-| wolff_warrior | 317 | 633 | 689 | 676 | 1,362 | 0 | 0.00 | - |
+| ave_one | 317 | 635 | 689 | 677 | 727 | 0 | 0.00 | - |
+| ave_x | 317 | 635 | 689 | 677 | 727 | 0 | 0.00 | - |
+| blackbird_bb_10r | 317 | 635 | 689 | 677 | 727 | 0 | 0.00 | - |
+| blackbird_bb_10s | 317 | 635 | 689 | 677 | 727 | 0 | 0.00 | - |
+| blackbird_bb_10x | 317 | 635 | 689 | 677 | 727 | 0 | 0.00 | - |
+| dragon_bronze | 270 | 539 | 448 | 453 | 1,635 | 800 | 47.6 | 16.8 |
+| dragon_gold | 270 | 539 | 448 | 453 | 1,635 | 800 | 47.6 | 16.8 |
+| dragon_post | 270 | 539 | 448 | 453 | 1,635 | 800 | 47.6 | 16.8 |
+| flare_on_cx | 317 | 635 | 689 | 677 | 817 | 0 | 0.00 | - |
+| flare_on_sk | 317 | 635 | 689 | 677 | 817 | 0 | 0.00 | - |
+| flare_on_ss | 317 | 635 | 689 | 677 | 817 | 0 | 0.00 | - |
+| juno_1030 | 317 | 635 | 689 | 677 | 908 | 0 | 0.00 | - |
+| juno_1045 | 317 | 635 | 689 | 677 | 908 | 0 | 0.00 | - |
+| juno_1060 | 317 | 635 | 689 | 677 | 908 | 0 | 0.00 | - |
+| juno_1088 | 317 | 635 | 689 | 677 | 908 | 0 | 0.00 | - |
+| juno_1090 | 317 | 635 | 689 | 677 | 908 | 0 | 0.00 | - |
+| juno_1095_jsf | 210 | 421 | 77.5 | 87.6 | 1,907 | 5,000 | 107 | 46.8 |
+| krypton_k2 | 317 | 635 | 689 | 677 | 999 | 0 | 0.00 | - |
+| krypton_k3 | 317 | 635 | 689 | 677 | 999 | 0 | 0.00 | - |
+| krypton_k4 | 317 | 635 | 689 | 677 | 999 | 0 | 0.00 | - |
+| krypton_k5 | 317 | 635 | 689 | 677 | 999 | 0 | 0.00 | - |
+| lancer_25s | 317 | 635 | 689 | 677 | 999 | 0 | 0.00 | - |
+| lancer_2sd | 317 | 635 | 689 | 677 | 999 | 0 | 0.00 | - |
+| lancer_2st | 317 | 635 | 689 | 677 | 999 | 0 | 0.00 | - |
+| lancer_2sv | 317 | 635 | 689 | 677 | 999 | 0 | 0.00 | - |
+| lancer_2sx | 270 | 539 | 448 | 453 | 1,544 | 800 | 47.6 | 16.8 |
+| mantis_xf4400 | 317 | 635 | 689 | 677 | 727 | 0 | 0.00 | - |
+| mantis_xf5700 | 254 | 508 | 689 | 677 | 727 | 2,800 | 63.5 | 44.1 |
+| mantis_xf900 | 317 | 635 | 689 | 677 | 727 | 0 | 0.00 | - |
+| pegasus_p101 | 270 | 539 | 448 | 453 | 1,816 | 800 | 47.6 | 16.8 |
+| pegasus_p103 | 270 | 539 | 448 | 453 | 1,816 | 800 | 47.6 | 16.8 |
+| pegasus_p103a | 317 | 635 | 689 | 677 | 1,272 | 0 | 0.00 | - |
+| pegasus_p105 | 317 | 635 | 689 | 677 | 1,272 | 0 | 0.00 | - |
+| pegasus_p107 | 317 | 635 | 689 | 677 | 1,272 | 0 | 0.00 | - |
+| pegasus_p109 | 270 | 539 | 448 | 453 | 1,816 | 800 | 47.6 | 16.8 |
+| pegasus_p111 | 67.4 | 135 | 158 | 158 | 1,272 | 6,600 | 250 | 26.4 |
+| pegasus_p113 | 270 | 539 | 448 | 453 | 1,816 | 800 | 47.6 | 16.8 |
+| pegasus_p115 | 317 | 635 | 689 | 677 | 1,272 | 0 | 0.00 | - |
+| silhouette_mk6 | 270 | 539 | 448 | 453 | 1,544 | 800 | 47.6 | 16.8 |
+| silhouette_mk8 | 270 | 539 | 448 | 453 | 1,544 | 800 | 47.6 | 16.8 |
+| silhouette_warden | 270 | 539 | 448 | 453 | 1,544 | 800 | 47.6 | 16.8 |
+| wolff_bastion | 270 | 539 | 448 | 453 | 1,907 | 800 | 47.6 | 16.8 |
+| wolff_gladius | 210 | 421 | 77.5 | 87.6 | 2,361 | 5,000 | 107 | 46.8 |
+| wolff_logistico | 317 | 635 | 689 | 677 | 1,362 | 0 | 0.00 | - |
+| wolff_mothership | 317 | 635 | 689 | 677 | 1,362 | 0 | 0.00 | - |
+| wolff_warrior | 317 | 635 | 689 | 677 | 1,362 | 0 | 0.00 | - |
 
 ## Bounty pay by target
 
@@ -652,9 +652,9 @@ Escorted offers add escort ships of the target template at the same hull scale. 
 | krypton_k3 | 362 | 2,535 | 24.2 | hw_helios_light_laser | 13.2 | 21,190 | 9.12 |
 | krypton_k4 | 369 | 2,586 | 22.0 | hw_helios_light_laser | 13.2 | 16,725 | 12.7 |
 | krypton_k5 | 381 | 2,614 | 22.0 | hw_helios_light_laser | 13.2 | 18,425 | 12.1 |
-| lancer_25s | 393 | 2,588 | 24.2 | hw_helios_light_laser | 13.2 | 32,070 | 10.9 |
-| lancer_2st | 373 | 2,434 | 22.0 | hw_helios_light_laser | 13.2 | 29,690 | 12.3 |
-| lancer_2sx | 363 | 5,964 | 37.4 | hw_helios_turbo_laser | 19.8 | 34,150 | 13.2 |
+| lancer_25s | 393 | 2,588 | 24.2 | hw_helios_light_laser | 13.2 | 31,320 | 10.9 |
+| lancer_2st | 373 | 2,434 | 22.0 | hw_helios_light_laser | 13.2 | 28,940 | 12.3 |
+| lancer_2sx | 363 | 5,964 | 37.4 | hw_helios_turbo_laser | 19.8 | 33,400 | 13.2 |
 | mantis_xf4400 | 375 | 2,922 | 17.6 | hw_helios_turbo_laser | 19.8 | 22,455 | 12.8 |
 | mantis_xf5700 | 344 | 2,596 | 17.6 | hw_helios_turbo_laser | 19.8 | 26,730 | 7.56 |
 | mantis_xf900 | 377 | 1,787 | 17.6 | hw_helios_light_laser | 13.2 | 16,536 | 10.9 |
@@ -668,11 +668,11 @@ Escorted offers add escort ships of the target template at the same hull scale. 
 | silhouette_mk6 | 371 | 3,888 | 37.4 | hw_helios_light_laser | 13.2 | 19,232 | 11.3 |
 | silhouette_mk8 | 361 | 5,576 | 37.4 | hw_helios_turbo_laser | 19.8 | 21,042 | 9.70 |
 | silhouette_warden | 376 | 5,992 | 37.4 | hw_helios_turbo_laser | 19.8 | 20,867 | 12.0 |
-| wolff_bastion | 394 | 5,714 | 42.0 | ora_bellatrix_rocket_launcher | 15.8 | 26,170 | 14.0 |
-| wolff_gladius | 412 | 10,189 | 57.2 | go_brutus_scatter_cannon | 22.2 | 31,030 | 11.9 |
-| wolff_logistico | 364 | 3,414 | 30.0 | hw_helios_light_laser | 13.2 | 24,495 | 13.7 |
-| wolff_mothership | 362 | 2,348 | 33.0 | merc_lark_survey | 0.00 | 34,205 | 15.5 |
-| wolff_warrior | 372 | 5,836 | 33.0 | go_brutus_scatter_cannon | 22.2 | 26,649 | 11.8 |
+| wolff_bastion | 394 | 5,714 | 42.0 | ora_bellatrix_rocket_launcher | 15.8 | 25,470 | 14.0 |
+| wolff_gladius | 412 | 10,189 | 57.2 | go_brutus_scatter_cannon | 22.2 | 30,330 | 11.9 |
+| wolff_logistico | 364 | 3,414 | 30.0 | hw_helios_light_laser | 13.2 | 23,795 | 13.7 |
+| wolff_mothership | 362 | 2,348 | 33.0 | merc_lark_survey | 0.00 | 33,505 | 15.5 |
+| wolff_warrior | 372 | 5,836 | 33.0 | go_brutus_scatter_cannon | 22.2 | 25,949 | 11.8 |
 
 ## Bounty pay after rearming and repairs
 
@@ -683,41 +683,41 @@ Each armed template fights every sampled bounty target with its best weapon, thr
 | blackbird_bb_10r | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 97.4 | 0.00 | 0.00 | 182 | 4,389 | 100 | 95.9 |
 | blackbird_bb_10s | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 97.4 | 0.00 | 0.00 | 182 | 4,389 | 100 | 95.9 |
 | blackbird_bb_10x | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 97.4 | 0.00 | 0.00 | 182 | 4,389 | 100 | 95.9 |
-| dragon_bronze | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 46.1 | 23.5 | 1,125 | 409 | 4,389 | 74.4 | 90.7 |
-| dragon_gold | chi_chimera_plasma_burst | 100 | 3.25 | 2.14 | 59.0 | 28.8 | 18.8 | 897 | 409 | 4,389 | 78.2 | 89.3 |
-| dragon_post | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 46.1 | 23.5 | 1,125 | 409 | 4,389 | 74.4 | 90.7 |
-| flare_on_sk | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 67.6 | 12.1 | 583 | 204 | 4,389 | 86.7 | 95.3 |
+| dragon_bronze | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 46.1 | 23.5 | 1,128 | 409 | 4,389 | 74.3 | 90.7 |
+| dragon_gold | chi_chimera_plasma_burst | 100 | 3.25 | 2.14 | 59.0 | 28.8 | 18.8 | 899 | 409 | 4,389 | 78.2 | 89.3 |
+| dragon_post | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 46.1 | 23.5 | 1,128 | 409 | 4,389 | 74.3 | 90.7 |
+| flare_on_sk | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 67.6 | 12.1 | 584 | 204 | 4,389 | 86.7 | 95.3 |
 | flare_on_ss | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 97.4 | 0.00 | 0.00 | 204 | 4,389 | 100 | 95.3 |
-| juno_1045 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 227 | 4,389 | 83.7 | 94.8 |
-| juno_1060 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 227 | 4,389 | 83.7 | 94.8 |
-| juno_1088 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 227 | 4,389 | 83.7 | 94.8 |
-| juno_1090 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 227 | 4,389 | 83.7 | 94.8 |
-| juno_1095_jsf | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 23.2 | 19.0 | 906 | 477 | 4,389 | 79.3 | 89.1 |
-| krypton_k2 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 250 | 4,389 | 83.7 | 94.3 |
-| krypton_k3 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 250 | 4,389 | 83.7 | 94.3 |
-| krypton_k4 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 250 | 4,389 | 83.7 | 94.3 |
-| krypton_k5 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 250 | 4,389 | 83.7 | 94.3 |
-| lancer_25s | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 250 | 4,389 | 83.7 | 94.3 |
-| lancer_2st | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 714 | 250 | 4,389 | 83.7 | 94.3 |
-| lancer_2sx | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 25.9 | 18.5 | 883 | 386 | 4,389 | 79.9 | 91.2 |
-| mantis_xf4400 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 67.6 | 12.1 | 583 | 182 | 4,389 | 86.7 | 95.9 |
-| mantis_xf5700 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 55.8 | 11.3 | 544 | 182 | 4,389 | 87.6 | 95.9 |
+| juno_1045 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 227 | 4,389 | 83.7 | 94.8 |
+| juno_1060 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 227 | 4,389 | 83.7 | 94.8 |
+| juno_1088 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 227 | 4,389 | 83.7 | 94.8 |
+| juno_1090 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 227 | 4,389 | 83.7 | 94.8 |
+| juno_1095_jsf | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 23.2 | 19.0 | 908 | 477 | 4,389 | 79.3 | 89.1 |
+| krypton_k2 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 250 | 4,389 | 83.7 | 94.3 |
+| krypton_k3 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 250 | 4,389 | 83.7 | 94.3 |
+| krypton_k4 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 250 | 4,389 | 83.7 | 94.3 |
+| krypton_k5 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 250 | 4,389 | 83.7 | 94.3 |
+| lancer_25s | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 250 | 4,389 | 83.7 | 94.3 |
+| lancer_2st | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 89.6 | 14.9 | 716 | 250 | 4,389 | 83.7 | 94.3 |
+| lancer_2sx | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 25.9 | 18.5 | 885 | 386 | 4,389 | 79.8 | 91.2 |
+| mantis_xf4400 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 67.6 | 12.1 | 584 | 182 | 4,389 | 86.7 | 95.9 |
+| mantis_xf5700 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 55.8 | 11.3 | 545 | 182 | 4,389 | 87.6 | 95.9 |
 | mantis_xf900 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 97.4 | 0.00 | 0.00 | 182 | 4,389 | 100 | 95.9 |
-| pegasus_p101 | oc_river_light_mass_driver | 100 | 5.04 | 4.76 | 15.3 | 44.2 | 18.6 | 891 | 454 | 4,389 | 79.4 | 89.3 |
-| pegasus_p103a | prv_ionique_plasma_cannon | 100 | 3.25 | 2.14 | 59.0 | 47.7 | 16.2 | 779 | 318 | 4,389 | 80.9 | 91.4 |
-| pegasus_p105 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 65.0 | 23.0 | 1,102 | 318 | 4,389 | 74.9 | 92.8 |
-| pegasus_p107 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 65.0 | 23.0 | 1,102 | 318 | 4,389 | 74.9 | 92.8 |
-| pegasus_p109 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 22.4 | 19.3 | 921 | 454 | 4,389 | 79.0 | 89.7 |
-| pegasus_p111 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 15.6 | 9.25 | 441 | 318 | 4,389 | 90.0 | 92.8 |
-| pegasus_p113 | ora_bellatrix_rocket_launcher | 100 | 4.62 | 3.45 | 455 | 32.8 | 17.5 | 835 | 454 | 4,389 | 70.6 | 79.3 |
-| silhouette_mk6 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 48.3 | 23.0 | 1,104 | 386 | 4,389 | 74.9 | 91.2 |
-| silhouette_mk8 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 25.9 | 18.5 | 883 | 386 | 4,389 | 79.9 | 91.2 |
-| silhouette_warden | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 25.1 | 17.6 | 838 | 386 | 4,389 | 80.9 | 91.2 |
-| wolff_bastion | ora_bellatrix_rocket_launcher | 100 | 4.62 | 3.45 | 455 | 31.8 | 17.8 | 850 | 477 | 4,389 | 70.3 | 78.8 |
-| wolff_gladius | go_brutus_scatter_cannon | 100 | 3.78 | 1.83 | 103 | 9.30 | 14.8 | 709 | 590 | 4,389 | 81.5 | 84.2 |
-| wolff_logistico | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 65.0 | 23.0 | 1,102 | 341 | 4,389 | 74.9 | 92.2 |
+| pegasus_p101 | oc_river_light_mass_driver | 100 | 5.04 | 4.76 | 15.3 | 44.2 | 18.6 | 892 | 454 | 4,389 | 79.3 | 89.3 |
+| pegasus_p103a | prv_ionique_plasma_cannon | 100 | 3.25 | 2.14 | 59.0 | 47.7 | 16.2 | 781 | 318 | 4,389 | 80.9 | 91.4 |
+| pegasus_p105 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 65.0 | 23.0 | 1,105 | 318 | 4,389 | 74.8 | 92.8 |
+| pegasus_p107 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 65.0 | 23.0 | 1,105 | 318 | 4,389 | 74.8 | 92.8 |
+| pegasus_p109 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 22.4 | 19.3 | 923 | 454 | 4,389 | 79.0 | 89.7 |
+| pegasus_p111 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 15.6 | 9.25 | 442 | 318 | 4,389 | 89.9 | 92.8 |
+| pegasus_p113 | ora_bellatrix_rocket_launcher | 100 | 4.62 | 3.45 | 455 | 32.8 | 17.5 | 837 | 454 | 4,389 | 70.6 | 79.3 |
+| silhouette_mk6 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 48.3 | 23.0 | 1,106 | 386 | 4,389 | 74.8 | 91.2 |
+| silhouette_mk8 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 25.9 | 18.5 | 885 | 386 | 4,389 | 79.8 | 91.2 |
+| silhouette_warden | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 25.1 | 17.6 | 840 | 386 | 4,389 | 80.9 | 91.2 |
+| wolff_bastion | ora_bellatrix_rocket_launcher | 100 | 4.62 | 3.45 | 455 | 31.8 | 17.8 | 851 | 477 | 4,389 | 70.2 | 78.8 |
+| wolff_gladius | go_brutus_scatter_cannon | 100 | 3.78 | 1.83 | 103 | 9.30 | 14.8 | 711 | 590 | 4,389 | 81.5 | 84.2 |
+| wolff_logistico | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 65.0 | 23.0 | 1,105 | 341 | 4,389 | 74.8 | 92.2 |
 | wolff_mothership | merc_lark_survey | 0.00 | - | - | 0.00 | 0.00 | - | - | 341 | 3,263 | - | - |
-| wolff_warrior | go_brutus_scatter_cannon | 100 | 3.78 | 1.83 | 103 | 43.3 | 14.5 | 697 | 341 | 4,389 | 81.8 | 89.9 |
+| wolff_warrior | go_brutus_scatter_cannon | 100 | 3.78 | 1.83 | 103 | 43.3 | 14.5 | 698 | 341 | 4,389 | 81.7 | 89.9 |
 
 ## Share dealing and shareholder income
 
@@ -784,8 +784,8 @@ entrepreneur starts with no ship. Buying pegasus_p105 for d19,670 leaves `nett_p
 | influencer | horizon_habitat | 4,000 | 0 | 4,000 | 16,369 | 20,369 | 5,243 | 5,243 | 10.0 | 1 | 25 | d24000 | performers, influencers, freight_luxury, prototype | d2,178 consumer_goods to cueball (1 hop) | d2,241 consumer_goods to kestrel (3 hops) | krypton_k2 |
 | mall_rat | horizon_habitat | 1,500 | 0 | 1,500 | 20,015 | 21,515 | 6,018 | 6,018 | 10.0 | 3 | 0 | ineligible | none | d1,452 consumer_goods to cueball (1 hop) | d1,494 consumer_goods to kestrel (3 hops) | pegasus_p101 |
 | old_money | proxima_habitat | 4,000 | 0 | 4,000 | 18,425 | 22,425 | 7,710 | 7,710 | 0.00 | 1 | 8 | d2500 | none | - | - | krypton_k5 |
-| outlaw | tycho_habitat | 540 | 500 | 40 | 26,649 | 26,689 | 10,379 | 10,379 | 0.00 | 1 | 5 | d2500 | none | - | - | wolff_warrior |
-| researcher | titania_habitat | 550 | 0 | 550 | 26,179 | 26,729 | 3,815 | 3,815 | 4.00 | 1 | 0 | ineligible | none | d197 advanced_raw_materials to fennet (1 hop) | d488 consumer_goods to kestrel (2 hops) | lancer_2sd |
+| outlaw | tycho_habitat | 540 | 500 | 40 | 25,949 | 25,989 | 10,379 | 10,379 | 0.00 | 1 | 5 | d2500 | none | - | - | wolff_warrior |
+| researcher | titania_habitat | 550 | 0 | 550 | 25,429 | 25,979 | 3,815 | 3,815 | 4.00 | 1 | 0 | ineligible | none | d197 advanced_raw_materials to fennet (1 hop) | d488 consumer_goods to kestrel (2 hops) | lancer_2sd |
 | soldier | tokirev_habitat | 2,500 | 0 | 2,500 | 21,042 | 23,542 | 8,451 | 8,451 | 0.00 | 0 | 0 | ineligible | none | - | - | silhouette_mk8 |
 | speculator | fennet_habitat | 10,000 | 0 | 10,000 | 14,584 | 24,584 | 5,501 | 5,501 | 4.00 | 1 | 0 | ineligible | none | d1,135 consumer_goods to eternum (1 hop) | d1,275 consumer_goods to kestrel (3 hops) | juno_1088 |
 | trader | proxima_habitat | 5,220 | 0 | 5,220 | 20,015 | 25,235 | 6,018 | 6,018 | 10.0 | 3 | 0 | ineligible | none | d1,140 consumer_goods to tokirev (1 hop) | d2,529 consumer_goods to kestrel (2 hops) | pegasus_p101 |

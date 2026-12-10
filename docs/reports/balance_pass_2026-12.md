@@ -1,13 +1,13 @@
 # Balance pass, December 2026
 
-This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). Open findings are backlog items D-16, D-17, D-19, and D-20 in [backlog.md](../design/architecture/backlog.md). D-13 (P111 seats / Value(R)), D-14 / D-15 (trade band and unflagged diversification), and D-18 (Lancer payback, fixed with the trade retune) are done.
+This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). Open findings are backlog items D-17, D-19, and D-20 in [backlog.md](../design/architecture/backlog.md). D-13 through D-16 and D-18 are done.
 
 | Item | Value |
 | --- | --- |
-| Generated against | Catalog after D-14 / D-15 trade retune, 10 December 2026 |
-| Follow-on | D-14/D-15 thin unflagged books and lift competing base prices; tables regenerated. D-13 P111 civic fit retained. |
+| Generated against | Catalog after D-16 chassis trim, 10 December 2026 |
+| Follow-on | D-16 cuts `wolff_chassis` / `lancer_chassis` list price so Outlaw and Researcher sit in band. Tables regenerated. |
 | Excluded | The Tester background and its kit. They are test-only content and get no recommendations. |
-| Scope | Recommendations for open items; D-13–D-15 and D-18 recorded as applied. |
+| Scope | Recommendations for open items; D-13–D-16 and D-18 recorded as applied. |
 
 ## Summary
 
@@ -19,13 +19,14 @@ October's critical bugs are largely gone. Trade no longer multiplies charters by
 4. **The Wolff Mothership cannot complete bounties** with its survey-drone fit (0% completion in the hunter table).
 5. **D-13 done.** The P111 now carries a four-seat civic block beside the VitaCore luxury cabin (capacity 6). P is about 76.7–78.0; Value(5/8/25) are d7 / d11 / d33. Gated comfort work still does not beat the ungated median (D(15)–D(30) = 0), as in October.
 6. **D-18 done as collateral.** Lancer 2SV / 2ST / 25S trade payback fell into the 10–30 hop band when book-limited income rose with the D-14/D-15 retune.
+7. **D-16 done.** Outlaw and Researcher start values are d25,989 and d25,979 after modest Wolff / Lancer chassis list cuts (Outlaw + Value(5) ≈ d25,996).
 
 | # | Finding | Severity | Fix | Backlog |
 | --- | --- | --- | --- | --- |
-| 1 | Outlaw and Researcher start value above d26,000 | Medium | Data (credits or kit cuts) | D-16 |
-| 2 | Wolff Mothership bounty completion 0% | Medium | Data (weapon fit) or exclude from bounty roster | D-17 |
-| 3 | Price-curve outliers outside 0.7–1.4 remain | Medium | Data (flags priced, or curve groups split) | D-19 |
-| 4 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| 1 | Wolff Mothership bounty completion 0% | Medium | Data (weapon fit) or exclude from bounty roster | D-17 |
+| 2 | Price-curve outliers outside 0.7–1.4 remain | Medium | Data (flags priced, or curve groups split) | D-19 |
+| 3 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| - | Outlaw / Researcher start ≤ d26,000 | Pass | Chassis list cuts (D-16) | — |
 | - | P105 trade band / unflagged diversification | Pass | Thin books + competing base prices (D-14 / D-15) | — |
 | - | Lancer trade payback 10–30 hops | Pass | Collateral of D-14 / D-15 (was D-18) | — |
 | - | P111 seats / Value(R) sample | Pass | Civic block on P111 (D-13) | — |
@@ -84,7 +85,7 @@ Template trade picks now rotate by hold size: `advanced_raw_materials` on 4 t, `
 
 The P111 now fits `gi_standard_civic_air` beside `prv_vitacore_l` (capacity 6, five passengers, luxury and habitat retained). Used price is d24,650. Influencer start value plus Value(25) stays inside the band. Gated comfort work still does not raise the median above ungated (D(15)–D(30) = 0); only D(40) and D(75) add small steps.
 
-### 4. Start values: Outlaw and Researcher above d26,000 (Medium)
+### 4. Start values in band (D-16 done)
 
 | Background | Start value | Day-one credit | Notes |
 | --- | ---: | --- | --- |
@@ -98,13 +99,11 @@ The P111 now fits `gi_standard_civic_air` beside `prv_vitacore_l` (capacity 6, f
 | Speculator | 24,584 | ineligible | Juno 1088 |
 | Trader | 25,235 | ineligible | |
 | Gambler | 25,190 | ineligible | |
-| Outlaw | 26,689 | d2,500 | Over d26,000 target; under test ceiling d27,000 |
-| Researcher | 26,729 | ineligible | Lancer 2SD; same |
+| Outlaw | 25,989 | d2,500 | In band; + Value(5) ≈ d25,996 |
+| Researcher | 25,979 | ineligible | In band after Lancer chassis trim |
 | Entrepreneur | 32,000 | ineligible | On the premium target |
 
-White Collar sits comfortably in band. Day-one credit is correctly excluded from start value. Old Money and the Soldier show no first-run trade (empty holds); both keep day-one income through bounty-capable kits.
-
-**Recommendation.** Trim Outlaw and Researcher credits or kit used value until start value (plus the tiny measured Value(R)) sits at or under d26,000.
+D-16 cut `wolff_chassis` to d17,300 and `lancer_chassis` to d22,250. Outlaw cash and the d500 fine are unchanged. Day-one credit stays excluded from start value.
 
 ### 5. Wolff Mothership bounty completion (Medium)
 
@@ -162,6 +161,7 @@ Interest on one maximum advance held to term stays under one median passenger ho
 
 1. ~~**D-13**~~ — Done: P111 civic life-support fit; Value(R) re-measured.
 2. ~~**D-14** / **D-15**~~ — Done: P105 trade ratio in 1.5–3×; unflagged best good rotates. Lancer payback (was **D-18**) fell into band with the same retune.
-3. **D-16**, **D-17** — Trim Outlaw and Researcher start value; retune the Mothership bounty fit.
-4. **D-19** — Clean price-curve outliers where flags do not already explain them.
-5. **D-20** — Optionally tighten the template 1-hop charter aggregation in the balance tool.
+3. ~~**D-16**~~ — Done: Outlaw and Researcher start ≤ d26,000 via Wolff / Lancer chassis list cuts.
+4. **D-17** — Retune the Mothership bounty fit.
+5. **D-19** — Clean price-curve outliers where flags do not already explain them.
+6. **D-20** — Optionally tighten the template 1-hop charter aggregation in the balance tool.

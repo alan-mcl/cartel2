@@ -177,11 +177,11 @@ A typical career should draw income from at least two sources, and no single sou
 
 **Today:** starting nett worth is credits, plus the kit at the used-price rule on its current fit, plus spare parts at 50%, plus corporate shares at current sell prices, minus liabilities (unpaid fines and any commercial credit). Every player start, including the Tester fleet, loads the catalog template. None of them carries a private module list. The Tester kit is outside the wealth band. Share purchases and sales book through career expense/revenue `shares`; dividends book as revenue `dividends`. Commercial advances book revenue/expense `advances`; collected interest books expense `interest`. Published nett profit is the cash ledger minus outstanding principal, unpaid interest, and unpaid sanction fines.
 
-- Every other background except the Entrepreneur starts between about d20,000 and d27,000. The Outlaw (d26,689) and the Researcher (d26,729) sit above the d26,000 design target and under the d27,000 test ceiling.
+- Every other background except the Entrepreneur starts between about d20,000 and d26,000 (test ceiling d27,000). After D-16 the Outlaw is d25,989 and the Researcher is d25,979.
 - The Entrepreneur starts at d32,000 with no ship, about a fifth above the top of that band.
 - Liquid credits run from d40, after the Outlaw pays the d500 fine, to the Entrepreneur's d32,000. The Outlaw starts with d540. The Researcher starts with d550. The Mall Rat starts with d1,500. The Soldier starts with d2,500. The White Collar starts with d3,800. The Gambler, Old Money, and Influencer start with d4,000. The Broker starts with d4,500. The Trader starts with d5,220. The Hotshot starts with d9,000. The Speculator starts with d10,000.
-- The Wolff Warrior is the Outlaw's ship (used price d26,649). With d540 cash and the d500 fine, start value is d26,689.
-- The Lancer 2SD is the Researcher's ship (used price d26,179). With d550 cash the start is d26,729.
+- The Wolff Warrior is the Outlaw's ship (used price d25,949). With d540 cash and the d500 fine, start value is d25,989.
+- The Lancer 2SD is the Researcher's ship (used price d25,429). With d550 cash the start is d25,979.
 - The Mall Rat flies the same Pegasus P101 as the Trader (used price d20,015) from Horizon Habitat. With d1,500 cash the start is d21,515. The Trader starts at Proxima with d5,220 for d25,235.
 - The Soldier flies a Silhouette Mk8 (used price d21,042) from Tokirev Habitat. With d2,500 cash the start is d23,542.
 - The Gambler flies a Krypton K3 (used price d21,190) from Pelagos Habitat. With d4,000 cash the start is d25,190. A mid-price antimatter refill is about 16.5% of used price.
@@ -204,7 +204,7 @@ Measured with the balance tool's charter sample (6 days, three run seeds) on the
 - Value(8) is d11.
 - Value(25) is d33.
 
-The band compares liquid credits, plus the kit at the used-price rule, plus Value(R). Those Value figures leave every start except the Outlaw and the Researcher inside d20,000 to d26,000; those two remain slightly over the design target (see D-16).
+The band compares liquid credits, plus the kit at the used-price rule, plus Value(R). After D-16 those Value figures leave every start except the Entrepreneur inside d20,000 to d26,000 (Outlaw start plus Value(5) is about d25,996).
 
 **Target:**
 
