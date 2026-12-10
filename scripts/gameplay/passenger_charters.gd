@@ -6,6 +6,12 @@ const BOARD_BAR := "bar"
 ## Pilot always occupies one life-support seat when launched; must match `MissionSubsystem.launch_occupant_count`.
 const PILOT_LIFE_SUPPORT_SEATS := 1
 
+## Route graph and destination pools are static for a catalog instance.
+static var _graph_cache_catalog_id: int = 0
+static var _adjacency_cache: Dictionary = {}
+static var _habitat_index_cache: Dictionary = {}
+static var _dest_cache: Dictionary = {}
+
 
 static func config(catalog: Catalog) -> Dictionary:
 	return catalog.get_passenger_missions_config()
@@ -23,6 +29,11 @@ static func habitat_has_bar(catalog: Catalog, habitat_id: String) -> bool:
 
 
 static func sector_adjacency(catalog: Catalog) -> Dictionary:
+	_ensure_graph_caches(catalog)
+	return _adjacency_cache
+
+
+static func _build_sector_adjacency(catalog: Catalog) -> Dictionary:
 	var adj: Dictionary = {}
 	for route_variant in catalog.list_routes():
 		if typeof(route_variant) != TYPE_DICTIONARY:
@@ -47,6 +58,11 @@ static func _append_adjacency_edge(adj: Dictionary, from_sector: String, to_sect
 
 
 static func sector_habitat_index(catalog: Catalog) -> Dictionary:
+	_ensure_graph_caches(catalog)
+	return _habitat_index_cache
+
+
+static func _build_sector_habitat_index(catalog: Catalog) -> Dictionary:
 	var index: Dictionary = {}
 	for habitat_variant in catalog.list_habitat_dicts():
 		if typeof(habitat_variant) != TYPE_DICTIONARY:
@@ -59,6 +75,16 @@ static func sector_habitat_index(catalog: Catalog) -> Dictionary:
 			continue
 		index[sector_id] = str(habitat.get("id", ""))
 	return index
+
+
+static func _ensure_graph_caches(catalog: Catalog) -> void:
+	var catalog_id := catalog.get_instance_id()
+	if catalog_id == _graph_cache_catalog_id and not _adjacency_cache.is_empty():
+		return
+	_graph_cache_catalog_id = catalog_id
+	_adjacency_cache = _build_sector_adjacency(catalog)
+	_habitat_index_cache = _build_sector_habitat_index(catalog)
+	_dest_cache.clear()
 
 
 static func friction_between(
@@ -168,10 +194,14 @@ static func multi_hop_destinations(
 	var origin_sector := str(origin.get("sector_id", ""))
 	if origin_sector.is_empty() or max_hops < 1:
 		return []
+	_ensure_graph_caches(catalog)
+	var cache_key := "%s|%d" % [origin_habitat_id, max_hops]
+	if _dest_cache.has(cache_key):
+		return (_dest_cache[cache_key] as Array).duplicate(true)
 	if typeof(adjacency) != TYPE_DICTIONARY:
-		adjacency = sector_adjacency(catalog)
+		adjacency = _adjacency_cache
 	if typeof(sector_habitats) != TYPE_DICTIONARY:
-		sector_habitats = sector_habitat_index(catalog)
+		sector_habitats = _habitat_index_cache
 
 	var results: Array = []
 	var queue: Array = [
@@ -226,7 +256,8 @@ static func multi_hop_destinations(
 				"friction": friction + int(edge.get("friction", 0)),
 				"path": next_path,
 			})
-	return results
+	_dest_cache[cache_key] = results
+	return results.duplicate(true)
 
 
 static func via_label_for_path(
@@ -587,8 +618,26 @@ static func evaluate_offer_for_ship(
 		return {"ok": false, "reason": "Select a docked ship."}
 	if ship.location != session.world.habitat_id:
 		return {"ok": false, "reason": "Ship must be docked here."}
-
 	var assembled := ShipAssembler.assemble_owned(catalog, ship)
+	return evaluate_offer_for_assembled(
+		session, catalog, offer, ship, assembled, committed_passengers
+	)
+
+
+## Same checks as `evaluate_offer_for_ship` when the caller already has the assembled ship.
+static func evaluate_offer_for_assembled(
+	session: GameSession,
+	catalog: Catalog,
+	offer: Dictionary,
+	ship: OwnedShip,
+	assembled: AssembledShip,
+	committed_passengers: int
+) -> Dictionary:
+	if ship == null:
+		return {"ok": false, "reason": "Select a docked ship."}
+	if ship.location != session.world.habitat_id:
+		return {"ok": false, "reason": "Ship must be docked here."}
+
 	var capacity := float(assembled.capacities.get("life_support_capacity", 0.0))
 	var quantity := int(offer.get("quantity", 0))
 	var needed := PILOT_LIFE_SUPPORT_SEATS + committed_passengers + quantity

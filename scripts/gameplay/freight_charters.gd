@@ -280,9 +280,28 @@ static func evaluate_offer_for_ship(
 		return {"ok": false, "reason": "Select a docked ship."}
 	if ship.location != session.world.habitat_id:
 		return {"ok": false, "reason": "Ship must be docked here."}
-
 	var assembled := ShipAssembler.assemble_owned(catalog, ship)
-	var quantity := int(offer.get("quantity", 0))
+	return evaluate_offer_for_assembled(
+		session, catalog, offer, ship, assembled, committed, {}
+	)
+
+
+## Same checks as `evaluate_offer_for_ship` when the caller already has the assembled ship.
+## `idle_cache` keys idle snapshots by occupant count so balance probes can reuse them.
+static func evaluate_offer_for_assembled(
+	session: GameSession,
+	catalog: Catalog,
+	offer: Dictionary,
+	ship: OwnedShip,
+	assembled: AssembledShip,
+	committed: Dictionary,
+	idle_cache: Dictionary = {}
+) -> Dictionary:
+	if ship == null:
+		return {"ok": false, "reason": "Select a docked ship."}
+	if ship.location != session.world.habitat_id:
+		return {"ok": false, "reason": "Ship must be docked here."}
+
 	var tonnes := float(offer.get("tonnes", 0.0))
 	var caps: Array = offer.get("requires_capabilities", [])
 	var hold_reason := CargoRequirements.missing_hold_capability_reason(assembled, caps)
@@ -321,7 +340,12 @@ static func evaluate_offer_for_ship(
 		}
 
 	var occupant_for_idle := maxi(1, ls_needed)
-	var idle := ShipOperations.idle_snapshot(catalog, assembled, ship, occupant_for_idle)
+	var idle: ShipOperatingState
+	if idle_cache.has(occupant_for_idle):
+		idle = idle_cache[occupant_for_idle] as ShipOperatingState
+	else:
+		idle = ShipOperations.idle_snapshot(catalog, assembled, ship, occupant_for_idle)
+		idle_cache[occupant_for_idle] = idle
 	var committed_compute := float(committed.get("compute", 0.0))
 	var offer_compute := float(offer.get("compute_demand", 0.0))
 	var spare_compute := idle.compute_capacity - idle.compute_demand - committed_compute

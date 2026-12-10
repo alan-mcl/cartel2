@@ -89,11 +89,14 @@ static func build_all(catalog: Catalog, options: Dictionary = {}) -> Array:
 
 
 ## Shared, expensive intermediate data. Sections only read from it.
+## Optional `options["progress"]` is a Callable(phase_id: String, elapsed_sec: float).
 static func build_context(catalog: Catalog, options: Dictionary = {}) -> Dictionary:
 	var opts: Dictionary = DEFAULT_OPTIONS.duplicate(true)
 	opts.merge(options, true)
 	var want_phases := _expanded_context_phases(opts)
 	opts.erase("phases")
+	var progress: Variant = opts.get("progress", null)
+	opts.erase("progress")
 	var start_seconds := GalacticCalendar.start_seconds_from_player(catalog.get_player())
 	var ctx := {
 		"catalog": catalog,
@@ -103,27 +106,54 @@ static func build_context(catalog: Catalog, options: Dictionary = {}) -> Diction
 	}
 
 	if want_phases.is_empty() or want_phases.has("trade"):
-		ctx["trade"] = _build_trade(ctx)
-		ctx["fuel_observed"] = _observe_fuel_quotes(ctx)
+		_run_context_phase(progress, "trade", func() -> void:
+			ctx["trade"] = _build_trade(ctx)
+			ctx["fuel_observed"] = _observe_fuel_quotes(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("charters"):
-		ctx["charters"] = _sample_charters(ctx)
+		_run_context_phase(progress, "charters", func() -> void:
+			ctx["charters"] = _sample_charters(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("weapons"):
-		ctx["weapons"] = _build_weapon_stats(ctx)
+		_run_context_phase(progress, "weapons", func() -> void:
+			ctx["weapons"] = _build_weapon_stats(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("templates"):
-		ctx["templates"] = _build_template_probes(ctx)
+		_run_context_phase(progress, "templates", func() -> void:
+			ctx["templates"] = _build_template_probes(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("refits"):
-		ctx["refits"] = _build_refits(ctx)
+		_run_context_phase(progress, "refits", func() -> void:
+			ctx["refits"] = _build_refits(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("freight"):
-		ctx["freight_stack"] = _measure_freight_stack(ctx)
+		_run_context_phase(progress, "freight", func() -> void:
+			ctx["freight_stack"] = _measure_freight_stack(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("bounty"):
-		ctx["bounty"] = _build_bounty_costs(ctx)
+		_run_context_phase(progress, "bounty", func() -> void:
+			ctx["bounty"] = _build_bounty_costs(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("earnings"):
-		_attach_template_earnings(ctx)
+		_run_context_phase(progress, "earnings", func() -> void:
+			_attach_template_earnings(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("repair"):
-		ctx["repair"] = _build_repair_model(ctx)
+		_run_context_phase(progress, "repair", func() -> void:
+			ctx["repair"] = _build_repair_model(ctx)
+		)
 	if want_phases.is_empty() or want_phases.has("rearm"):
-		_apply_rearm_index(ctx)
+		_run_context_phase(progress, "rearm", func() -> void:
+			_apply_rearm_index(ctx)
+		)
 	return ctx
+
+
+static func _run_context_phase(progress: Variant, phase_id: String, work: Callable) -> void:
+	var started := Time.get_ticks_msec()
+	work.call()
+	if typeof(progress) == TYPE_CALLABLE:
+		(progress as Callable).call(phase_id, float(Time.get_ticks_msec() - started) / 1000.0)
 
 
 ## Resolves `options["phases"]` into the set of context slices to build, including dependencies.
@@ -1896,7 +1926,9 @@ static func _template_charters(ctx: Dictionary, probe: Dictionary) -> Dictionary
 	var ship := OwnedShip.from_dict((probe["owned"] as OwnedShip).to_dict())
 	ship.location = PROBE_DOCK
 	session.fleet.owned_ships.append(ship)
+	var assembled: AssembledShip = probe["assembled"]
 	var verdicts := {}
+	var idle_cache := {}
 	var one_hop: Array = []
 	var per_hop: Array = []
 	for board_variant in (ctx["charters"] as Dictionary)["boards"]:
@@ -1906,7 +1938,9 @@ static func _template_charters(ctx: Dictionary, probe: Dictionary) -> Dictionary
 		for kind in ["passenger", "freight"]:
 			for offer_variant in board[kind]:
 				var offer: Dictionary = offer_variant
-				if not _offer_feasible(session, catalog, ship.id, kind, offer, verdicts):
+				if not _offer_feasible(
+					session, catalog, ship, assembled, kind, offer, verdicts, idle_cache
+				):
 					continue
 				var reward := int(offer.get("reward", 0))
 				var hops := maxi(1, int(offer.get("hops", 1)))
@@ -1921,19 +1955,25 @@ static func _template_charters(ctx: Dictionary, probe: Dictionary) -> Dictionary
 static func _offer_feasible(
 	session: GameSession,
 	catalog: Catalog,
-	ship_id: String,
+	ship: OwnedShip,
+	assembled: AssembledShip,
 	kind: String,
 	offer: Dictionary,
-	verdicts: Dictionary
+	verdicts: Dictionary,
+	idle_cache: Dictionary = {}
 ) -> bool:
 	var key := _feasibility_key(kind, offer)
 	if verdicts.has(key):
 		return bool(verdicts[key])
 	var verdict: Dictionary
 	if kind == "passenger":
-		verdict = PassengerCharters.evaluate_offer_for_ship(session, catalog, offer, ship_id, 0)
+		verdict = PassengerCharters.evaluate_offer_for_assembled(
+			session, catalog, offer, ship, assembled, 0
+		)
 	else:
-		verdict = FreightCharters.evaluate_offer_for_ship(session, catalog, offer, ship_id, {})
+		verdict = FreightCharters.evaluate_offer_for_assembled(
+			session, catalog, offer, ship, assembled, {}, idle_cache
+		)
 	var ok := bool(verdict.get("ok", false))
 	verdicts[key] = ok
 	return ok
@@ -2195,6 +2235,7 @@ static func _measure_freight_stack(ctx: Dictionary) -> Dictionary:
 				session.world.docked = true
 				session.world.habitat_id = str(origin)
 				session.fleet.owned_ships.append(owned)
+				var idle_cache := {}
 				var dest_map: Dictionary = by_origin[origin]
 				var origin_sector := catalog.get_habitat_sector_id(str(origin))
 				for dest in dest_map.keys():
@@ -2213,7 +2254,16 @@ static func _measure_freight_stack(ctx: Dictionary) -> Dictionary:
 					var path: Array = []
 					for offer_variant in candidates:
 						var offer: Dictionary = offer_variant
-						if not _offer_feasible(session, catalog, owned.id, "freight", offer, verdicts):
+						if not _offer_feasible(
+							session,
+							catalog,
+							owned,
+							assembled_probe,
+							"freight",
+							offer,
+							verdicts,
+							idle_cache
+						):
 							continue
 						var tonnes := float(offer.get("tonnes", 0.0))
 						if committed["tonnes"] + tonnes > hold + 0.001:

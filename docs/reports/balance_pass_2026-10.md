@@ -58,7 +58,7 @@ A full repair of the median 28-point hull costs d451 to d2,058. Five code change
 - `ShipCombat.resolve_hit` and `tick_shields` for hits and duels
 - A headless `GameSession` for backgrounds, kit liquidation, and the current repair behaviour
 
-`tests/test_balance_metrics.gd` checks the tool's structure and the guard rails, and `scripts/tools/balance_report.gd` writes the tables. To regenerate the appendix (about 40 seconds):
+`tests/test_balance_metrics.gd` checks the tool's structure and the guard rails, and `scripts/tools/balance_report.gd` writes the tables. To regenerate the appendix (about 2 minutes):
 
 ```bash
 $GODOT --headless --path . --script res://scripts/tools/balance_report.gd -- --out docs/reports/balance_pass_2026-10_tables.md --title "Balance pass 2026-10: tables"

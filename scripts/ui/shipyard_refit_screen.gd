@@ -14,18 +14,6 @@ const MODULE_SLOT := preload("res://scenes/ui/components/module_slot.tscn")
 const MODULE_STOCK_ITEM := preload("res://scenes/ui/components/module_stock_item.tscn")
 const INVENTORY_DROP_TARGET := preload("res://scripts/ui/components/inventory_drop_target.gd")
 
-const SORTABLE_STOCK_CATEGORIES := ["propulsion", "power", "computer", "life_support", "weapon", "armour", "shield"]
-
-const STOCK_SORT_KEYS := {
-	"propulsion": ["price", "type", "thrust"],
-	"power": ["price", "type", "mw"],
-	"computer": ["price", "type", "cu"],
-	"life_support": ["price", "crew"],
-	"weapon": ["price", "type", "damage"],
-	"armour": ["price", "hits"],
-	"shield": ["price", "type", "capacity"],
-}
-
 const STOCK_CATEGORIES := [
 	"propulsion",
 	"power",
@@ -44,6 +32,27 @@ const STOCK_CATEGORIES := [
 	"fuel",
 	"ammunition",
 ]
+
+const SORTABLE_STOCK_CATEGORIES := STOCK_CATEGORIES
+
+const STOCK_SORT_KEYS := {
+	"propulsion": ["price", "type", "thrust"],
+	"power": ["price", "type", "mw"],
+	"computer": ["price", "type", "cu"],
+	"navigation": ["price", "capability"],
+	"life_support": ["price", "crew"],
+	"sensor": ["price", "range"],
+	"transponder": ["price"],
+	"hyperdrive": ["price"],
+	"weapon": ["price", "type", "damage"],
+	"armour": ["price", "hits"],
+	"shield": ["price", "type", "capacity"],
+	"point_defence": ["price", "intercept"],
+	"cyber_defence": ["price", "cyber"],
+	"cargo": ["price", "capacity"],
+	"fuel": ["price", "type", "capacity"],
+	"ammunition": ["price", "rounds"],
+}
 
 const SLOT_GROUPS := [
 	{"label": "Propulsion", "prefixes": ["main_engine", "maneuver"]},
@@ -85,10 +94,19 @@ var _stock_sort: Dictionary = {
 	"propulsion": {"key": "price", "asc": true},
 	"power": {"key": "price", "asc": true},
 	"computer": {"key": "price", "asc": true},
+	"navigation": {"key": "price", "asc": true},
 	"life_support": {"key": "price", "asc": true},
+	"sensor": {"key": "price", "asc": true},
+	"transponder": {"key": "price", "asc": true},
+	"hyperdrive": {"key": "price", "asc": true},
 	"weapon": {"key": "price", "asc": true},
 	"armour": {"key": "price", "asc": true},
 	"shield": {"key": "price", "asc": true},
+	"point_defence": {"key": "price", "asc": true},
+	"cyber_defence": {"key": "price", "asc": true},
+	"cargo": {"key": "price", "asc": true},
+	"fuel": {"key": "price", "asc": true},
+	"ammunition": {"key": "price", "asc": true},
 }
 
 
@@ -731,12 +749,25 @@ func _build_stock_toolbar(category: String) -> HBoxContainer:
 
 func _stock_sort_button_label(category: String, sort_key: String) -> String:
 	var label := sort_key.to_upper()
-	if sort_key == "mw":
-		label = "MW"
-	if sort_key == "cu":
-		label = "CU"
-	if sort_key == "crew":
-		label = "CREW"
+	match sort_key:
+		"mw":
+			label = "MW"
+		"cu":
+			label = "CU"
+		"crew":
+			label = "CREW"
+		"capability":
+			label = "CAPABILITY"
+		"range":
+			label = "RANGE"
+		"intercept":
+			label = "INTERCEPT"
+		"cyber":
+			label = "CYBER"
+		"capacity":
+			label = "CAP"
+		"rounds":
+			label = "ROUNDS"
 	var sort_state: Dictionary = _stock_sort.get(category, {"key": "price", "asc": true})
 	if str(sort_state.get("key", "")) == sort_key:
 		label = "%s %s" % ["^" if bool(sort_state.get("asc", true)) else "v", label]
@@ -762,121 +793,196 @@ func _sort_stock_entries(category: String, entries: Array) -> Array:
 	sorted.sort_custom(func(left: Dictionary, right: Dictionary) -> bool:
 		var left_data: Dictionary = left.get("data", {})
 		var right_data: Dictionary = right.get("data", {})
-		var cmp := 0
-		match category:
-			"propulsion":
-				match sort_key:
-					"price":
-						cmp = int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
-					"type":
-						cmp = str(left_data.get("engine_type", "")).nocasecmp_to(
-							str(right_data.get("engine_type", ""))
-						)
-						if cmp == 0:
-							cmp = _float_compare(
-								float(left_data.get("thrust", 0.0)),
-								float(right_data.get("thrust", 0.0))
-							)
-					"thrust":
-						cmp = _float_compare(
-							float(left_data.get("thrust", 0.0)),
-							float(right_data.get("thrust", 0.0))
-						)
-			"power":
-				match sort_key:
-					"price":
-						cmp = int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
-					"type":
-						cmp = str(left_data.get("plant_type", "")).nocasecmp_to(
-							str(right_data.get("plant_type", ""))
-						)
-						if cmp == 0:
-							cmp = _float_compare(
-								float(left_data.get("power_generation", 0.0)),
-								float(right_data.get("power_generation", 0.0))
-							)
-					"mw":
-						cmp = _float_compare(
-							float(left_data.get("power_generation", 0.0)),
-							float(right_data.get("power_generation", 0.0))
-						)
-			"computer":
-				match sort_key:
-					"price":
-						cmp = int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
-					"type":
-						cmp = str(left_data.get("core_type", "")).nocasecmp_to(
-							str(right_data.get("core_type", ""))
-						)
-						if cmp == 0:
-							cmp = _float_compare(
-								float(left_data.get("compute_capacity", 0.0)),
-								float(right_data.get("compute_capacity", 0.0))
-							)
-					"cu":
-						cmp = _float_compare(
-							float(left_data.get("compute_capacity", 0.0)),
-							float(right_data.get("compute_capacity", 0.0))
-						)
-			"life_support":
-				match sort_key:
-					"price":
-						cmp = int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
-					"crew":
-						cmp = _float_compare(
-							float(left_data.get("life_support_capacity", 0.0)),
-							float(right_data.get("life_support_capacity", 0.0))
-						)
-			"weapon":
-				match sort_key:
-					"price":
-						cmp = int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
-					"type":
-						cmp = str(left_data.get("weapon_type", "")).nocasecmp_to(
-							str(right_data.get("weapon_type", ""))
-						)
-					"damage":
-						cmp = _float_compare(
-							_weapon_packet_total(left_data),
-							_weapon_packet_total(right_data)
-						)
-			"fuel":
-				match sort_key:
-					"price":
-						cmp = int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
-					_:
-						cmp = str(left_data.get("fuel_type", "")).nocasecmp_to(
-							str(right_data.get("fuel_type", ""))
-						)
-						if cmp == 0:
-							cmp = _float_compare(
-								float(left_data.get("fuel_capacity", 0.0)),
-								float(right_data.get("fuel_capacity", 0.0))
-							)
-			"armour":
-				match sort_key:
-					"price":
-						cmp = int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
-					"hits":
-						cmp = int(left_data.get("hits", 0)) - int(right_data.get("hits", 0))
-			"shield":
-				match sort_key:
-					"price":
-						cmp = int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
-					"type":
-						cmp = str(left_data.get("shield_type", "")).nocasecmp_to(
-							str(right_data.get("shield_type", ""))
-						)
-					"capacity":
-						cmp = _float_compare(
-							float(left_data.get("shield_capacity", 0.0)),
-							float(right_data.get("shield_capacity", 0.0))
-						)
+		var cmp := _compare_stock_entries(category, sort_key, left_data, right_data)
+		if cmp == 0:
+			cmp = str(left_data.get("id", left.get("id", ""))).nocasecmp_to(
+				str(right_data.get("id", right.get("id", "")))
+			)
 		if not sort_asc:
 			cmp = -cmp
 		return cmp < 0
 	)
 	return sorted
+
+
+func _compare_stock_entries(
+	category: String, sort_key: String, left_data: Dictionary, right_data: Dictionary
+) -> int:
+	match category:
+		"propulsion":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"type":
+					var type_cmp := str(left_data.get("engine_type", "")).nocasecmp_to(
+						str(right_data.get("engine_type", ""))
+					)
+					if type_cmp != 0:
+						return type_cmp
+					return _float_compare(
+						float(left_data.get("thrust", 0.0)),
+						float(right_data.get("thrust", 0.0))
+					)
+				"thrust":
+					return _float_compare(
+						float(left_data.get("thrust", 0.0)),
+						float(right_data.get("thrust", 0.0))
+					)
+		"power":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"type":
+					var plant_cmp := str(left_data.get("plant_type", "")).nocasecmp_to(
+						str(right_data.get("plant_type", ""))
+					)
+					if plant_cmp != 0:
+						return plant_cmp
+					return _float_compare(
+						float(left_data.get("power_generation", 0.0)),
+						float(right_data.get("power_generation", 0.0))
+					)
+				"mw":
+					return _float_compare(
+						float(left_data.get("power_generation", 0.0)),
+						float(right_data.get("power_generation", 0.0))
+					)
+		"computer":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"type":
+					var core_cmp := str(left_data.get("core_type", "")).nocasecmp_to(
+						str(right_data.get("core_type", ""))
+					)
+					if core_cmp != 0:
+						return core_cmp
+					return _float_compare(
+						float(left_data.get("compute_capacity", 0.0)),
+						float(right_data.get("compute_capacity", 0.0))
+					)
+				"cu":
+					return _float_compare(
+						float(left_data.get("compute_capacity", 0.0)),
+						float(right_data.get("compute_capacity", 0.0))
+					)
+		"navigation":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"capability":
+					return _float_compare(
+						float(left_data.get("nav_rating", 0.0)),
+						float(right_data.get("nav_rating", 0.0))
+					)
+		"life_support":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"crew":
+					return _float_compare(
+						float(left_data.get("life_support_capacity", 0.0)),
+						float(right_data.get("life_support_capacity", 0.0))
+					)
+		"sensor":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"range":
+					return _float_compare(
+						float(left_data.get("sensor_range", 0.0)),
+						float(right_data.get("sensor_range", 0.0))
+					)
+		"transponder", "hyperdrive":
+			return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+		"weapon":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"type":
+					return str(left_data.get("weapon_type", "")).nocasecmp_to(
+						str(right_data.get("weapon_type", ""))
+					)
+				"damage":
+					return _float_compare(
+						_weapon_packet_total(left_data),
+						_weapon_packet_total(right_data)
+					)
+		"armour":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"hits":
+					return int(left_data.get("hits", 0)) - int(right_data.get("hits", 0))
+		"shield":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"type":
+					return str(left_data.get("shield_type", "")).nocasecmp_to(
+						str(right_data.get("shield_type", ""))
+					)
+				"capacity":
+					return _float_compare(
+						float(left_data.get("shield_capacity", 0.0)),
+						float(right_data.get("shield_capacity", 0.0))
+					)
+		"point_defence":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"intercept":
+					return _float_compare(
+						float(left_data.get("intercept_chance", 0.0)),
+						float(right_data.get("intercept_chance", 0.0))
+					)
+		"cyber_defence":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"cyber":
+					return _float_compare(
+						_cyber_protection(left_data),
+						_cyber_protection(right_data)
+					)
+		"cargo":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"capacity":
+					return _float_compare(
+						float(left_data.get("cargo_capacity", 0.0)),
+						float(right_data.get("cargo_capacity", 0.0))
+					)
+		"fuel":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"type":
+					var fuel_cmp := str(left_data.get("fuel_type", "")).nocasecmp_to(
+						str(right_data.get("fuel_type", ""))
+					)
+					if fuel_cmp != 0:
+						return fuel_cmp
+					return _float_compare(
+						float(left_data.get("fuel_capacity", 0.0)),
+						float(right_data.get("fuel_capacity", 0.0))
+					)
+				"capacity":
+					return _float_compare(
+						float(left_data.get("fuel_capacity", 0.0)),
+						float(right_data.get("fuel_capacity", 0.0))
+					)
+		"ammunition":
+			match sort_key:
+				"price":
+					return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
+				"rounds":
+					return _float_compare(
+						_ammunition_rounds_total(left_data),
+						_ammunition_rounds_total(right_data)
+					)
+	return int(left_data.get("cost", 0)) - int(right_data.get("cost", 0))
 
 
 func _float_compare(left: float, right: float) -> int:
@@ -885,6 +991,23 @@ func _float_compare(left: float, right: float) -> int:
 	if left > right:
 		return 1
 	return 0
+
+
+func _cyber_protection(data: Dictionary) -> float:
+	var protection: Variant = data.get("protection", {})
+	if typeof(protection) != TYPE_DICTIONARY:
+		return 0.0
+	return float((protection as Dictionary).get("cyber", 0.0))
+
+
+func _ammunition_rounds_total(data: Dictionary) -> float:
+	var capacity: Variant = data.get("ammunition_capacity", {})
+	if typeof(capacity) != TYPE_DICTIONARY:
+		return 0.0
+	var total := 0.0
+	for amount in (capacity as Dictionary).values():
+		total += float(amount)
+	return total
 
 
 func _weapon_packet_total(module_def: Dictionary) -> float:

@@ -11,9 +11,102 @@ static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 		runner.check(false, "refit screen: SceneTree available")
 		return
 	var catalog := Catalog.load_default()
+	_test_stock_sort_covers_all_categories(runner)
+	_test_sort_stock_entries_cargo_and_sensor(runner)
+	_test_stock_meta_labels(runner)
 	_test_engineering_panel_survives_refresh(runner, catalog, tree)
 	_test_slot_rows_reused_when_visible_slots_unchanged(runner, catalog, tree)
 	_test_owned_and_installable_filters(runner, catalog, tree)
+
+
+static func _test_stock_sort_covers_all_categories(runner: TestRunner) -> void:
+	for category in ShipyardRefitScreen.STOCK_CATEGORIES:
+		runner.check(
+			category in ShipyardRefitScreen.SORTABLE_STOCK_CATEGORIES,
+			"refit sort: %s is sortable" % category
+		)
+		runner.check(
+			ShipyardRefitScreen.STOCK_SORT_KEYS.has(category),
+			"refit sort: %s has sort keys" % category
+		)
+		var keys: Variant = ShipyardRefitScreen.STOCK_SORT_KEYS.get(category, [])
+		runner.check(
+			typeof(keys) == TYPE_ARRAY and (keys as Array).has("price"),
+			"refit sort: %s includes price" % category
+		)
+
+
+static func _test_sort_stock_entries_cargo_and_sensor(runner: TestRunner) -> void:
+	var screen := ShipyardRefitScreen.new()
+	var cargo_entries: Array = [
+		{"id": "cargo_big", "data": {"id": "cargo_big", "cost": 500, "cargo_capacity": 40.0}},
+		{"id": "cargo_small", "data": {"id": "cargo_small", "cost": 100, "cargo_capacity": 10.0}},
+		{"id": "cargo_mid", "data": {"id": "cargo_mid", "cost": 300, "cargo_capacity": 20.0}},
+	]
+	screen._stock_sort["cargo"] = {"key": "capacity", "asc": true}
+	var cargo_sorted := screen._sort_stock_entries("cargo", cargo_entries)
+	runner.check_eq(cargo_sorted.size(), 3, "refit sort: cargo sort keeps three entries")
+	runner.check_eq(
+		str((cargo_sorted[0] as Dictionary).get("id", "")),
+		"cargo_small",
+		"refit sort: cargo capacity asc puts smallest first"
+	)
+	runner.check_eq(
+		str((cargo_sorted[2] as Dictionary).get("id", "")),
+		"cargo_big",
+		"refit sort: cargo capacity asc puts largest last"
+	)
+
+	var sensor_entries: Array = [
+		{"id": "sensor_far", "data": {"id": "sensor_far", "cost": 900, "sensor_range": 9000.0}},
+		{"id": "sensor_near", "data": {"id": "sensor_near", "cost": 200, "sensor_range": 6000.0}},
+		{"id": "sensor_mid", "data": {"id": "sensor_mid", "cost": 400, "sensor_range": 7500.0}},
+	]
+	screen._stock_sort["sensor"] = {"key": "range", "asc": true}
+	var sensor_sorted := screen._sort_stock_entries("sensor", sensor_entries)
+	runner.check_eq(
+		str((sensor_sorted[0] as Dictionary).get("id", "")),
+		"sensor_near",
+		"refit sort: sensor range asc puts shortest first"
+	)
+	runner.check_eq(
+		str((sensor_sorted[2] as Dictionary).get("id", "")),
+		"sensor_far",
+		"refit sort: sensor range asc puts longest last"
+	)
+	screen.free()
+
+
+static func _test_stock_meta_labels(runner: TestRunner) -> void:
+	runner.check_eq(
+		ModuleSpecText.format_stock_list_meta("sensor", {"sensor_range": 8000.0}),
+		"8000 m",
+		"refit meta: sensor range"
+	)
+	runner.check_eq(
+		ModuleSpecText.format_stock_list_meta("cargo", {"cargo_capacity": 25.0}),
+		"25 t",
+		"refit meta: cargo capacity"
+	)
+	runner.check_eq(
+		ModuleSpecText.format_stock_list_meta(
+			"ammunition", {"ammunition_capacity": {"kinetic": 40, "missile": 10}}
+		),
+		"50 rounds",
+		"refit meta: ammunition rounds"
+	)
+	runner.check_eq(
+		ModuleSpecText.format_stock_list_meta("navigation", {}),
+		"Basic",
+		"refit meta: navigation without capabilities is Basic"
+	)
+	runner.check_eq(
+		ModuleSpecText.format_stock_list_meta(
+			"navigation", {"capabilities": ["autopilot_basic"]}
+		),
+		"Autopilot",
+		"refit meta: navigation capability label"
+	)
 
 
 static func _make_bound_screen(

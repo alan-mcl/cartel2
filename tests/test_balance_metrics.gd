@@ -32,7 +32,80 @@ static func run(runner: TestRunner) -> void:
 	_test_cell_format(runner)
 	_test_markdown_alignment(runner)
 	_test_parts_sale_below_used_price(runner, catalog)
+	_test_hoisted_offer_checks(runner, catalog)
 	_test_sections(runner, catalog)
+
+
+static func _test_hoisted_offer_checks(runner: TestRunner, catalog: Catalog) -> void:
+	var template_id := "pegasus_p101"
+	var template := catalog.get_ship_def(template_id)
+	runner.check(template != null, "balance: hoist fixture template present")
+	if template == null:
+		return
+	var habitat_id := "proxima_habitat"
+	var owned := OwnedShip.from_template(
+		catalog,
+		{
+			"id": "hoist_probe",
+			"template_id": template_id,
+			"chassis_id": template.chassis,
+			"location": habitat_id,
+		}
+	)
+	var assembled := ShipAssembler.assemble_owned(catalog, owned)
+	var session := GameSession.new()
+	session.world.docked = true
+	session.world.habitat_id = habitat_id
+	session.fleet.owned_ships.append(owned)
+
+	var passenger_offer := {
+		"quantity": 1,
+		"life_support": "spartan",
+		"hops": 1,
+		"requires_player_affiliation": false,
+		"min_reputation": 0,
+	}
+	var passenger_public := PassengerCharters.evaluate_offer_for_ship(
+		session, catalog, passenger_offer, owned.id, 0
+	)
+	var passenger_hoisted := PassengerCharters.evaluate_offer_for_assembled(
+		session, catalog, passenger_offer, owned, assembled, 0
+	)
+	runner.check_eq(
+		bool(passenger_public.get("ok", false)),
+		bool(passenger_hoisted.get("ok", false)),
+		"balance: passenger hoist matches public check"
+	)
+	runner.check_eq(
+		str(passenger_public.get("reason", "")),
+		str(passenger_hoisted.get("reason", "")),
+		"balance: passenger hoist reason matches"
+	)
+
+	var freight_offer := {
+		"tonnes": 1.0,
+		"requires_capabilities": [],
+		"life_support_seats": 0,
+		"compute_demand": 0.0,
+		"power_demand": 0.0,
+		"min_reputation": 0,
+	}
+	var freight_public := FreightCharters.evaluate_offer_for_ship(
+		session, catalog, freight_offer, owned.id, {}
+	)
+	var freight_hoisted := FreightCharters.evaluate_offer_for_assembled(
+		session, catalog, freight_offer, owned, assembled, {}, {}
+	)
+	runner.check_eq(
+		bool(freight_public.get("ok", false)),
+		bool(freight_hoisted.get("ok", false)),
+		"balance: freight hoist matches public check"
+	)
+	runner.check_eq(
+		str(freight_public.get("reason", "")),
+		str(freight_hoisted.get("reason", "")),
+		"balance: freight hoist reason matches"
+	)
 
 
 static func _entry(id: String, cost: float, high: Dictionary, low: Dictionary, capabilities: Array = [], group: String = "g") -> Dictionary:

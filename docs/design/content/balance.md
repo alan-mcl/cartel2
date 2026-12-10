@@ -222,7 +222,7 @@ Run the balance tool after any of these:
 $GODOT --headless --path . --script res://scripts/tools/balance_report.gd -- --out /tmp/balance_tables.md
 ```
 
-The run takes about 40 seconds. Without `--out` it prints the tables, and `--title` sets the heading. For a full balance pass, write the tables to `docs/reports/balance_pass_<yyyy-mm>_tables.md`, put a dated report beside them, and update the targets here if they change.
+The run takes about 2 minutes and prints each context phase as it finishes. Without `--out` it prints the tables, and `--title` sets the heading. For a full balance pass, write the tables to `docs/reports/balance_pass_<yyyy-mm>_tables.md`, put a dated report beside them, and update the targets here if they change.
 
 | Target | Table in the tool's output |
 | --- | --- |

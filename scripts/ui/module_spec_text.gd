@@ -276,6 +276,38 @@ static func format_stock_list_meta(category: String, data: Dictionary) -> String
 				elif capabilities.has("ls_comfort"):
 					meta = "%s · Comfort" % meta
 			return meta
+		"navigation":
+			var nav_caps: Variant = data.get("capabilities", [])
+			if typeof(nav_caps) != TYPE_ARRAY or nav_caps.is_empty():
+				return "Basic"
+			var cap_labels: PackedStringArray = PackedStringArray()
+			for entry in nav_caps:
+				var label := capability_label(str(entry))
+				if not label.is_empty():
+					cap_labels.append(label)
+			if cap_labels.is_empty():
+				return "Basic"
+			return ", ".join(cap_labels)
+		"sensor":
+			var sensor_range := float(data.get("sensor_range", 0.0))
+			if sensor_range <= 0.0:
+				return ""
+			return "%.0f m" % sensor_range
+		"cargo":
+			var cargo_cap := float(data.get("cargo_capacity", 0.0))
+			if cargo_cap <= 0.0:
+				return ""
+			return "%.0f t" % cargo_cap
+		"ammunition":
+			var ammo_capacity: Variant = data.get("ammunition_capacity", {})
+			if typeof(ammo_capacity) != TYPE_DICTIONARY or ammo_capacity.is_empty():
+				return ""
+			var rounds := 0.0
+			for amount in (ammo_capacity as Dictionary).values():
+				rounds += float(amount)
+			if rounds <= 0.0:
+				return ""
+			return "%.0f rounds" % rounds
 		"weapon":
 			var weapon_type := str(data.get("weapon_type", ""))
 			var delivery := str(data.get("delivery_type", ""))

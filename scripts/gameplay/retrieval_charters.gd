@@ -17,6 +17,9 @@ const _VALID_VOICES: Array[String] = [
 	"courtly",
 ]
 
+static var _ship_field_cache_catalog_id: int = 0
+static var _ship_field_cache: Dictionary = {}
+
 
 static func config(catalog: Catalog) -> Dictionary:
 	return catalog.get_retrieval_missions_config()
@@ -564,31 +567,43 @@ static func _random_ship_scan_fields(catalog: Catalog, corporation_id: String) -
 		chassis_id = str(pick.get("chassis", ""))
 	if template_id.is_empty() or chassis_id.is_empty():
 		return _default_ship_fields()
+	var base := _cached_template_ship_fields(catalog, template_id, chassis_id, pick)
+	if base.is_empty():
+		return _default_ship_fields()
+	var fields := base.duplicate(true)
+	fields["broadcasting"] = false
+	fields["registration"] = ""
+	fields["callsign"] = ""
+	fields["affiliation"] = ""
+	return fields
+
+
+static func _cached_template_ship_fields(
+	catalog: Catalog, template_id: String, chassis_id: String, pick: Dictionary
+) -> Dictionary:
+	var catalog_id := catalog.get_instance_id()
+	if catalog_id != _ship_field_cache_catalog_id:
+		_ship_field_cache_catalog_id = catalog_id
+		_ship_field_cache.clear()
+	if _ship_field_cache.has(template_id):
+		return _ship_field_cache[template_id]
 	var chassis := catalog.get_chassis_def(chassis_id)
 	if chassis == null:
-		return _default_ship_fields()
-	var sprite_path := chassis.sprite
+		return {}
 	var owned := OwnedShip.from_template(
 		catalog,
 		{"id": "retrieval_npc_%s" % template_id, "template_id": template_id, "chassis_id": chassis_id}
 	)
 	var assembled := ShipAssembler.assemble_owned(catalog, owned)
-	var broadcasting := false
-	var corp := {}
-	if not corporation_id.is_empty():
-		corp = catalog.get_corporation(corporation_id)
-	var affiliation := ""
-	return {
+	var fields := {
 		"chassis_name": chassis.name if chassis.has_source_key("name") else chassis_id,
 		"ship_mass": chassis.mass if chassis.has_source_key("mass") else 8.0,
-		"sprite_path": sprite_path,
+		"sprite_path": chassis.sprite,
 		"live_signature": SensorSystem.ship_signature(assembled),
-		"broadcasting": broadcasting,
-		"registration": "",
-		"callsign": "",
-		"affiliation": affiliation,
 		"ship_name": str(pick.get("name", "Unknown hull")),
 	}
+	_ship_field_cache[template_id] = fields
+	return fields
 
 
 static func _default_ship_fields() -> Dictionary:

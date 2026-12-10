@@ -27,6 +27,12 @@ const SETTLED_WORLD_SECTOR_IDS: Array[String] = [
 	"pelagos",
 ]
 
+## Pair distances depend only on the catalog graph and route friction, not on GST day.
+static var _distance_cache_catalog_id: int = 0
+static var _distance_cache_friction_key: String = ""
+static var _distance_cache: Dictionary = {}
+
+
 
 static func gst_day(gst_seconds: float) -> int:
 	return int(floor(gst_seconds / float(GalacticCalendar.SECONDS_PER_DAY)))
@@ -53,7 +59,7 @@ static func compute_quotes(catalog: Catalog, day: int, friction_delta: Dictionar
 		if not sector_id.is_empty():
 			sector_ids.append(sector_id)
 
-	var distances := _all_pair_distances(catalog, sector_ids, friction_delta)
+	var distances := _cached_all_pair_distances(catalog, sector_ids, friction_delta)
 	var nets_by_sector: Dictionary = {}
 
 	for sector_id in sector_ids:
@@ -340,6 +346,36 @@ static func _set_pressure(session: GameSession, sector_id: String, commodity_id:
 		world.market_pressure.erase(sector_id)
 	else:
 		world.market_pressure[sector_id] = next
+
+
+static func _cached_all_pair_distances(
+	catalog: Catalog,
+	sector_ids: Array[String],
+	friction_delta: Dictionary
+) -> Dictionary:
+	var catalog_id := catalog.get_instance_id()
+	var friction_key := _friction_cache_key(friction_delta)
+	if (
+		catalog_id == _distance_cache_catalog_id
+		and friction_key == _distance_cache_friction_key
+		and not _distance_cache.is_empty()
+	):
+		return _distance_cache
+	_distance_cache = _all_pair_distances(catalog, sector_ids, friction_delta)
+	_distance_cache_catalog_id = catalog_id
+	_distance_cache_friction_key = friction_key
+	return _distance_cache
+
+
+static func _friction_cache_key(friction_delta: Dictionary) -> String:
+	if friction_delta.is_empty():
+		return ""
+	var keys: Array = friction_delta.keys()
+	keys.sort()
+	var parts: PackedStringArray = PackedStringArray()
+	for key in keys:
+		parts.append("%s=%s" % [str(key), str(friction_delta[key])])
+	return "|".join(parts)
 
 
 static func _all_pair_distances(

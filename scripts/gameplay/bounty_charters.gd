@@ -257,27 +257,25 @@ static func charter_satisfied(session: GameSession, charter: Dictionary) -> bool
 
 
 static func _armed_ship_template_ids(catalog: Catalog) -> Array:
+	var catalog_id := catalog.get_instance_id()
+	if catalog_id == _armed_templates_catalog_id and not _armed_templates_cache.is_empty():
+		return _armed_templates_cache
 	var out: Array = []
-	for ship_variant in catalog.list_ships():
-		if typeof(ship_variant) != TYPE_DICTIONARY:
+	for template_id_variant in catalog.ships_by_id.keys():
+		var template_id := str(template_id_variant)
+		var template := catalog.get_ship_def(template_id)
+		if template == null:
 			continue
-		var ship_def: Dictionary = ship_variant
-		var template_id := str(ship_def.get("id", ""))
-		if template_id.is_empty():
-			continue
-		var chassis_id := str(ship_def.get("chassis_id", ""))
-		if chassis_id.is_empty():
-			chassis_id = str(ship_def.get("chassis", ""))
-		if chassis_id.is_empty():
-			continue
-		var owned := OwnedShip.from_template(
-			catalog,
-			{"id": "bounty_pick_%s" % template_id, "template_id": template_id, "chassis_id": chassis_id}
-		)
-		var assembled := ShipAssembler.assemble_owned(catalog, owned)
-		if assembled.modules_in_category("weapon").is_empty():
-			continue
-		out.append(template_id)
+		var armed := false
+		for module_id in template.modules:
+			var module := catalog.get_module_def(str(module_id))
+			if module != null and module.category == "weapon":
+				armed = true
+				break
+		if armed:
+			out.append(template_id)
+	_armed_templates_catalog_id = catalog_id
+	_armed_templates_cache = out
 	return out
 
 
@@ -538,6 +536,9 @@ const TARGET_PAY_REF_HULL := 28.0
 const TARGET_PAY_REF_DPS := 17.5
 
 static var _strength_cache: Dictionary = {}
+static var _armed_templates_catalog_id: int = 0
+static var _armed_templates_cache: Array = []
+static var _weapon_hull_dps_cache: Dictionary = {}
 
 
 static func target_pay_strength(catalog: Catalog, template_id: String, threat_profile: Dictionary) -> float:
@@ -586,6 +587,8 @@ static func _template_best_hull_dps(catalog: Catalog, assembled: AssembledShip) 
 
 
 static func _weapon_hull_dps(catalog: Catalog, weapon: ModuleDef) -> float:
+	if _weapon_hull_dps_cache.has(weapon.id):
+		return float(_weapon_hull_dps_cache[weapon.id])
 	var mount := str(ShipAssembler.module_mounts(weapon)[0])
 	var slot := "%s_1" % mount
 	var host := OwnedShip.new()
@@ -610,9 +613,9 @@ static func _weapon_hull_dps(catalog: Catalog, weapon: ModuleDef) -> float:
 		var hit := ShipCombat.resolve_hit(bare, state, delivery, packets)
 		hull_damage += float(hit.get("hull_damage", 0.0))
 	var cycle := ShipWeapons.fire_cycle_seconds(weapon)
-	if cycle <= 0.0:
-		return 0.0
-	return hull_damage / cycle
+	var dps := 0.0 if cycle <= 0.0 else hull_damage / cycle
+	_weapon_hull_dps_cache[weapon.id] = dps
+	return dps
 
 
 static func _probe_chassis_id(catalog: Catalog) -> String:
