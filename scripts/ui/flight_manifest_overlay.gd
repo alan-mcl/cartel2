@@ -328,16 +328,68 @@ func _populate_passengers(passengers: Array) -> void:
 
 
 func _populate_missions(missions: Array) -> void:
-	_clear_children(_missions_grid)
-	if _missions_grid != null:
-		_missions_grid.columns = MISSION_COLUMNS
-	if missions.is_empty():
+	if _missions_grid == null:
+		return
+	_missions_grid.columns = MISSION_COLUMNS
+	var rows: Array = []
+	for row_variant in missions:
+		if typeof(row_variant) == TYPE_DICTIONARY:
+			rows.append(row_variant)
+	if rows.is_empty():
+		_clear_children(_missions_grid)
 		_missions_grid.add_child(_muted_label("No accepted missions"))
 		return
-	for row_variant in missions:
-		if typeof(row_variant) != TYPE_DICTIONARY:
-			continue
+	if _can_soft_update_missions(rows):
+		_soft_update_missions(rows)
+		return
+	_clear_children(_missions_grid)
+	for row_variant in rows:
 		_missions_grid.add_child(_mission_tile(row_variant as Dictionary))
+
+
+func _can_soft_update_missions(rows: Array) -> bool:
+	if _missions_grid.get_child_count() != rows.size():
+		return false
+	for i in rows.size():
+		var child := _missions_grid.get_child(i)
+		if child == null or not child is PanelContainer:
+			return false
+		var row: Dictionary = rows[i]
+		var want_id := str(row.get("id", "")).strip_edges()
+		if want_id.is_empty():
+			return false
+		if not child.has_meta("mission_id"):
+			return false
+		if str(child.get_meta("mission_id")) != want_id:
+			return false
+	return true
+
+
+func _soft_update_missions(rows: Array) -> void:
+	for i in rows.size():
+		var panel := _missions_grid.get_child(i) as PanelContainer
+		var row: Dictionary = rows[i]
+		_set_named_label(panel, "Title", str(row.get("title", "")))
+		_set_named_label(panel, "Route", str(row.get("route", "")).strip_edges())
+		_set_named_label(panel, "Meta", str(row.get("meta", "")).strip_edges())
+		_set_named_label(panel, "Deadline", str(row.get("deadline", "")).strip_edges())
+
+
+func _set_named_label(panel: PanelContainer, label_name: String, text: String) -> void:
+	if panel == null:
+		return
+	var inner := panel.get_child(0) if panel.get_child_count() > 0 else null
+	if inner == null:
+		return
+	var label := inner.get_node_or_null(label_name) as Label
+	if label == null:
+		return
+	if text.is_empty():
+		label.visible = false
+		label.text = ""
+	else:
+		label.visible = true
+		label.text = text
 
 
 func _populate_manage(modules: Array) -> void:
@@ -406,24 +458,29 @@ func _mission_tile(row: Dictionary) -> Control:
 	var inner := VBoxContainer.new()
 	inner.add_theme_constant_override("separation", 2)
 	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inner.add_child(_one_line_label(str(row.get("title", ""))))
-	var route := str(row.get("route", "")).strip_edges()
-	if not route.is_empty():
-		inner.add_child(_one_line_label(route, &"Muted"))
-	var meta := str(row.get("meta", "")).strip_edges()
-	if not meta.is_empty():
-		inner.add_child(_one_line_label(meta, &"Muted"))
-	var deadline := str(row.get("deadline", "")).strip_edges()
-	if not deadline.is_empty():
-		inner.add_child(_one_line_label(deadline, &"Muted"))
+	inner.add_child(_named_line_label("Title", str(row.get("title", ""))))
+	inner.add_child(_named_line_label("Route", str(row.get("route", "")).strip_edges(), &"Muted"))
+	inner.add_child(_named_line_label("Meta", str(row.get("meta", "")).strip_edges(), &"Muted"))
+	inner.add_child(_named_line_label("Deadline", str(row.get("deadline", "")).strip_edges(), &"Muted"))
 	var panel := PanelContainer.new()
 	panel.theme_type_variation = &"Surface"
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var mission_id := str(row.get("id", "")).strip_edges()
+	if not mission_id.is_empty():
+		panel.set_meta("mission_id", mission_id)
 	var tooltip := str(row.get("tooltip", "")).strip_edges()
 	if not tooltip.is_empty():
 		panel.tooltip_text = tooltip
 	panel.add_child(inner)
 	return panel
+
+
+func _named_line_label(label_name: String, text: String, variation: StringName = &"") -> Label:
+	var label := _one_line_label(text, variation)
+	label.name = label_name
+	if text.is_empty():
+		label.visible = false
+	return label
 
 
 func _one_line_label(text: String, variation: StringName = &"") -> Label:

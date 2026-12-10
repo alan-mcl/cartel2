@@ -2,7 +2,7 @@ class_name TestFlightManifest
 extends RefCounted
 
 
-static func run(runner: TestRunner) -> void:
+static func run(runner: TestRunner, tree: SceneTree = null) -> void:
 	var catalog := Catalog.load_default()
 	_test_modules_for_current_ship(runner, catalog)
 	_test_trade_cargo_listed(runner, catalog)
@@ -21,6 +21,7 @@ static func run(runner: TestRunner) -> void:
 	_test_manage_powered_flag_follows_live(runner, catalog)
 	_test_unpowered_computer_drops_compute_budget(runner, catalog)
 	_test_pilot_snapshot(runner, catalog)
+	_test_mission_tiles_soft_update_preserves_tooltip(runner, tree)
 
 
 static func _simulation() -> Simulation:
@@ -247,6 +248,11 @@ static func _test_charter_row_tooltip_and_deadline_seconds(runner: TestRunner, c
 	if freight.is_empty():
 		return
 	var row: Dictionary = freight[0]
+	runner.check_eq(
+		str(row.get("id", "")),
+		"freight:frt_deadline",
+		"flight manifest: charter row id is kind-prefixed"
+	)
 	var deadline := str(row.get("deadline", ""))
 	runner.check(deadline.contains("03s"), "flight manifest: deadline includes seconds")
 	var tooltip := str(row.get("tooltip", "")).strip_edges()
@@ -671,3 +677,54 @@ static func _test_pilot_snapshot(runner: TestRunner, catalog: Catalog) -> void:
 		"flight manifest: pilot persists without current ship"
 	)
 	runner.check_eq(int(empty_pilot.get("ships_owned", -1)), 0, "flight manifest: ships owned zero when cleared")
+
+
+static func _test_mission_tiles_soft_update_preserves_tooltip(
+	runner: TestRunner, tree: SceneTree
+) -> void:
+	if tree == null:
+		tree = Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		runner.check(false, "flight manifest: SceneTree available for soft update")
+		return
+	var OverlayScript := load("res://scripts/ui/flight_manifest_overlay.gd")
+	var overlay = OverlayScript.new()
+	tree.root.add_child(overlay)
+	var grid := GridContainer.new()
+	grid.name = "MissionsGrid"
+	overlay.add_child(grid)
+	overlay._missions_grid = grid
+
+	var row_a := {
+		"id": "freight:soft_1",
+		"title": "Soft lot",
+		"route": "A → B",
+		"meta": "1.0 t · d50",
+		"deadline": "Within 2 h",
+		"tooltip": "Keep this tooltip",
+	}
+	overlay._populate_missions([row_a])
+	runner.check_eq(grid.get_child_count(), 1, "flight manifest: soft update starts with one tile")
+	var panel := grid.get_child(0) as PanelContainer
+	runner.check(panel != null, "flight manifest: soft update tile is a panel")
+	if panel == null:
+		overlay.free()
+		return
+	var tip_before := panel.tooltip_text
+	runner.check_eq(str(panel.get_meta("mission_id")), "freight:soft_1", "flight manifest: soft update stores mission id")
+	runner.check_eq(tip_before, "Keep this tooltip", "flight manifest: soft update sets tooltip")
+
+	var row_b := row_a.duplicate(true)
+	row_b["deadline"] = "Within 1 h"
+	row_b["meta"] = "1.0 t · d50"
+	overlay._populate_missions([row_b])
+	runner.check(is_instance_valid(panel), "flight manifest: soft update keeps panel instance")
+	runner.check_eq(grid.get_child_count(), 1, "flight manifest: soft update does not rebuild grid")
+	runner.check(grid.get_child(0) == panel, "flight manifest: soft update reuses same panel")
+	runner.check_eq(panel.tooltip_text, tip_before, "flight manifest: soft update leaves tooltip unchanged")
+	var deadline := panel.get_child(0).get_node_or_null("Deadline") as Label
+	runner.check(deadline != null, "flight manifest: soft update deadline label exists")
+	if deadline != null:
+		runner.check_eq(deadline.text, "Within 1 h", "flight manifest: soft update refreshes deadline")
+
+	overlay.free()

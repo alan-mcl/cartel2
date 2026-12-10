@@ -365,11 +365,16 @@ static func _freight_lot_name(catalog: Catalog, entry: Dictionary) -> String:
 	return _freight_title(entry)
 
 
+static func _mission_row_id(kind: String, entry: Dictionary) -> String:
+	return "%s:%s" % [kind, str(entry.get("charter_id", "")).strip_edges()]
+
+
 static func _passenger_row(session: GameSession, catalog: Catalog, entry: Dictionary) -> Dictionary:
 	var origin := _habitat_name(catalog, str(entry.get("origin_habitat_id", "")))
 	var destination := _destination_label(entry)
 	var quantity := int(entry.get("quantity", 0))
 	return {
+		"id": _mission_row_id("passenger", entry),
 		"title": str(entry.get("role_title", "Charter")),
 		"route": "%s → %s" % [origin, destination],
 		"meta": "%d pax · d%d" % [quantity, int(entry.get("reward", 0))],
@@ -383,6 +388,7 @@ static func _scan_row(session: GameSession, catalog: Catalog, entry: Dictionary)
 	var origin := _habitat_name(catalog, str(entry.get("origin_habitat_id", "")))
 	var site := str(entry.get("site_label", ""))
 	return {
+		"id": _mission_row_id("scan", entry),
 		"title": str(entry.get("designation", "Scan")),
 		"route": "%s → %s → %s" % [origin, site, origin],
 		"meta": VolatileTranslation.charter_manifest_meta(entry, true),
@@ -395,6 +401,7 @@ static func _bounty_row(session: GameSession, catalog: Catalog, entry: Dictionar
 	var origin := _habitat_name(catalog, str(entry.get("origin_habitat_id", "")))
 	var site := str(entry.get("site_label", ""))
 	return {
+		"id": _mission_row_id("bounty", entry),
 		"title": "Bounty: %s" % str(entry.get("target_callsign", "Target")),
 		"route": "%s → %s → %s" % [origin, site, origin],
 		"meta": VolatileTranslation.charter_manifest_meta(entry, false),
@@ -407,6 +414,7 @@ static func _retrieval_row(session: GameSession, catalog: Catalog, entry: Dictio
 	var origin := _habitat_name(catalog, str(entry.get("origin_habitat_id", "")))
 	var site := str(entry.get("site_label", ""))
 	return {
+		"id": _mission_row_id("retrieval", entry),
 		"title": str(entry.get("specimen_label", entry.get("designation", "Retrieval"))),
 		"route": "%s → %s → %s" % [origin, site, origin],
 		"meta": "d%d" % int(entry.get("reward", 0)),
@@ -420,6 +428,7 @@ static func _freight_row(session: GameSession, catalog: Catalog, entry: Dictiona
 	var destination := _destination_label(entry)
 	var title := _freight_title(entry)
 	return {
+		"id": _mission_row_id("freight", entry),
 		"title": title,
 		"route": "%s → %s" % [origin, destination],
 		"meta": "%.1f t · d%d" % [float(entry.get("tonnes", 0.0)), int(entry.get("reward", 0))],

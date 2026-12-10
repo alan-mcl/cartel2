@@ -11,7 +11,6 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
 |B3|art|med|orbital remove background. move to mostly the habitat styles|
-|B1|ui|med|mission popup dialogs don't work well from the info screen|
 balance report is broken / long running?
 
 ## Features
