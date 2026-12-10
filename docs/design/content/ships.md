@@ -69,7 +69,7 @@ Budget interceptor: chemical or compact fusion drive, light plate, light and med
 
 ### P111
 
-Charter and VIP transport: luxury cabin, Helios deflector and Ionique energy shields, no cargo bay. The P103 still hauls freight; the P111 carries guests.
+Charter and VIP transport: VitaCore luxury cabin plus a four-seat GI civic block, Helios deflector and Ionique energy shields, no cargo bay. The P103 still hauls freight; the P111 carries guests.
 
 ### P113
 

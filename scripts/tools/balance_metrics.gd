@@ -38,11 +38,16 @@ const _CONTEXT_PHASE_DEPS: Dictionary = {
 	"rearm": ["repair", "bounty"],
 }
 
-## Paid repairs are not in the game yet. Until they land, the tool prices them with these proposal
-## values; once they ship, read the shipped rule instead.
+## Paid repair rates mirror `ShipAssembly.REPAIR_*` so the tables stay aligned with the shipped rule.
 const REPAIR_INDEX_COMMODITY := "industrial_components"
 const REPAIR_PRICE_PER_HULL_POINT := 30.0
 const REPAIR_DAMAGE_LEVELS: Array[float] = [0.25, 0.6, 1.0]
+const REPUTATION_VALUE_GATES: Array[int] = [15, 25, 30, 40, 50, 75]
+const REPUTATION_VALUE_HULL := "pegasus_p111"
+const SHARE_STAKE_SIZES: Array[int] = [1, 5, 10, 20]
+const CREDIT_PROBE_OFFICE := "corp_creus_proxima_office"
+const CREDIT_PROBE_CORP := "creus"
+const CREDIT_PROBE_HABITAT := "proxima_habitat"
 const BOUNTY_KEEP_TARGET := 0.6
 const BOUNTY_DAMAGE_LEVEL := 0.25
 const BREACH_RUNS_LOW := 1.0
@@ -83,6 +88,9 @@ static func build_all(catalog: Catalog, options: Dictionary = {}) -> Array:
 		repair_hits_section(ctx),
 		bounty_targets_section(ctx),
 		bounty_costs_section(ctx),
+		shares_section(ctx),
+		commercial_credit_section(ctx),
+		reputation_value_section(ctx),
 		backgrounds_section(ctx),
 		code_checks_section(ctx),
 	]
@@ -195,7 +203,7 @@ static func run_settings_section(ctx: Dictionary) -> Dictionary:
 		["Route search depth (hops)", int(opts["max_hops"])],
 		["Reference armour for weapon tables", str(ctx.get("reference_armour_id", NONE))],
 		["Repair price index commodity", REPAIR_INDEX_COMMODITY],
-		["Proposed hull repair price per point at index 1.0", REPAIR_PRICE_PER_HULL_POINT],
+		["Hull repair price per point at index 1.0", REPAIR_PRICE_PER_HULL_POINT],
 	]
 	return _section("settings", "Run settings", ["Setting", "Value"], rows)
 
@@ -826,7 +834,7 @@ static func repair_rates_section(ctx: Dictionary) -> Dictionary:
 				float(model["hull_rate"]) * float(index["median"]),
 				float(model["hull_rate"]) * float(index["dearest"]),
 			],
-			"Proposal constant times the local index",
+			"ShipAssembly.REPAIR_HULL_PER_POINT times the local index",
 		],
 		["Median chassis value per hull point", float(model["hull_point_value"]), "Chassis cost over chassis hits"],
 		["Repair price as a share of hull value", float(model["fraction"]), NONE],
@@ -858,9 +866,8 @@ static func repair_rates_section(ctx: Dictionary) -> Dictionary:
 		rows,
 		[
 			(
-				"Paid repairs do not exist yet; these rates are the proposal constants in this tool,"
-				+ " scaled by the local %s quote over its base price. Target rows are prices at the"
-				+ " median shipyard index."
+				"Rates match `ShipAssembly` paid repair, scaled by the local %s quote over its base"
+				+ " price. Target rows are prices at the median shipyard index."
 			) % REPAIR_INDEX_COMMODITY,
 		]
 	)
@@ -1108,6 +1115,195 @@ static func bounty_targets_section(ctx: Dictionary) -> Dictionary:
 	)
 
 
+static func shares_section(ctx: Dictionary) -> Dictionary:
+	var catalog: Catalog = ctx["catalog"]
+	var opts: Dictionary = ctx["options"]
+	var passenger_median := _median_terminal_passenger_one_hop(ctx)
+	var quote_probe := _share_quote_probe(ctx)
+	var mid_quotes: Array = quote_probe["mids"]
+	var sell_quotes: Array = quote_probe["sells"]
+	var round_trips: Array = quote_probe["round_trips"]
+	var dividends_20: Array = quote_probe["dividends_20"]
+	var by_nominal: Array = quote_probe["by_nominal"]
+	var rows: Array = [
+		["Median mid quote", _median(mid_quotes), "Across listed corporations and the sample window"],
+		["Median sell quote", _median(sell_quotes), "Mid less dealing spread"],
+		[
+			"Same-day round trip on 20 shares",
+			_median(round_trips),
+			"Buy at mid, sell at sell; loss is the dealing spread",
+		],
+		[
+			"Median weekly dividend on 20 shares",
+			_median(dividends_20),
+			"Median 1-hop passenger charter is d%d" % passenger_median,
+		],
+	]
+	if not by_nominal.is_empty():
+		var cheap_corp: Dictionary = by_nominal[0]
+		var mid_corp: Dictionary = by_nominal[int(by_nominal.size() / 2.0)]
+		var dear_corp: Dictionary = by_nominal[by_nominal.size() - 1]
+		for stake in SHARE_STAKE_SIZES:
+			rows.append([
+				"Nominal cost of %d shares (cheap / median / dear)" % stake,
+				"%d / %d / %d" % [
+					int(cheap_corp.get("nominal", 0)) * stake,
+					int(mid_corp.get("nominal", 0)) * stake,
+					int(dear_corp.get("nominal", 0)) * stake,
+				],
+				"%s / %s / %s" % [
+					str(cheap_corp.get("id", NONE)),
+					str(mid_corp.get("id", NONE)),
+					str(dear_corp.get("id", NONE)),
+				],
+			])
+
+	var principal_stats := _principal_fare_stats(ctx)
+	var ungated_hour := float(principal_stats["ungated_per_hour"])
+	var principal_hour := float(principal_stats["principal_per_hour"])
+	rows.append([
+		"Principal terminal fares",
+		"%d offers, median reward d%d" % [
+			int(principal_stats["count"]),
+			int(principal_stats["median_reward"]),
+		],
+		"Median d%.0f per GST hour against ungated d%.0f" % [principal_hour, ungated_hour],
+	])
+	var share_gates: Dictionary = principal_stats["share_gates"]
+	var gate_ids: Array = share_gates.keys()
+	gate_ids.sort()
+	for gate_variant in gate_ids:
+		var gate := int(gate_variant)
+		rows.append([
+			"Desk offers gated at %d shares" % gate,
+			int(share_gates[gate]),
+			"Sampled corporate desk boards",
+		])
+	var principal_bonus := 0.0
+	for tier_variant in ShareholderStanding.tiers(catalog):
+		var tier: Dictionary = tier_variant
+		if bool(tier.get("principal_fares", false)):
+			principal_bonus = float(tier.get("charter_rate_bonus", 0.0))
+			break
+	rows.append([
+		"Principal charter rate bonus",
+		"%.0f%%" % (principal_bonus * 100.0),
+		"Catalog constant on ShareholderStanding; not resampled",
+	])
+	return _section(
+		"shares",
+		"Share dealing and shareholder income",
+		["Item", "Value", "Notes"],
+		rows,
+		[
+			(
+				"Quotes use `ShareMarket` over the trade window and the charter run seeds. A Principal"
+				+ " stake is 20 shares. Dividends come from `ShareMarket.last_dividend_per_share`."
+				+ " Principal fares are terminal offers with role_id principal. Sample: %d days x %d seeds."
+			) % [int(opts["trade_days"]), (opts["charter_seeds"] as Array).size()],
+		]
+	)
+
+
+static func commercial_credit_section(ctx: Dictionary) -> Dictionary:
+	var catalog: Catalog = ctx["catalog"]
+	var passenger_median := _median_terminal_passenger_one_hop(ctx)
+	var trade_p101 := _template_trade_income(ctx, "pegasus_p101")
+	var rows: Array = []
+	var bands: Array = CommercialCredit.config(catalog).get("bands", [])
+	for band_variant in bands:
+		if typeof(band_variant) != TYPE_DICTIONARY:
+			continue
+		var band: Dictionary = band_variant
+		var reputation := int(band.get("min_reputation", 0))
+		var limit := int(band.get("limit", 0))
+		var rate := float(band.get("daily_rate", 0.0))
+		var max_advances := int(band.get("max_advances", 1))
+		var interest_7 := _credit_interest_collected(catalog, reputation, limit, 7, 0, 0)
+		var interest_14 := _credit_interest_collected(catalog, reputation, limit, 14, 0, 0)
+		var interest_overdue := _credit_interest_collected(catalog, reputation, limit, 7, 1, 0)
+		var interest_principal := _credit_interest_collected(catalog, reputation, limit, 14, 0, 20)
+		var book_interest := _credit_full_book_interest(catalog, reputation, limit, max_advances, 14)
+		rows.append([
+			reputation,
+			limit,
+			"%.2f%%" % (rate * 100.0),
+			max_advances,
+			limit * max_advances,
+			interest_7,
+			interest_14,
+			interest_overdue,
+			interest_principal,
+			book_interest,
+		])
+	return _section(
+		"commercial_credit",
+		"Commercial credit",
+		[
+			"Min reputation", "Limit", "Daily rate", "Max advances", "Full book",
+			"Interest 7d max", "Interest 14d max", "Interest 7d +1 overdue",
+			"Interest 14d Principal", "Interest 14d full book",
+		],
+		rows,
+		[
+			(
+				"Interest figures are `CommercialCredit.settle_to_day` totals on a maximum draw at the"
+				+ " Creus Proxima desk, with enough cash to service interest and principal installments."
+				+ " Principal column locks the 20%% shareholder rate discount. Full book draws one maximum"
+				+ " advance at each of the first N finance desks the probe can visit. A draw is"
+				+ " nett-worth neutral: cash rises and the liability rises by the same amount. Credit is"
+				+ " liquidity, not wealth. Median 1-hop passenger charter is d%d; Pegasus P101 trade hop"
+				+ " is d%d."
+			) % [passenger_median, trade_p101],
+		]
+	)
+
+
+static func reputation_value_section(ctx: Dictionary) -> Dictionary:
+	var rates := _reputation_charter_rates(ctx)
+	var reputations: Array = rates.keys()
+	reputations.sort()
+	var rows: Array = []
+	var previous_p := 0.0
+	var deltas := {}
+	for rep_variant in reputations:
+		var reputation := int(rep_variant)
+		var rate := float(rates[reputation])
+		var delta := 0.0
+		if reputation > 0:
+			delta = maxf(0.0, rate - previous_p)
+			deltas[reputation] = delta
+		rows.append([
+			"P(%d)" % reputation,
+			rate,
+			"Median best 1-hop charter pay per deadline hour on %s" % REPUTATION_VALUE_HULL
+			if reputation == 0
+			else "D = %.1f" % delta,
+		])
+		previous_p = rate
+	for start_rep in [5, 8, 25]:
+		rows.append([
+			"Value(%d)" % start_rep,
+			_reputation_time_value(start_rep, deltas),
+			"sum over gates of min(R, G) * D(G)",
+		])
+	return _section(
+		"reputation_value",
+		"Reputation time-value",
+		["Item", "Value", "Notes"],
+		rows,
+		[
+			(
+				"Measured on the %s from the sampled terminal passenger and freight boards. Session"
+				+ " reputation is set before `evaluate_offer_for_assembled`; Principal-gated offers stay"
+				+ " closed without shares. Each board contributes its best 1-hop pay per deadline hour"
+				+ " only when the hull can fly at least one offer that day. Gates are 15, 25, 30, 40,"
+				+ " 50, and 75."
+			) % REPUTATION_VALUE_HULL,
+		]
+	)
+
+
 static func backgrounds_section(ctx: Dictionary) -> Dictionary:
 	var rows: Array = []
 	var notes: Array = [
@@ -1115,7 +1311,9 @@ static func backgrounds_section(ctx: Dictionary) -> Dictionary:
 		+ " kit (chassis at list, modules and spares at 50%). Liquidation strips every"
 		+ " module and sells it, with spare parts, through `ShipAssembly`; the leaderboard column is"
 		+ " `CareerStats.nett_profit()` afterwards. First-run figures use the start-day quotes, the"
-		+ " kit ship's hold and flags, and liquid credits. Test-only kits are skipped.",
+		+ " kit ship's hold and flags, and liquid credits. Day-one credit is the band limit times"
+		+ " max concurrent advances at the start reputation; it is liquidity and is not added to"
+		+ " start value. Test-only kits are skipped.",
 	]
 	for background_variant in _probe_backgrounds(ctx):
 		var probe: Dictionary = background_variant
@@ -1132,6 +1330,7 @@ static func backgrounds_section(ctx: Dictionary) -> Dictionary:
 			float(probe["hold"]),
 			int(probe["seats"]),
 			int(probe["reputation"]),
+			str(probe["day_one_credit"]),
 			str(probe["unlocks"]),
 			_run_label(probe["first_run"]["one_hop"]),
 			_run_label(probe["first_run"]["any"]),
@@ -1145,7 +1344,7 @@ static func backgrounds_section(ctx: Dictionary) -> Dictionary:
 		[
 			"Background", "Start", "Credits", "Fine", "Liquid", "Kit used value", "Start value",
 			"Liquidation", "Leaderboard after liquidation", "Hold t", "Seats", "Reputation",
-			"Unlocks", "First run, 1 hop", "First run, best", "First-run ship",
+			"Day-one credit", "Unlocks", "First run, 1 hop", "First run, best", "First-run ship",
 		],
 		rows,
 		notes
@@ -2694,6 +2893,7 @@ static func _probe_background(ctx: Dictionary, background_id: String) -> Diction
 		"liquid": liquid,
 		"kit_used_value": worth - liquid,
 		"reputation": session.player.reputation,
+		"day_one_credit": _day_one_credit_label(session, catalog),
 		"unlocks": _reputation_unlocks(catalog, session.player.reputation),
 		"hold": 0.0,
 		"seats": 0,
@@ -2852,6 +3052,283 @@ static func _reputation_unlocks(catalog: Catalog, reputation: int) -> String:
 		if needed > 0 and needed <= reputation:
 			unlocked.append(str(cargo.get("id", "")))
 	return ", ".join(unlocked) if not unlocked.is_empty() else "none"
+
+
+static func _day_one_credit_label(session: GameSession, catalog: Catalog) -> String:
+	var band := CommercialCredit.band_for(session, catalog)
+	if band.is_empty():
+		return "ineligible"
+	var limit := int(band.get("limit", 0))
+	var max_advances := int(band.get("max_advances", 1))
+	return "d%d" % (limit * max_advances)
+
+
+static func _median_terminal_passenger_one_hop(ctx: Dictionary) -> int:
+	var rewards: Array = []
+	var samples: Dictionary = (ctx.get("charters", {}) as Dictionary).get("samples", {})
+	for offer_variant in samples.get("terminal", []):
+		var offer: Dictionary = offer_variant
+		if int(offer.get("hops", 1)) == 1:
+			rewards.append(int(offer.get("reward", 0)))
+	return int(_median(rewards))
+
+
+static func _template_trade_income(ctx: Dictionary, template_id: String) -> int:
+	for probe_variant in ctx.get("templates", []):
+		var probe: Dictionary = probe_variant
+		if str(probe.get("id", "")) != template_id:
+			continue
+		var earnings: Dictionary = probe.get("earnings", {})
+		return int(float(earnings.get("trade_income", 0.0)))
+	return 0
+
+
+static func _share_quote_probe(ctx: Dictionary) -> Dictionary:
+	var catalog: Catalog = ctx["catalog"]
+	var opts: Dictionary = ctx["options"]
+	var start_day := int(ctx["start_day"])
+	var trade_days := maxi(1, int(opts.get("trade_days", 1)))
+	var seeds: Array = opts.get("charter_seeds", [0])
+	var nominals: Array = []
+	var prices: Variant = ShareMarket.config(catalog).get("nominal_prices", {})
+	if typeof(prices) == TYPE_DICTIONARY:
+		for corp_variant in (prices as Dictionary).keys():
+			var corp_id := str(corp_variant)
+			var nominal := int((prices as Dictionary).get(corp_id, 0))
+			if nominal > 0:
+				nominals.append({"id": corp_id, "nominal": nominal})
+	nominals.sort_custom(
+		func(a: Dictionary, b: Dictionary) -> bool: return int(a["nominal"]) < int(b["nominal"])
+	)
+
+	var mids: Array = []
+	var sells: Array = []
+	var round_trips: Array = []
+	var dividends_20: Array = []
+	for seed_variant in seeds:
+		var session := GameSession.new()
+		if not session.start_new_game(catalog, PROBE_CALLSIGN, "entrepreneur"):
+			continue
+		session.world.run_seed = int(seed_variant)
+		for day_offset in range(trade_days):
+			var day := start_day + day_offset
+			for corp_variant in nominals:
+				var corp_id := str((corp_variant as Dictionary)["id"])
+				var mid := ShareMarket.quote(catalog, session, corp_id, day)
+				var sell := ShareMarket.sell_price(catalog, session, corp_id, day)
+				if mid <= 0 or sell <= 0:
+					continue
+				mids.append(mid)
+				sells.append(sell)
+				round_trips.append((sell - mid) * 20)
+				var per_share := ShareMarket.last_dividend_per_share(catalog, session, corp_id, day)
+				dividends_20.append(per_share * 20)
+	return {
+		"mids": mids,
+		"sells": sells,
+		"round_trips": round_trips,
+		"dividends_20": dividends_20,
+		"by_nominal": nominals,
+	}
+
+
+static func _principal_fare_stats(ctx: Dictionary) -> Dictionary:
+	var catalog: Catalog = ctx["catalog"]
+	var samples: Dictionary = (ctx.get("charters", {}) as Dictionary).get("samples", {})
+	var adjacency: Dictionary = (ctx.get("trade", {}) as Dictionary).get("adjacency", {})
+	var passenger_cfg := PassengerCharters.config(catalog)
+	var principal_rewards: Array = []
+	var principal_hours: Array = []
+	var ungated_hours: Array = []
+	var share_gates := {}
+	for offer_variant in samples.get("terminal", []):
+		var offer: Dictionary = offer_variant
+		var min_shares := int(offer.get("min_shares", 0))
+		if min_shares > 0:
+			share_gates[min_shares] = int(share_gates.get(min_shares, 0)) + 1
+		var hours := _transit_hours(catalog, passenger_cfg, offer.get("path_sectors", []), adjacency)
+		var reward := float(offer.get("reward", 0))
+		var is_principal := str(offer.get("role_id", "")) == "principal"
+		var gated := (
+			int(offer.get("min_reputation", 0)) > 0
+			or min_shares > 0
+			or bool(offer.get("requires_player_affiliation", false))
+		)
+		if hours > 0.0 and not gated and not is_principal:
+			ungated_hours.append(reward / hours)
+		if not is_principal:
+			continue
+		principal_rewards.append(int(reward))
+		if hours > 0.0:
+			principal_hours.append(reward / hours)
+	for board_key in ["scan", "bounty"]:
+		for offer_variant in samples.get(board_key, []):
+			var offer: Dictionary = offer_variant
+			var min_shares := int(offer.get("min_shares", 0))
+			if min_shares > 0:
+				share_gates[min_shares] = int(share_gates.get(min_shares, 0)) + 1
+	return {
+		"count": principal_rewards.size(),
+		"median_reward": _median(principal_rewards),
+		"principal_per_hour": _median(principal_hours),
+		"ungated_per_hour": _median(ungated_hours),
+		"share_gates": share_gates,
+	}
+
+
+static func _credit_interest_collected(
+	catalog: Catalog,
+	reputation: int,
+	amount: int,
+	term_days: int,
+	overdue_extra_days: int,
+	principal_shares: int
+) -> int:
+	var session := GameSession.new()
+	if not session.start_new_game(catalog, PROBE_CALLSIGN, "entrepreneur"):
+		return 0
+	session.player.reputation = reputation
+	if principal_shares > 0:
+		session.player.share_holdings[CREDIT_PROBE_CORP] = principal_shares
+	if not session.dock(catalog, CREDIT_PROBE_HABITAT):
+		return 0
+	if not session.visit(catalog, CREDIT_PROBE_OFFICE):
+		return 0
+	var drawn := CommercialCredit.draw(session, catalog, CREDIT_PROBE_CORP, amount, term_days)
+	if not bool(drawn.get("ok", false)):
+		return 0
+	session.wallet.credits = 1_000_000
+	var day := CommodityEconomy.gst_day(session.world.gst_seconds)
+	var result := CommercialCredit.settle_to_day(
+		session, catalog, day + term_days + overdue_extra_days
+	)
+	return int(result.get("interest_collected", 0))
+
+
+static func _credit_full_book_interest(
+	catalog: Catalog,
+	reputation: int,
+	limit: int,
+	max_advances: int,
+	term_days: int
+) -> int:
+	var desks := _finance_credit_desks(catalog)
+	if desks.is_empty() or max_advances <= 0:
+		return 0
+	var session := GameSession.new()
+	if not session.start_new_game(catalog, PROBE_CALLSIGN, "entrepreneur"):
+		return 0
+	session.player.reputation = reputation
+	var drawn := 0
+	for desk_variant in desks:
+		if drawn >= max_advances:
+			break
+		var desk: Dictionary = desk_variant
+		var habitat_id := str(desk["habitat_id"])
+		if session.world.habitat_id != habitat_id or not session.world.docked:
+			if not session.dock(catalog, habitat_id):
+				continue
+		if not session.visit(catalog, str(desk["building_id"])):
+			continue
+		var result := CommercialCredit.draw(
+			session, catalog, str(desk["corporation_id"]), limit, term_days
+		)
+		if bool(result.get("ok", false)):
+			drawn += 1
+	if drawn <= 0:
+		return 0
+	session.wallet.credits = 5_000_000
+	var day := CommodityEconomy.gst_day(session.world.gst_seconds)
+	var settled := CommercialCredit.settle_to_day(session, catalog, day + term_days)
+	return int(settled.get("interest_collected", 0))
+
+
+static func _finance_credit_desks(catalog: Catalog) -> Array:
+	var out: Array = []
+	var seen_corps := {}
+	for habitat_variant in catalog.list_habitat_dicts():
+		var habitat: Dictionary = habitat_variant
+		var habitat_id := str(habitat.get("id", ""))
+		for building_variant in habitat.get("buildings", []):
+			var building_id := str(building_variant)
+			var building := catalog.get_building(building_id)
+			if building.is_empty():
+				continue
+			var corp_id := str(building.get("corporation_id", "")).strip_edges()
+			if corp_id.is_empty() or seen_corps.has(corp_id):
+				continue
+			if not CommercialCredit.corporate_offers(catalog, building):
+				continue
+			seen_corps[corp_id] = true
+			out.append({
+				"habitat_id": habitat_id,
+				"building_id": building_id,
+				"corporation_id": corp_id,
+			})
+	return out
+
+
+static func _reputation_charter_rates(ctx: Dictionary) -> Dictionary:
+	var catalog: Catalog = ctx["catalog"]
+	var template := catalog.get_ship_def(REPUTATION_VALUE_HULL)
+	var rates := {}
+	if template == null:
+		return rates
+	var owned := OwnedShip.from_template(
+		catalog,
+		{
+			"id": "rep_value_probe",
+			"template_id": REPUTATION_VALUE_HULL,
+			"chassis_id": template.chassis,
+			"location": PROBE_DOCK,
+		}
+	)
+	var assembled := ShipAssembler.assemble_owned(catalog, owned)
+	var session := GameSession.new()
+	session.world.docked = true
+	session.world.habitat_id = PROBE_DOCK
+	session.fleet.owned_ships.append(owned)
+	var sample_reps: Array = [0]
+	for gate in REPUTATION_VALUE_GATES:
+		sample_reps.append(gate)
+	var boards: Array = (ctx.get("charters", {}) as Dictionary).get("boards", [])
+	for reputation in sample_reps:
+		session.player.reputation = int(reputation)
+		var board_rates: Array = []
+		var verdicts := {}
+		var idle_cache := {}
+		for board_variant in boards:
+			var board: Dictionary = board_variant
+			var best_rate := 0.0
+			var any_feasible := false
+			for kind in ["passenger", "freight"]:
+				for offer_variant in board.get(kind, []):
+					var offer: Dictionary = offer_variant
+					if int(offer.get("hops", 1)) != 1:
+						continue
+					if not _offer_feasible(
+						session, catalog, owned, assembled, kind, offer, verdicts, idle_cache
+					):
+						continue
+					var hours := float(offer.get("deadline_hours", 0.0))
+					if hours <= 0.0:
+						continue
+					any_feasible = true
+					best_rate = maxf(best_rate, float(offer.get("reward", 0)) / hours)
+			## Boards with no offer the hull can fly do not enter the median. The P111's two-berth
+			## cabin leaves most habitat-days empty; including those zeros would collapse Value(R).
+			if any_feasible:
+				board_rates.append(best_rate)
+		rates[int(reputation)] = _median(board_rates)
+	return rates
+
+
+static func _reputation_time_value(start_reputation: int, deltas: Dictionary) -> int:
+	var total := 0.0
+	for gate in REPUTATION_VALUE_GATES:
+		var delta := float(deltas.get(gate, 0.0))
+		total += float(mini(start_reputation, gate)) * delta
+	return int(round(total))
 
 
 static func _check_dock_repair(ctx: Dictionary) -> Array:

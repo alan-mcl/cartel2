@@ -20,6 +20,9 @@ const ALWAYS_POPULATED: Array[String] = [
 	"fuel_templates",
 	"repair_rates",
 	"repair_templates",
+	"shares",
+	"commercial_credit",
+	"reputation_value",
 	"backgrounds",
 	"code_checks",
 ]
@@ -215,10 +218,51 @@ static func _test_sections(runner: TestRunner, catalog: Catalog) -> void:
 
 	if by_id.has("backgrounds"):
 		var excluded := false
+		var credit_col := -1
+		var bg_columns: Array = (by_id["backgrounds"] as Dictionary)["columns"]
+		for col_i in bg_columns.size():
+			if str(bg_columns[col_i]) == "Day-one credit":
+				credit_col = col_i
+				break
+		runner.check(credit_col >= 0, "balance: backgrounds report day-one credit")
 		for row_variant in (by_id["backgrounds"] as Dictionary)["rows"]:
-			if str((row_variant as Array)[0]) in BalanceMetrics.EXCLUDED_BACKGROUNDS:
+			var bg_row: Array = row_variant
+			if str(bg_row[0]) in BalanceMetrics.EXCLUDED_BACKGROUNDS:
 				excluded = true
+			if credit_col >= 0 and credit_col < bg_row.size():
+				runner.check(
+					not str(bg_row[credit_col]).is_empty(),
+					"balance: %s has a day-one credit cell" % str(bg_row[0])
+				)
 		runner.check(not excluded, "balance: test-only backgrounds are left out")
+	if by_id.has("shares"):
+		var share_rows: Array = (by_id["shares"] as Dictionary)["rows"]
+		var has_principal := false
+		for row_variant in share_rows:
+			var label := str((row_variant as Array)[0])
+			if label.begins_with("Principal"):
+				has_principal = true
+				break
+		runner.check(has_principal, "balance: shares section has a Principal row")
+	if by_id.has("commercial_credit"):
+		var credit_rows: Array = (by_id["commercial_credit"] as Dictionary)["rows"]
+		var band_count := 0
+		for band_variant in catalog.get_commercial_credit_config().get("bands", []):
+			if typeof(band_variant) == TYPE_DICTIONARY:
+				band_count += 1
+		runner.check_eq(
+			credit_rows.size(),
+			band_count,
+			"balance: one commercial-credit row per reputation band"
+		)
+	if by_id.has("reputation_value"):
+		var rep_rows: Array = (by_id["reputation_value"] as Dictionary)["rows"]
+		var has_value := false
+		for row_variant in rep_rows:
+			if str((row_variant as Array)[0]).begins_with("Value("):
+				has_value = true
+				break
+		runner.check(has_value, "balance: reputation_value emits Value(R)")
 	if by_id.has("templates"):
 		runner.check(
 			((by_id["templates"] as Dictionary)["rows"] as Array).size() == catalog.ships_by_id.size(),

@@ -5,7 +5,7 @@ This is how Cartel's content is balanced and measured. Each section has two part
 - **Today** states what the code and catalog do now.
 - **Target** states what a balance change should aim for.
 
-Targets are proposals until a change meets them. The latest measured values are in the most recent report under `docs/reports/`, currently [balance_pass_2026-10.md](../../reports/balance_pass_2026-10.md). Open work is in [backlog.md](../architecture/backlog.md).
+Targets are proposals until a change meets them. The latest measured values are in the most recent report under `docs/reports/`, currently [balance_pass_2026-12.md](../../reports/balance_pass_2026-12.md). Open work is in [backlog.md](../architecture/backlog.md).
 
 Test-only content, such as the Tester background and its kit, is outside every target here.
 
@@ -25,7 +25,7 @@ Every income source and cost is compared in the same units, for the same referen
 - **Credits per hop** is the primary unit. A hop is one gate translation to an adjacent sector, plus the in-system flying at each end.
 - **Credits per GST hour** is the secondary unit. It uses the charter deadline model: each translation's entry and exit lumps (`friction × 240` GST seconds each way on public 4-space routes), plus `deadline_orbit_hours_per_hop` (2 hours) per hop.
 - **Credits per real minute** is the player's experience. Realspace and menus run one GST second per real second, while translations are lumps that take only the unspace flight's real time ([gst.md](gst.md)). So GST hours per hop are mostly translation, and real minutes per hop are mostly in-system flight and docking. Real minutes per hop have not been measured yet. Measure them in playtests and record them here; until then, compare activities per hop.
-- **Reference hulls** are the starting kits (Pegasus P101, Krypton K2, Krypton K3 for the Gambler, Krypton K5 for Old Money, Juno 1088 for the Speculator and trade-ratio sampling, Flare-ON SS, Silhouette Mk8 for the Soldier, Wolff Warrior, and Lancer 2SD for the Researcher) plus the Pegasus P105, the 20 t hauler the Broker starts in and the Entrepreneur buys.
+- **Reference hulls** are the starting kits (Pegasus P101, Pegasus P103 for White Collar, Krypton K2, Krypton K3 for the Gambler, Krypton K5 for Old Money, Juno 1088 for the Speculator and trade-ratio sampling, Flare-ON SS, Silhouette Mk8 for the Soldier, Wolff Warrior, and Lancer 2SD for the Researcher) plus the Pegasus P105, the 20 t hauler the Broker starts in and the Entrepreneur buys.
 - **Statistics:** use the median over a 30-day market window and several board seeds, and the 10th percentile when the downside matters.
 
 ## Money flow
@@ -33,11 +33,12 @@ Every income source and cost is compared in the same units, for the same referen
 | Flow | Today | Target |
 | --- | --- | --- |
 | Commodity trade | Listing quantity is the book at the posted price. Trades move that price and recover over GST days. | A book-limited hold earns 1.5 to 3 times the best charter hop for the same hull. |
-| Share dealing | Buy at mid quote; sell at mid less dealing spread. Weekly dividends are modest (catalog yield band). | Principal (20 shares) costs roughly one starting kit; rate bonus and Principal fares are the main income path, not dividend farming. |
-| Passenger charters | Terminal and bar boards. Pay scales by role, comfort tier, and route. | The benchmark for a 1-hop run. |
-| Freight charters | Terminal board. Lots reserve tonnes; several can stack to one destination when the hold fits. | At least half of passenger pay per GST hour on a stacked 1-hop run (P101/P105). |
+| Share dealing | Buy at mid quote; sell at mid less dealing spread. Weekly dividends are modest (catalog yield band). Median 20-share nominal about d26,000; same-day round trip loses the dealing spread; median weekly dividend on 20 shares about d100. | Principal (20 shares) costs roughly one starting kit (read as median stake inside d20,000 to d32,000); same-day round trip is a loss; weekly dividend under a quarter of the median 1-hop passenger charter. Rate bonus and Principal fares are the main income path, not dividend farming. Principal fare pay stays inside the ~2× risk premium over ungated terminal work. |
+| Commercial credit | Reputation-gated advances at finance desks. Interest settles daily; draws are nett-worth neutral. | Interest on one maximum advance held to term stays under one median 1-hop passenger charter. Day-one credit capacity is reported and is not part of start wealth. |
+| Passenger charters | Terminal and bar boards. Pay scales by role, comfort tier, and route. Median 1-hop terminal about d905. | The benchmark for a 1-hop run. |
+| Freight charters | Terminal board. Lots reserve tonnes; several can stack to one destination when the hold fits. Stacked P101/P105 pay about d397 per GST hour. | At least half of passenger pay per GST hour on a stacked 1-hop run (P101/P105). |
 | Scan contracts | Low, narrow pay band for an active scan at a volatile site or planet. Volatile-site pay scales **×1 … ×3.5** for translation N 4–9; 7–9 roll more often at high-population habitats. | Below charters per hop at 4-space, unless the site carries combat risk or a deeper layer. |
-| Bounties | Pay scales with the target's hull, best weapon, and escorts (`BountyCharters.target_pay_strength`), then with volatile translation N (**×1 … ×3.5** for 4–9; population-weighted roll). | Median near d2,200 at 4-space. Keeps at least 60% of the paid bounty after rearm and a 25% hull repair. Re-check after N scaling. |
+| Bounties | Pay scales with the target's hull, best weapon, and escorts (`BountyCharters.target_pay_strength`), then with volatile translation N (**×1 … ×3.5** for 4–9; population-weighted roll). Board median about d3,263. | Median near d2,200 at 4-space. Keeps at least 60% of the paid bounty after rearm and a 25% hull repair. Re-check after N scaling. |
 | Part sales | 60% of list price. Counted as revenue. | Stay revenue. Nett worth books the module at 50% until it is sold. |
 | Salvage | Wired into the session and career stats. No catalog content. | Small extra income from exploration. |
 | Ship and part purchases | Expenses. | Stay expenses. Profit counts the full spend. |
@@ -72,11 +73,11 @@ A typical career should draw income from at least two sources, and no single sou
 - The listing quantity is the volume available at the posted price. Buying raises the buy price and selling lowers it, by up to 25% when the book is emptied. Outstanding units halve each GST day. The pressure is saved. The base board is still derived from the day.
 - A trade larger than the posted quantity is refused.
 - Hold flags (`refrigerated`, `biohazard`, `secure_cargo`, `military_grade`, `compute_integrated`) gate goods to suitable holds. Compute cores require `compute_integrated`.
-- On a fresh-day board, with the lot capped by the book, the best unflagged hop against the best charter hop is about 1.6× for the Flare-ON SS and the Juno 1088, 2.1× for the Pegasus P101, and 2.7× for the Krypton K2. The Pegasus P105 is about 4.3× (d4,038 against d934): its charter hop matches the P101, and the book fills the 20 t hold. A narrower band that brought the P105 down to 3× would put the 4 t hulls under 1.5×, so the clamps stay at 0.8 and 1.55. The Silhouette Mk8 and the Wolff Warrior have no cargo hold.
+- On a fresh-day board, with the lot capped by the book, trade per hop is about d908 on 4 t hulls (Flare-ON SS, Juno 1088, Krypton K3), d1,992 on 10 t hulls (Pegasus P101, P103, Krypton K2), and d4,150 on the Pegasus P105. Against the median 1-hop passenger charter (d905) that is about **1.0× / 2.2× / 4.6×**. `advanced_raw_materials` is the usual unflagged pick. Compute cores lead per tonne behind `compute_integrated`. The Silhouette Mk8 and the Wolff Warrior have no cargo hold.
 
 **Target:**
 
-- **Margin bands.** The Pegasus P105's book-limited hold still earns about 4.3× its best charter hop. Bring that hull into the 1.5 to 3× band without pushing the 4 t hulls under 1.5×. Goods that need a special hold may earn up to about 1.5 times the unflagged best per tonne, so the special hold pays back. Compute cores still earn about five times the best unflagged good per tonne.
+- **Margin bands.** The Pegasus P105's book-limited hold still earns about 4.6× the median 1-hop passenger charter. Bring that hull into the 1.5 to 3× band without pushing the 4 t hulls under 1.5×. Goods that need a special hold may earn up to about 1.5 times the unflagged best per tonne, so the special hold pays back. Compute cores still earn about five times the best unflagged good per tonne.
 - **No dominant good.** No single commodity should be the best route on most days for most hulls. Value-dense goods carry a hold flag or enough mass per unit to keep them in their band.
 - **Charter benchmarks.** Measure passenger and freight pay per hop and per GST hour for the reference hulls at reputation 0. Freight earns at least half of passenger pay per GST hour. Reputation-gated work (from reputation 15) pays its multipliers on top.
 - **Bounty and scan pay.** Bounty pay scales with the target's scaled hull, its best weapon, and its escorts, then with volatile translation N (×1 … ×3.5 for 4–9; deeper N weighted by habitat population). Scan pay uses the same N multipliers on volatile sites; planet surveys are unchanged. Scan pay stays below charter pay per hop at 4-space unless the site carries combat risk or a deeper layer.
@@ -141,9 +142,9 @@ A typical career should draw income from at least two sources, and no single sou
 - **Reactor fuel.** Fission and fusion plants burn `fission` or `fusion` fuel in flight at roughly one tenth of the catalog burn rate of a co-fitted drive in the same chemistry family. Refuel quotes sum every required chemistry. Fusion drives and fusion plants share one `fusion` pool.
 - **Repairs.** The shipyard and the docking-bay terminal repair hull, power, and compute damage through `ShipAssembly.repair_quote` and `repair_ship`, with the same fill-percent slider as refuel and rearm (default full). The bill is each damaged unit times the fill ratio times d30 per hull point, d3.53 per lost generation, and d3.93 per lost compute, then times the local Industrial Components index (`ShipAssembly.repair_price_index`), ceiled once. Partial repair restores the same fraction of hull, power, and compute damage; shield charges clear only on a full repair. Sandbox repair is free. A paid repair is a `repairs` career expense. Damage lives on each `OwnedShip` and persists in saves. Docking and unspace arrival do not heal. Shields are not billed; they regenerate in flight.
 - **Ammunition.** The shipyard and the docking-bay terminal rearm a docked ship to a chosen fill percent (default full) for every round a fitted weapon fires. The bill is the ammunition `cost` per round bought times the local Industrial Components index, ceiled once. Sandbox rearm is free. A paid rearm is an `ammunition` career expense. Seeding fills only those fired types; a magazine that also lists an unfired round leaves that type empty. Rounds already aboard are left in place; partial rearm never strips magazines.
-- **Freight pay.** `freight_missions.json` uses `base_pay` 200 and `friction_pay` 13. The balance tool's freight row measures stacked 1-hop lots on the Pegasus P101 and P105 (same destination, greedy fill). Leftover hold trade to that destination is noted beside the stack and is not part of the target.
-- **Bounty pay.** `bounty_missions.json` uses `base_pay` 2100, multiplied by desk, objective, jitter, and `target_pay_strength` (scaled hull, best hull-damage weapon over reference 17.5 hull DPS, and `1 + escort_count`), then by volatile translation N (×1 / ×1.5 / ×2 for 4 / 5 / 6). Threat cards no longer apply a separate pay multiplier for escorts. Re-check median pay and the 60% kept-after-costs rule after weapon retuning and N scaling.
-- **Weapon tiers.** Ammunition alpha is capped under the smallest unarmoured hull (16 hits on the Juno 1030). Mount medians land near 13 / 15.3 / 22.2 bare hull DPS for light, medium, and heavy mounts. Bounty strength uses reference hull DPS 17.5; sampled expected pay stays near d3,560 and armed hunters keep at least 60% after rearm and a 25% hull repair.
+- **Freight pay.** `freight_missions.json` uses `base_pay` 200 and `friction_pay` 13. The balance tool's freight row measures stacked 1-hop lots on the Pegasus P101 and P105 (same destination, greedy fill). Stacked pay is about d397 per GST hour against about d240 for terminal passengers. Leftover hold trade to that destination is noted beside the stack and is not part of the target.
+- **Bounty pay.** `bounty_missions.json` uses `base_pay` 2100, multiplied by desk, objective, jitter, and `target_pay_strength` (scaled hull, best hull-damage weapon over reference 17.5 hull DPS, and `1 + escort_count`), then by volatile translation N (×1 / ×1.5 / ×2 for 4 / 5 / 6). Threat cards no longer apply a separate pay multiplier for escorts. Board median pay is about d3,263. Armed hunters that complete keep at least 60% after rearm and a 25% hull repair; the Wolff Mothership's survey-drone fit completes none.
+- **Weapon tiers.** Ammunition alpha is capped under the smallest unarmoured hull (16 hits on the Juno 1030). Mount medians land near 13 / 15.3 / 22.2 bare hull DPS for light, medium, and heavy mounts. Bounty strength uses reference hull DPS 17.5.
 
 **Target:**
 
@@ -163,7 +164,7 @@ A typical career should draw income from at least two sources, and no single sou
 - **No hull sales.** Hulls cannot be sold.
 - **No-strip-profit invariant.** For every template, the parts sell for less than the used price, so buying a ship to strip it never pays. `tests/test_balance_metrics.gd` checks this.
 - **Mass.** Fitting compares a full load with `mass_limit`: dry mass, a full tank of the engine's fuel, every magazine at its listed capacity, and a full hold. Undock compares the fuel, ammunition, and cargo actually aboard. A partial hold can leave. A fit that cannot fly full cannot be installed. Fuel, ammunition, and cargo still reduce acceleration.
-- **Payload sets the role.** Every template's full load is within its limit, so hold, armour, ammunition, and fuel compete for it. The largest purpose-built hold that fits is the Pegasus P105 at 20 t. The largest cargo refit is 28 t, on the Pegasus P107, about 1.4 times that hold.
+- **Payload sets the role.** Every template's full load is within its limit, so hold, armour, ammunition, and fuel compete for it. The largest purpose-built hold that fits is the Pegasus P105 at 20 t. The largest cargo refit is 24 t (Pegasus P107, P103a, P109, P115), about 1.2 times that hold.
 
 **Target:**
 
@@ -176,31 +177,34 @@ A typical career should draw income from at least two sources, and no single sou
 
 **Today:** starting nett worth is credits, plus the kit at the used-price rule on its current fit, plus spare parts at 50%, plus corporate shares at current sell prices, minus liabilities (unpaid fines and any commercial credit). Every player start, including the Tester fleet, loads the catalog template. None of them carries a private module list. The Tester kit is outside the wealth band. Share purchases and sales book through career expense/revenue `shares`; dividends book as revenue `dividends`. Commercial advances book revenue/expense `advances`; collected interest books expense `interest`. Published nett profit is the cash ledger minus outstanding principal, unpaid interest, and unpaid sanction fines.
 
-- Every other background except the Entrepreneur starts between d20,000 and d27,000 after the D-11 module repricing. The Outlaw and the Researcher sit near the top of that band.
+- Every other background except the Entrepreneur starts between about d20,000 and d27,000. The Outlaw (d26,689) and the Researcher (d26,729) sit above the d26,000 design target and under the d27,000 test ceiling.
 - The Entrepreneur starts at d32,000 with no ship, about a fifth above the top of that band.
-- Liquid credits run from d40, after the Outlaw pays the d500 fine, to the Entrepreneur's d32,000. The Outlaw starts with d540. The Researcher starts with d550. The Mall Rat starts with d1,500. The Soldier starts with d2,500. The Gambler and Old Money start with d4,000. The Broker starts with d4,500. The Speculator starts with d10,000.
-- The Wolff Warrior template is the Outlaw's ship. The published fit drops the light plate, steps the tank from large to small, and fits a Glimmer Ember instead of a Hermes N6. The Almanac stays. Those three cuts leave a used price of d25,960. The remaining d210, which would have put d250 of cash over the cap, comes out of the Outlaw's credits. A full load is 30.4 t of the 42 t limit.
-- The Lancer 2SD is the Researcher's ship: a yard-stripped 2SV remnant on the Lancer chassis (list d23,000) with fission plant, hydro-thermal drive, Ember IR, Hermes N6 (waypoints / 4-space topology), Almanac, and a four-tonne hold. Used price is d26,179. With d550 cash the start is about d26,729, still under the d27,000 cap. The chassis floor keeps this start near the top of the band.
-- The Mall Rat flies the same Pegasus P101 as the Trader (used price d20,015) from Horizon Habitat. With d1,500 cash the start is d21,515.
+- Liquid credits run from d40, after the Outlaw pays the d500 fine, to the Entrepreneur's d32,000. The Outlaw starts with d540. The Researcher starts with d550. The Mall Rat starts with d1,500. The Soldier starts with d2,500. The White Collar starts with d3,800. The Gambler, Old Money, and Influencer start with d4,000. The Broker starts with d4,500. The Trader starts with d5,220. The Hotshot starts with d9,000. The Speculator starts with d10,000.
+- The Wolff Warrior is the Outlaw's ship (used price d26,649). With d540 cash and the d500 fine, start value is d26,689.
+- The Lancer 2SD is the Researcher's ship (used price d26,179). With d550 cash the start is d26,729.
+- The Mall Rat flies the same Pegasus P101 as the Trader (used price d20,015) from Horizon Habitat. With d1,500 cash the start is d21,515. The Trader starts at Proxima with d5,220 for d25,235.
 - The Soldier flies a Silhouette Mk8 (used price d21,042) from Tokirev Habitat. With d2,500 cash the start is d23,542.
-- The Gambler flies a Krypton K3 (used price d21,190) from Pelagos Habitat. With d4,000 cash the start is d25,190. A mid-price antimatter refill is about 17.6% of used price, so the cash covers one fill.
+- The Gambler flies a Krypton K3 (used price d21,190) from Pelagos Habitat. With d4,000 cash the start is d25,190. A mid-price antimatter refill is about 16.5% of used price.
 - The Broker flies a Pegasus P105 (used price d19,670) from New Carthage Habitat. With d4,500 cash the start is d24,170.
 - The Speculator flies a Juno 1088 (used price d14,584) from Fennet Habitat. With d10,000 cash the start is d24,584.
 - Old Money flies a Krypton K5 limousine (used price d18,425) from Proxima Habitat. With d4,000 cash the start is d22,425.
-- Reputation stays Outlaw 5, Old Money 8, Influencer 25, and 0 for everyone else. Gates start at 15, then 25, 30, 40, 50, and 75. Five and eight still unlock nothing on day one.
+- The Influencer flies a Krypton K2 (used price d16,369) from Horizon Habitat. With d4,000 cash the start is d20,369.
+- The Hotshot flies a Flare-ON SS (used price d13,465) from La Bella Vista. With d9,000 cash the start is d22,465.
+- White Collar flies a Pegasus P103 (used price d20,575) from Irasia Habitat. With d3,800 cash the start is d24,375.
+- Reputation stays Outlaw 5, Old Money 8, Influencer 25, and 0 for everyone else. Day-one commercial credit capacity is d2,500 for the Outlaw and Old Money, and d24,000 for the Influencer; everyone else is ineligible. That capacity is liquidity and is not part of start value. Gates start at 15, then 25, 30, 40, 50, and 75. Five and eight still unlock nothing on day one.
 - Each on-time delivery adds 1 reputation, and each late or cancelled charter removes 1 ([missions.md](missions.md)). Realised profit from trade, share sales, dividends, and salvage also grants reputation at **d1,000 per point** ([commercial_credit.md](commercial_credit.md)); starting Value(R) still prices kit reputation only.
 
-A start at reputation R is R successful charters ahead of a start at 0. For each gate G that lead is `min(R, G)` deliveries on which the higher start can take work that opens at G. Let P(g) be the median, over sampled boards, of the best charter a reference hull can complete at reputation g, and let D(G) be `max(0, P(G) - P(previous))`, with P(0) the ungated board. Then
+A start at reputation R is R successful charters ahead of a start at 0. For each gate G that lead is `min(R, G)` deliveries on which the higher start can take work that opens at G. Let P(g) be the median, over sampled boards where the hull can fly at least one 1-hop offer, of the best charter pay per deadline hour at reputation g, and let D(G) be `max(0, P(G) - P(previous))`, with P(0) the ungated board. Then
 
 `Value(R) = sum over gates G of min(R, G) * D(G)`
 
-Measured with the balance tool's charter sample (6 days, three run seeds, 1,188 habitat-day passenger boards; desk offer counts scale with sector population) on the Pegasus P111, the luxury charter hull that can fly the passenger roles those gates open. P is the median best 1-hop charter pay divided by that offer's deadline hours (credits per GST hour). D(15) is 0: the performers' work does not beat the best ungated offer. The later steps are small. P goes 281, 281, 296, 296, 313, 313, 325 at reputations 0, 15, 25, 30, 40, 50, and 75.
+Measured with the balance tool's charter sample (6 days, three run seeds) on the Pegasus P111 (VitaCore luxury cabin plus a four-seat civic block: capacity 6, five passengers). Boards with no feasible offer stay out of the median. P sits near **76.7 to 78.0** credits per GST hour across reputations 0 through 75. D(15), D(25), and D(30) are 0: gated comfort work does not beat the best ungated offer on the days the hull can fly. Later steps are small (D(40) about 0.2, D(75) about 1.2):
 
-- Value(5) is d220.
-- Value(8) is d352.
-- Value(25) is d1,100.
+- Value(5) is d7.
+- Value(8) is d11.
+- Value(25) is d33.
 
-The band compares liquid credits, plus the kit at the used-price rule, plus Value(R). Value(8) leaves Old Money inside the band (about d22,777). Value(25) leaves the Influencer inside (about d21,200). Value(5) would put the Outlaw d220 over the cap. That is a small sum, and taking it out of credits would drop them below the d500 fine, so the cash stays.
+The band compares liquid credits, plus the kit at the used-price rule, plus Value(R). Those Value figures leave every start except the Outlaw and the Researcher inside d20,000 to d26,000; those two remain slightly over the design target (see D-16).
 
 **Target:**
 
@@ -217,6 +221,7 @@ Run the balance tool after any of these:
 - A new or retired SKU, template, or background
 - A change to an economy or fuel constant
 - A change to charter or bounty pay rules
+- A change to share-market or commercial-credit catalog terms
 
 ```bash
 $GODOT --headless --path . --script res://scripts/tools/balance_report.gd -- --out /tmp/balance_tables.md
@@ -228,6 +233,9 @@ The run takes about 2 minutes and prints each context phase as it finishes. With
 | --- | --- |
 | A full-hold trade hop earns 1.5 to 3 times the best charter hop | Template earning power |
 | Freight earns at least half of passenger pay per GST hour | Charter pay |
+| Principal stake roughly one starting kit; dividends under a quarter of a passenger hop | Share dealing and shareholder income |
+| Interest on one max advance to term under one passenger hop | Commercial credit |
+| Value(R) from the P111 charter sample | Reputation time-value |
 | No strictly dominated SKU without a recorded reason | Strictly dominated modules |
 | Every SKU within 0.7 to 1.4 of its curve, flags aside | Module price curves, price-curve outliers |
 | Weapon damage per second within its mount band | Weapons, weapon mount tiers |
