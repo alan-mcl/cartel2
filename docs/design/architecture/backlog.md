@@ -24,11 +24,7 @@ way more random encounters
 
 ## Balance
 
-From [balance_pass_2026-12.md](../../reports/balance_pass_2026-12.md). Targets in [balance.md](../content/balance.md). Suggested order: D-20. D-14–D-19 are done.
-
-| ID | Area | Sev | Desc |
-|----|------|-----|------|
-|D20|balance|low|Template earning-power 1-hop charter column reads 0 for most hulls while Charter pay median 1-hop is d905. Tighten feasibility / board aggregation in `BalanceMetrics`|
+From [balance_pass_2026-12.md](../../reports/balance_pass_2026-12.md). Targets in [balance.md](../content/balance.md). December balance items D-13–D-20 are done.
 
 ## Addenda
 

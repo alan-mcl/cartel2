@@ -38,6 +38,7 @@ static func run(runner: TestRunner) -> void:
 	_test_hoisted_offer_checks(runner, catalog)
 	_test_attack_drone_hull_dps(runner, catalog)
 	_test_price_curve_residual_band(runner, catalog)
+	_test_template_charter_aggregation(runner, catalog)
 	_test_sections(runner, catalog)
 
 
@@ -175,6 +176,34 @@ static func _test_price_curve_residual_band(runner: TestRunner, catalog: Catalog
 				"balance: %s %s residual %.3f inside 0.7–1.4" % [group, point.get("id", "?"), ratio]
 			)
 	runner.check(checked >= 1, "balance: residual band saw life_support, cargo, or fuel curves")
+
+
+## Empty boards stay out of template charter medians (same rule as Value(R)).
+static func _test_template_charter_aggregation(runner: TestRunner, catalog: Catalog) -> void:
+	var options := QUICK_OPTIONS.duplicate()
+	options["phases"] = ["charters", "templates", "earnings"]
+	var ctx := BalanceMetrics.build_context(catalog, options)
+	var by_id := {}
+	for probe_variant in ctx["templates"]:
+		var probe: Dictionary = probe_variant
+		by_id[str(probe.get("id", ""))] = probe
+	runner.check(by_id.has("pegasus_p101"), "balance: P101 template present for charter aggregation")
+	runner.check(by_id.has("blackbird_bb_10r"), "balance: Blackbird 10R present for charter aggregation")
+	if by_id.has("pegasus_p101"):
+		var hauler: Dictionary = by_id["pegasus_p101"]
+		var hauler_one := float((hauler.get("earnings", {}) as Dictionary).get("charter_one_hop", 0.0))
+		runner.check(
+			hauler_one > 0.0,
+			"balance: P101 best 1-hop charter > 0 when empty boards are omitted (%.0f)" % hauler_one
+		)
+	if by_id.has("blackbird_bb_10r"):
+		var scout: Dictionary = by_id["blackbird_bb_10r"]
+		var scout_one := float((scout.get("earnings", {}) as Dictionary).get("charter_one_hop", -1.0))
+		runner.check_eq(
+			scout_one,
+			0.0,
+			"balance: Blackbird 10R best 1-hop charter stays 0 (no feasible charter work)"
+		)
 
 
 static func _test_cell_format(runner: TestRunner) -> void:

@@ -334,8 +334,10 @@ static func template_earnings_section(ctx: Dictionary) -> Dictionary:
 			+ " fill. The lot is the hold, capped by the fresh-day book: the origin's buy quantity and"
 			+ " the destination's sell quantity. Credits are unlimited. Charter columns"
 			+ " are medians over sampled boards of the best single offer the hull passes"
-			+ " `evaluate_offer_for_ship` for, at reputation 0. Typical run is the best 1-hop charter,"
-			+ " or the median bounty pay for an armed hull when that is higher.",
+			+ " `evaluate_offer_for_ship` for, at reputation 0. Boards with no feasible offer are"
+			+ " omitted (same rule as Value(R)); a zero means the hull never flies that class of"
+			+ " work in the sample. Typical run is the best 1-hop charter, or the median bounty pay"
+			+ " for an armed hull when that is higher.",
 		]
 	)
 
@@ -2201,6 +2203,8 @@ static func _template_charters(ctx: Dictionary, probe: Dictionary) -> Dictionary
 		var board: Dictionary = board_variant
 		var best_one := 0
 		var best_rate := 0.0
+		var any_one_hop := false
+		var any_feasible := false
 		for kind in ["passenger", "freight"]:
 			for offer_variant in board[kind]:
 				var offer: Dictionary = offer_variant
@@ -2210,11 +2214,16 @@ static func _template_charters(ctx: Dictionary, probe: Dictionary) -> Dictionary
 					continue
 				var reward := int(offer.get("reward", 0))
 				var hops := maxi(1, int(offer.get("hops", 1)))
+				any_feasible = true
 				if hops == 1:
+					any_one_hop = true
 					best_one = maxi(best_one, reward)
 				best_rate = maxf(best_rate, float(reward) / float(hops))
-		one_hop.append(best_one)
-		per_hop.append(best_rate)
+		## Boards with no offer the hull can fly stay out of the median (same rule as Value(R)).
+		if any_one_hop:
+			one_hop.append(best_one)
+		if any_feasible:
+			per_hop.append(best_rate)
 	return {"one_hop": _median(one_hop), "per_hop": _median(per_hop)}
 
 

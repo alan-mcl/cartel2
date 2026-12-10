@@ -1,13 +1,13 @@
 # Balance pass, December 2026
 
-This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). The open finding is backlog item D-20 in [backlog.md](../design/architecture/backlog.md). D-13 through D-19 are done.
+This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). December balance backlog items D-13 through D-20 are done.
 
 | Item | Value |
 | --- | --- |
-| Generated against | Catalog after D-19 price-curve premiums, 10 December 2026 |
-| Follow-on | D-19 prices life-support and cargo flags as stated premiums, splits fuel curves by chemistry, and nudges residual outliers into 0.7–1.4. Tables regenerated. |
+| Generated against | Catalog after D-20 template charter aggregation, 10 December 2026 |
+| Follow-on | D-20 omits empty boards from template charter medians (same rule as Value(R)). Tables regenerated. |
 | Excluded | The Tester background and its kit. They are test-only content and get no recommendations. |
-| Scope | Recommendations for open items; D-13–D-19 recorded as applied. |
+| Scope | D-13–D-20 recorded as applied; no open December balance findings. |
 
 ## Summary
 
@@ -21,10 +21,11 @@ October's critical bugs are largely gone. Trade no longer multiplies charters by
 6. **D-18 done as collateral.** Lancer 2SV / 2ST / 25S trade payback fell into the 10–30 hop band when book-limited income rose with the D-14/D-15 retune.
 7. **D-16 done.** Outlaw and Researcher start values are d25,989 and d25,979 after modest Wolff / Lancer chassis list cuts (Outlaw + Value(5) ≈ d25,996).
 8. **D-19 done.** Life-support and cargo residuals sit in 0.7–1.4 after stated flag premiums; fuel curves split by `fuel_type`.
+9. **D-20 done.** Template Best 1-hop charter omits boards with no feasible offer; haulers show conditional pay instead of collapsing to 0.
 
 | # | Finding | Severity | Fix | Backlog |
 | --- | --- | --- | --- | --- |
-| 1 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| - | Template 1-hop charter aggregation | Pass | Skip empty boards (D-20) | — |
 | - | Price-curve residuals in 0.7–1.4 after premiums | Pass | Stated LS/cargo premiums + fuel|type (D-19) | — |
 | - | Mothership bounty completion / keep | Pass | Nested attack DPS + Helios laser (D-17) | — |
 | - | Outlaw / Researcher start ≤ d26,000 | Pass | Chassis list cuts (D-16) | — |
@@ -53,7 +54,7 @@ Read the numbers with these limits:
 
 - **Credits per hop** remains the yardstick. Real minutes per hop are still unmeasured.
 - **Trade** is book-capped on a fresh-day board; credits are unlimited.
-- **Charter columns on templates** still median the best single feasible offer per board at reputation 0. Many hulls show a zero 1-hop charter median while the global passenger board does not; treat the Charter pay table as the charter benchmark.
+- **Charter columns on templates** median the best single feasible offer per board at reputation 0, omitting boards with no feasible work (same rule as Value(R) after D-20). A zero means the hull never flies that class of work in the sample. The Charter pay table remains the pooled posted-reward benchmark (d905).
 - **Value(R)** skips boards with no feasible offer. After D-13 the P111 has five passenger seats; gated D(G) steps stay small because premium roles rarely beat the ungated median.
 - **Credit overdue** with a full wallet clears principal installments before the overdue day, so the “7d +1 overdue” column matches the on-time 7-day interest when the advance is serviced.
 
@@ -129,9 +130,9 @@ Every template's full load sits inside its mass limit. Power margins stay non-ne
 
 Life support and cargo now fit an unflagged spine and multiply by stated flag premiums (`ls_habitat` 2.2, `ls_comfort` 1.5, `ls_luxury` 4.5; hold flags `secure_cargo` 2.0, `military_grade` 3.0, `compute_integrated` 4.0, `refrigerated` 1.8, `biohazard` 2.4, `life_support_integrated` 2.4). Fuel tanks curve by chemistry. Residual ratios for those groups sit inside 0.7–1.4; the outlier gate matches the design band. A few comfort and bonded-hold list prices were nudged so unexplained residuals cleared without compressing Helios luxury cabin prices.
 
-### 8. Template 1-hop charter column (Low)
+### 8. Template 1-hop charter column (Pass — D-20)
 
-Most template rows show **0** best 1-hop charter while Charter pay reports a median 1-hop passenger reward of **d905** and freight stacked pay of **d397 per GST hour** (above half of passenger d240 per GST hour). The template walk's board median is sparse for many fits. Prefer the Charter pay table until the template aggregation is tightened.
+Template Best 1-hop charter now omits habitat-days with no feasible offer, matching Value(R). Haulers report conditional pay in the same ballpark as before the inclusive-zero collapse; combat and no-hold hulls that never take charters stay at 0. Charter pay still reports the pooled posted median (**d905**) and freight stacked pay (**d397 per GST hour**, above half of passenger **d240**).
 
 ## Systems that pass
 
@@ -161,4 +162,4 @@ Interest on one maximum advance held to term stays under one median passenger ho
 3. ~~**D-16**~~ — Done: Outlaw and Researcher start ≤ d26,000 via Wolff / Lancer chassis list cuts.
 4. ~~**D-17**~~ — Done: credit attack-drone nested DPS; Mothership Helios laser + Hornet hunter row passes keep.
 5. ~~**D-19**~~ — Done: stated LS/cargo premiums, fuel|type curves, residual band clean.
-6. **D-20** — Optionally tighten the template 1-hop charter aggregation in the balance tool.
+6. ~~**D-20**~~ — Done: template charter medians omit empty boards.

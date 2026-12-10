@@ -232,7 +232,7 @@ The run takes about 2 minutes and prints each context phase as it finishes. With
 
 | Target | Table in the tool's output |
 | --- | --- |
-| A full-hold trade hop earns 1.5 to 3 times the best charter hop | Template earning power |
+| A full-hold trade hop earns 1.5 to 3 times the best charter hop | Template earning power (charter columns omit boards with no feasible offer, same rule as Value(R)) |
 | Freight earns at least half of passenger pay per GST hour | Charter pay |
 | Principal stake roughly one starting kit; dividends under a quarter of a passenger hop | Share dealing and shareholder income |
 | Interest on one max advance to term under one passenger hop | Commercial credit |
@@ -250,7 +250,7 @@ The run takes about 2 minutes and prints each context phase as it finishes. With
 
 **Guard rails as tests.**
 
-- `tests/test_balance_metrics.gd` asserts the no-strip-profit invariant, the tool's structure, and that life-support, cargo, and fuel-type residual ratios stay inside 0.7–1.4 after stated premiums.
+- `tests/test_balance_metrics.gd` asserts the no-strip-profit invariant, the tool's structure, life-support/cargo/fuel-type residual ratios inside 0.7–1.4 after stated premiums, and that template charter medians omit empty boards (hauler 1-hop > 0; no-charter combat hull stays 0).
 - `tests/test_career.gd` asserts the starting nett-worth bands, and that profit stays the ranking column.
 - `tests/test_assembler.gd` asserts that every template's full load is within its mass limit, that seeding skips rounds no fitted weapon fires, and that rearm bills the ammunition cost times the local index.
 - `tests/test_fuel.gd` asserts that an antimatter tank stores the bunker plus 5% of its rated capacity, and that every template's mid-price refill stays within 20% of its used price.
