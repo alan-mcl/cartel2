@@ -21,11 +21,6 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 |F5|ui|med|remove remaining placeholder art (orbital SVG fillers, volatile props, retrieval kit)|
 way more random encounters
 
-
-## Balance
-
-From [balance_pass_2026-12.md](../../reports/balance_pass_2026-12.md). Targets in [balance.md](../content/balance.md). December balance items D-13–D-20 are done.
-
 ## Addenda
 
 ### Unused celebrity pilot and ship names
