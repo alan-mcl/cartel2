@@ -396,7 +396,7 @@
     "id": "wolff_mothership",
     "name": "Wolff Mothership",
     "maker": "Bayes Inc",
-    "description": "A specialist drone host on the Wolff frame: Bellatrix fusion, Hermes N6, and four weapon-hardpoint bays carrying only airframes. Scout, screen, sample, and strike by swapping the active slot; only one bird flies at a time.",
+    "description": "A specialist drone host on the Wolff frame: Bellatrix fusion, Hermes N6, three hardpoint bays (convoy screen, retrieval sampler, and a heavy Hornet strike bay), and a Helios light laser for when the airframes are spent. Scout, screen, sample, and strike by swapping the active bay; only one bird flies at a time.",
     "chassis": "wolff_chassis",
     "modules": [
       "gi_utility_fusion_55",
@@ -405,7 +405,7 @@
       "oc_workhorse_lungs",
       "hg_hermes_n6",
       "vessel_registration_beacon",
-      "merc_lark_survey",
+      "hw_helios_light_laser",
       "ca_convoy_screen",
       "bio_vial_sample",
       "go_hornet_bay",

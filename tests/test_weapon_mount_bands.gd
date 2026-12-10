@@ -15,7 +15,9 @@ static func run(runner: TestRunner) -> void:
 	var min_hull := _min_unarmoured_template_hull(catalog)
 	runner.check(min_hull > 0.0, "weapon bands: min unarmoured hull hits")
 	for def in catalog.list_modules("weapon"):
-		if def.weapon_type == "cyber":
+		# Cyber has no hull DPS. Attack drones report nested-gun DPS under the bay's mount,
+		# which is not the mount-band curve (see BalanceMetrics.mount_tiers_section).
+		if def.weapon_type == "cyber" or def.weapon_type == "drone":
 			continue
 		var stats: Dictionary = weapons.get(def.id, {})
 		var hull_dps := float(stats.get("hull_dps", 0.0))

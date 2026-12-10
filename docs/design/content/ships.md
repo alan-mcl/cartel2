@@ -145,7 +145,7 @@ Bulk freighter trim: ten-tonne hold, habitat bunks, fusion drive, and one light 
 
 ### Mothership
 
-The **Mothership** is a drone-focused trim: fusion drive, Hermes N6, and all four weapon hardpoints fitted with drone bays only (survey puck, convoy screen, retrieval sampler, and a heavy Hornet strike bay). No cargo and no fixed gun; one airframe deploys at a time.
+The **Mothership** is a drone-focused trim: fusion drive, Hermes N6, three hardpoint bays (convoy screen, retrieval sampler with sensor listen, and a heavy Hornet strike bay), and a Helios light laser for when the airframes are spent. The bays cover attack, defence, retrieval, and sensor work; one airframe deploys at a time. No cargo hold.
 
 ---
 
@@ -298,7 +298,7 @@ Flight behaviour uses derived thrust, speed, and maneuver from assembled modules
 | `flare_on_ss`, `flare_on_sk`, `flare_on_cx` | `flare_on_chassis` | SS = player default; SK = gravitic + turbo laser; CX = unarmed courier |
 | `pegasus_p101`, `p103`, `p103a`, `p105`–`p115` | `pegasus_chassis` | P103a = law-enforcement antimatter + plasma; P105–P115 = role trims |
 | `krypton_k2`, `krypton_k3`, `krypton_k4`, `krypton_k5` | `krypton_chassis` | K2 fusion / K3 antimatter / K4 passenger / K5 Quiet Cabin limo |
-| `wolff_warrior`, `wolff_gladius`, `wolff_bastion`, `wolff_logistico`, `wolff_mothership` | `wolff_chassis` | Bastion = armed freighter; Logistico = bulk hold; Mothership = all-drone weapon fit |
+| `wolff_warrior`, `wolff_gladius`, `wolff_bastion`, `wolff_logistico`, `wolff_mothership` | `wolff_chassis` | Bastion = armed freighter; Logistico = bulk hold; Mothership = drone host + light laser |
 | `dragon_bronze`, `dragon_gold`, `dragon_post` | `dragon_chassis` | Gold/Post = alpha hyperdrive |
 | `juno_1030`, `1045`, `1060`, `1088`, `1090`, `juno_1095_jsf` | `juno_chassis` | 1030 unarmed cargo; scouts 1045–1095-JSF |
 | `silhouette_mk8`, `silhouette_mk6`, `silhouette_warden` | `silhouette_chassis` | Mk8 contract fighter; Warden picket |

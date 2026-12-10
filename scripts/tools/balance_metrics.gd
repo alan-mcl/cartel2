@@ -718,6 +718,9 @@ static func mount_tiers_section(ctx: Dictionary) -> Dictionary:
 			var hull_dps := float(stats["hull_dps"])
 			if hull_dps <= 0.0:
 				continue
+			# Nested attack-drone DPS is scored under the bay mount; keep mount medians on guns.
+			if str(stats.get("weapon_type", "")) == "drone":
+				continue
 			costs.append(int(stats["cost"]))
 			dps.append(hull_dps)
 			if best_dps.is_empty() or hull_dps > float(best_dps["hull_dps"]):
@@ -737,7 +740,12 @@ static func mount_tiers_section(ctx: Dictionary) -> Dictionary:
 		"mount_tiers",
 		"Weapon mount tiers",
 		["Mount", "Weapons", "Median cost", "Median hull DPS", "Highest hull DPS", "Best hull DPS per 1,000 d"],
-		rows
+		rows,
+		[
+			"Medians and best-value columns skip cyber (0 hull DPS) and drone bays whose hull DPS"
+			+ " comes from a nested `attack_weapon_id`. The Weapons count still includes every SKU"
+			+ " on that mount.",
+		]
 	)
 
 
@@ -1701,19 +1709,22 @@ static func _build_weapon_stats(ctx: Dictionary) -> Dictionary:
 
 
 ## One trigger pull through the real weapon tick, resolved against `bare` and `armoured`.
+## Attack drone bays probe their nested `attack_weapon_id` for volley DPS while keeping bay identity.
 static func weapon_stats(
 	catalog: Catalog,
 	weapon: ModuleDef,
 	bare: AssembledShip,
 	armoured: AssembledShip
 ) -> Dictionary:
+	var probe := DroneRuntime.effective_attack_module(catalog, weapon)
 	var mount := str(ShipAssembler.module_mounts(weapon)[0])
-	var slot := "%s_1" % mount
+	var probe_mount := str(ShipAssembler.module_mounts(probe)[0])
+	var slot := "%s_1" % probe_mount
 	var host := OwnedShip.new()
 	host.id = "weapon_probe_%s" % weapon.id
 	host.chassis_id = _probe_chassis_id(catalog)
-	host.modules = [{"slot": slot, "module_id": weapon.id}]
-	var ammo_id := weapon.ammunition_type
+	host.modules = [{"slot": slot, "module_id": probe.id}]
+	var ammo_id := probe.ammunition_type
 	if not ammo_id.is_empty():
 		host.ammunition = {ammo_id: 1000.0}
 	var assembled := ShipAssembler.assemble_owned(catalog, host)
@@ -1728,7 +1739,7 @@ static func weapon_stats(
 	var raw := 0.0
 	for packets in volley:
 		raw += ShipCombat.sum_packets(packets)
-	var cycle := ShipWeapons.fire_cycle_seconds(weapon)
+	var cycle := ShipWeapons.fire_cycle_seconds(probe)
 	var rate := 1.0 / cycle if cycle > 0.0 else 0.0
 	var bare_hit := _volley_damage(bare, ShipCombatState.from_assembled(bare), volley)
 	var armoured_hit := _volley_damage(armoured, ShipCombatState.from_assembled(armoured), volley)
@@ -1739,7 +1750,7 @@ static func weapon_stats(
 		if ammo != null:
 			ammo_cost = ammo.cost
 			ammo_mass = ammo.mass
-	var delivery := ShipCombat.delivery_type_from_module(weapon)
+	var delivery := ShipCombat.delivery_type_from_module(probe)
 	return {
 		"id": weapon.id,
 		"mount": mount,
@@ -1753,7 +1764,7 @@ static func weapon_stats(
 		"power_dps": float(bare_hit["power"]) * rate,
 		"compute_dps": float(bare_hit["compute"]) * rate,
 		"armoured_hull_dps": float(armoured_hit["hull"]) * rate,
-		"range": weapon.range,
+		"range": probe.range,
 		"rounds_per_shot": rounds,
 		"ammo_cost_per_shot": float(rounds) * ammo_cost,
 		"ammo_per_second": float(rounds) * rate,

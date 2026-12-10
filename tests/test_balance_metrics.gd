@@ -36,6 +36,7 @@ static func run(runner: TestRunner) -> void:
 	_test_markdown_alignment(runner)
 	_test_parts_sale_below_used_price(runner, catalog)
 	_test_hoisted_offer_checks(runner, catalog)
+	_test_attack_drone_hull_dps(runner, catalog)
 	_test_sections(runner, catalog)
 
 
@@ -168,6 +169,57 @@ static func _test_markdown_alignment(runner: TestRunner) -> void:
 	runner.check(text.contains("## Fixture"), "balance: section heading rendered")
 	runner.check(text.contains("| --- | ---: |"), "balance: numeric columns right-aligned")
 	runner.check(text.contains("| b | 2.50 |"), "balance: rows rendered through format_cell")
+
+
+## Attack bays credit nested guns for hull DPS; sensor-only bays stay at zero.
+static func _test_attack_drone_hull_dps(runner: TestRunner, catalog: Catalog) -> void:
+	var bare := AssembledShip.new()
+	var reference := BalanceMetrics._reference_armour(catalog)
+	var armoured: AssembledShip = reference.get("assembled", bare)
+	var hornet := catalog.get_module_def("go_hornet_bay")
+	var lark := catalog.get_module_def("merc_lark_survey")
+	runner.check(hornet != null and lark != null, "balance: drone SKUs present")
+	if hornet == null or lark == null:
+		return
+	var hornet_stats := BalanceMetrics.weapon_stats(catalog, hornet, bare, armoured)
+	var lark_stats := BalanceMetrics.weapon_stats(catalog, lark, bare, armoured)
+	runner.check(
+		float(hornet_stats.get("hull_dps", 0.0)) > 0.0,
+		"balance: Hornet bay credits nested attack weapon hull DPS"
+	)
+	runner.check_eq(
+		float(lark_stats.get("hull_dps", 0.0)),
+		0.0,
+		"balance: sensor-only Lark bay stays at zero hull DPS"
+	)
+	var ctx := BalanceMetrics.build_context(catalog, {
+		"phases": ["weapons", "templates"],
+	})
+	var mothership_best := 0.0
+	var mothership_id := ""
+	for probe_variant in ctx["templates"]:
+		var probe: Dictionary = probe_variant
+		if str(probe.get("id", "")) != "wolff_mothership":
+			continue
+		var best: Dictionary = probe.get("best_weapon", {})
+		mothership_best = float(best.get("hull_dps", 0.0))
+		mothership_id = str(best.get("id", ""))
+		break
+	runner.check(mothership_best > 0.0, "balance: Mothership best weapon has hull DPS")
+	runner.check(
+		mothership_id in ["go_hornet_bay", "hw_helios_light_laser"],
+		"balance: Mothership best weapon is Hornet or Helios laser (%s)" % mothership_id
+	)
+	var empty_threat := {"hull_scale": 1.0, "escort_count": 0}
+	var mothership_strength := BountyCharters.target_pay_strength(
+		catalog, "wolff_mothership", empty_threat
+	)
+	var unarmed_strength := BountyCharters.target_pay_strength(catalog, "lancer_2sd", empty_threat)
+	runner.check(
+		mothership_strength > unarmed_strength,
+		"balance: Mothership bounty strength above unarmed floor (%.3f > %.3f)"
+		% [mothership_strength, unarmed_strength]
+	)
 
 
 ## Stripping a used ship and selling the parts must never pay more than the ship cost.

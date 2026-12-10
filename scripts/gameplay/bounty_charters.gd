@@ -589,13 +589,14 @@ static func _template_best_hull_dps(catalog: Catalog, assembled: AssembledShip) 
 static func _weapon_hull_dps(catalog: Catalog, weapon: ModuleDef) -> float:
 	if _weapon_hull_dps_cache.has(weapon.id):
 		return float(_weapon_hull_dps_cache[weapon.id])
-	var mount := str(ShipAssembler.module_mounts(weapon)[0])
+	var probe := DroneRuntime.effective_attack_module(catalog, weapon)
+	var mount := str(ShipAssembler.module_mounts(probe)[0])
 	var slot := "%s_1" % mount
 	var host := OwnedShip.new()
 	host.id = "bounty_weapon_%s" % weapon.id
 	host.chassis_id = _probe_chassis_id(catalog)
-	host.modules = [{"slot": slot, "module_id": weapon.id}]
-	var ammo_id := weapon.ammunition_type
+	host.modules = [{"slot": slot, "module_id": probe.id}]
+	var ammo_id := probe.ammunition_type
 	if not ammo_id.is_empty():
 		host.ammunition = {ammo_id: 1000.0}
 	var assembled := ShipAssembler.assemble_owned(catalog, host)
@@ -607,12 +608,12 @@ static func _weapon_hull_dps(catalog: Catalog, weapon: ModuleDef) -> float:
 		volley.append((order_variant as Dictionary).get("packets", {}))
 	var bare := ShipAssembler.assemble_owned(catalog, host)
 	var state := ShipCombatState.from_assembled(bare)
-	var delivery := ShipCombat.delivery_type_from_module(weapon)
+	var delivery := ShipCombat.delivery_type_from_module(probe)
 	var hull_damage := 0.0
 	for packets in volley:
 		var hit := ShipCombat.resolve_hit(bare, state, delivery, packets)
 		hull_damage += float(hit.get("hull_damage", 0.0))
-	var cycle := ShipWeapons.fire_cycle_seconds(weapon)
+	var cycle := ShipWeapons.fire_cycle_seconds(probe)
 	var dps := 0.0 if cycle <= 0.0 else hull_damage / cycle
 	_weapon_hull_dps_cache[weapon.id] = dps
 	return dps

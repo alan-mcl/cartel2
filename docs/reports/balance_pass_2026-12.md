@@ -1,13 +1,13 @@
 # Balance pass, December 2026
 
-This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). Open findings are backlog items D-17, D-19, and D-20 in [backlog.md](../design/architecture/backlog.md). D-13 through D-16 and D-18 are done.
+This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). Open findings are backlog items D-19 and D-20 in [backlog.md](../design/architecture/backlog.md). D-13 through D-18 are done.
 
 | Item | Value |
 | --- | --- |
-| Generated against | Catalog after D-16 chassis trim, 10 December 2026 |
-| Follow-on | D-16 cuts `wolff_chassis` / `lancer_chassis` list price so Outlaw and Researcher sit in band. Tables regenerated. |
+| Generated against | Catalog after D-17 drone probe + Mothership laser, 10 December 2026 |
+| Follow-on | D-17 credits attack-drone nested weapons in metrics and fits a Helios light laser on the Mothership. Tables regenerated. |
 | Excluded | The Tester background and its kit. They are test-only content and get no recommendations. |
-| Scope | Recommendations for open items; D-13–D-16 and D-18 recorded as applied. |
+| Scope | Recommendations for open items; D-13–D-18 recorded as applied. |
 
 ## Summary
 
@@ -16,16 +16,16 @@ October's critical bugs are largely gone. Trade no longer multiplies charters by
 1. **D-14 done.** Book-limited trade sits in the 1.5–3× band: about **1.6× / 2.8× / 2.9×** on 4 t / 10 t / P105 against the median 1-hop passenger charter (d905).
 2. **D-15 done.** Unflagged picks rotate by hold (`advanced_raw_materials`, `energy`, `industrial_components`). Cross-day unflagged winners share the board instead of one SKU owning every hauler row.
 3. **Commercial credit and share dealing land inside the clarified targets** once the tool measures them. Principal stakes, dividends, dealing spread, loan interest, and Principal fares all pass. Day-one credit capacity is reported and stays out of start wealth.
-4. **The Wolff Mothership cannot complete bounties** with its survey-drone fit (0% completion in the hunter table).
+4. **D-17 done.** Attack-drone nested weapons now count for hull DPS; the Mothership Hornet bay completes bounties (**100%**, about **81%** kept at 25% hull damage) and ships a Helios light laser as airframe fallback.
 5. **D-13 done.** The P111 now carries a four-seat civic block beside the VitaCore luxury cabin (capacity 6). P is about 76.7–78.0; Value(5/8/25) are d7 / d11 / d33. Gated comfort work still does not beat the ungated median (D(15)–D(30) = 0), as in October.
 6. **D-18 done as collateral.** Lancer 2SV / 2ST / 25S trade payback fell into the 10–30 hop band when book-limited income rose with the D-14/D-15 retune.
 7. **D-16 done.** Outlaw and Researcher start values are d25,989 and d25,979 after modest Wolff / Lancer chassis list cuts (Outlaw + Value(5) ≈ d25,996).
 
 | # | Finding | Severity | Fix | Backlog |
 | --- | --- | --- | --- | --- |
-| 1 | Wolff Mothership bounty completion 0% | Medium | Data (weapon fit) or exclude from bounty roster | D-17 |
-| 2 | Price-curve outliers outside 0.7–1.4 remain | Medium | Data (flags priced, or curve groups split) | D-19 |
-| 3 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| 1 | Price-curve outliers outside 0.7–1.4 remain | Medium | Data (flags priced, or curve groups split) | D-19 |
+| 2 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| - | Mothership bounty completion / keep | Pass | Nested attack DPS + Helios laser (D-17) | — |
 | - | Outlaw / Researcher start ≤ d26,000 | Pass | Chassis list cuts (D-16) | — |
 | - | P105 trade band / unflagged diversification | Pass | Thin books + competing base prices (D-14 / D-15) | — |
 | - | Lancer trade payback 10–30 hops | Pass | Collateral of D-14 / D-15 (was D-18) | — |
@@ -105,11 +105,9 @@ The P111 now fits `gi_standard_civic_air` beside `prv_vitacore_l` (capacity 6, f
 
 D-16 cut `wolff_chassis` to d17,300 and `lancer_chassis` to d22,250. Outlaw cash and the d500 fine are unchanged. Day-one credit stays excluded from start value.
 
-### 5. Wolff Mothership bounty completion (Medium)
+### 5. Wolff Mothership bounty completion (D-17 done)
 
-The Mothership's best weapon in the probe is `merc_lark_survey` (0 hull DPS). Hunter completion is **0%**. Other new combat hulls (Juno 1095-JSF, Silhouette Warden, Pegasus P103a, Lancer 2SX, Blackbird line) complete and keep well above 60% after rearm and a 25% hull repair. Median bounty pay on the board is **d3,263**.
-
-**Recommendation.** Give the Mothership a hull-damage weapon for bounty work, or stop rolling it as a bounty target/hunter.
+The 0% hunter row was a probe gap: bay hosts launch without firing nested `attack_weapon_id` guns. Crediting that nested DPS makes `go_hornet_bay` the Mothership's best weapon (**22.2** hull DPS). Hunter completion is **100%** with about **81%** kept after rearm and a 25% hull repair. The light hardpoint now carries `hw_helios_light_laser` as airframe fallback; convoy screen, vial sample (retrieval + sensor), and Hornet still cover every drone capability. Median bounty pay on the board is about **d3,358**.
 
 ### 6. Lancer payback (D-18 done)
 
@@ -153,7 +151,7 @@ Interest on one maximum advance held to term stays under one median passenger ho
 ### Freight, bounty keep, fuel, repairs
 
 - Freight stacked pay **d397 / GST hour** ≥ half of passenger **d240 / GST hour**.
-- Every armed hunter that completes keeps **≥60%** after rearm and 25% hull repair (Mothership excepted; see finding 5).
+- Every armed hunter that completes keeps **≥60%** after rearm and 25% hull repair (Mothership included after D-17).
 - Mid-price refill ≤20% of used price on every template that burns fuel.
 - Repair rate **d30** per hull point at index 1.0; median yard about **d45** per point.
 
@@ -162,6 +160,6 @@ Interest on one maximum advance held to term stays under one median passenger ho
 1. ~~**D-13**~~ — Done: P111 civic life-support fit; Value(R) re-measured.
 2. ~~**D-14** / **D-15**~~ — Done: P105 trade ratio in 1.5–3×; unflagged best good rotates. Lancer payback (was **D-18**) fell into band with the same retune.
 3. ~~**D-16**~~ — Done: Outlaw and Researcher start ≤ d26,000 via Wolff / Lancer chassis list cuts.
-4. **D-17** — Retune the Mothership bounty fit.
+4. ~~**D-17**~~ — Done: credit attack-drone nested DPS; Mothership Helios laser + Hornet hunter row passes keep.
 5. **D-19** — Clean price-curve outliers where flags do not already explain them.
 6. **D-20** — Optionally tighten the template 1-hop charter aggregation in the balance tool.

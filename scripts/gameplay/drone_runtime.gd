@@ -22,6 +22,17 @@ static func is_drone_module(module_def: ModuleDef) -> bool:
 	return module_def != null and module_def.weapon_type == "drone"
 
 
+## Bay modules launch airframes; attack DPS comes from `attack_weapon_id`. Metrics and bounty
+## pay strength probe that nested gun so Hornet-style bays are not scored as zero hull DPS.
+static func effective_attack_module(catalog: Catalog, module_def: ModuleDef) -> ModuleDef:
+	if module_def == null or catalog == null:
+		return module_def
+	if not is_drone_module(module_def) or module_def.attack_weapon_id.is_empty():
+		return module_def
+	var nested := catalog.get_module_def(module_def.attack_weapon_id)
+	return nested if nested != null else module_def
+
+
 static func module_has_drone_capability(module_def: ModuleDef, capability: String) -> bool:
 	if module_def == null or capability.is_empty():
 		return false
