@@ -1,33 +1,33 @@
 # Balance pass, December 2026
 
-This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). Open findings are backlog items D-14 to D-20 in [backlog.md](../design/architecture/backlog.md). D-13 (P111 seats / Value(R)) is done.
+This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). Open findings are backlog items D-16, D-17, D-19, and D-20 in [backlog.md](../design/architecture/backlog.md). D-13 (P111 seats / Value(R)), D-14 / D-15 (trade band and unflagged diversification), and D-18 (Lancer payback, fixed with the trade retune) are done.
 
 | Item | Value |
 | --- | --- |
-| Generated against | Catalog after D-13 (P111 civic life-support fit), 10 December 2026 |
-| Follow-on | D-13 adds `gi_standard_civic_air` to the Pegasus P111. Tables regenerated. |
+| Generated against | Catalog after D-14 / D-15 trade retune, 10 December 2026 |
+| Follow-on | D-14/D-15 thin unflagged books and lift competing base prices; tables regenerated. D-13 P111 civic fit retained. |
 | Excluded | The Tester background and its kit. They are test-only content and get no recommendations. |
-| Scope | Recommendations for open items; D-13 applied as a catalog fit change. |
+| Scope | Recommendations for open items; D-13–D-15 and D-18 recorded as applied. |
 
 ## Summary
 
-October's critical bugs are largely gone. Trade no longer multiplies charters by tens, mass limits bind, ammunition restocks, antimatter refills sit under 20% of used price, and paid repairs ship at d30 per hull point. The new systems and hulls bring a shorter list of open misses.
+October's critical bugs are largely gone. Trade no longer multiplies charters by tens, mass limits bind, ammunition restocks, antimatter refills sit under 20% of used price, and paid repairs ship at d30 per hull point. The December pass closes the P105 trade overshoot and the unflagged monopoly.
 
-1. **The Pegasus P105 still overshoots the trade band.** Book-limited trade on that 20 t hold is about **4.6×** the median 1-hop passenger charter (d4,150 against d905). Four-tonne hulls sit near **1.0×**, so clamping the P105 into 1.5–3× without dropping the small holds under 1.5× remains the open trade problem.
-2. **`advanced_raw_materials` dominates unflagged trade.** It is the trade pick on every measured hauler. Compute cores stay the densest good (d1,283 per tonne) but need `compute_integrated`.
+1. **D-14 done.** Book-limited trade sits in the 1.5–3× band: about **1.6× / 2.8× / 2.9×** on 4 t / 10 t / P105 against the median 1-hop passenger charter (d905).
+2. **D-15 done.** Unflagged picks rotate by hold (`advanced_raw_materials`, `energy`, `industrial_components`). Cross-day unflagged winners share the board instead of one SKU owning every hauler row.
 3. **Commercial credit and share dealing land inside the clarified targets** once the tool measures them. Principal stakes, dividends, dealing spread, loan interest, and Principal fares all pass. Day-one credit capacity is reported and stays out of start wealth.
-4. **The Wolff Mothership cannot complete bounties** with its survey-drone fit (0% completion in the hunter table). Several new Lancer trades sit above the 30-hop payback ceiling.
+4. **The Wolff Mothership cannot complete bounties** with its survey-drone fit (0% completion in the hunter table).
 5. **D-13 done.** The P111 now carries a four-seat civic block beside the VitaCore luxury cabin (capacity 6). P is about 76.7–78.0; Value(5/8/25) are d7 / d11 / d33. Gated comfort work still does not beat the ungated median (D(15)–D(30) = 0), as in October.
+6. **D-18 done as collateral.** Lancer 2SV / 2ST / 25S trade payback fell into the 10–30 hop band when book-limited income rose with the D-14/D-15 retune.
 
 | # | Finding | Severity | Fix | Backlog |
 | --- | --- | --- | --- | --- |
-| 1 | P105 trade about 4.6× charter; 4 t hulls near 1.0× | High | Data (margins / book), without breaking the 4 t floor | D-14 |
-| 2 | `advanced_raw_materials` is the usual unflagged best | Medium | Data (commodity margins or mass) | D-15 |
-| 3 | Outlaw and Researcher start value above d26,000 | Medium | Data (credits or kit cuts) | D-16 |
-| 4 | Wolff Mothership bounty completion 0% | Medium | Data (weapon fit) or exclude from bounty roster | D-17 |
-| 5 | Lancer trade payback above 30 hops | Medium | Data (used price or trade income) | D-18 |
-| 6 | Price-curve outliers outside 0.7–1.4 remain | Medium | Data (flags priced, or curve groups split) | D-19 |
-| 7 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| 1 | Outlaw and Researcher start value above d26,000 | Medium | Data (credits or kit cuts) | D-16 |
+| 2 | Wolff Mothership bounty completion 0% | Medium | Data (weapon fit) or exclude from bounty roster | D-17 |
+| 3 | Price-curve outliers outside 0.7–1.4 remain | Medium | Data (flags priced, or curve groups split) | D-19 |
+| 4 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| - | P105 trade band / unflagged diversification | Pass | Thin books + competing base prices (D-14 / D-15) | — |
+| - | Lancer trade payback 10–30 hops | Pass | Collateral of D-14 / D-15 (was D-18) | — |
 | - | P111 seats / Value(R) sample | Pass | Civic block on P111 (D-13) | — |
 | - | Shares, credit interest, freight ≥ half passenger, weapons, fuel, mass, power, bounty keep | Pass | — | — |
 
@@ -57,25 +57,21 @@ Read the numbers with these limits:
 
 ## Findings
 
-### 1. P105 trade still above the 1.5–3× band (High)
+### 1. P105 trade band restored (D-14 done)
 
 Against the median 1-hop passenger charter (d905):
 
 | Hull | Trade per hop | Ratio to d905 |
 | --- | ---: | ---: |
-| Flare-ON SS / Juno 1088 / Krypton K3 (4 t) | 908 | 1.0× |
-| Pegasus P101 / P103 / Krypton K2 (10 t) | 1,992 | 2.2× |
-| Pegasus P105 (20 t) | 4,150 | 4.6× |
+| Flare-ON SS / Juno 1088 / Krypton K3 (4 t) | 1,418 | 1.6× |
+| Pegasus P101 / P103 / Krypton K2 (10 t) | 2,545 | 2.8× |
+| Pegasus P105 (20 t) | 2,665 | 2.9× |
 
-The standing target wants 1.5–3× on a book-limited hold. The P105 remains high. Pulling it down with the same clamps that keep the 4 t hulls above 1.5× is still the open lever from October's trade work.
+Thinning unflagged books (especially `advanced_raw_materials`, `consumer_goods`, `energy`, and `industrial_components`) binds the 20 t hold before the 4 t floor. Raising competing unflagged base prices lifts the small holds above 1.5×. Special-hold premiums stay in band: luxury about 1.5× the best unflagged per tonne; compute cores about five times.
 
-**Recommendation.** Revisit book depth or unflagged margins so the P105 falls toward 3× without pushing the 4 t hulls under 1.5×. Special-hold premiums may stay higher.
+### 2. Unflagged best good rotates (D-15 done)
 
-### 2. One unflagged commodity dominates (Medium)
-
-`advanced_raw_materials` is the trade pick on every measured template with a hold. It wins on **86.7%** of days on its usual best route. Compute cores lead per tonne (d1,283) behind `compute_integrated`. Luxury goods and pharmaceuticals lead the flagged list.
-
-**Recommendation.** Flatten or diversify unflagged 1-hop margins so the best route rotates across days and hulls.
+Template trade picks now rotate by hold size: `advanced_raw_materials` on 4 t, `energy` on 10 t, `industrial_components` on the P105. Cross-day unflagged margin winners share the sample window across consumer goods, advanced raw materials, and industrial components instead of one SKU owning every hauler row.
 
 ### 3. Reputation time-value on the P111 (D-13 done)
 
@@ -116,22 +112,20 @@ The Mothership's best weapon in the probe is `merc_lark_survey` (0 hull DPS). Hu
 
 **Recommendation.** Give the Mothership a hull-damage weapon for bounty work, or stop rolling it as a bounty target/hunter.
 
-### 6. Lancer payback and other new hulls (Medium)
+### 6. Lancer payback (D-18 done)
 
-Trade payback on book-limited hops:
+Trade payback on book-limited hops after the D-14/D-15 income lift:
 
 | Template | Payback hops | Notes |
 | --- | ---: | --- |
-| Ave One / Ave X | ~10 | Pass; unarmed starter hulls |
-| Lancer 2SD | 28.8 | Inside 10–30 |
-| Lancer 2SV / 2ST / 25S | 31–35 | Above 30 |
+| Ave One / Ave X | ~6 | Pass; unarmed starter hulls |
+| Lancer 2SD | 18.5 | Inside 10–30 |
+| Lancer 2SV / 2ST / 25S | 20–23 | Inside 10–30 (was 31–35) |
 | Blackbird line | — | No hold; typical run is bounty pay |
-| Wolff Logistico | 12.3 | Pass; mid-price refill 19.1% of used price |
-| Juno 1095-JSF | — | Combat scout; antimatter refill 13.4% |
+| Wolff Logistico | 9.62 | Pass; mid-price refill still under 20% of used price |
+| Juno 1095-JSF | — | Combat scout; antimatter refill under 20% |
 
-Every template's full load sits inside its mass limit. Power margins stay non-negative with the engine on and while firing. No module is strictly dominated with signature counted. Weapon mount medians are **13.0 / 15.3 / 22.2** hull DPS (targets 10–14 / 15–20 / 22–30).
-
-**Recommendation.** Soften Lancer used prices or lift their book-limited trade income so payback returns to 10–30 hops. Leave sail Blackbirds' zero refill row as a sail quirk, not a miss.
+Every template's full load sits inside its mass limit. Power margins stay non-negative with the engine on and while firing. No module is strictly dominated with signature counted. Weapon mount medians stay in the design bands.
 
 ### 7. Price-curve outliers (Medium)
 
@@ -167,7 +161,7 @@ Interest on one maximum advance held to term stays under one median passenger ho
 ## Order of work
 
 1. ~~**D-13**~~ — Done: P111 civic life-support fit; Value(R) re-measured.
-2. **D-14** then **D-15** — Bring the P105 trade ratio into 1.5–3× without collapsing the 4 t floor; diversify the unflagged best good.
-3. **D-16**, **D-17**, **D-18** — Trim Outlaw and Researcher start value; retune the Mothership bounty fit; pull Lancer payback under 30 hops.
+2. ~~**D-14** / **D-15**~~ — Done: P105 trade ratio in 1.5–3×; unflagged best good rotates. Lancer payback (was **D-18**) fell into band with the same retune.
+3. **D-16**, **D-17** — Trim Outlaw and Researcher start value; retune the Mothership bounty fit.
 4. **D-19** — Clean price-curve outliers where flags do not already explain them.
 5. **D-20** — Optionally tighten the template 1-hop charter aggregation in the balance tool.

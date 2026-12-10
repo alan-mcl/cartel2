@@ -126,50 +126,50 @@ Trade per hop is the median, over the trade window, of the best 1-hop run the hu
 
 | Template | Used price | Trade per hop | Trade capital | Payback hops | Trade pick | Best 1-hop charter | Best charter per hop | Typical run |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
-| ave_one | 9,095 | 908 | 750 | 10.0 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
-| ave_x | 8,777 | 908 | 750 | 9.67 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
+| ave_one | 9,095 | 1,418 | 1,095 | 6.42 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
+| ave_x | 8,777 | 1,418 | 1,095 | 6.19 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
 | blackbird_bb_10r | 29,685 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | blackbird_bb_10s | 28,055 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | blackbird_bb_10x | 45,535 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | dragon_bronze | 21,697 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | dragon_gold | 35,285 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | dragon_post | 27,149 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| flare_on_cx | 12,235 | 908 | 750 | 13.5 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
+| flare_on_cx | 12,235 | 1,418 | 1,095 | 8.63 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
 | flare_on_sk | 22,095 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| flare_on_ss | 13,465 | 908 | 750 | 14.8 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| juno_1030 | 12,615 | 1,992 | 1,866 | 6.33 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
-| juno_1045 | 13,130 | 908 | 750 | 14.5 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| flare_on_ss | 13,465 | 1,418 | 1,095 | 9.50 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| juno_1030 | 12,615 | 2,545 | 1,899 | 4.96 | energy | 0.00 | 0.00 | 0.00 |
+| juno_1045 | 13,130 | 1,418 | 1,095 | 9.26 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
 | juno_1060 | 13,824 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| juno_1088 | 14,584 | 908 | 750 | 16.1 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| juno_1090 | 17,925 | 908 | 750 | 19.8 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| juno_1088 | 14,584 | 1,418 | 1,095 | 10.3 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| juno_1090 | 17,925 | 1,418 | 1,095 | 12.6 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
 | juno_1095_jsf | 26,060 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| krypton_k2 | 16,369 | 1,992 | 1,866 | 8.22 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| krypton_k3 | 21,190 | 908 | 750 | 23.3 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| krypton_k4 | 16,725 | 908 | 750 | 18.4 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| krypton_k2 | 16,369 | 2,545 | 1,899 | 6.43 | energy | 0.00 | 0.00 | 3,263 |
+| krypton_k3 | 21,190 | 1,418 | 1,095 | 14.9 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| krypton_k4 | 16,725 | 1,418 | 1,095 | 11.8 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
 | krypton_k5 | 18,425 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| lancer_25s | 32,070 | 908 | 750 | 35.3 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| lancer_2sd | 26,179 | 908 | 750 | 28.8 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
-| lancer_2st | 29,690 | 908 | 750 | 32.7 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| lancer_2sv | 28,515 | 908 | 750 | 31.4 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
+| lancer_25s | 32,070 | 1,418 | 1,095 | 22.6 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| lancer_2sd | 26,179 | 1,418 | 1,095 | 18.5 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
+| lancer_2st | 29,690 | 1,418 | 1,095 | 20.9 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| lancer_2sv | 28,515 | 1,418 | 1,095 | 20.1 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
 | lancer_2sx | 34,150 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | mantis_xf4400 | 22,455 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | mantis_xf5700 | 26,730 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | mantis_xf900 | 16,536 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| pegasus_p101 | 20,015 | 1,992 | 1,866 | 10.0 | advanced_raw_materials | 0.00 | 334 | 3,263 |
-| pegasus_p103 | 20,575 | 1,992 | 1,866 | 10.3 | advanced_raw_materials | 0.00 | 180 | 0.00 |
-| pegasus_p103a | 25,794 | 908 | 750 | 28.4 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
-| pegasus_p105 | 19,670 | 4,150 | 4,163 | 4.74 | advanced_raw_materials | 0.00 | 334 | 3,263 |
+| pegasus_p101 | 20,015 | 2,545 | 1,899 | 7.86 | energy | 0.00 | 334 | 3,263 |
+| pegasus_p103 | 20,575 | 2,545 | 1,899 | 8.08 | energy | 0.00 | 180 | 0.00 |
+| pegasus_p103a | 25,794 | 1,418 | 1,095 | 18.2 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| pegasus_p105 | 19,670 | 2,665 | 1,895 | 7.38 | industrial_components | 0.00 | 334 | 3,263 |
 | pegasus_p107 | 19,476 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | pegasus_p109 | 20,230 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | pegasus_p111 | 24,650 | 0.00 | 0.00 | - | - | 818 | 972 | 3,263 |
-| pegasus_p113 | 22,385 | 908 | 750 | 24.7 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| pegasus_p113 | 22,385 | 1,418 | 1,095 | 15.8 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
 | pegasus_p115 | 18,240 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 0.00 |
 | silhouette_mk6 | 19,232 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | silhouette_mk8 | 21,042 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 | silhouette_warden | 20,867 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| wolff_bastion | 26,170 | 1,992 | 1,866 | 13.1 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| wolff_bastion | 26,170 | 2,545 | 1,899 | 10.3 | energy | 0.00 | 0.00 | 3,263 |
 | wolff_gladius | 31,030 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
-| wolff_logistico | 24,495 | 1,992 | 1,866 | 12.3 | advanced_raw_materials | 0.00 | 0.00 | 3,263 |
+| wolff_logistico | 24,495 | 2,545 | 1,899 | 9.62 | energy | 0.00 | 0.00 | 3,263 |
 | wolff_mothership | 34,205 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 0.00 |
 | wolff_warrior | 26,649 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,263 |
 
@@ -179,52 +179,52 @@ The refit strips weapons, magazines, shields, armour, point defence, cyber defen
 
 | Template | Hold as built t | Refit hold t | Refit dry t | Loaded, full hold t | Limit t | Accel, full hold | Refit outlay | Trade per hop after refit | Launch blockers |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ave_one | 4.00 | 4.00 | 8.18 | 14.9 | 18.0 | 126 | 160 | 908 | 0 |
-| ave_x | 4.00 | 4.00 | 8.21 | 15.0 | 18.0 | 125 | 166 | 908 | 0 |
-| blackbird_bb_10r | 0.00 | 4.00 | 8.99 | 15.4 | 18.0 | 22.7 | -350 | 908 | 0 |
-| blackbird_bb_10s | 0.00 | 4.00 | 8.21 | 14.6 | 18.0 | 16.3 | -350 | 908 | 0 |
-| blackbird_bb_10x | 0.00 | 4.00 | 9.19 | 15.6 | 18.0 | 22.5 | -16,850 | 908 | 0 |
-| dragon_bronze | 0.00 | 10.0 | 14.9 | 31.6 | 36.0 | 82.4 | -480 | 1,992 | 0 |
-| dragon_gold | 0.00 | 14.0 | 17.7 | 32.5 | 36.0 | 123 | -8,798 | 2,822 | 0 |
-| dragon_post | 0.00 | 14.0 | 15.2 | 35.9 | 36.0 | 72.4 | -7,280 | 2,822 | 0 |
-| flare_on_cx | 4.00 | 4.00 | 8.07 | 14.8 | 18.0 | 176 | 160 | 908 | 0 |
+| ave_one | 4.00 | 4.00 | 8.18 | 14.9 | 18.0 | 126 | 160 | 1,418 | 0 |
+| ave_x | 4.00 | 4.00 | 8.21 | 15.0 | 18.0 | 125 | 166 | 1,418 | 0 |
+| blackbird_bb_10r | 0.00 | 4.00 | 8.99 | 15.4 | 18.0 | 22.7 | -350 | 1,418 | 0 |
+| blackbird_bb_10s | 0.00 | 4.00 | 8.21 | 14.6 | 18.0 | 16.3 | -350 | 1,418 | 0 |
+| blackbird_bb_10x | 0.00 | 4.00 | 9.19 | 15.6 | 18.0 | 22.5 | -16,850 | 1,418 | 0 |
+| dragon_bronze | 0.00 | 10.0 | 14.9 | 31.6 | 36.0 | 82.4 | -480 | 2,545 | 0 |
+| dragon_gold | 0.00 | 14.0 | 17.7 | 32.5 | 36.0 | 123 | -8,798 | 2,665 | 0 |
+| dragon_post | 0.00 | 14.0 | 15.2 | 35.9 | 36.0 | 72.4 | -7,280 | 2,665 | 0 |
+| flare_on_cx | 4.00 | 4.00 | 8.07 | 14.8 | 18.0 | 176 | 160 | 1,418 | 0 |
 | flare_on_sk | 0.00 | 0.00 | 9.12 | 11.5 | 18.0 | 260 | -2,160 | 0.00 | 0 |
-| flare_on_ss | 4.00 | 4.00 | 8.54 | 15.2 | 18.0 | 171 | -590 | 908 | 0 |
-| juno_1030 | 10.0 | 10.0 | 11.3 | 26.3 | 28.0 | 57.0 | 300 | 1,992 | 0 |
-| juno_1045 | 4.00 | 10.0 | 11.0 | 26.1 | 28.0 | 71.8 | -240 | 1,992 | 0 |
-| juno_1060 | 0.00 | 10.0 | 11.5 | 26.5 | 28.0 | 58.4 | 0 | 1,992 | 0 |
-| juno_1088 | 4.00 | 8.00 | 12.5 | 27.5 | 28.0 | 56.4 | -190 | 1,815 | 0 |
-| juno_1090 | 4.00 | 10.0 | 12.4 | 27.2 | 28.0 | 46.8 | -948 | 1,992 | 0 |
-| juno_1095_jsf | 0.00 | 10.0 | 13.4 | 26.2 | 28.0 | 155 | -4,968 | 1,992 | 0 |
-| krypton_k2 | 10.0 | 10.0 | 13.7 | 30.7 | 32.0 | 48.8 | -450 | 1,992 | 0 |
-| krypton_k3 | 4.00 | 4.00 | 15.3 | 22.1 | 32.0 | 181 | -590 | 908 | 0 |
-| krypton_k4 | 4.00 | 4.00 | 13.6 | 24.6 | 32.0 | 61.1 | -590 | 908 | 0 |
+| flare_on_ss | 4.00 | 4.00 | 8.54 | 15.2 | 18.0 | 171 | -590 | 1,418 | 0 |
+| juno_1030 | 10.0 | 10.0 | 11.3 | 26.3 | 28.0 | 57.0 | 300 | 2,545 | 0 |
+| juno_1045 | 4.00 | 10.0 | 11.0 | 26.1 | 28.0 | 71.8 | -240 | 2,545 | 0 |
+| juno_1060 | 0.00 | 10.0 | 11.5 | 26.5 | 28.0 | 58.4 | 0 | 2,545 | 0 |
+| juno_1088 | 4.00 | 8.00 | 12.5 | 27.5 | 28.0 | 56.4 | -190 | 2,430 | 0 |
+| juno_1090 | 4.00 | 10.0 | 12.4 | 27.2 | 28.0 | 46.8 | -948 | 2,545 | 0 |
+| juno_1095_jsf | 0.00 | 10.0 | 13.4 | 26.2 | 28.0 | 155 | -4,968 | 2,545 | 0 |
+| krypton_k2 | 10.0 | 10.0 | 13.7 | 30.7 | 32.0 | 48.8 | -450 | 2,545 | 0 |
+| krypton_k3 | 4.00 | 4.00 | 15.3 | 22.1 | 32.0 | 181 | -590 | 1,418 | 0 |
+| krypton_k4 | 4.00 | 4.00 | 13.6 | 24.6 | 32.0 | 61.1 | -590 | 1,418 | 0 |
 | krypton_k5 | 0.00 | 0.00 | 13.9 | 18.9 | 32.0 | 79.2 | -750 | 0.00 | 0 |
-| lancer_25s | 4.00 | 10.0 | 15.5 | 34.3 | 36.0 | 37.2 | -240 | 1,992 | 0 |
-| lancer_2sd | 4.00 | 14.0 | 13.4 | 34.4 | 36.0 | 43.6 | 910 | 2,822 | 0 |
-| lancer_2st | 4.00 | 14.0 | 14.3 | 35.3 | 36.0 | 42.5 | 160 | 2,822 | 0 |
-| lancer_2sv | 4.00 | 14.0 | 13.7 | 34.7 | 36.0 | 43.2 | 910 | 2,822 | 0 |
-| lancer_2sx | 0.00 | 14.0 | 14.9 | 33.6 | 36.0 | 77.4 | -2,240 | 2,822 | 0 |
-| mantis_xf4400 | 0.00 | 4.00 | 9.10 | 15.8 | 18.0 | 191 | -2,510 | 908 | 0 |
-| mantis_xf5700 | 0.00 | 4.00 | 9.75 | 16.4 | 18.0 | 248 | -5,360 | 908 | 0 |
-| mantis_xf900 | 0.00 | 4.00 | 7.80 | 16.8 | 18.0 | 125 | -350 | 908 | 0 |
-| pegasus_p101 | 10.0 | 20.0 | 17.8 | 44.8 | 48.0 | 33.5 | -603 | 4,150 | 0 |
-| pegasus_p103 | 10.0 | 20.0 | 17.9 | 44.9 | 48.0 | 33.4 | 165 | 4,150 | 0 |
-| pegasus_p103a | 4.00 | 24.0 | 20.5 | 47.3 | 48.0 | 83.2 | -743 | 4,980 | 0 |
-| pegasus_p105 | 20.0 | 20.0 | 17.7 | 46.7 | 48.0 | 32.1 | -315 | 4,150 | 0 |
-| pegasus_p107 | 0.00 | 24.0 | 16.7 | 45.7 | 48.0 | 32.9 | 745 | 4,980 | 0 |
-| pegasus_p109 | 0.00 | 24.0 | 15.9 | 47.0 | 48.0 | 42.0 | -1,895 | 4,980 | 0 |
-| pegasus_p111 | 0.00 | 14.0 | 19.0 | 40.0 | 48.0 | 37.5 | -3,560 | 2,822 | 0 |
-| pegasus_p113 | 4.00 | 20.0 | 18.6 | 45.6 | 48.0 | 32.9 | -2,547 | 4,150 | 0 |
-| pegasus_p115 | 0.00 | 24.0 | 17.6 | 46.6 | 48.0 | 32.2 | 1,495 | 4,980 | 0 |
-| silhouette_mk6 | 0.00 | 14.0 | 14.7 | 33.7 | 34.0 | 47.4 | -848 | 2,822 | 0 |
-| silhouette_mk8 | 0.00 | 10.0 | 14.7 | 29.7 | 34.0 | 61.1 | -2,658 | 1,992 | 0 |
-| silhouette_warden | 0.00 | 10.0 | 14.7 | 31.7 | 34.0 | 50.4 | -2,850 | 1,992 | 0 |
-| wolff_bastion | 10.0 | 14.0 | 20.1 | 40.8 | 42.0 | 69.8 | -1,748 | 2,822 | 0 |
-| wolff_gladius | 0.00 | 14.0 | 20.8 | 37.7 | 42.0 | 108 | -4,238 | 2,822 | 0 |
-| wolff_logistico | 10.0 | 14.0 | 19.8 | 40.5 | 42.0 | 70.5 | -50 | 2,822 | 0 |
-| wolff_mothership | 0.00 | 14.0 | 20.1 | 40.8 | 42.0 | 69.8 | -11,390 | 2,822 | 0 |
-| wolff_warrior | 0.00 | 18.0 | 20.2 | 40.9 | 42.0 | 94.8 | -838 | 3,652 | 0 |
+| lancer_25s | 4.00 | 10.0 | 15.5 | 34.3 | 36.0 | 37.2 | -240 | 2,545 | 0 |
+| lancer_2sd | 4.00 | 14.0 | 13.4 | 34.4 | 36.0 | 43.6 | 910 | 2,665 | 0 |
+| lancer_2st | 4.00 | 14.0 | 14.3 | 35.3 | 36.0 | 42.5 | 160 | 2,665 | 0 |
+| lancer_2sv | 4.00 | 14.0 | 13.7 | 34.7 | 36.0 | 43.2 | 910 | 2,665 | 0 |
+| lancer_2sx | 0.00 | 14.0 | 14.9 | 33.6 | 36.0 | 77.4 | -2,240 | 2,665 | 0 |
+| mantis_xf4400 | 0.00 | 4.00 | 9.10 | 15.8 | 18.0 | 191 | -2,510 | 1,418 | 0 |
+| mantis_xf5700 | 0.00 | 4.00 | 9.75 | 16.4 | 18.0 | 248 | -5,360 | 1,418 | 0 |
+| mantis_xf900 | 0.00 | 4.00 | 7.80 | 16.8 | 18.0 | 125 | -350 | 1,418 | 0 |
+| pegasus_p101 | 10.0 | 20.0 | 17.8 | 44.8 | 48.0 | 33.5 | -603 | 2,665 | 0 |
+| pegasus_p103 | 10.0 | 20.0 | 17.9 | 44.9 | 48.0 | 33.4 | 165 | 2,665 | 0 |
+| pegasus_p103a | 4.00 | 24.0 | 20.5 | 47.3 | 48.0 | 83.2 | -743 | 2,665 | 0 |
+| pegasus_p105 | 20.0 | 20.0 | 17.7 | 46.7 | 48.0 | 32.1 | -315 | 2,665 | 0 |
+| pegasus_p107 | 0.00 | 24.0 | 16.7 | 45.7 | 48.0 | 32.9 | 745 | 2,665 | 0 |
+| pegasus_p109 | 0.00 | 24.0 | 15.9 | 47.0 | 48.0 | 42.0 | -1,895 | 2,665 | 0 |
+| pegasus_p111 | 0.00 | 14.0 | 19.0 | 40.0 | 48.0 | 37.5 | -3,560 | 2,665 | 0 |
+| pegasus_p113 | 4.00 | 20.0 | 18.6 | 45.6 | 48.0 | 32.9 | -2,547 | 2,665 | 0 |
+| pegasus_p115 | 0.00 | 24.0 | 17.6 | 46.6 | 48.0 | 32.2 | 1,495 | 2,665 | 0 |
+| silhouette_mk6 | 0.00 | 14.0 | 14.7 | 33.7 | 34.0 | 47.4 | -848 | 2,665 | 0 |
+| silhouette_mk8 | 0.00 | 10.0 | 14.7 | 29.7 | 34.0 | 61.1 | -2,658 | 2,545 | 0 |
+| silhouette_warden | 0.00 | 10.0 | 14.7 | 31.7 | 34.0 | 50.4 | -2,850 | 2,545 | 0 |
+| wolff_bastion | 10.0 | 14.0 | 20.1 | 40.8 | 42.0 | 69.8 | -1,748 | 2,665 | 0 |
+| wolff_gladius | 0.00 | 14.0 | 20.8 | 37.7 | 42.0 | 108 | -4,238 | 2,665 | 0 |
+| wolff_logistico | 10.0 | 14.0 | 19.8 | 40.5 | 42.0 | 70.5 | -50 | 2,665 | 0 |
+| wolff_mothership | 0.00 | 14.0 | 20.1 | 40.8 | 42.0 | 69.8 | -11,390 | 2,665 | 0 |
+| wolff_warrior | 0.00 | 18.0 | 20.2 | 40.9 | 42.0 | 94.8 | -838 | 2,665 | 0 |
 
 ## Trade margins by commodity
 
@@ -232,15 +232,15 @@ Margins are `CommodityEconomy.sell_price` at the destination minus the buy quote
 
 | Commodity | Base price | Mass t | Hold flags | Best 1-hop margin | Per tonne | Return % | Usual best route | Days best % | Best margin per hop | Hops |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
-| compute_cores | 400 | 0.30 | compute_integrated | 385 | 1,283 | 129 | proxima > fennet | 63.3 | 385 | 1.00 |
-| luxury_goods | 280 | 0.50 | secure_cargo | 274 | 548 | 125 | new_carthage > fennet | 30.0 | 274 | 1.00 |
+| compute_cores | 535 | 0.30 | compute_integrated | 515 | 1,717 | 129 | proxima > fennet | 63.3 | 515 | 1.00 |
+| luxury_goods | 255 | 0.50 | secure_cargo | 250 | 500 | 125 | new_carthage > fennet | 30.0 | 250 | 1.00 |
 | pharmaceuticals | 180 | 0.40 | biohazard | 187 | 468 | 137 | tokirev > tycho | 20.0 | 187 | 1.00 |
-| advanced_raw_materials | 200 | 0.80 | none | 182 | 227 | 120 | new_carthage > fennet | 86.7 | 182 | 1.00 |
+| consumer_goods | 276 | 0.80 | none | 275 | 344 | 127 | bela > aurelia | 30.0 | 275 | 1.00 |
+| advanced_raw_materials | 300 | 0.80 | none | 272 | 340 | 120 | new_carthage > fennet | 86.7 | 272 | 1.00 |
+| energy | 250 | 1.00 | none | 254 | 254 | 133 | irasia > varda_iii | 20.0 | 254 | 1.00 |
 | military_goods | 250 | 1.00 | military_grade | 226 | 226 | 120 | proxima > titania | 60.0 | 226 | 1.00 |
+| industrial_components | 255 | 1.20 | none | 264 | 220 | 139 | tokirev > ursa_belt | 13.3 | 264 | 1.00 |
 | data | 220 | 0.20 | secure_cargo | 42.0 | 210 | 25.8 | proxima > titania | 10.0 | 42.0 | 1.00 |
-| consumer_goods | 90 | 0.80 | none | 89.5 | 112 | 128 | bela > aurelia | 30.0 | 89.5 | 1.00 |
-| industrial_components | 110 | 1.20 | none | 114 | 95.0 | 139 | tokirev > ursa_belt | 13.3 | 114 | 1.00 |
-| energy | 85 | 1.00 | none | 86.0 | 86.0 | 134 | tokirev > long_drift | 20.0 | 86.0 | 1.00 |
 | chemicals | 70 | 1.00 | biohazard | 56.0 | 56.0 | 107 | irasia > proxima | 23.3 | 56.0 | 1.00 |
 | food_products | 50 | 1.00 | refrigerated | 51.0 | 51.0 | 133 | fortuna > cocytus | 13.3 | 51.0 | 1.00 |
 | water_ice | 35 | 1.00 | refrigerated | 36.0 | 36.0 | 133 | horizon > alpha_disc | 16.7 | 36.0 | 1.00 |
@@ -252,21 +252,21 @@ Ranked by median margin per tonne per hop on the fresh-day board, before any boo
 
 | Commodity | From | To | Hops | Median margin | Per tonne | Per tonne per hop | 10th percentile | Days positive % |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| compute_cores | proxima | fennet | 1 | 380 | 1,268 | 1,268 | 344 | 100 |
-| compute_cores | new_carthage | fennet | 1 | 370 | 1,232 | 1,232 | 335 | 100 |
-| compute_cores | freediver | fennet | 1 | 329 | 1,097 | 1,097 | 282 | 100 |
-| compute_cores | swan | fennet | 1 | 324 | 1,080 | 1,080 | 276 | 100 |
-| compute_cores | titania | fennet | 1 | 324 | 1,080 | 1,080 | 287 | 100 |
-| compute_cores | junkers_world | fennet | 1 | 323 | 1,077 | 1,077 | 278 | 100 |
-| compute_cores | nostromo | fennet | 1 | 322 | 1,072 | 1,072 | 281 | 100 |
-| compute_cores | proxima | horizon | 1 | 319 | 1,063 | 1,063 | 276 | 100 |
-| compute_cores | tokirev | horizon | 1 | 314 | 1,048 | 1,048 | 306 | 100 |
-| compute_cores | fortuna | horizon | 1 | 312 | 1,042 | 1,042 | 267 | 100 |
-| compute_cores | eternum | fennet | 1 | 311 | 1,037 | 1,037 | 278 | 100 |
-| compute_cores | new_carthage | horizon | 1 | 306 | 1,018 | 1,018 | 274 | 100 |
-| compute_cores | nocturn | horizon | 1 | 279 | 930 | 930 | 215 | 100 |
-| compute_cores | tycho | horizon | 1 | 260 | 868 | 868 | 227 | 100 |
-| compute_cores | kb_station_iii | horizon | 1 | 260 | 865 | 865 | 230 | 100 |
+| compute_cores | proxima | fennet | 1 | 509 | 1,697 | 1,697 | 461 | 100 |
+| compute_cores | new_carthage | fennet | 1 | 494 | 1,648 | 1,648 | 449 | 100 |
+| compute_cores | freediver | fennet | 1 | 440 | 1,465 | 1,465 | 379 | 100 |
+| compute_cores | swan | fennet | 1 | 433 | 1,443 | 1,443 | 368 | 100 |
+| compute_cores | titania | fennet | 1 | 432 | 1,442 | 1,442 | 383 | 100 |
+| compute_cores | junkers_world | fennet | 1 | 432 | 1,438 | 1,438 | 371 | 100 |
+| compute_cores | nostromo | fennet | 1 | 430 | 1,432 | 1,432 | 375 | 100 |
+| compute_cores | proxima | horizon | 1 | 426 | 1,422 | 1,422 | 370 | 100 |
+| compute_cores | tokirev | horizon | 1 | 421 | 1,403 | 1,403 | 410 | 100 |
+| compute_cores | fortuna | horizon | 1 | 418 | 1,393 | 1,393 | 357 | 100 |
+| compute_cores | eternum | fennet | 1 | 416 | 1,388 | 1,388 | 370 | 100 |
+| compute_cores | new_carthage | horizon | 1 | 408 | 1,360 | 1,360 | 367 | 100 |
+| compute_cores | nocturn | horizon | 1 | 374 | 1,245 | 1,245 | 288 | 100 |
+| compute_cores | tycho | horizon | 1 | 348 | 1,162 | 1,162 | 304 | 100 |
+| compute_cores | kb_station_iii | horizon | 1 | 348 | 1,158 | 1,158 | 309 | 100 |
 
 ## Charter pay
 
@@ -494,8 +494,8 @@ Rates match `ShipAssembly` paid repair, scaled by the local industrial_component
 
 | Item | Value | Basis |
 | --- | --- | --- |
-| Index commodity base price | 110 | - |
-| Index at the cheapest, median, and dearest shipyard | 0.78 / 1.51 / 1.73 | irasia_habitat / proxima_habitat / fennet_habitat |
+| Index commodity base price | 255 | - |
+| Index at the cheapest, median, and dearest shipyard | 0.78 / 1.51 / 1.73 | tokirev_habitat / proxima_habitat / fennet_habitat |
 | Hull repair per point (cheapest / median / dearest) | 23 / 45 / 52 | ShipAssembly.REPAIR_HULL_PER_POINT times the local index |
 | Median chassis value per hull point | 600 | Chassis cost over chassis hits |
 | Repair price as a share of hull value | 0.05 | - |
@@ -510,18 +510,18 @@ Index quote is the median industrial_components buy quote in the shipyard's sect
 
 | Shipyard | Sector | Index quote | Index | Per hull point | Full repair, median hull |
 | --- | --- | ---: | ---: | ---: | ---: |
-| irasia_habitat | irasia | 86.0 | 0.78 | 23.5 | 516 |
-| tokirev_habitat | tokirev | 86.0 | 0.78 | 23.5 | 516 |
-| concordia_habitat | pelagos | 87.0 | 0.79 | 23.7 | 522 |
-| tycho_habitat | tycho | 99.5 | 0.90 | 27.1 | 597 |
-| ursa_belt_shipyard_habitat | ursa_belt_shipyard | 99.5 | 0.90 | 27.1 | 597 |
-| new_carthage_habitat | new_carthage | 166 | 1.51 | 45.3 | 996 |
-| proxima_habitat | proxima | 166 | 1.51 | 45.4 | 999 |
-| fortuna_habitat | fortuna | 168 | 1.53 | 45.8 | 1,008 |
-| horizon_habitat | horizon | 171 | 1.55 | 46.6 | 1,026 |
-| bela_orbital_habitat | bela | 172 | 1.56 | 46.9 | 1,032 |
-| titania_habitat | titania | 188 | 1.71 | 51.3 | 1,128 |
-| fennet_habitat | fennet | 190 | 1.73 | 51.8 | 1,140 |
+| tokirev_habitat | tokirev | 199 | 0.78 | 23.4 | 515 |
+| irasia_habitat | irasia | 200 | 0.78 | 23.5 | 516 |
+| concordia_habitat | pelagos | 202 | 0.79 | 23.8 | 523 |
+| tycho_habitat | tycho | 230 | 0.90 | 27.1 | 597 |
+| ursa_belt_shipyard_habitat | ursa_belt_shipyard | 230 | 0.90 | 27.1 | 597 |
+| new_carthage_habitat | new_carthage | 386 | 1.51 | 45.4 | 998 |
+| proxima_habitat | proxima | 386 | 1.51 | 45.4 | 999 |
+| fortuna_habitat | fortuna | 389 | 1.53 | 45.8 | 1,007 |
+| horizon_habitat | horizon | 396 | 1.55 | 46.6 | 1,026 |
+| bela_orbital_habitat | bela | 398 | 1.56 | 46.9 | 1,031 |
+| titania_habitat | titania | 436 | 1.71 | 51.4 | 1,130 |
+| fennet_habitat | fennet | 440 | 1.73 | 51.8 | 1,140 |
 
 ## Hull repair bills by template
 
@@ -534,47 +534,47 @@ Bills cover hull points only. Power and compute damage are priced separately in 
 | blackbird_bb_10r | 16 | 16 | 0 | 1,188 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
 | blackbird_bb_10s | 16 | 16 | 0 | 1,188 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
 | blackbird_bb_10x | 16 | 16 | 0 | 1,188 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
-| dragon_bronze | 36 | 24 | 12 | 667 | 66.7 | 409 | 981 | 844 | 1,635 | 1,865 | 3,263 | 0.50 |
-| dragon_gold | 36 | 24 | 12 | 667 | 66.7 | 409 | 981 | 844 | 1,635 | 1,865 | 3,263 | 0.50 |
-| dragon_post | 36 | 24 | 12 | 667 | 66.7 | 409 | 981 | 844 | 1,635 | 1,865 | 3,263 | 0.50 |
-| flare_on_cx | 18 | 18 | 0 | 444 | - | 204 | 490 | 422 | 817 | 933 | 0.00 | - |
-| flare_on_sk | 18 | 18 | 0 | 444 | - | 204 | 490 | 422 | 817 | 933 | 3,263 | 0.25 |
-| flare_on_ss | 18 | 18 | 0 | 444 | - | 204 | 490 | 422 | 817 | 933 | 3,263 | 0.25 |
-| juno_1030 | 20 | 20 | 0 | 500 | - | 227 | 545 | 469 | 908 | 1,036 | 0.00 | - |
-| juno_1045 | 20 | 20 | 0 | 500 | - | 227 | 545 | 469 | 908 | 1,036 | 3,263 | 0.28 |
-| juno_1060 | 20 | 20 | 0 | 500 | - | 227 | 545 | 469 | 908 | 1,036 | 3,263 | 0.28 |
-| juno_1088 | 20 | 20 | 0 | 500 | - | 227 | 545 | 469 | 908 | 1,036 | 3,263 | 0.28 |
-| juno_1090 | 20 | 20 | 0 | 500 | - | 227 | 545 | 469 | 908 | 1,036 | 3,263 | 0.28 |
-| juno_1095_jsf | 42 | 20 | 22 | 500 | 81.8 | 477 | 1,144 | 985 | 1,907 | 2,176 | 3,263 | 0.58 |
-| krypton_k2 | 22 | 22 | 0 | 545 | - | 250 | 599 | 516 | 999 | 1,140 | 3,263 | 0.31 |
-| krypton_k3 | 22 | 22 | 0 | 545 | - | 250 | 599 | 516 | 999 | 1,140 | 3,263 | 0.31 |
-| krypton_k4 | 22 | 22 | 0 | 545 | - | 250 | 599 | 516 | 999 | 1,140 | 3,263 | 0.31 |
-| krypton_k5 | 22 | 22 | 0 | 545 | - | 250 | 599 | 516 | 999 | 1,140 | 3,263 | 0.31 |
-| lancer_25s | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 516 | 999 | 1,140 | 3,263 | 0.31 |
-| lancer_2sd | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 516 | 999 | 1,140 | 0.00 | - |
-| lancer_2st | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 516 | 999 | 1,140 | 3,263 | 0.31 |
-| lancer_2sv | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 516 | 999 | 1,140 | 0.00 | - |
-| lancer_2sx | 34 | 22 | 12 | 1,045 | 66.7 | 386 | 926 | 797 | 1,544 | 1,762 | 3,263 | 0.47 |
+| dragon_bronze | 36 | 24 | 12 | 667 | 66.7 | 409 | 981 | 843 | 1,635 | 1,866 | 3,263 | 0.50 |
+| dragon_gold | 36 | 24 | 12 | 667 | 66.7 | 409 | 981 | 843 | 1,635 | 1,866 | 3,263 | 0.50 |
+| dragon_post | 36 | 24 | 12 | 667 | 66.7 | 409 | 981 | 843 | 1,635 | 1,866 | 3,263 | 0.50 |
+| flare_on_cx | 18 | 18 | 0 | 444 | - | 204 | 490 | 421 | 817 | 933 | 0.00 | - |
+| flare_on_sk | 18 | 18 | 0 | 444 | - | 204 | 490 | 421 | 817 | 933 | 3,263 | 0.25 |
+| flare_on_ss | 18 | 18 | 0 | 444 | - | 204 | 490 | 421 | 817 | 933 | 3,263 | 0.25 |
+| juno_1030 | 20 | 20 | 0 | 500 | - | 227 | 545 | 468 | 908 | 1,036 | 0.00 | - |
+| juno_1045 | 20 | 20 | 0 | 500 | - | 227 | 545 | 468 | 908 | 1,036 | 3,263 | 0.28 |
+| juno_1060 | 20 | 20 | 0 | 500 | - | 227 | 545 | 468 | 908 | 1,036 | 3,263 | 0.28 |
+| juno_1088 | 20 | 20 | 0 | 500 | - | 227 | 545 | 468 | 908 | 1,036 | 3,263 | 0.28 |
+| juno_1090 | 20 | 20 | 0 | 500 | - | 227 | 545 | 468 | 908 | 1,036 | 3,263 | 0.28 |
+| juno_1095_jsf | 42 | 20 | 22 | 500 | 81.8 | 477 | 1,144 | 983 | 1,907 | 2,177 | 3,263 | 0.58 |
+| krypton_k2 | 22 | 22 | 0 | 545 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
+| krypton_k3 | 22 | 22 | 0 | 545 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
+| krypton_k4 | 22 | 22 | 0 | 545 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
+| krypton_k5 | 22 | 22 | 0 | 545 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
+| lancer_25s | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
+| lancer_2sd | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 515 | 999 | 1,140 | 0.00 | - |
+| lancer_2st | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 515 | 999 | 1,140 | 3,263 | 0.31 |
+| lancer_2sv | 22 | 22 | 0 | 1,045 | - | 250 | 599 | 515 | 999 | 1,140 | 0.00 | - |
+| lancer_2sx | 34 | 22 | 12 | 1,045 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
 | mantis_xf4400 | 16 | 16 | 0 | 750 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
 | mantis_xf5700 | 16 | 16 | 0 | 750 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
 | mantis_xf900 | 16 | 16 | 0 | 750 | - | 182 | 436 | 375 | 727 | 829 | 3,263 | 0.22 |
-| pegasus_p101 | 40 | 28 | 12 | 536 | 66.7 | 454 | 1,090 | 938 | 1,816 | 2,073 | 3,263 | 0.56 |
-| pegasus_p103 | 40 | 28 | 12 | 536 | 66.7 | 454 | 1,090 | 938 | 1,816 | 2,073 | 0.00 | - |
-| pegasus_p103a | 28 | 28 | 0 | 536 | - | 318 | 763 | 657 | 1,271 | 1,451 | 3,263 | 0.39 |
-| pegasus_p105 | 28 | 28 | 0 | 536 | - | 318 | 763 | 657 | 1,271 | 1,451 | 3,263 | 0.39 |
-| pegasus_p107 | 28 | 28 | 0 | 536 | - | 318 | 763 | 657 | 1,271 | 1,451 | 3,263 | 0.39 |
-| pegasus_p109 | 40 | 28 | 12 | 536 | 66.7 | 454 | 1,090 | 938 | 1,816 | 2,073 | 3,263 | 0.56 |
-| pegasus_p111 | 28 | 28 | 0 | 536 | - | 318 | 763 | 657 | 1,271 | 1,451 | 3,263 | 0.39 |
-| pegasus_p113 | 40 | 28 | 12 | 536 | 66.7 | 454 | 1,090 | 938 | 1,816 | 2,073 | 3,263 | 0.56 |
-| pegasus_p115 | 28 | 28 | 0 | 536 | - | 318 | 763 | 657 | 1,271 | 1,451 | 0.00 | - |
-| silhouette_mk6 | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 797 | 1,544 | 1,762 | 3,263 | 0.47 |
-| silhouette_mk8 | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 797 | 1,544 | 1,762 | 3,263 | 0.47 |
-| silhouette_warden | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 797 | 1,544 | 1,762 | 3,263 | 0.47 |
-| wolff_bastion | 42 | 30 | 12 | 600 | 66.7 | 477 | 1,144 | 985 | 1,907 | 2,176 | 3,263 | 0.58 |
-| wolff_gladius | 52 | 30 | 22 | 600 | 81.8 | 590 | 1,417 | 1,220 | 2,361 | 2,695 | 3,263 | 0.72 |
-| wolff_logistico | 30 | 30 | 0 | 600 | - | 341 | 817 | 704 | 1,362 | 1,555 | 3,263 | 0.42 |
-| wolff_mothership | 30 | 30 | 0 | 600 | - | 341 | 817 | 704 | 1,362 | 1,555 | 0.00 | - |
-| wolff_warrior | 30 | 30 | 0 | 600 | - | 341 | 817 | 704 | 1,362 | 1,555 | 3,263 | 0.42 |
+| pegasus_p101 | 40 | 28 | 12 | 536 | 66.7 | 454 | 1,090 | 936 | 1,816 | 2,073 | 3,263 | 0.56 |
+| pegasus_p103 | 40 | 28 | 12 | 536 | 66.7 | 454 | 1,090 | 936 | 1,816 | 2,073 | 0.00 | - |
+| pegasus_p103a | 28 | 28 | 0 | 536 | - | 318 | 763 | 656 | 1,272 | 1,451 | 3,263 | 0.39 |
+| pegasus_p105 | 28 | 28 | 0 | 536 | - | 318 | 763 | 656 | 1,272 | 1,451 | 3,263 | 0.39 |
+| pegasus_p107 | 28 | 28 | 0 | 536 | - | 318 | 763 | 656 | 1,272 | 1,451 | 3,263 | 0.39 |
+| pegasus_p109 | 40 | 28 | 12 | 536 | 66.7 | 454 | 1,090 | 936 | 1,816 | 2,073 | 3,263 | 0.56 |
+| pegasus_p111 | 28 | 28 | 0 | 536 | - | 318 | 763 | 656 | 1,272 | 1,451 | 3,263 | 0.39 |
+| pegasus_p113 | 40 | 28 | 12 | 536 | 66.7 | 454 | 1,090 | 936 | 1,816 | 2,073 | 3,263 | 0.56 |
+| pegasus_p115 | 28 | 28 | 0 | 536 | - | 318 | 763 | 656 | 1,272 | 1,451 | 0.00 | - |
+| silhouette_mk6 | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
+| silhouette_mk8 | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
+| silhouette_warden | 34 | 22 | 12 | 636 | 66.7 | 386 | 926 | 796 | 1,544 | 1,762 | 3,263 | 0.47 |
+| wolff_bastion | 42 | 30 | 12 | 600 | 66.7 | 477 | 1,144 | 983 | 1,907 | 2,177 | 3,263 | 0.58 |
+| wolff_gladius | 52 | 30 | 22 | 600 | 81.8 | 590 | 1,417 | 1,217 | 2,361 | 2,695 | 3,263 | 0.72 |
+| wolff_logistico | 30 | 30 | 0 | 600 | - | 341 | 817 | 702 | 1,362 | 1,555 | 3,263 | 0.42 |
+| wolff_mothership | 30 | 30 | 0 | 600 | - | 341 | 817 | 702 | 1,362 | 1,555 | 0.00 | - |
+| wolff_warrior | 30 | 30 | 0 | 600 | - | 341 | 817 | 702 | 1,362 | 1,555 | 3,263 | 0.42 |
 
 ## Repair cost of one hit
 
@@ -613,13 +613,13 @@ One trigger pull from each of the most-fitted weapons against the template with 
 | mantis_xf900 | 317 | 633 | 689 | 676 | 727 | 0 | 0.00 | - |
 | pegasus_p101 | 269 | 538 | 448 | 453 | 1,816 | 800 | 47.5 | 16.8 |
 | pegasus_p103 | 269 | 538 | 448 | 453 | 1,816 | 800 | 47.5 | 16.8 |
-| pegasus_p103a | 317 | 633 | 689 | 676 | 1,271 | 0 | 0.00 | - |
-| pegasus_p105 | 317 | 633 | 689 | 676 | 1,271 | 0 | 0.00 | - |
-| pegasus_p107 | 317 | 633 | 689 | 676 | 1,271 | 0 | 0.00 | - |
+| pegasus_p103a | 317 | 633 | 689 | 676 | 1,272 | 0 | 0.00 | - |
+| pegasus_p105 | 317 | 633 | 689 | 676 | 1,272 | 0 | 0.00 | - |
+| pegasus_p107 | 317 | 633 | 689 | 676 | 1,272 | 0 | 0.00 | - |
 | pegasus_p109 | 269 | 538 | 448 | 453 | 1,816 | 800 | 47.5 | 16.8 |
-| pegasus_p111 | 67.3 | 135 | 158 | 158 | 1,271 | 6,600 | 249 | 26.5 |
+| pegasus_p111 | 67.3 | 135 | 158 | 158 | 1,272 | 6,600 | 249 | 26.5 |
 | pegasus_p113 | 269 | 538 | 448 | 453 | 1,816 | 800 | 47.5 | 16.8 |
-| pegasus_p115 | 317 | 633 | 689 | 676 | 1,271 | 0 | 0.00 | - |
+| pegasus_p115 | 317 | 633 | 689 | 676 | 1,272 | 0 | 0.00 | - |
 | silhouette_mk6 | 269 | 538 | 448 | 453 | 1,544 | 800 | 47.5 | 16.8 |
 | silhouette_mk8 | 269 | 538 | 448 | 453 | 1,544 | 800 | 47.5 | 16.8 |
 | silhouette_warden | 269 | 538 | 448 | 453 | 1,544 | 800 | 47.5 | 16.8 |
@@ -703,7 +703,7 @@ Each armed template fights every sampled bounty target with its best weapon, thr
 | mantis_xf4400 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 67.6 | 12.1 | 583 | 182 | 4,389 | 86.7 | 95.9 |
 | mantis_xf5700 | hw_helios_turbo_laser | 100 | 3.36 | 1.57 | 0.00 | 55.8 | 11.3 | 544 | 182 | 4,389 | 87.6 | 95.9 |
 | mantis_xf900 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 97.4 | 0.00 | 0.00 | 182 | 4,389 | 100 | 95.9 |
-| pegasus_p101 | oc_river_light_mass_driver | 100 | 5.04 | 4.76 | 15.3 | 44.2 | 18.6 | 890 | 454 | 4,389 | 79.4 | 89.3 |
+| pegasus_p101 | oc_river_light_mass_driver | 100 | 5.04 | 4.76 | 15.3 | 44.2 | 18.6 | 891 | 454 | 4,389 | 79.4 | 89.3 |
 | pegasus_p103a | prv_ionique_plasma_cannon | 100 | 3.25 | 2.14 | 59.0 | 47.7 | 16.2 | 779 | 318 | 4,389 | 80.9 | 91.4 |
 | pegasus_p105 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 65.0 | 23.0 | 1,102 | 318 | 4,389 | 74.9 | 92.8 |
 | pegasus_p107 | hw_helios_light_laser | 100 | 6.24 | 2.62 | 0.00 | 65.0 | 23.0 | 1,102 | 318 | 4,389 | 74.9 | 92.8 |
@@ -741,7 +741,7 @@ Quotes use `ShareMarket` over the trade window and the charter run seeds. A Prin
 
 ## Commercial credit
 
-Interest figures are `CommercialCredit.settle_to_day` totals on a maximum draw at the Creus Proxima desk, with enough cash to service interest and principal installments. Principal column locks the 20% shareholder rate discount. Full book draws one maximum advance at each of the first N finance desks the probe can visit. A draw is nett-worth neutral: cash rises and the liability rises by the same amount. Credit is liquidity, not wealth. Median 1-hop passenger charter is d905; Pegasus P101 trade hop is d1992.
+Interest figures are `CommercialCredit.settle_to_day` totals on a maximum draw at the Creus Proxima desk, with enough cash to service interest and principal installments. Principal column locks the 20% shareholder rate discount. Full book draws one maximum advance at each of the first N finance desks the probe can visit. A draw is nett-worth neutral: cash rises and the liability rises by the same amount. Credit is liquidity, not wealth. Median 1-hop passenger charter is d905; Pegasus P101 trade hop is d2545.
 
 | Min reputation | Limit | Daily rate | Max advances | Full book | Interest 7d max | Interest 14d max | Interest 7d +1 overdue | Interest 14d Principal | Interest 14d full book |
 | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -777,19 +777,19 @@ entrepreneur starts with no ship. Buying pegasus_p105 for d19,670 leaves `nett_p
 
 | Background | Start | Credits | Fine | Liquid | Kit used value | Start value | Liquidation | Leaderboard after liquidation | Hold t | Seats | Reputation | Day-one credit | Unlocks | First run, 1 hop | First run, best | First-run ship |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- | --- |
-| broker | new_carthage_habitat | 4,500 | 0 | 4,500 | 19,670 | 24,170 | 5,604 | 5,604 | 20.0 | 3 | 0 | ineligible | none | d1,710 advanced_raw_materials to fennet (1 hop) | d2,100 consumer_goods to kestrel (2 hops) | pegasus_p105 |
-| entrepreneur | fortuna_habitat | 32,000 | 0 | 32,000 | 0 | 32,000 | 0 | 0 | 20.0 | 3 | 0 | ineligible | none | d1,600 consumer_goods to tokirev (1 hop) | d2,025 consumer_goods to kestrel (2 hops) | bought pegasus_p105 |
-| gambler | concordia_habitat | 4,000 | 0 | 4,000 | 21,190 | 25,190 | 11,028 | 11,028 | 4.00 | 1 | 0 | ineligible | none | d720 advanced_raw_materials to proxima (1 hop) | d830 advanced_raw_materials to fennet (2 hops) | krypton_k3 |
-| hotshot | bela_orbital_habitat | 9,000 | 0 | 9,000 | 13,465 | 22,465 | 6,558 | 6,558 | 4.00 | 0 | 0 | ineligible | none | d705 advanced_raw_materials to fortuna (1 hop) | d790 advanced_raw_materials to fennet (2 hops) | flare_on_ss |
-| influencer | horizon_habitat | 4,000 | 0 | 4,000 | 16,369 | 20,369 | 5,243 | 5,243 | 10.0 | 1 | 25 | d24000 | performers, influencers, freight_luxury, prototype | d948 consumer_goods to cueball (1 hop) | d972 consumer_goods to kestrel (3 hops) | krypton_k2 |
-| mall_rat | horizon_habitat | 1,500 | 0 | 1,500 | 20,015 | 21,515 | 6,018 | 6,018 | 10.0 | 3 | 0 | ineligible | none | d948 consumer_goods to cueball (1 hop) | d972 consumer_goods to kestrel (3 hops) | pegasus_p101 |
+| broker | new_carthage_habitat | 4,500 | 0 | 4,500 | 19,670 | 24,170 | 5,604 | 5,604 | 20.0 | 3 | 0 | ineligible | none | d1,280 advanced_raw_materials to fennet (1 hop) | d2,349 consumer_goods to kestrel (2 hops) | pegasus_p105 |
+| entrepreneur | fortuna_habitat | 32,000 | 0 | 32,000 | 0 | 32,000 | 0 | 0 | 20.0 | 3 | 0 | ineligible | none | d985 consumer_goods to tokirev (1 hop) | d2,250 consumer_goods to kestrel (2 hops) | bought pegasus_p105 |
+| gambler | concordia_habitat | 4,000 | 0 | 4,000 | 21,190 | 25,190 | 11,028 | 11,028 | 4.00 | 1 | 0 | ineligible | none | d1,075 advanced_raw_materials to proxima (1 hop) | d1,245 advanced_raw_materials to fennet (2 hops) | krypton_k3 |
+| hotshot | bela_orbital_habitat | 9,000 | 0 | 9,000 | 13,465 | 22,465 | 6,558 | 6,558 | 4.00 | 0 | 0 | ineligible | none | d1,375 consumer_goods to kestrel (1 hop) | d1,375 consumer_goods to kestrel (1 hop) | flare_on_ss |
+| influencer | horizon_habitat | 4,000 | 0 | 4,000 | 16,369 | 20,369 | 5,243 | 5,243 | 10.0 | 1 | 25 | d24000 | performers, influencers, freight_luxury, prototype | d2,178 consumer_goods to cueball (1 hop) | d2,241 consumer_goods to kestrel (3 hops) | krypton_k2 |
+| mall_rat | horizon_habitat | 1,500 | 0 | 1,500 | 20,015 | 21,515 | 6,018 | 6,018 | 10.0 | 3 | 0 | ineligible | none | d1,452 consumer_goods to cueball (1 hop) | d1,494 consumer_goods to kestrel (3 hops) | pegasus_p101 |
 | old_money | proxima_habitat | 4,000 | 0 | 4,000 | 18,425 | 22,425 | 7,710 | 7,710 | 0.00 | 1 | 8 | d2500 | none | - | - | krypton_k5 |
 | outlaw | tycho_habitat | 540 | 500 | 40 | 26,649 | 26,689 | 10,379 | 10,379 | 0.00 | 1 | 5 | d2500 | none | - | - | wolff_warrior |
-| researcher | titania_habitat | 550 | 0 | 550 | 26,179 | 26,729 | 3,815 | 3,815 | 4.00 | 1 | 0 | ineligible | none | d262 advanced_raw_materials to fennet (1 hop) | d395 consumer_goods to kestrel (2 hops) | lancer_2sd |
+| researcher | titania_habitat | 550 | 0 | 550 | 26,179 | 26,729 | 3,815 | 3,815 | 4.00 | 1 | 0 | ineligible | none | d197 advanced_raw_materials to fennet (1 hop) | d488 consumer_goods to kestrel (2 hops) | lancer_2sd |
 | soldier | tokirev_habitat | 2,500 | 0 | 2,500 | 21,042 | 23,542 | 8,451 | 8,451 | 0.00 | 0 | 0 | ineligible | none | - | - | silhouette_mk8 |
-| speculator | fennet_habitat | 10,000 | 0 | 10,000 | 14,584 | 24,584 | 5,501 | 5,501 | 4.00 | 1 | 0 | ineligible | none | d370 consumer_goods to eternum (1 hop) | d415 consumer_goods to kestrel (3 hops) | juno_1088 |
-| trader | proxima_habitat | 5,220 | 0 | 5,220 | 20,015 | 25,235 | 6,018 | 6,018 | 10.0 | 3 | 0 | ineligible | none | d888 consumer_goods to tokirev (1 hop) | d1,092 consumer_goods to kestrel (2 hops) | pegasus_p101 |
-| white_collar | irasia_habitat | 3,800 | 0 | 3,800 | 20,575 | 24,375 | 6,690 | 6,690 | 10.0 | 1 | 0 | ineligible | none | d1,520 advanced_raw_materials to fortuna (1 hop) | d1,690 advanced_raw_materials to fennet (2 hops) | pegasus_p103 |
+| speculator | fennet_habitat | 10,000 | 0 | 10,000 | 14,584 | 24,584 | 5,501 | 5,501 | 4.00 | 1 | 0 | ineligible | none | d1,135 consumer_goods to eternum (1 hop) | d1,275 consumer_goods to kestrel (3 hops) | juno_1088 |
+| trader | proxima_habitat | 5,220 | 0 | 5,220 | 20,015 | 25,235 | 6,018 | 6,018 | 10.0 | 3 | 0 | ineligible | none | d1,140 consumer_goods to tokirev (1 hop) | d2,529 consumer_goods to kestrel (2 hops) | pegasus_p101 |
+| white_collar | irasia_habitat | 3,800 | 0 | 3,800 | 20,575 | 24,375 | 6,690 | 6,690 | 10.0 | 1 | 0 | ineligible | none | d2,500 energy to varda_iii (1 hop) | d2,529 consumer_goods to kestrel (3 hops) | pegasus_p103 |
 
 ## Repair preconditions (current behaviour)
 

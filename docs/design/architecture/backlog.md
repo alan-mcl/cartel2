@@ -22,15 +22,12 @@ Implemented N-space transit, hazards, and per-N backdrops are documented in [n-s
 
 ## Balance
 
-From [balance_pass_2026-12.md](../../reports/balance_pass_2026-12.md). Targets in [balance.md](../content/balance.md). Suggested order: D-14 with D-15, then D-16–D-18, then D-19, then D-20.
+From [balance_pass_2026-12.md](../../reports/balance_pass_2026-12.md). Targets in [balance.md](../content/balance.md). Suggested order: D-16–D-17, then D-19, then D-20. D-14, D-15, and D-18 are done (Lancer payback fell into band with the D-14/D-15 trade retune).
 
 | ID | Area | Sev | Desc |
 |----|------|-----|------|
-|D14|balance|high|Pegasus P105 book-limited trade about 4.6× the median 1-hop passenger charter (d4,150 vs d905); 4 t hulls near 1.0×. Bring P105 into 1.5–3× without pushing 4 t holds under 1.5×|
-|D15|balance|med|`advanced_raw_materials` is the usual unflagged trade pick (86.7% of days on its best route). Diversify unflagged 1-hop margins so the best good rotates|
 |D16|balance|med|Outlaw (d26,689) and Researcher (d26,729) start value above the d26,000 design target. Trim credits or kit used value|
 |D17|balance|med|Wolff Mothership bounty completion 0% (`merc_lark_survey`, 0 hull DPS). Give it a hull-damage weapon, or stop rolling it as a bounty target/hunter|
-|D18|balance|med|Lancer 2SV / 2ST / 25S trade payback above 30 hops (31–35). Soften used price or lift book-limited trade income into the 10–30 band|
 |D19|balance|med|Module price-curve outliers outside 0.7–1.4 (life support, cargo, fuel). Split curve groups by flag, or price flags as stated premiums|
 |D20|balance|low|Template earning-power 1-hop charter column reads 0 for most hulls while Charter pay median 1-hop is d905. Tighten feasibility / board aggregation in `BalanceMetrics`|
 

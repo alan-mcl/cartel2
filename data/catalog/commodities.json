@@ -5,7 +5,9 @@
     "mass": 1.0,
     "base_price": 50,
     "description": "Agricultural and processed foodstuffs and nutritional products for human and animal consumption. Most worlds and habitats produce some of their own food but local agriculture varies with climate, available land, population, and industrial capacity. Interstellar trade allows locations to supplement local production with imported staples, fresh produce, preserved foods, and other products where doing so is cheaper or more convenient than producing them locally.",
-    "requires_capabilities": ["refrigerated"]
+    "requires_capabilities": [
+      "refrigerated"
+    ]
   },
   {
     "id": "pharmaceuticals",
@@ -13,13 +15,15 @@
     "mass": 0.4,
     "base_price": 180,
     "description": "Medicines, vaccines, cosmetics, and other pharmaceutical products. Many locations maintain some pharmaceutical production capacity but specialised facilities and manufacturing processes are concentrated in particular markets. Compact and high-value, pharmaceuticals can be transported economically between worlds to supplement local production or meet temporary increases in demand.",
-    "requires_capabilities": ["biohazard"]
+    "requires_capabilities": [
+      "biohazard"
+    ]
   },
   {
     "id": "consumer_goods",
     "name": "Consumer Goods",
     "mass": 0.8,
-    "base_price": 90,
+    "base_price": 276,
     "description": "Manufactured goods intended for everyday civilian consumption, from cheap plastic toys to complex gadgets. No location manufactures everything its population wants or needs. Differences in industrial capacity, product variety, and local demand create markets for imported household goods, electronics, clothing, appliances, and other manufactured products. The shelves of the city-malls must stay stocked.",
     "requires_capabilities": []
   },
@@ -29,13 +33,15 @@
     "mass": 0.2,
     "base_price": 220,
     "description": "Commercially valuable information transported between worlds. Information can be copied without limit once it arrives, but nothing can cross the distance between worlds without being physically carried aboard a ship. This makes news, ledgers, entertainment, research, archives, software, private correspondence, social media, artificial intelligences, and other information valuable cargo. Regulations related to CCC Article 54 require the transportation of physical storage media, and guarantees of privacy and chain-of-custody.",
-    "requires_capabilities": ["secure_cargo"]
+    "requires_capabilities": [
+      "secure_cargo"
+    ]
   },
   {
     "id": "energy",
     "name": "Energy",
     "mass": 1.0,
-    "base_price": 85,
+    "base_price": 250,
     "description": "Stored energy shipped in standardised high-density storage modules. Most locations can generate their own power but the cost of doing so varies with local infrastructure, industrial demand, and available resources. High-density storage makes it practical to transport energy between worlds, creating a market wherever imported power is cheaper or more convenient than generating it locally.",
     "requires_capabilities": []
   },
@@ -43,7 +49,7 @@
     "id": "industrial_components",
     "name": "Industrial Components",
     "mass": 1.2,
-    "base_price": 110,
+    "base_price": 255,
     "description": "Manufactured components and equipment used for industrial production, maintenance, and repair. While infrastructure hubs can manufacture common components locally, specialised production is concentrated in particular industrial centres. Differences in manufacturing capability and local demand create markets for imported machinery, replacement parts, production equipment, and other industrial hardware.",
     "requires_capabilities": []
   },
@@ -53,13 +59,15 @@
     "mass": 1.0,
     "base_price": 70,
     "description": "Industrial and agricultural chemicals used as production inputs. Common chemicals are often available locally but specialised compounds and large-scale chemical production are concentrated in particular industrial centres. Differences in production costs and local demand create markets for imported solvents, reagents, fertilisers, polymers, and other chemical products.",
-    "requires_capabilities": ["biohazard"]
+    "requires_capabilities": [
+      "biohazard"
+    ]
   },
   {
     "id": "advanced_raw_materials",
     "name": "Advanced Raw Materials",
     "mass": 0.8,
-    "base_price": 200,
+    "base_price": 300,
     "description": "Specialised raw and semi-processed materials used in high-value manufacturing. The galactic manufacturing base often requires materials, processing or other inputs found only in particular locations. Interstellar trade allows manufacturers to source materials that would be more expensive or impractical to produce locally.",
     "requires_capabilities": []
   },
@@ -67,9 +75,11 @@
     "id": "luxury_goods",
     "name": "Luxury Goods",
     "mass": 0.5,
-    "base_price": 280,
+    "base_price": 255,
     "description": "High-value discretionary goods intended for affluent consumers. Fashionable, prestigious, or highly specialised goods tend to be concentrated in particular markets. Differences in wealth, tastes, and availability create opportunities for importing luxury foods, clothing, art, collectibles, and other status goods.",
-    "requires_capabilities": ["secure_cargo"]
+    "requires_capabilities": [
+      "secure_cargo"
+    ]
   },
   {
     "id": "military_goods",
@@ -77,15 +87,19 @@
     "mass": 1.0,
     "base_price": 250,
     "description": "Equipment and supplies intended for military, security, and defence applications. Differences in local production capacity, security requirements, and military demand create markets for imported weapons, armour, ammunition, explosives, drones, specialised compute architectures, surveillance equipment, and other defence products.",
-    "requires_capabilities": ["military_grade"]
+    "requires_capabilities": [
+      "military_grade"
+    ]
   },
   {
     "id": "compute_cores",
     "name": "Compute",
     "mass": 0.3,
-    "base_price": 400,
+    "base_price": 535,
     "description": "Computational hardware cores shipped between worlds for industrial, commercial, and civilian use. Compute capacity is always in demand across all sectors and requires highly developed manufacturing facilities to produce. High performance and compact size make compute particularly suitable for interstellar trade between locations with different levels of demand and production capacity.",
-    "requires_capabilities": ["compute_integrated"]
+    "requires_capabilities": [
+      "compute_integrated"
+    ]
   },
   {
     "id": "minerals",
@@ -101,6 +115,8 @@
     "mass": 1.0,
     "base_price": 35,
     "description": "Water extracted from the natural environment and transported in frozen form (often extracted in that form too). Water is essential for life support, agriculture, industrial processes, and the production of propellant, but transporting it out of the gravity well is expensive. Remote extraction sites can supply nearby infrastructure and distant markets where locally available water is insufficient or more costly to obtain.",
-    "requires_capabilities": ["refrigerated"]
+    "requires_capabilities": [
+      "refrigerated"
+    ]
   }
 ]
