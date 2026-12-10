@@ -1,13 +1,13 @@
 # Balance pass, December 2026
 
-This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). Open findings are backlog items D-19 and D-20 in [backlog.md](../design/architecture/backlog.md). D-13 through D-18 are done.
+This is a point-in-time review of the catalog in `data/catalog/`, measured against the targets in [balance.md](../design/content/balance.md). Every number here comes from `scripts/tools/balance_report.gd`, which runs the real game code. The full tables are in [balance_pass_2026-12_tables.md](balance_pass_2026-12_tables.md). The previous measurement is [balance_pass_2026-10.md](balance_pass_2026-10.md). The open finding is backlog item D-20 in [backlog.md](../design/architecture/backlog.md). D-13 through D-19 are done.
 
 | Item | Value |
 | --- | --- |
-| Generated against | Catalog after D-17 drone probe + Mothership laser, 10 December 2026 |
-| Follow-on | D-17 credits attack-drone nested weapons in metrics and fits a Helios light laser on the Mothership. Tables regenerated. |
+| Generated against | Catalog after D-19 price-curve premiums, 10 December 2026 |
+| Follow-on | D-19 prices life-support and cargo flags as stated premiums, splits fuel curves by chemistry, and nudges residual outliers into 0.7–1.4. Tables regenerated. |
 | Excluded | The Tester background and its kit. They are test-only content and get no recommendations. |
-| Scope | Recommendations for open items; D-13–D-18 recorded as applied. |
+| Scope | Recommendations for open items; D-13–D-19 recorded as applied. |
 
 ## Summary
 
@@ -20,11 +20,12 @@ October's critical bugs are largely gone. Trade no longer multiplies charters by
 5. **D-13 done.** The P111 now carries a four-seat civic block beside the VitaCore luxury cabin (capacity 6). P is about 76.7–78.0; Value(5/8/25) are d7 / d11 / d33. Gated comfort work still does not beat the ungated median (D(15)–D(30) = 0), as in October.
 6. **D-18 done as collateral.** Lancer 2SV / 2ST / 25S trade payback fell into the 10–30 hop band when book-limited income rose with the D-14/D-15 retune.
 7. **D-16 done.** Outlaw and Researcher start values are d25,989 and d25,979 after modest Wolff / Lancer chassis list cuts (Outlaw + Value(5) ≈ d25,996).
+8. **D-19 done.** Life-support and cargo residuals sit in 0.7–1.4 after stated flag premiums; fuel curves split by `fuel_type`.
 
 | # | Finding | Severity | Fix | Backlog |
 | --- | --- | --- | --- | --- |
-| 1 | Price-curve outliers outside 0.7–1.4 remain | Medium | Data (flags priced, or curve groups split) | D-19 |
-| 2 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| 1 | Template charter 1-hop column reads 0 for most hulls | Low | Tool (feasibility / board aggregation) | D-20 |
+| - | Price-curve residuals in 0.7–1.4 after premiums | Pass | Stated LS/cargo premiums + fuel|type (D-19) | — |
 | - | Mothership bounty completion / keep | Pass | Nested attack DPS + Helios laser (D-17) | — |
 | - | Outlaw / Researcher start ≤ d26,000 | Pass | Chassis list cuts (D-16) | — |
 | - | P105 trade band / unflagged diversification | Pass | Thin books + competing base prices (D-14 / D-15) | — |
@@ -124,11 +125,9 @@ Trade payback on book-limited hops after the D-14/D-15 income lift:
 
 Every template's full load sits inside its mass limit. Power margins stay non-negative with the engine on and while firing. No module is strictly dominated with signature counted. Weapon mount medians stay in the design bands.
 
-### 7. Price-curve outliers (Medium)
+### 7. Price-curve residuals (Pass — D-19)
 
-Life support, cargo, and fuel still show ratios outside 0.7–1.4 once capability flags are ignored by the plain curve fit. Luxury cabins (Helios Lounge 5.27×) and flagged holds (secure compute, military) sit high by design; bare dry holds and yard tanks sit low. The dominance gate is clean; the curve band is not.
-
-**Recommendation.** Split curve groups by flag, or price flags as stated premiums so the residual ratio lands in band.
+Life support and cargo now fit an unflagged spine and multiply by stated flag premiums (`ls_habitat` 2.2, `ls_comfort` 1.5, `ls_luxury` 4.5; hold flags `secure_cargo` 2.0, `military_grade` 3.0, `compute_integrated` 4.0, `refrigerated` 1.8, `biohazard` 2.4, `life_support_integrated` 2.4). Fuel tanks curve by chemistry. Residual ratios for those groups sit inside 0.7–1.4; the outlier gate matches the design band. A few comfort and bonded-hold list prices were nudged so unexplained residuals cleared without compressing Helios luxury cabin prices.
 
 ### 8. Template 1-hop charter column (Low)
 
@@ -161,5 +160,5 @@ Interest on one maximum advance held to term stays under one median passenger ho
 2. ~~**D-14** / **D-15**~~ — Done: P105 trade ratio in 1.5–3×; unflagged best good rotates. Lancer payback (was **D-18**) fell into band with the same retune.
 3. ~~**D-16**~~ — Done: Outlaw and Researcher start ≤ d26,000 via Wolff / Lancer chassis list cuts.
 4. ~~**D-17**~~ — Done: credit attack-drone nested DPS; Mothership Helios laser + Hornet hunter row passes keep.
-5. **D-19** — Clean price-curve outliers where flags do not already explain them.
+5. ~~**D-19**~~ — Done: stated LS/cargo premiums, fuel|type curves, residual band clean.
 6. **D-20** — Optionally tighten the template 1-hop charter aggregation in the balance tool.

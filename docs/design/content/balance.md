@@ -91,7 +91,8 @@ A typical career should draw income from at least two sources, and no single sou
 - No manufacturer-tier modifier exists in code. Brand differences are data.
 - The balance tool measures each category against its main metric and flags strictly dominated modules. The headless suite (`TestModuleDominance`) fails when any signature-counted dominated pair remains. The verification gate builds only the weapon slice of `BalanceMetrics` context for that check (and related mount-band and template power checks) so the full trade and charter sampling does not run three extra times; `balance_report.gd` still builds the full context.
 - A module is strictly dominated when another module for the same mounts is at least as good on every metric, including cost and signature, has every capability flag it has, and is strictly better on at least one metric. After D-11, no module is strictly dominated with signature counted.
-- **Life support list prices (D-11).** Representative four- and six-berth habitats after the pass: `gi_ls_1` d320; `te_handy_air` d500; `eg_leaf_recycle` d2,295; `gi_ls_4` d2,300; `gc_canopy_recycle` d2,285; `mns_continuance_4` d2,220; `frz_shirakawa_type_3_air` d2,260; `gi_type_6_industrial` d2,850; `gi_utility_recycle_6` d3,050; `te_lot_6_special` d3,120; `prv_habitat_series_4` d2,920; `atl_loadmaster_habitat` d2,800. Premium two-berth luxury cabins that beat the Mizuki cabin on signature include the Helios cabin, Longbreath, VitaCore L, Tokonoma, and Mall Cabin at their catalog list prices.
+- **Life support list prices (D-11).** Representative four- and six-berth habitats after the pass: `gi_ls_1` d320; `te_handy_air` d500; `eg_leaf_recycle` d2,295; `gi_ls_4` d2,300; `gc_canopy_recycle` d2,285; `mns_continuance_4` d2,220; `frz_shirakawa_type_3_air` d2,260; `gi_type_6_industrial` d2,850; `gi_utility_recycle_6` d3,050; `te_lot_6_special` d3,120; `prv_habitat_series_4` d2,920; `atl_loadmaster_habitat` d2,800. Premium two-berth luxury cabins that beat the Mizuki cabin on signature include the Helios cabin, Longbreath, VitaCore L, Tokonoma, and Mall Cabin at their catalog list prices. After D-19 the Quiet Cabin and Mall Cabin sit at d4,050 and the Mizuki and Longbreath at d4,020 on the stated luxury premium (priced under peers they would otherwise lose to on mass or draw); the Helios Lounge stays d5,200.
+- **Price-curve premiums (D-19).** `BalanceMetrics` fits the life-support and cargo spines on unflagged SKUs, then multiplies by stated flag premiums. Residuals after that product sit in 0.7–1.4. Fuel tanks curve by `fuel_type` (same split as dominance). Stated multipliers: `ls_habitat` 2.2, `ls_comfort` 1.5, `ls_luxury` 4.5 (stack as a product; luxury cabins carry habitat+luxury); `secure_cargo` 2.0, `military_grade` 3.0, `compute_integrated` 4.0, `refrigerated` 1.8, `biohazard` 2.4, `life_support_integrated` 2.4.
 
 **Target:**
 
@@ -100,17 +101,17 @@ A typical career should draw income from at least two sources, and no single sou
 | Propulsion | Thrust | Engine type |
 | Power | Generation | Plant type |
 | Computer | Compute capacity | Core type |
-| Life support | Seats | One group; comfort and luxury flags are premiums |
-| Cargo | Capacity | One group; hold flags are premiums |
+| Life support | Seats | One group; comfort, habitat, and luxury flags are stated premiums |
+| Cargo | Capacity | One group; hold flags are stated premiums |
 | Armour | Hits | One group |
 | Shield | Capacity | Shield type |
 | Point defence | Intercept chance | One group |
 | Sensor | Range | One group |
 | Navigation | Nav rating | One group |
-| Fuel tank | Capacity | One group |
+| Fuel tank | Capacity | Fuel type |
 | Weapon | Hull damage per second on an unprotected hull (balance tool Hull DPS column) | Mount |
 
-- **Price curve.** Within a curve group, cost follows a power law in the main metric. An exponent of 1 or more rewards progression; below 0.8 makes the top end a bargain. Every SKU sits within 0.7 to 1.4 of its fitted cost, unless a capability flag explains the gap. Price each flag as a stated premium on the curve.
+- **Price curve.** Within a curve group, cost follows a power law in the main metric. An exponent of 1 or more rewards progression; below 0.8 makes the top end a bargain. Every SKU sits within 0.7 to 1.4 of its fitted cost after stated flag premiums (life support and cargo) or fuel-type grouping. Price each flag as a stated premium on the curve; stack as a product when a SKU carries more than one.
 - **Manufacturer lines.** Budget lines may sit at 0.7 to 0.9 of the curve, and premium lines at 1.1 to 1.4. A budget SKU must pay for its price in another metric, such as mass, volume, signature, or power demand, so that it never dominates.
 - **No strictly dominated SKUs**, with signature counted, unless the catalog records why. Fix a dominated pair by moving the dominated SKU's price under its rival's, or by giving it a metric the rival lacks.
 - **Mount tiers.** Target bare hull damage per second (one trigger pull through combat resolution, scatter counted with every pellet hitting; armour column is informational only):
@@ -237,7 +238,7 @@ The run takes about 2 minutes and prints each context phase as it finishes. With
 | Interest on one max advance to term under one passenger hop | Commercial credit |
 | Value(R) from the P111 charter sample | Reputation time-value |
 | No strictly dominated SKU without a recorded reason | Strictly dominated modules |
-| Every SKU within 0.7 to 1.4 of its curve, flags aside | Module price curves, price-curve outliers |
+| Every SKU within 0.7 to 1.4 of fitted×premium (LS/cargo) or fuel-type curve | Module price curves, price-curve outliers |
 | Weapon damage per second within its mount band | Weapons, weapon mount tiers |
 | Mid-price refill at most 20% of used price | Fuel running cost by template |
 | Loaded mass within the mass limit | Template mass and power |
@@ -249,7 +250,7 @@ The run takes about 2 minutes and prints each context phase as it finishes. With
 
 **Guard rails as tests.**
 
-- `tests/test_balance_metrics.gd` asserts the no-strip-profit invariant and the tool's structure.
+- `tests/test_balance_metrics.gd` asserts the no-strip-profit invariant, the tool's structure, and that life-support, cargo, and fuel-type residual ratios stay inside 0.7–1.4 after stated premiums.
 - `tests/test_career.gd` asserts the starting nett-worth bands, and that profit stays the ranking column.
 - `tests/test_assembler.gd` asserts that every template's full load is within its mass limit, that seeding skips rounds no fitted weapon fires, and that rearm bills the ammunition cost times the local index.
 - `tests/test_fuel.gd` asserts that an antimatter tank stores the bunker plus 5% of its rated capacity, and that every template's mid-price refill stays within 20% of its used price.

@@ -59,7 +59,7 @@
     "life_support_capacity": 4.0,
     "power_demand": 2.2,
     "compute_demand": 2.4,
-    "cost": 2600,
+    "cost": 1720,
     "description": "Don't compromise on your life support solution. VitaLoop cabins come with the BioGenesis guarantee to outlive the warranty, the ship, and you.",
     "capabilities": [
       "ls_comfort"
@@ -83,7 +83,7 @@
     "life_support_capacity": 2.0,
     "power_demand": 2.6,
     "compute_demand": 3.8,
-    "cost": 3600,
+    "cost": 4020,
     "description": "Long flights in luxury conditions are not negotiable with the Longbreath range from BioGenesis.",
     "capabilities": [
       "ls_habitat",
@@ -182,7 +182,7 @@
     "life_support_capacity": 2.0,
     "power_demand": 2.1,
     "compute_demand": 3.0,
-    "cost": 3200,
+    "cost": 4020,
     "description": "The Mizuki is the best available two seater luxury cabin.",
     "capabilities": [
       "ls_habitat",
@@ -394,7 +394,7 @@
     "life_support_capacity": 1.0,
     "power_demand": 0.9,
     "compute_demand": 1.2,
-    "cost": 1100,
+    "cost": 810,
     "description": "The ultimate in solo piloting comfort, from Helios by HW.",
     "capabilities": [
       "ls_comfort"
@@ -516,7 +516,7 @@
     "life_support_capacity": 2.0,
     "power_demand": 1.7,
     "compute_demand": 2.9,
-    "cost": 3400,
+    "cost": 4050,
     "description": "The Continuance brand cabins from Morrow & Sons offer comfortable and refined ship-board accommodation. The house offers Quiet Cabin: elegant and well appointed shipboard accommodation.",
     "capabilities": [
       "ls_habitat",
@@ -876,7 +876,7 @@
     "life_support_capacity": 2.0,
     "power_demand": 1.8,
     "compute_demand": 2.1,
-    "cost": 1700,
+    "cost": 1180,
     "description": "Two comfort seats for pilots who live between ports. Channel by TMC: get the best.",
     "capabilities": [
       "ls_comfort"
@@ -966,7 +966,7 @@
     "life_support_capacity": 2.0,
     "power_demand": 2.5,
     "compute_demand": 3.8,
-    "cost": 4000,
+    "cost": 4050,
     "description": "Choose House life support systems: choose comfort, choose style, choose practicality and choose to keep the good times rolling.",
     "capabilities": [
       "ls_habitat",

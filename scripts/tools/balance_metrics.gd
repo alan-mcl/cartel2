@@ -59,8 +59,25 @@ const REFIT_STRIP_CATEGORIES: Array[String] = [
 
 const SHOT_LIMIT := 300
 const COMMON_WEAPON_COUNT := 4
-const OUTLIER_RATIO := 1.6
+## Design band in balance.md: every residual sits in 0.7–1.4 of fitted×premium.
+const OUTLIER_RATIO := 1.4
 const EPSILON := 0.0001
+
+## Stated capability premiums on the life-support and cargo spines (product when stacked).
+## Derived from catalog medians on the unflagged fit, then rounded. Fuel curves split by chemistry
+## instead of flag premiums.
+const CURVE_FLAG_PREMIUMS := {
+	"ls_habitat": 2.2,
+	"ls_comfort": 1.5,
+	"ls_luxury": 4.5,
+	"secure_cargo": 2.0,
+	"military_grade": 3.0,
+	"compute_integrated": 4.0,
+	"refrigerated": 1.8,
+	"biohazard": 2.4,
+	"life_support_integrated": 2.4,
+}
+const CURVE_PREMIUM_CATEGORIES: Array[String] = ["life_support", "cargo"]
 
 
 static func build_all(catalog: Catalog, options: Dictionary = {}) -> Array:
@@ -610,10 +627,10 @@ static func price_curves_section(ctx: Dictionary) -> Dictionary:
 		["Group", "Modules", "Main stat", "Cost exponent", "Most overpriced", "Most underpriced"],
 		rows,
 		[
-			"Least-squares fit of log cost against log main stat within each subtype. The exponent"
-			+ " is how cost scales with the stat (above 1 is a progression premium). Ratios are cost"
-			+ " over fitted cost, so they include whatever the main stat leaves out, such as"
-			+ " capability flags.",
+			"Least-squares fit of log cost against log main stat within each subtype. Life support"
+			+ " and cargo fit the unflagged spine, then multiply by stated flag premiums; residuals"
+			+ " are cost over fitted×premium. Fuel groups split by fuel_type. The exponent is how"
+			+ " cost scales with the stat (above 1 is a progression premium).",
 		]
 	)
 
@@ -647,7 +664,11 @@ static func price_outliers_section(ctx: Dictionary) -> Dictionary:
 		"Price-curve outliers",
 		["Group", "Module", "Main stat", "Cost", "Fitted cost", "Ratio", "Capabilities"],
 		rows.slice(0, limit),
-		["Modules priced at least %.1fx above or below their subtype curve, largest first." % OUTLIER_RATIO]
+		[
+			"Modules whose residual ratio is outside 0.7–1.4 of fitted×premium (or the plain"
+			+ " subtype curve), largest first. Life-support and cargo residuals are after stated"
+			+ " flag premiums; fuel rows are per chemistry group.",
+		]
 	)
 
 
@@ -1530,6 +1551,17 @@ static func fit_power_law(points: Array) -> Dictionary:
 	return {"exponent": exponent, "scale": exp((sum_y - exponent * sum_x) / count)}
 
 
+static func _curve_flag_premium(def: ModuleDef) -> float:
+	if def.category not in CURVE_PREMIUM_CATEGORIES:
+		return 1.0
+	var premium := 1.0
+	for capability_variant in def.capabilities:
+		var key := str(capability_variant)
+		if CURVE_FLAG_PREMIUMS.has(key):
+			premium *= float(CURVE_FLAG_PREMIUMS[key])
+	return premium
+
+
 static func _price_curves(ctx: Dictionary) -> Array:
 	if ctx.has("price_curves"):
 		var cached: Array = ctx["price_curves"]
@@ -1542,7 +1574,12 @@ static func _price_curves(ctx: Dictionary) -> Array:
 			continue
 		var group_id := _curve_group(def)
 		var points: Array = groups.get(group_id, [])
-		points.append({"id": def.id, "x": float(main["value"]), "y": def.cost})
+		points.append({
+			"id": def.id,
+			"x": float(main["value"]),
+			"y": def.cost,
+			"premium": _curve_flag_premium(def),
+		})
 		groups[group_id] = points
 		stat_names[group_id] = main["name"]
 	var curves: Array = []
@@ -1552,17 +1589,32 @@ static func _price_curves(ctx: Dictionary) -> Array:
 		var points: Array = groups[group_id]
 		if points.size() < 3:
 			continue
-		var fit := fit_power_law(points)
+		## Prefer an unflagged spine; if too thin, fit every SKU after deflating known premiums.
+		var fit_points: Array = []
+		for point_variant in points:
+			var point: Dictionary = point_variant
+			if absf(float(point["premium"]) - 1.0) > EPSILON:
+				continue
+			fit_points.append({"x": point["x"], "y": point["y"]})
+		if fit_points.size() < 3:
+			fit_points.clear()
+			for point_variant in points:
+				var point: Dictionary = point_variant
+				var prem := maxf(float(point["premium"]), EPSILON)
+				fit_points.append({"x": point["x"], "y": float(point["y"]) / prem})
+		var fit := fit_power_law(fit_points)
 		var scored: Array = []
 		for point_variant in points:
 			var point: Dictionary = point_variant
-			var fitted := float(fit["scale"]) * pow(float(point["x"]), float(fit["exponent"]))
+			var prem := float(point["premium"])
+			var fitted := float(fit["scale"]) * pow(float(point["x"]), float(fit["exponent"])) * prem
 			scored.append({
 				"id": point["id"],
 				"stat": point["x"],
 				"cost": point["y"],
 				"fitted": fitted,
 				"ratio": float(point["y"]) / fitted if fitted > 0.0 else 1.0,
+				"premium": prem,
 			})
 		scored.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["ratio"]) > float(b["ratio"]))
 		curves.append({
@@ -1681,6 +1733,10 @@ static func _curve_group(def: ModuleDef) -> String:
 			return "computer|%s" % def.core_type
 		"shield":
 			return "shield|%s" % def.shield_type
+		"fuel":
+			if not def.fuel_type.is_empty():
+				return "fuel|%s" % def.fuel_type
+			return "fuel"
 	return def.category
 
 

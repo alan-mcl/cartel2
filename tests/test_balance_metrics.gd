@@ -37,6 +37,7 @@ static func run(runner: TestRunner) -> void:
 	_test_parts_sale_below_used_price(runner, catalog)
 	_test_hoisted_offer_checks(runner, catalog)
 	_test_attack_drone_hull_dps(runner, catalog)
+	_test_price_curve_residual_band(runner, catalog)
 	_test_sections(runner, catalog)
 
 
@@ -150,6 +151,30 @@ static func _test_power_law_fit(runner: TestRunner) -> void:
 	var fit := BalanceMetrics.fit_power_law(points)
 	runner.check(absf(float(fit["exponent"]) - 1.5) < 0.001, "balance: power-law exponent recovered")
 	runner.check(absf(float(fit["scale"]) - 3.0) < 0.001, "balance: power-law scale recovered")
+
+
+## Life support, cargo, and fuel|* residuals stay in the 0.7–1.4 design band after stated premiums.
+static func _test_price_curve_residual_band(runner: TestRunner, catalog: Catalog) -> void:
+	var ctx := BalanceMetrics.build_context(catalog, {"phases": ["weapons"]})
+	var checked := 0
+	const BAND_LO := 0.7
+	const BAND_HI := 1.4
+	const TOLERANCE := 0.05
+	for curve_variant in BalanceMetrics._price_curves(ctx):
+		var curve: Dictionary = curve_variant
+		var group := str(curve.get("group", ""))
+		var watch := group == "life_support" or group == "cargo" or group.begins_with("fuel|")
+		if not watch:
+			continue
+		for point_variant in curve["points"]:
+			var point: Dictionary = point_variant
+			var ratio := float(point.get("ratio", 0.0))
+			checked += 1
+			runner.check(
+				ratio + TOLERANCE >= BAND_LO and ratio - TOLERANCE <= BAND_HI,
+				"balance: %s %s residual %.3f inside 0.7–1.4" % [group, point.get("id", "?"), ratio]
+			)
+	runner.check(checked >= 1, "balance: residual band saw life_support, cargo, or fuel curves")
 
 
 static func _test_cell_format(runner: TestRunner) -> void:

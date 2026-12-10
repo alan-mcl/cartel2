@@ -197,7 +197,7 @@
     "cargo_capacity": 10.0,
     "power_demand": 0.6,
     "compute_demand": 1.2,
-    "cost": 2400,
+    "cost": 2000,
     "description": "Bonded brand holding bays from C&A ensure standards-compliant chain-of-custody for insured and high-value freight.",
     "capabilities": [
       "secure_cargo"
@@ -220,7 +220,7 @@
     "cargo_capacity": 10.0,
     "power_demand": 0.4,
     "compute_demand": 0.5,
-    "cost": 3500,
+    "cost": 3000,
     "description": "Heartland military grade holds provide secure and blast-rated magazine cells for military goods and ordnance.",
     "capabilities": [
       "military_grade"

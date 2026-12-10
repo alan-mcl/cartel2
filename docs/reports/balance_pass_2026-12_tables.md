@@ -30,17 +30,17 @@ Build cost is the chassis plus every module at full price. Parts sale is what `S
 | dragon_post | 38,299 | 27,149 | 13,379 | 36 | 0.00 | 1 | 680 | hw_helios_light_laser | 13.2 |
 | flare_on_cx | 16,470 | 12,235 | 5,082 | 18 | 4.00 | 0 | 680 | - | 0.00 |
 | flare_on_sk | 36,190 | 22,095 | 16,914 | 18 | 0.00 | 0 | 720 | hw_helios_turbo_laser | 19.8 |
-| flare_on_ss | 18,930 | 13,465 | 6,558 | 18 | 4.00 | 0 | 680 | hw_helios_light_laser | 13.2 |
+| flare_on_ss | 18,640 | 13,320 | 6,384 | 18 | 4.00 | 0 | 680 | hw_helios_light_laser | 13.2 |
 | juno_1030 | 15,230 | 12,615 | 3,138 | 20 | 10.0 | 0 | 420 | - | 0.00 |
 | juno_1045 | 16,260 | 13,130 | 3,756 | 20 | 4.00 | 0 | 330 | hw_helios_light_laser | 13.2 |
 | juno_1060 | 17,649 | 13,824 | 4,589 | 20 | 0.00 | 1 | 415 | hw_helios_light_laser | 13.2 |
 | juno_1088 | 19,169 | 14,584 | 5,501 | 20 | 4.00 | 1 | 415 | hw_helios_light_laser | 13.2 |
-| juno_1090 | 25,850 | 17,925 | 9,510 | 20 | 4.00 | 1 | 680 | hw_helios_light_laser | 13.2 |
+| juno_1090 | 25,330 | 17,665 | 9,198 | 20 | 4.00 | 1 | 680 | hw_helios_light_laser | 13.2 |
 | juno_1095_jsf | 42,120 | 26,060 | 19,272 | 42 | 0.00 | 1 | 790 | hw_helios_light_laser | 13.2 |
 | krypton_k2 | 20,739 | 16,369 | 5,243 | 22 | 10.0 | 1 | 420 | hw_helios_light_laser | 13.2 |
 | krypton_k3 | 30,380 | 21,190 | 11,028 | 22 | 4.00 | 1 | 780 | hw_helios_light_laser | 13.2 |
 | krypton_k4 | 21,450 | 16,725 | 5,670 | 22 | 4.00 | 1 | 420 | hw_helios_light_laser | 13.2 |
-| krypton_k5 | 24,850 | 18,425 | 7,710 | 22 | 0.00 | 1 | 420 | hw_helios_light_laser | 13.2 |
+| krypton_k5 | 25,500 | 18,750 | 8,100 | 22 | 0.00 | 1 | 420 | hw_helios_light_laser | 13.2 |
 | lancer_25s | 40,390 | 31,320 | 10,884 | 22 | 4.00 | 1 | 680 | hw_helios_light_laser | 13.2 |
 | lancer_2sd | 28,609 | 25,429 | 3,815 | 22 | 4.00 | 1 | 420 | - | 0.00 |
 | lancer_2st | 35,630 | 28,940 | 8,028 | 22 | 4.00 | 1 | 420 | hw_helios_light_laser | 13.2 |
@@ -136,17 +136,17 @@ Trade per hop is the median, over the trade window, of the best 1-hop run the hu
 | dragon_post | 27,149 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,358 |
 | flare_on_cx | 12,235 | 1,418 | 1,095 | 8.63 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
 | flare_on_sk | 22,095 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,358 |
-| flare_on_ss | 13,465 | 1,418 | 1,095 | 9.50 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
+| flare_on_ss | 13,320 | 1,418 | 1,095 | 9.40 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
 | juno_1030 | 12,615 | 2,545 | 1,899 | 4.96 | energy | 0.00 | 0.00 | 0.00 |
 | juno_1045 | 13,130 | 1,418 | 1,095 | 9.26 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
 | juno_1060 | 13,824 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,358 |
 | juno_1088 | 14,584 | 1,418 | 1,095 | 10.3 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
-| juno_1090 | 17,925 | 1,418 | 1,095 | 12.6 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
+| juno_1090 | 17,665 | 1,418 | 1,095 | 12.5 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
 | juno_1095_jsf | 26,060 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,358 |
 | krypton_k2 | 16,369 | 2,545 | 1,899 | 6.43 | energy | 0.00 | 0.00 | 3,358 |
 | krypton_k3 | 21,190 | 1,418 | 1,095 | 14.9 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
 | krypton_k4 | 16,725 | 1,418 | 1,095 | 11.8 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
-| krypton_k5 | 18,425 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,358 |
+| krypton_k5 | 18,750 | 0.00 | 0.00 | - | - | 0.00 | 0.00 | 3,358 |
 | lancer_25s | 31,320 | 1,418 | 1,095 | 22.1 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
 | lancer_2sd | 25,429 | 1,418 | 1,095 | 17.9 | advanced_raw_materials | 0.00 | 0.00 | 0.00 |
 | lancer_2st | 28,940 | 1,418 | 1,095 | 20.4 | advanced_raw_materials | 0.00 | 0.00 | 3,358 |
@@ -312,18 +312,23 @@ A module is dominated when another module for the same mounts is at least as goo
 
 ## Module price curves
 
-Least-squares fit of log cost against log main stat within each subtype. The exponent is how cost scales with the stat (above 1 is a progression premium). Ratios are cost over fitted cost, so they include whatever the main stat leaves out, such as capability flags.
+Least-squares fit of log cost against log main stat within each subtype. Life support and cargo fit the unflagged spine, then multiply by stated flag premiums; residuals are cost over fitted×premium. Fuel groups split by fuel_type. The exponent is how cost scales with the stat (above 1 is a progression premium).
 
 | Group | Modules | Main stat | Cost exponent | Most overpriced | Most underpriced |
 | --- | ---: | --- | ---: | --- | --- |
 | armour | 12 | hits | 1.20 | sne_snedeos_plate (1.26) | chi_chimera_plate (0.90) |
-| cargo | 24 | cargo_capacity | 0.42 | chettiar_secure_compute_10 (2.63) | gi_dry_hold_4 (0.36) |
+| cargo | 24 | cargo_capacity | 0.63 | ok_armory_cell_10 (1.38) | chettiar_secure_compute_10 (0.73) |
 | computer/photon | 9 | compute_capacity | 1.13 | chi_glass (1.15) | mdc_surface (0.89) |
 | computer/quantum | 5 | compute_capacity | 0.37 | chi_oracle_well (1.29) | apex_capsule_mind (0.69) |
 | computer/silicon | 27 | compute_capacity | 1.56 | sakuraya_shirayuki (1.27) | te_lot_9_special (0.65) |
 | cyber_defence | 4 | cyber protection | 0.76 | prv_ionique_compute_guard (1.02) | chi_chimera_firewall (0.98) |
-| fuel | 18 | fuel_capacity | -0.24 | ora_vault_tank_antimatter_6 (2.54) | gi_yard_tank_chemical_40 (0.48) |
-| life_support | 42 | life_support_capacity | 0.61 | hw_helios_lounge (5.27) | oc_red_dirt_recycle (0.31) |
+| fuel/antimatter | 3 | fuel_capacity | 0.80 | ora_vault_tank_antimatter_4 (1.00) | ora_vault_tank_antimatter_6 (1.00) |
+| fuel/chemical | 3 | fuel_capacity | 0.79 | atl_loadmaster_tank_chemical_120 (1.05) | gi_yard_tank_chemical_80 (0.93) |
+| fuel/fission | 3 | fuel_capacity | 0.74 | atl_loadmaster_tank_fission_120 (1.05) | gi_yard_tank_fission_80 (0.92) |
+| fuel/fusion | 3 | fuel_capacity | 0.72 | atl_loadmaster_tank_fusion_120 (1.05) | gi_yard_tank_fusion_80 (0.92) |
+| fuel/hydrogen | 3 | fuel_capacity | 0.79 | atl_loadmaster_tank_hydrogen_120 (1.05) | gi_yard_tank_hydrogen_80 (0.93) |
+| fuel/reaction_mass | 3 | fuel_capacity | 0.76 | atl_loadmaster_tank_reaction_mass_120 (1.05) | gi_yard_tank_reaction_mass_80 (0.93) |
+| life_support | 42 | life_support_capacity | 0.54 | ora_glasspack_air (1.39) | bls_longbreath (0.71) |
 | navigation | 5 | nav_rating | 1.40 | sne_astrolabe (1.13) | sbi_sextant (0.90) |
 | point_defence | 6 | intercept_chance | 1.05 | hw_helios_sentinel_pd (1.03) | oc_river_pd (0.95) |
 | power/fission | 31 | power_generation | 0.94 | sakuraya_wakaba (1.53) | te_lot_14_special (0.69) |
@@ -344,35 +349,24 @@ Least-squares fit of log cost against log main stat within each subtype. The exp
 
 ## Price-curve outliers
 
-Modules priced at least 1.6x above or below their subtype curve, largest first.
+Modules whose residual ratio is outside 0.7–1.4 of fitted×premium (or the plain subtype curve), largest first. Life-support and cargo residuals are after stated flag premiums; fuel rows are per chemistry group.
 
 | Group | Module | Main stat | Cost | Fitted cost | Ratio | Capabilities |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| life_support | hw_helios_lounge | 1.00 | 5,200 | 987 | 5.27 | ls_habitat, ls_luxury |
-| life_support | oc_red_dirt_recycle | 1.00 | 305 | 987 | 0.31 | none |
-| life_support | gi_standard_civic_air | 4.00 | 720 | 2,314 | 0.31 | none |
-| life_support | tmc_transit_solo | 1.00 | 310 | 987 | 0.31 | none |
-| life_support | gi_ls_1 | 1.00 | 320 | 987 | 0.32 | none |
-| life_support | sakuraya_tokonoma | 2.00 | 4,300 | 1,511 | 2.85 | ls_habitat, ls_luxury |
-| cargo | gi_dry_hold_4 | 4.00 | 390 | 1,090 | 0.36 | none |
-| life_support | hw_helios_cabin | 2.00 | 4,200 | 1,511 | 2.78 | ls_habitat, ls_luxury |
-| life_support | prv_vitacore_l | 2.00 | 4,150 | 1,511 | 2.75 | ls_habitat, ls_luxury |
-| cargo | cargo_bay_4 | 4.00 | 400 | 1,090 | 0.37 | none |
-| life_support | uni_mall_cabin | 2.00 | 4,000 | 1,511 | 2.65 | ls_habitat, ls_luxury |
-| cargo | chettiar_secure_compute_10 | 10.0 | 4,200 | 1,596 | 2.63 | compute_integrated, secure_cargo |
-| fuel | ora_vault_tank_antimatter_6 | 6.00 | 2,900 | 1,141 | 2.54 | none |
-| cargo | caa_arsenal_bonded_20 | 20.0 | 5,200 | 2,129 | 2.44 | military_grade, secure_cargo |
-| life_support | bls_longbreath | 2.00 | 3,600 | 1,511 | 2.38 | ls_habitat, ls_luxury |
-| life_support | mns_quiet_cabin | 2.00 | 3,400 | 1,511 | 2.25 | ls_habitat, ls_luxury |
-| cargo | ok_armory_cell_10 | 10.0 | 3,500 | 1,596 | 2.19 | military_grade |
-| cargo | universal_house_tank_10 | 10.0 | 740 | 1,596 | 0.46 | none |
-| cargo | cargo_bay_10 | 10.0 | 750 | 1,596 | 0.47 | none |
-| life_support | frz_mizuki_cabin | 2.00 | 3,200 | 1,511 | 2.12 | ls_habitat, ls_luxury |
-| fuel | gi_yard_tank_chemical_40 | 40.0 | 350 | 729 | 0.48 | none |
-| cargo | pacific_triad_general_10 | 10.0 | 780 | 1,596 | 0.49 | none |
-| fuel | gi_yard_tank_hydrogen_40 | 40.0 | 360 | 729 | 0.49 | none |
-| life_support | tmc_transit_air | 2.00 | 750 | 1,511 | 0.50 | none |
-| cargo | chettiar_compute_vault_10 | 10.0 | 3,200 | 1,596 | 2.01 | compute_integrated |
+| weapon/heavy_weapon | go_hornet_bay | 22.2 | 9,800 | 5,475 | 1.79 | attack, defence |
+| sensor | prv_lumina_sight | 7,200 | 1,400 | 790 | 1.77 | local_sensor, local_system_waypoints, sensor_read_beacons, 4_space_topology, basic_target_lock |
+| sensor | hw_glimmer_ember | 6,800 | 380 | 645 | 0.59 | local_sensor, basic_target_lock |
+| weapon/medium_weapon | ora_bellatrix_seeker_missile | 15.3 | 4,900 | 3,065 | 1.60 | none |
+| weapon/light_weapon | cm_carthage_rocket | 14.0 | 2,150 | 1,357 | 1.58 | none |
+| weapon/light_weapon | oc_river_light_mass_driver | 12.8 | 1,000 | 1,578 | 0.63 | none |
+| power/fission | sakuraya_wakaba | 24.0 | 2,200 | 1,438 | 1.53 | none |
+| computer/silicon | te_lot_9_special | 17.0 | 680 | 1,038 | 0.65 | basic_hud |
+| sensor | hg_hermes_sideband | 7,000 | 480 | 715 | 0.67 | local_sensor, basic_target_lock |
+| power/fission | roth_energie_12 | 30.0 | 2,599 | 1,775 | 1.46 | none |
+| power/fission | te_lot_14_special | 40.0 | 1,600 | 2,328 | 0.69 | none |
+| computer/quantum | apex_capsule_mind | 16.0 | 7,200 | 10,404 | 0.69 | basic_hud |
+| weapon/heavy_weapon | go_brutus_scatter_cannon | 22.2 | 3,800 | 5,475 | 0.69 | none |
+| weapon/medium_weapon | ora_bellatrix_guided_missile | 15.3 | 4,300 | 3,065 | 1.40 | none |
 
 ## Weapons
 
@@ -453,17 +447,17 @@ Use per thrust-second is `ShipOperations` fuel consumption with the engine on an
 | dragon_post | fusion | 86.0 | 0.14 | 604 | 1,720 | 3,010 | 4,300 | 4.99 | 11.1 |
 | flare_on_cx | fusion | 54.0 | 0.13 | 419 | 1,080 | 1,890 | 2,700 | 4.51 | 15.4 |
 | flare_on_sk | - | 0.00 | 0.00 | - | 0 | 0 | 0 | 0.00 | 0.00 |
-| flare_on_ss | fusion | 54.0 | 0.13 | 419 | 1,080 | 1,890 | 2,700 | 4.51 | 14.0 |
+| flare_on_ss | fusion | 54.0 | 0.13 | 419 | 1,080 | 1,890 | 2,700 | 4.51 | 14.2 |
 | juno_1030 | hydrogen | 92.0 | 0.31 | 302 | 368 | 644 | 920 | 2.14 | 5.11 |
 | juno_1045 | chemical | 55.0 | 0.84 | 65.1 | 110 | 220 | 330 | 3.38 | 1.68 |
 | juno_1060 | hydrogen | 52.0 | 0.30 | 172 | 208 | 364 | 520 | 2.12 | 2.63 |
 | juno_1088 | hydrogen | 92.0 | 0.30 | 304 | 368 | 644 | 920 | 2.12 | 4.42 |
-| juno_1090 | reaction_mass | 88.0 | 0.08 | 1,135 | 704 | 1,144 | 1,584 | 1.01 | 6.38 |
+| juno_1090 | reaction_mass | 88.0 | 0.08 | 1,135 | 704 | 1,144 | 1,584 | 1.01 | 6.48 |
 | juno_1095_jsf | antimatter | 7.00 | 0.02 | 348 | 1,400 | 3,500 | 5,600 | 10.1 | 13.4 |
 | krypton_k2 | hydrogen | 92.0 | 0.30 | 304 | 368 | 644 | 920 | 2.12 | 3.93 |
 | krypton_k3 | antimatter | 7.00 | 0.02 | 302 | 1,400 | 3,500 | 5,600 | 11.6 | 16.5 |
 | krypton_k4 | hydrogen | 92.0 | 0.30 | 304 | 368 | 644 | 920 | 2.12 | 3.85 |
-| krypton_k5 | hydrogen | 52.0 | 0.29 | 178 | 208 | 364 | 520 | 2.05 | 1.98 |
+| krypton_k5 | hydrogen | 52.0 | 0.29 | 178 | 208 | 364 | 520 | 2.05 | 1.94 |
 | lancer_25s | reaction_mass | 128 | 0.06 | 1,988 | 1,024 | 1,664 | 2,304 | 0.84 | 5.31 |
 | lancer_2sd | hydrogen | 92.0 | 0.31 | 302 | 368 | 644 | 920 | 2.14 | 2.53 |
 | lancer_2st | hydrogen | 92.0 | 0.29 | 318 | 368 | 644 | 920 | 2.02 | 2.23 |
@@ -644,16 +638,16 @@ Escorted offers add escort ships of the target template at the same hull scale. 
 | dragon_gold | 344 | 4,734 | 37.8 | chi_chimera_plasma_burst | 15.1 | 35,285 | 12.8 |
 | dragon_post | 349 | 4,268 | 36.0 | hw_helios_light_laser | 13.2 | 27,149 | 15.2 |
 | flare_on_sk | 358 | 3,152 | 18.9 | hw_helios_turbo_laser | 19.8 | 22,095 | 15.1 |
-| flare_on_ss | 345 | 2,096 | 18.0 | hw_helios_light_laser | 13.2 | 13,465 | 12.8 |
+| flare_on_ss | 345 | 2,096 | 18.0 | hw_helios_light_laser | 13.2 | 13,320 | 12.8 |
 | juno_1045 | 359 | 2,312 | 20.0 | hw_helios_light_laser | 13.2 | 13,130 | 12.8 |
 | juno_1060 | 352 | 2,415 | 20.0 | hw_helios_light_laser | 13.2 | 13,824 | 14.5 |
 | juno_1088 | 393 | 2,374 | 22.0 | hw_helios_light_laser | 13.2 | 14,584 | 13.0 |
-| juno_1090 | 384 | 2,201 | 22.0 | hw_helios_light_laser | 13.2 | 17,925 | 14.1 |
+| juno_1090 | 384 | 2,201 | 22.0 | hw_helios_light_laser | 13.2 | 17,665 | 14.1 |
 | juno_1095_jsf | 349 | 4,874 | 46.2 | hw_helios_light_laser | 13.2 | 26,060 | 12.6 |
 | krypton_k2 | 370 | 2,517 | 24.2 | hw_helios_light_laser | 13.2 | 16,369 | 12.7 |
 | krypton_k3 | 362 | 2,535 | 24.2 | hw_helios_light_laser | 13.2 | 21,190 | 9.12 |
 | krypton_k4 | 369 | 2,586 | 22.0 | hw_helios_light_laser | 13.2 | 16,725 | 12.7 |
-| krypton_k5 | 381 | 2,614 | 22.0 | hw_helios_light_laser | 13.2 | 18,425 | 12.1 |
+| krypton_k5 | 381 | 2,614 | 22.0 | hw_helios_light_laser | 13.2 | 18,750 | 12.1 |
 | lancer_25s | 393 | 2,588 | 24.2 | hw_helios_light_laser | 13.2 | 31,320 | 10.9 |
 | lancer_2st | 373 | 2,434 | 22.0 | hw_helios_light_laser | 13.2 | 28,940 | 12.3 |
 | lancer_2sx | 363 | 5,964 | 37.4 | hw_helios_turbo_laser | 19.8 | 33,400 | 13.2 |
@@ -775,17 +769,17 @@ Measured on the pegasus_p111 from the sampled terminal passenger and freight boa
 
 Start value is nett worth at the start: liquid credits plus the book value of the fitted kit (chassis at list, modules and spares at 50%). Liquidation strips every module and sells it, with spare parts, through `ShipAssembly`; the leaderboard column is `CareerStats.nett_profit()` afterwards. First-run figures use the start-day quotes, the kit ship's hold and flags, and liquid credits. Day-one credit is the band limit times max concurrent advances at the start reputation; it is liquidity and is not added to start value. Test-only kits are skipped.
 
-entrepreneur starts with no ship. Buying pegasus_p105 for d19,670 leaves `nett_profit()` at -d19,670 before any trade.
+entrepreneur starts with no ship. Buying pegasus_p101 for d20,015 leaves `nett_profit()` at -d20,015 before any trade.
 
 | Background | Start | Credits | Fine | Liquid | Kit used value | Start value | Liquidation | Leaderboard after liquidation | Hold t | Seats | Reputation | Day-one credit | Unlocks | First run, 1 hop | First run, best | First-run ship |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- | --- |
 | broker | new_carthage_habitat | 4,500 | 0 | 4,500 | 19,670 | 24,170 | 5,604 | 5,604 | 20.0 | 3 | 0 | ineligible | none | d1,280 advanced_raw_materials to fennet (1 hop) | d2,349 consumer_goods to kestrel (2 hops) | pegasus_p105 |
-| entrepreneur | fortuna_habitat | 32,000 | 0 | 32,000 | 0 | 32,000 | 0 | 0 | 20.0 | 3 | 0 | ineligible | none | d985 consumer_goods to tokirev (1 hop) | d2,250 consumer_goods to kestrel (2 hops) | bought pegasus_p105 |
+| entrepreneur | fortuna_habitat | 32,000 | 0 | 32,000 | 0 | 32,000 | 0 | 0 | 10.0 | 3 | 0 | ineligible | none | d985 consumer_goods to tokirev (1 hop) | d2,250 consumer_goods to kestrel (2 hops) | bought pegasus_p101 |
 | gambler | concordia_habitat | 4,000 | 0 | 4,000 | 21,190 | 25,190 | 11,028 | 11,028 | 4.00 | 1 | 0 | ineligible | none | d1,075 advanced_raw_materials to proxima (1 hop) | d1,245 advanced_raw_materials to fennet (2 hops) | krypton_k3 |
-| hotshot | bela_orbital_habitat | 9,000 | 0 | 9,000 | 13,465 | 22,465 | 6,558 | 6,558 | 4.00 | 0 | 0 | ineligible | none | d1,375 consumer_goods to kestrel (1 hop) | d1,375 consumer_goods to kestrel (1 hop) | flare_on_ss |
+| hotshot | bela_orbital_habitat | 9,000 | 0 | 9,000 | 13,320 | 22,320 | 6,384 | 6,384 | 4.00 | 0 | 0 | ineligible | none | d1,375 consumer_goods to kestrel (1 hop) | d1,375 consumer_goods to kestrel (1 hop) | flare_on_ss |
 | influencer | horizon_habitat | 4,000 | 0 | 4,000 | 16,369 | 20,369 | 5,243 | 5,243 | 10.0 | 1 | 25 | d24000 | performers, influencers, freight_luxury, prototype | d2,178 consumer_goods to cueball (1 hop) | d2,241 consumer_goods to kestrel (3 hops) | krypton_k2 |
 | mall_rat | horizon_habitat | 1,500 | 0 | 1,500 | 20,015 | 21,515 | 6,018 | 6,018 | 10.0 | 3 | 0 | ineligible | none | d1,452 consumer_goods to cueball (1 hop) | d1,494 consumer_goods to kestrel (3 hops) | pegasus_p101 |
-| old_money | proxima_habitat | 4,000 | 0 | 4,000 | 18,425 | 22,425 | 7,710 | 7,710 | 0.00 | 1 | 8 | d2500 | none | - | - | krypton_k5 |
+| old_money | proxima_habitat | 4,000 | 0 | 4,000 | 18,750 | 22,750 | 8,100 | 8,100 | 0.00 | 1 | 8 | d2500 | none | - | - | krypton_k5 |
 | outlaw | tycho_habitat | 540 | 500 | 40 | 25,949 | 25,989 | 10,379 | 10,379 | 0.00 | 1 | 5 | d2500 | none | - | - | wolff_warrior |
 | researcher | titania_habitat | 550 | 0 | 550 | 25,429 | 25,979 | 3,815 | 3,815 | 4.00 | 1 | 0 | ineligible | none | d197 advanced_raw_materials to fennet (1 hop) | d488 consumer_goods to kestrel (2 hops) | lancer_2sd |
 | soldier | tokirev_habitat | 2,500 | 0 | 2,500 | 21,042 | 23,542 | 8,451 | 8,451 | 0.00 | 0 | 0 | ineligible | none | - | - | silhouette_mk8 |
