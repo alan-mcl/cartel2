@@ -13,6 +13,7 @@ static func run(runner: TestRunner) -> void:
 	_test_accept_peacekeeping_ship_without_corp(runner, catalog)
 	_test_planet_scan_wrong_sector(runner, catalog)
 	_test_planet_scan_complete_at_origin(runner, catalog)
+	_test_capture_messages_for_contact(runner, catalog)
 	_test_cancel_drops_unused_grant(runner, catalog)
 	_test_save_migration_v3(runner, catalog)
 	_test_compose_aerospace_vs_finance_inspection(runner, catalog)
@@ -562,6 +563,50 @@ static func _test_planet_scan_complete_at_origin(runner: TestRunner, catalog: Ca
 	runner.check(
 		session.credits >= credits_before + int(offer.get("reward", 0)),
 		"scan: pays reward on completion"
+	)
+
+
+static func _test_capture_messages_for_contact(runner: TestRunner, catalog: Catalog) -> void:
+	var simulation := _simulation()
+	var missions := _missions(simulation)
+	var session := _session(runner, catalog, "SCN-CAPTURE")
+	session.bound_missions = missions
+	var ship := _ship(session, catalog, "proxima_habitat")
+	if ship == null:
+		return
+	var offer := _planet_offer(catalog, "proxima_habitat", "tycho", "scan_capture_msg")
+	_inject_scan_offer(missions, session, offer)
+	runner.check(
+		missions.accept_scan_offer(session, catalog, offer.id, ship.id),
+		"scan capture: accept planet offer"
+	)
+	var charter: Dictionary = missions.list_scan_accepted()[0]
+	var charter_id := str(charter.get("charter_id", ""))
+	var accepted_gst := float(charter.get("accepted_gst", 0.0))
+
+	var before := ScanCharters.capture_messages_for_contact(session, "planet", ship.id)
+	runner.check(before.is_empty(), "scan capture: empty before scan")
+
+	session.player.record_target_scan("planet", "orbital", "tycho", accepted_gst + 1.0)
+	var expected_label := ScanCharters.capture_label(charter)
+	runner.check(expected_label.contains("Survey"), "scan capture: label uses designation")
+	runner.check(expected_label.contains(" at "), "scan capture: label includes site")
+	var messages := ScanCharters.capture_messages_for_contact(session, "planet", ship.id)
+	runner.check_eq(messages.size(), 1, "scan capture: one message after scan")
+	if not messages.is_empty():
+		var line := str(messages[0])
+		runner.check(line.contains("Scan data captured"), "scan capture: states data captured")
+		runner.check(line.contains(expected_label), "scan capture: includes title and site")
+		runner.check(not line.contains(charter_id), "scan capture: omits raw charter id")
+		runner.check(line.contains("fulfilled"), "scan capture: states fulfilled")
+
+	runner.check(
+		ScanCharters.capture_messages_for_contact(session, "wrong_contact", ship.id).is_empty(),
+		"scan capture: wrong contact yields nothing"
+	)
+	runner.check(
+		ScanCharters.capture_messages_for_contact(session, "planet", "other_ship").is_empty(),
+		"scan capture: wrong ship yields nothing"
 	)
 
 

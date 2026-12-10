@@ -22,7 +22,6 @@ balance report is broken / long running?
 |F6|ui|low|Achievements (e.g. buy a round in every bar)|
 |F4|ui|med|refit screen: 'sort by' controls for all module types |
 |F5|ui|med|remove remaining placeholder art (orbital SVG fillers, volatile props, retrieval kit)|
-|F7|ui|med|scan charter: on scanning the target, scan dialog popup should show a "scan data captured, charter XYZ fulfilled" message|
 
 ## Addenda
 

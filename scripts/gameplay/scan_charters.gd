@@ -725,6 +725,45 @@ static func charter_satisfied(session: GameSession, charter: Dictionary) -> bool
 	return session.player.scan_satisfies_contract(contact_id, sector_id, accepted_gst)
 
 
+## Player-facing title for a scan charter, e.g. "Audience reach assessment at Lunar L2".
+static func capture_label(charter: Dictionary) -> String:
+	var title := str(charter.get("designation", "Survey")).strip_edges()
+	if title.is_empty():
+		title = "Survey"
+	var site := str(charter.get("site_label", "")).strip_edges()
+	if site.is_empty():
+		site = str(charter.get("destination_name", "")).strip_edges()
+	if site.is_empty():
+		return title
+	return "%s at %s" % [title, site]
+
+
+## Player-facing lines for accepted scan charters satisfied by this contact on this ship.
+static func capture_messages_for_contact(
+	session: GameSession, contact_id: String, ship_id: String
+) -> Array:
+	var messages: Array = []
+	if session == null or session.bound_missions == null:
+		return messages
+	if contact_id.is_empty() or ship_id.is_empty():
+		return messages
+	for entry_variant in session.bound_missions.list_scan_accepted():
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_variant
+		if str(entry.get("ship_id", "")) != ship_id:
+			continue
+		if str(entry.get("scan_contact_id", "")) != contact_id:
+			continue
+		if not charter_satisfied(session, entry):
+			continue
+		var label := capture_label(entry)
+		if label.is_empty():
+			continue
+		messages.append("Scan data captured, %s fulfilled." % label)
+	return messages
+
+
 static func scan_sector_for_contract(contract: Dictionary) -> String:
 	var target_kind := str(contract.get("target_kind", ""))
 	if target_kind == "planet":

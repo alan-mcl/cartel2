@@ -3,7 +3,10 @@ extends Control
 const REFRESH_INTERVAL_SEC := 1.0
 const ROW_VALUE_WRAP_WIDTH := 340.0
 
+const DEFAULT_HINT := "Y or click the target chit"
+
 @onready var _title: Label = $Center/Panel/VBox/Title
+@onready var _hint: Label = $Center/Panel/VBox/Hint
 @onready var _rows_scroll: ScrollContainer = $Center/Panel/VBox/RowsScroll
 @onready var _rows_list: VBoxContainer = $Center/Panel/VBox/RowsScroll/RowsList
 
@@ -93,6 +96,7 @@ func _refresh_content() -> void:
 		_beacon_destination
 	)
 	_title.text = str(snapshot.get("title", "Target"))
+	_refresh_hint()
 	_clear_children(_rows_list)
 	var rows: Array = snapshot.get("rows", []) as Array
 	if rows.is_empty():
@@ -111,6 +115,23 @@ func _refresh_content() -> void:
 				ROW_VALUE_WRAP_WIDTH
 			)
 		)
+
+
+func _refresh_hint() -> void:
+	if _hint == null:
+		return
+	var contact_id := str(_locked_contact.get("id", ""))
+	var ship_id := ""
+	if _session != null and _session.fleet != null:
+		ship_id = str(_session.fleet.current_ship_id)
+	var messages := ScanCharters.capture_messages_for_contact(_session, contact_id, ship_id)
+	if messages.is_empty():
+		_hint.text = DEFAULT_HINT
+		return
+	var lines: PackedStringArray = []
+	for message_variant in messages:
+		lines.append(str(message_variant))
+	_hint.text = "\n".join(lines)
 
 
 func _clear_children(container: Node) -> void:
