@@ -45,12 +45,12 @@
 				{
 					"id": "proxima_orbital_5",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tower.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_31.png"
 				},
 				{
 					"id": "proxima_orbital_6",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/platform.svg"
+					"sprite": "res://assets/world/orbitals/sphere_l_10.png"
 				}
 			]
 		},
@@ -259,7 +259,7 @@
 				{
 					"id": "tokirev_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tower.svg"
+					"sprite": "res://assets/world/orbitals/cylinder_m_12.png"
 				},
 				{
 					"id": "tokirev_orbital_2",
@@ -269,17 +269,17 @@
 				{
 					"id": "tokirev_orbital_3",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/torus.svg"
+					"sprite": "res://assets/world/orbitals/dumbell_m_20.png"
 				},
 				{
 					"id": "tokirev_orbital_4",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/yard.svg"
+					"sprite": "res://assets/world/orbitals/dumbell_m_21.png"
 				},
 				{
 					"id": "tokirev_orbital_5",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tank_farm.svg"
+					"sprite": "res://assets/world/orbitals/dumbell_m_22.png"
 				}
 			]
 		},
@@ -604,7 +604,7 @@
 				{
 					"id": "pelagos_orbital_3",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/yard.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_29.png"
 				}
 			]
 		},
@@ -893,12 +893,12 @@
 				{
 					"id": "vulcan_research_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/torus.svg"
+					"sprite": "res://assets/world/orbitals/torus_m_19.png"
 				},
 				{
 					"id": "vulcan_research_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/yard.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_33.png"
 				}
 			]
 		},
@@ -1168,7 +1168,7 @@
 				{
 					"id": "pelagos_belt_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/array.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_30.png"
 				}
 			]
 		},
@@ -1591,12 +1591,12 @@
 				{
 					"id": "varda_iii_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tower.svg"
+					"sprite": "res://assets/world/orbitals/torus_m_17.png"
 				},
 				{
 					"id": "varda_iii_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/platform.svg"
+					"sprite": "res://assets/world/orbitals/torus_m_18.png"
 				}
 			]
 		},
@@ -1653,12 +1653,12 @@
 				{
 					"id": "varda_belt_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tank_farm.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_34.png"
 				},
 				{
 					"id": "varda_belt_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/array.svg"
+					"sprite": "res://assets/world/orbitals/torus_m_16.png"
 				}
 			]
 		},
@@ -1746,7 +1746,7 @@
 				{
 					"id": "scoria_orbital_3",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/torus.svg"
+					"sprite": "res://assets/world/orbitals/torus_l_3.png"
 				}
 			]
 		},
@@ -1786,12 +1786,12 @@
 				{
 					"id": "ursa_belt_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/yard.svg"
+					"sprite": "res://assets/world/orbitals/cylinder_s_13.png"
 				},
 				{
 					"id": "ursa_belt_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tank_farm.svg"
+					"sprite": "res://assets/world/orbitals/torus_s_4.png"
 				}
 			]
 		},
@@ -1824,12 +1824,12 @@
 				{
 					"id": "ursa_belt_shipyard_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/array.svg"
+					"sprite": "res://assets/world/orbitals/wheel_s_2.png"
 				},
 				{
 					"id": "ursa_belt_shipyard_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tower.svg"
+					"sprite": "res://assets/world/orbitals/sphere_s_6.png"
 				}
 			]
 		},
@@ -1862,7 +1862,7 @@
 				{
 					"id": "ursa_xvi_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/platform.svg"
+					"sprite": "res://assets/world/orbitals/ring_m_19.png"
 				},
 				{
 					"id": "ursa_xvi_orbital_2",
@@ -1922,12 +1922,12 @@
 				{
 					"id": "ursa_xxix_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/torus.svg"
+					"sprite": "res://assets/world/orbitals/sphere_m_14.png"
 				},
 				{
 					"id": "ursa_xxix_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/yard.svg"
+					"sprite": "res://assets/world/orbitals/sphere_m_15.png"
 				}
 			]
 		},
@@ -2073,7 +2073,7 @@
 				{
 					"id": "swan_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/yard.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_32.png"
 				},
 				{
 					"id": "swan_orbital_2",
@@ -2307,7 +2307,7 @@
 				{
 					"id": "sapphire_xvi_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/array.svg"
+					"sprite": "res://assets/world/orbitals/sphere_l_9.png"
 				}
 			]
 		},
@@ -2702,12 +2702,12 @@
 				{
 					"id": "nightjar_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/yard.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_26.png"
 				},
 				{
 					"id": "nightjar_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tank_farm.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_27.png"
 				}
 			]
 		},
@@ -3009,7 +3009,7 @@
 				{
 					"id": "nocturn_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/array.svg"
+					"sprite": "res://assets/world/orbitals/ring_l_28.png"
 				}
 			]
 		},
@@ -3051,12 +3051,12 @@
 				{
 					"id": "titania_v_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tank_farm.svg"
+					"sprite": "res://assets/world/orbitals/cylinder_m_10.png"
 				},
 				{
 					"id": "titania_v_orbital_3",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/array.svg"
+					"sprite": "res://assets/world/orbitals/cylinder_m_11.png"
 				}
 			]
 		},
@@ -3330,12 +3330,12 @@
 				{
 					"id": "tulima_orbital_1",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/array.svg"
+					"sprite": "res://assets/world/orbitals/dumbell_m_23.png"
 				},
 				{
 					"id": "tulima_orbital_2",
 					"kind": "orbital",
-					"sprite": "res://assets/world/orbitals/tower.svg"
+					"sprite": "res://assets/world/orbitals/ring_m_18.png"
 				}
 			]
 		},

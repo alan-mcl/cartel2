@@ -114,7 +114,7 @@ Paths under `assets/world/`. Referenced from `data/catalog/worlds.json` entity `
 
 | Asset | Path(s) | POC | **Author at (W×H)** | Role |
 |-------|---------|-----|---------------------|------|
-| Orbital art (habitats and stations) | `world/orbitals/*.png` | (varies) | **128×128** (S) / **256×256** (M) / **384×384** (L) / **512×512** (XL) | Square PNG, 1 px = 1 world unit. Habitats are `kind: habitat` (Proxima uses `habitat_proxima.png` at XL); other stations are `kind: orbital`. Temporary fillers may still use legacy SVG placeholders in the same folder (`torus`, `yard`, `tank_farm`, `array`, `tower`, `platform`). |
+| Orbital art (habitats and stations) | `world/orbitals/*.png` | (varies) | **128×128** (S) / **256×256** (M) / **384×384** (L) / **512×512** (XL) | Square PNG, 1 px = 1 world unit. Habitats are `kind: habitat` (Proxima uses `habitat_proxima.png` at XL); catalog stations are `kind: orbital`. Volatile-site ambient orbitals and scan-charter survey contacts pick a random **S** texture from `VolatileSites.ORBITAL_SPRITES`. Legacy SVG placeholders remain on disk unused by the catalog. |
 | Jump gate | `world/jump_gate.svg` | 240×240 | **240×240** (accepted two-ring silhouette) | Sector landmark; pulse, plasma halo, and arcs from `JumpGateFx` |
 | Debris rock | procedural (`AsteroidView`) | 80×64 | **80×80** author view | Shootable catalog rocks; seed from entity id |
 | Cargo container | `world/cargo_container.svg` | 72×56 | **72×56** | Intact container; volatile-site ambient cargo |

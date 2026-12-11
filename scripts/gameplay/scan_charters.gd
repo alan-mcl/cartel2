@@ -450,6 +450,8 @@ static func _assemble_offer(
 		offer_fields["specimen_label"] = str(specimen.get("specimen_label", ""))
 		offer_fields["specimen_sprite"] = str(specimen.get("sprite", ""))
 		offer_fields["retrieval_type_key"] = str(specimen.get("type_key", ""))
+	if target_kind == "volatile_orbital":
+		offer_fields["orbital_sprite"] = VolatileSites.pick_orbital_sprite(rng)
 	if target_kind == "volatile_ship":
 		offer_fields["scan_ship"] = _random_ship_scan_fields(
 			catalog, str(composed.get("corporation_id", "")), rng
@@ -492,6 +494,8 @@ static func _assemble_offer(
 		offer["specimen_label"] = offer_fields["specimen_label"]
 		offer["specimen_sprite"] = offer_fields["specimen_sprite"]
 		offer["retrieval_type_key"] = offer_fields["retrieval_type_key"]
+	if offer_fields.has("orbital_sprite"):
+		offer["orbital_sprite"] = offer_fields["orbital_sprite"]
 	if offer_fields.has("scan_ship"):
 		offer["scan_ship"] = offer_fields["scan_ship"]
 	return offer
@@ -650,13 +654,18 @@ static func build_volatile_grant_params(
 		"volatile_marker":
 			_append_scan_specimen_entity(setup, offer, id_token, "marker", {"x": 2600.0, "y": 600.0}, 0.0)
 		"volatile_orbital":
+			var orbital_sprite := str(offer.get("orbital_sprite", "")).strip_edges()
+			if orbital_sprite.is_empty():
+				var roller := RandomNumberGenerator.new()
+				roller.seed = absi(str(offer.get("id", id_token)).hash())
+				orbital_sprite = VolatileSites.pick_orbital_sprite(roller)
 			VolatileSites.append_entity(
 				setup,
 				{
 					"id": "scan_orbital_%s" % id_token,
 					"kind": "orbital",
 					"label": "Survey contact",
-					"sprite": "res://assets/world/orbitals/array.svg",
+					"sprite": orbital_sprite,
 					"position": {"x": 2800.0, "y": -600.0},
 				}
 			)

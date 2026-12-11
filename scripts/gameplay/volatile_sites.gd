@@ -1,14 +1,54 @@
 class_name VolatileSites
 extends RefCounted
 
+## Small (128²) habitat-style PNGs for volatile-site and scan-target orbitals.
 const ORBITAL_SPRITES: Array[String] = [
-	"res://assets/world/orbitals/array.svg",
-	"res://assets/world/orbitals/platform.svg",
-	"res://assets/world/orbitals/tank_farm.svg",
-	"res://assets/world/orbitals/torus.svg",
-	"res://assets/world/orbitals/tower.svg",
-	"res://assets/world/orbitals/yard.svg",
+	"res://assets/world/orbitals/cylinder_s_1.png",
+	"res://assets/world/orbitals/cylinder_s_2.png",
+	"res://assets/world/orbitals/cylinder_s_3.png",
+	"res://assets/world/orbitals/cylinder_s_4.png",
+	"res://assets/world/orbitals/cylinder_s_5.png",
+	"res://assets/world/orbitals/cylinder_s_6.png",
+	"res://assets/world/orbitals/cylinder_s_7.png",
+	"res://assets/world/orbitals/cylinder_s_8.png",
+	"res://assets/world/orbitals/cylinder_s_9.png",
+	"res://assets/world/orbitals/cylinder_s_10.png",
+	"res://assets/world/orbitals/cylinder_s_11.png",
+	"res://assets/world/orbitals/cylinder_s_12.png",
+	"res://assets/world/orbitals/cylinder_s_13.png",
+	"res://assets/world/orbitals/dumbell_s_1.png",
+	"res://assets/world/orbitals/dumbell_s_2.png",
+	"res://assets/world/orbitals/dumbell_s_3.png",
+	"res://assets/world/orbitals/dumbell_s_4.png",
+	"res://assets/world/orbitals/dumbell_s_5.png",
+	"res://assets/world/orbitals/dumbell_s_6.png",
+	"res://assets/world/orbitals/dumbell_s_7.png",
+	"res://assets/world/orbitals/dumbell_s_8.png",
+	"res://assets/world/orbitals/dumbell_s_9.png",
+	"res://assets/world/orbitals/dumbell_s_10.png",
+	"res://assets/world/orbitals/dumbell_s_11.png",
+	"res://assets/world/orbitals/dumbell_s_12.png",
+	"res://assets/world/orbitals/sphere_s_1.png",
+	"res://assets/world/orbitals/sphere_s_2.png",
+	"res://assets/world/orbitals/sphere_s_3.png",
+	"res://assets/world/orbitals/sphere_s_4.png",
+	"res://assets/world/orbitals/sphere_s_5.png",
+	"res://assets/world/orbitals/sphere_s_6.png",
+	"res://assets/world/orbitals/torus_s_1.png",
+	"res://assets/world/orbitals/torus_s_2.png",
+	"res://assets/world/orbitals/torus_s_3.png",
+	"res://assets/world/orbitals/torus_s_4.png",
+	"res://assets/world/orbitals/wheel_s_1.png",
+	"res://assets/world/orbitals/wheel_s_2.png",
 ]
+
+
+static func pick_orbital_sprite(rng: RandomNumberGenerator = null) -> String:
+	if ORBITAL_SPRITES.is_empty():
+		return ""
+	if rng == null:
+		return ORBITAL_SPRITES[0]
+	return ORBITAL_SPRITES[rng.randi_range(0, ORBITAL_SPRITES.size() - 1)]
 
 const CARGO_SPRITE := "res://assets/world/cargo_container.svg"
 const DERELICT_WRECK_SPRITE := "res://assets/world/retrieval/derelict_wreck.svg"
@@ -203,7 +243,7 @@ static func _entity_for_kind(
 	}
 	match kind:
 		"orbital":
-			entity["sprite"] = ORBITAL_SPRITES[rng.randi_range(0, ORBITAL_SPRITES.size() - 1)]
+			entity["sprite"] = pick_orbital_sprite(rng)
 		"derelict":
 			entity["label"] = "Derelict"
 			entity["sprite"] = DERELICT_WRECK_SPRITE

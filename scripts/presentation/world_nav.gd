@@ -235,6 +235,17 @@ func _orbital_contact_heading(loader: WorldLoader, orbital_id: String) -> float:
 			return orbital_node.global_rotation - PI * 0.5
 	return 0.0
 
+static func _volatile_orbital_sprite_path(orbital_node: Node2D) -> String:
+	var visual: Variant = orbital_node.get_node_or_null("Visual")
+	if visual is Sprite2D:
+		var texture: Texture2D = (visual as Sprite2D).texture
+		if texture != null:
+			var path := str(texture.resource_path).strip_edges()
+			if not path.is_empty():
+				return path
+	return VolatileSites.pick_orbital_sprite()
+
+
 func _merge_lock_display_fields(loader: WorldLoader, contact: Dictionary,
 	sprite_path: String,
 	radius_override: float = -1.0) -> void:
@@ -277,6 +288,7 @@ func _build_volatile_site_contacts(loader: WorldLoader, _catalog: Catalog) -> Ar
 		if node == null or not is_instance_valid(node) or not (node is Node2D):
 			continue
 		var orbital_node := node as Node2D
+		var orbital_sprite := _volatile_orbital_sprite_path(orbital_node)
 		var orbital_contact := {
 			"id": orbital_id,
 			"name": "Survey contact",
@@ -285,7 +297,7 @@ func _build_volatile_site_contacts(loader: WorldLoader, _catalog: Catalog) -> Ar
 			"position": orbital_node.global_position,
 			"heading_rad": orbital_node.global_rotation - PI * 0.5,
 		}
-		_merge_lock_display_fields(loader, orbital_contact, "res://assets/world/orbitals/array.svg", 48.0)
+		_merge_lock_display_fields(loader, orbital_contact, orbital_sprite, 48.0)
 		contacts.append(orbital_contact)
 
 	contacts.append_array(_build_debris_contacts(loader))

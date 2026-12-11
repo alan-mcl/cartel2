@@ -35,7 +35,7 @@ After replacing art: `godot --path . --headless --import --quit`.
 | Module category icons | 17 PNG | **17** 64×64 icons |
 | Corporation logos | 43 PNG | **43** brand marks |
 | Pilot portraits | 38 PNG | **38** (or expand set if roster grows) |
-| World landmark SVG fillers | 6 orbital SVGs still in `worlds.json` | **Replace / reassign** per sprite_sizes; jump gate accepted with FX |
+| World landmark SVG fillers | catalog orbitals are PNG; 6 legacy SVGs unused | Optional delete of `world/orbitals/{array,platform,tank_farm,torus,tower,yard}.svg`; jump gate accepted with FX |
 | Starfield (procedural) | shader + presets | **done** — optional further art direction via harness |
 | Ship FX SVG | 2 | **Thrust** production; mass driver likely keep |
 | Music + ambience OGG | 21 files | **20** silent stubs → real loops; **menu_01** may already be authored |
@@ -101,7 +101,7 @@ N-space transit backdrops are **shader-driven** ([n-space.md](../content/n-space
 
 ## World landmarks (in-flight)
 
-Habitats and most stations use square PNGs under `world/orbitals/` (see [sprite_sizes.md](sprite_sizes.md#world-landmarks-svg)). Legacy SVG fillers still assigned in `worlds.json` for some orbitals:
+Habitats and stations in `worlds.json` use square PNGs under `world/orbitals/` (see [sprite_sizes.md](sprite_sizes.md#world-landmarks-svg)). Volatile-site and scan-target orbitals use the same folder’s **S** PNGs via `VolatileSites.ORBITAL_SPRITES`. Six legacy SVG fillers remain on disk unused:
 
 | Asset | Path | POC (current) | Author at |
 |-------|------|---------------|-----------|
